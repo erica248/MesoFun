@@ -1,0 +1,133 @@
+---
+title: "Soil fungal diversity analyses"
+author: "Erica Houser"
+date: "2026-06-04"
+output: html_document
+---
+
+# Todos
+
+Relative guilds by stand type
+Saprotrophs by C:N and CWD (get CWD summarized)
+In stake data processing: % EM by basal area, by stems
+Remove single corrplots unless significant
+
+# Summary
+
+# Call libraries and load data
+
+```{r, warning  = F}
+# load libraries ----
+library(tidyverse)
+library(ggplot2)
+source('./functions/tukey_boxplot_with_1_group.R')
+source('./functions/tukey_boxplot_with_2_groups.R')
+library(GGally) # for ggpairs
+library(Hmisc) # for matrix corrplots
+library(rstatix) # for matrix corrplots
+```
+
+```{r}
+stakes <- read_csv('./data/stake_data.csv')
+AMF <- read_csv('./data/soil_sequences/ASV_and_OTU_tables/18S_AMF/18S_AMF_clean.csv')
+ITS <- read_csv('./data/soil_sequences/ASV_and_OTU_tables/ITS2/ITS_clean.csv')
+
+```
+
+## Fungal diversity by stand type
+```{r}
+tukey_boxplot_with_1_group(
+  stakes, 
+  group = stand_type, 
+  y_value = AMF_OTU_richness
+  ) + labs(x = 'Stand type', y = 'AMF OTU richness')
+```
+
+```{r}
+tukey_boxplot_with_1_group(
+  stakes, 
+  group = stand_type, 
+  y_value = AMF_OTU_diversity
+  ) + labs(x = 'Stand type', y = 'AMF OTU diversity')
+#ggsave('./figs/boxplots/boxplot_AMF_OTU_diversity_by_stand_type.png', height = 4, width = 6, dpi = 300)
+summary(aov(AMF_OTU_diversity ~ stand_type, stakes))
+```
+```{r}
+tukey_boxplot_with_1_group(
+  stakes, 
+  group = stand_type, 
+  y_value = ITS_OTU_diversity
+  ) + labs(x = 'Stand type', y = 'ITS OTU diversity')
+#ggsave('./figs/boxplots/boxplot_ITS_OTU_diversity_by_stand_type.png', height = 4, width = 6, dpi = 300)
+summary(aov(ITS_OTU_diversity ~ stand_type, stakes))
+```
+
+There were no significant differences in AMF or ITS fungal diversity by stand type.
+
+## All continuous metrics
+
+```{r}
+# define numeric variables
+stakes_numeric <- stakes %>%  
+  select(!c(col, row, x, y, order_sequenced, n_trees)) %>%
+  select(where(is.numeric))
+```
+
+
+```{r, error = T, fig.width = 10, fig.height = 10}
+cor_mat <- rcorr(as.matrix(stakes_numeric), type = 'spearman')
+
+# plot the correlation matrix with correlation coefficients and insignificant
+# p-values crossed out
+# all vars
+cor_plot(cor_mat$r, label = T, p.mat = cor_mat$P)
+```
+
+```{r, warning = F, fig.width = 10, fig.height = 10}
+ggpairs(stakes_numeric)
+```
+
+
+## Fungal metrics by abiotic metrics: soil moisture and C:N
+
+```{r, error = T}
+# define soil moisture vars
+abiotic_vars <- c('vwc_2024-05-17', 'vwc_2024-06-05', 'vwc_2024-06-14', 
+              'vwc_2024-07-07', 'vwc_2024-10-16', 'CN_ratio')
+# plot abiotic vars against all other vars
+cor_plot(cor_mat$r[abiotic_vars,], label = T, p.mat = cor_mat$P[abiotic_vars,])
+```
+
+C:N has a consistent negative relationship with volumetric water content. Other variables do not seem well correlated.
+
+VWC does not seem to affect fungal diversity for 18S AMF or ITS region, though most show a weakly positive relationship.
+
+C:N does not seem to impact AMF or ITS2 fungal diversity.
+
+
+## Fungal diversity by tree metrics
+
+```{r, error = T}
+# define soil moisture vars
+tree_vars <- c('stems_per_m2', 'basal_area_cm2_per_m2', 'tree_diversity_by_basal_area')
+# plot abiotic vars against all other vars
+cor_plot(cor_mat$r[tree_vars,], label = T, p.mat = cor_mat$P[tree_vars,])
+```
+
+# Guild and taxa by stand type bar plot
+
+```{r}
+ggplot(ITS) + 
+  geom_bar(aes(stand_type, read_count, fill = primary_lifestyle), stat = 'identity', position = 'fill') +
+  theme_minimal() +
+  theme(axis.text.x = element_text(angle = 90, hjust = 1, vjust = 0.5))
+```
+
+```{r}
+ggplot(ITS) + 
+  geom_bar(aes(stand_type, read_count, fill = primary_lifestyle), stat = 'identity', position = 'fill') +
+  theme_minimal() +
+  theme(axis.text.x = element_text(angle = 90, hjust = 1, vjust = 0.5))
+```
+
+

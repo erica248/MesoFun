@@ -1,0 +1,22 @@
+# MSI data release 
+
+# view the project folder name in MSI:
+# if you are off campus, connect to the Cisco client VPN (split tunnel) - it will duo authenticate you
+# open terminal
+ssh house327@agate.msi.umn.edu
+# to view kennedy lab data releases, change directory
+cd /projects/standard/kennedyp/shared/Projects/
+# to view all folders
+ls
+# to move into one of the subfolders
+cd ./subfolder_name/
+# view folders/files
+ls
+
+# To download all the files in a given directory to your local computer:
+# First open a NEW terminal
+# cd to the directory where you would like to save the files
+# download all files in a set directory with secure copy (scp) performed recursively (-r) with ssh login and the path to desired files with . to indicate we want to download to the current directory
+scp -r house327@agate.msi.umn.edu:/projects/standard/kennedyp/shared/Projects/project_name/ .
+
+

@@ -1,0 +1,23 @@
+# Subset UNITE ITS taxonomy database to ITS2 region only for faster processing with assignTaxonomy
+# open Ubuntu or WSL (Windows Linux system)
+# run once
+# Create a new environment and install ITSx
+conda create -n itsx_env -c bioconda itsx
+# run each time
+conda activate itsx_env
+
+# change  directory into data location
+cd "/mnt/c/Users/erica/Documents/Git Repos/ForestGEO Analysis/data/soil_sequences/taxonomic_functional_databases/UNITE/"
+
+# subset with ITSx
+ITSx -i sh_general_release_dynamic_s_all_19.02.2025.fasta -o UNITE_ITS2_only --save_regions ITS2 -t F --cpu 4 --preserve T
+
+# Parameter explanations :
+# -i - Your input UNITE FASTA file
+# -o - Output prefix for all generated files
+#--save_regions ITS2 - Extract only the ITS2 region (not ITS1 or full sequences)
+#-t F - Specify Fungi as the target organism group (F = Fungi)
+#--cpu 4 - Use 4 CPU cores for faster processing
+#--preserve T - Keep original sequence headers (important for taxonomy assignment)
+#--only_full T - Optional: Only output full-length ITS2 regions
+#What this does: ITSx scans each sequence, identifies the boundaries of the ITS2 region based on conserved flanking regions (SSU, 5.8S, LSU), and extracts just the ITS2 portion. Sequences that don't contain an identifiable ITS2 region are excluded

@@ -1,0 +1,572 @@
+---
+title: "NMDS fungal community"
+author: "Erica Houser"
+date: "2026-06-09"
+output: html_document
+---
+
+## Load libraries and data
+
+Call the various libraries we will use throughout this tutorial. If you are missing any one of these libraries, you can run `install.packages("package_name")`.
+
+```{r}
+#| warning: false
+
+# call libraries 
+library(tidyverse) # for data restructuring
+library(vegan) # for NMDS and stressplots
+library(indicspecies) # for indicator species analysis
+library(RVAideMemoire) # for pairwise permanova
+library(ggrepel) # getting NMDS species scores to not overlap
+library(viridis) # color-blind color palettes
+library(pairwiseAdonis) # pairwise permutation
+library(multcompView) # for Tukey letters
+```
+
+Read in community data and plot/sample-level metadata.
+
+```{r}
+# read in data
+community_long <- read_csv('./data/soil_sequences/ASV_and_OTU_tables/ITS2/ITS_clean.csv', show_col_types = FALSE)
+```
+
+```{r}
+# read in plot level metadata
+stakes <- read_csv('./data/stake_data.csv', show_col_types = FALSE)
+```
+
+## Prepare data and run NMDS
+
+Check the structure of the data.
+
+Of interest are variables that correspond to stakes (sample points), species/genera, and a metric of abundance. In my case, this is 'stake', 'OTU_ID', and 'read_count'.
+
+```{r}
+head(community_long)
+```
+Once you have your data loaded in, pivot the long-formatted data into a wide format with each row representing the community composition of a unique plot.
+
+```{r}
+# set binary = T if you have presence/absence data
+# EDIT HERE
+binary = F
+
+# prepare community_data for NMDS by pivoting to a wide format
+unique(community_long$OTU_ID)
+# if data is abundance based
+if (binary == F) {
+  community_data <- community_long %>%
+    ungroup %>%
+    select(stake, OTU_ID, read_count) %>%
+    drop_na(OTU_ID, read_count) %>%
+    pivot_wider(names_from = OTU_ID, 
+                values_from = read_count,
+                values_fill = 0)
+}
+# if data is presence/absence
+if (binary == T) { 
+  community_data <- community_long %>%
+    ungroup %>%
+    select(stake, OTU_ID) %>%
+    drop_na(OTU_ID) %>%
+    filter(OTU_ID != 'UNKN') %>%
+    mutate(presence = 1) %>%
+    pivot_wider(names_from = OTU_ID, 
+                values_from = presence,
+                values_fill = 0) # replace NAs with zeros
+}
+# view the wide formatted data
+print(community_data[1:5,1:5])
+```
+Next, relativize all the abundances to a proportion of the total community.
+
+```{r}
+# Convert to matrix and calculate relative abundances
+community_data_m <- as.matrix(community_data[-1])
+community_data_m_rel <- decostand(community_data_m, method = 'total', na.rm = TRUE)
+
+# Set rownames
+rownames(community_data_m_rel) <- pull(community_data, stake)
+head(community_data_m_rel[1:5,1:5])
+```
+
+The following is some housekeeping code to remove stakes/samples or species/genera that are missing any data. For example, if you wrote 'NA' for stakes where no species were identified, these will be removed.
+
+```{r}
+# remove columns (species) that are all zeros and notify user which were removed
+species_sums <- colSums(community_data_m_rel, na.rm = TRUE)
+zero_species <- names(species_sums[species_sums == 0])
+
+if (length(zero_species) > 0) {
+  warning("For ", object_name, ": removing ", length(zero_species), " species with zero abundance across all stakes: ",
+          paste(zero_species, collapse = ", "))
+  community_data_m_rel <- community_data_m_rel[, species_sums > 0, drop = FALSE]
+}
+
+# remove rows (stakes) that are all zeros and notify user which were removed
+plot_sums <- rowSums(community_data_m_rel, na.rm = TRUE)
+zero_stakes <- names(plot_sums[plot_sums == 0])
+
+if (length(zero_stakes) > 0) {
+  warning("For ", object_name, ": removing ", length(zero_stakes), " stakes with zero species: ",
+          paste(zero_stakes, collapse = ", "))
+  community_data_m_rel <- community_data_m_rel[plot_sums > 0, , drop = FALSE]
+}
+```
+
+Generate a distance/dissimilarity matrix, where rows and columns are stakes/samples, and each entry is the calculated pairwise dissimilarity of the given stakes. Dissimilarity ranges from \[0,1\], with 0 meaning the communities are the same, and 1 meaning they have no overlap. Values along the diagonal are all zero, since each community has a dissimilarity of 0 with itself. The matrix is symmetric about this diagonal.
+
+There are many options for dissimilarity metrics, including "manhattan", "euclidean", "canberra", "clark", "bray", "kulczynski", "jaccard", "gower", "altGower", "morisita", "horn", "mountford", "raup", "binomial", "chao", "cao", "mahalanobis", "chisq", "chord", "hellinger", "aitchison", or "robust.aitchison". See https://vegandevs.github.io/vegan/reference/vegdist.html for more information on these metrics. 'bray' and 'jaccard' are popular choices.
+
+```{r}
+# calculate distance matrix, which contains pairwise dissimilarity values for all stakes/samples
+
+# choose a distance metric
+distance_metric = 'bray'
+
+distance_matrix <- vegdist(community_data_m_rel, 
+                           method = distance_metric, 
+                           binary = binary,
+                           na.rm = TRUE)
+print(as.matrix(distance_matrix)[1:5,1:5])
+```
+
+Define paramters for the metaMDS algorithm, trymax and k. trymax is the number of iterations the algorithm will attempt before stopping. k is the number of dimensions in the final ordination, in this case 2.
+
+Then run the metaMDS algorithm with these parameters.
+
+```{r}
+# set NMDS parameters
+trymax = 100
+k = 2
+# run NMDS
+NMDS_object <- metaMDS(distance_matrix,
+                       distance = distance_metric,
+                       k = k,
+                       maxit = 999, 
+                       trymax = trymax,
+                       wascores = TRUE,
+                       autotransform = FALSE)
+```
+
+metaMDS has been run and printed the stress at each iteration. To reduce stress, you can try increasing trymax or k, although there are other options as well (see discussion below).
+
+We can view the structure of the output with `str(NMDS_object)`. The output from metaMDS includes lots of information about the algorithm settings and so forth.
+
+## Assess fit
+
+One piece of information stored in this object is the stress. Stress can be interpreted as the dissimilarity between communities that is not captured in the ordination.
+
+Generally speaking,
+
+-   Higher than 0.2 is poor (risks for false interpretation).
+
+-   0.1 - 0.2 is fair (some distances can be misleading for interpretation).
+
+-   0.05 - 0.1 is good (can be confident in inferences from plot).
+
+-   Less than 0.05 is excellent (this can be rare).
+
+In this ordination, the stress is
+
+```{r}
+NMDS_object$stress
+```
+
+To reduce stress, you can either increase the number of dimensions in your ordination (e.g. from 2 to 3) or decrease the complexity of your input data. You can also try increasing the trymax, but some data is simply too complex to be represented well in a 2 or even 3 dimensional space, so increasing this parameter has diminishing returns.
+
+To decrease the complexity of your input data, you can ordinate on genera instead of species, remove rare species that occur in less than $\alpha$% of stakes, or run NMDS on a specific community compartment (e.g. trees only, or seedlings only).
+
+### Stressplot/Shepards diagram
+
+The Shepards diagram plots the bray-curtis distances (observed dissimilarity) against the NMDS distances. Ideally, this should produce a linear fit.
+
+```{r}
+stressplot(NMDS_object)
+```
+
+## Basic NMDS results
+
+`NMDS_object$points` stores the locations of our stakes/samples in the ordination space. `MDS1` is one axis, and `MDS2` is another. If we set `k=3`, we would have an `MDS3` as well.
+
+Save the plot/sample MDS values in a dataframe and attach our plot/sample-level metadata to the results of NMDS for downstream analysis and plotting. The metadata can include continuous variables (envfits), and categorical variables (PERMANOVA).
+
+**NOTE**: You will need to change variable names throughout the script if you are using your own data, specifically, `light`and `VWC` (continuous variables for env_fit), and `ow` (categorical variable for PERMANOVA).
+
+```{r}
+# Create NMDS dataframe with all dimensions
+NMDS_df <- as.data.frame(NMDS_object$points)
+colnames(NMDS_df) <- paste0("MDS", 1:k)
+NMDS_df[['stake']] <- rownames(NMDS_object$points)
+
+# join with supplied plot-level metadata, 
+# left join excludes stakes not included in NMDS_df to ensure they are the same length
+metadata <- left_join(NMDS_df, stakes, by = 'stake')
+# choose metadata variables that are of interest
+names(metadata)
+metadata <- metadata %>% select(stake, MDS1, MDS2, stand_type, `vwc_2024-10-16`, CN_ratio, 
+                                stems_per_m2, basal_area_cm2_per_m2, 
+                                tree_diversity_by_basal_area)
+head(metadata)
+```
+
+Plot the stakes/samples in ordination space.
+
+```{r}
+# Create basic NMDS plot
+ggplot() +
+  geom_point(data = metadata, 
+             aes(x = MDS1, y = MDS2), 
+             size = 4, alpha = 0.5) +
+  geom_vline(xintercept = 0, linetype = 'dashed', alpha = 0.5) + 
+  geom_hline(yintercept = 0, linetype = 'dashed', alpha = 0.5) +
+  theme_minimal() +
+  theme(
+    axis.title = element_text(size = 12),
+    axis.text = element_text(size = 12)
+  ) +
+  labs(x = "MDS1", 
+       y = "MDS2")
+```
+
+Each point represents a stake/sample. Points that are closer together have a more similar community composition.
+
+## Betadisper and PERMANOVA
+
+Betadisper and PERMANOVA can be run on categorical variables for your stakes/samples.
+
+For example, if you have treatments, betadisper tells you whether the communities are significantly more dispersed (dissimilar to each other) in one treatment than another.
+
+PERMANOVA tells you whether the centroids for each treatment are significantly different, i.e. that community composition is shifting in response to the treatment.
+
+One assumption of PERMANOVA is that the results of betadisper are not significant.
+
+```{r}
+# first test homogeneity of group dispersion with betadisper
+disp_test <- betadisper(
+  d = distance_matrix,
+  group = metadata$stand_type,
+  type = "centroid",
+  bias.adjust = FALSE
+)
+
+# Permutation test for homogenity of variance assumption
+# Pr(>F) < 0.05 indicates significant differences in dispersion between groups
+# This violates the assumptions of the following PERMANOVA
+permutest(disp_test, 
+          permutations = 999, 
+          pairwise = FALSE)
+```
+
+If Pr(\>F) \< 0.05, this indicates significant differences in dispersion between groups. Significant dispersion violates the assumptions of the following PERMANOVA test - another test may need to be run instead. Significant differences in dispersion can be interesting in of themselves.
+
+We can also identify which groups are significantly different, which is useful when we have more than 2 groups.
+
+```{r}
+# post-hoc pairwise comparisons
+# Tukey's HSD test
+tukey = as.data.frame(TukeyHSD(disp_test)$group)
+tukey$pair = rownames(TukeyHSD(disp_test)$group)
+# list the pairs that are significantly different in dispersion
+tukey[which(tukey$`p adj` <= 0.05), 'pair']
+```
+
+We can also visualize PERMANOVA assumptions. Assumptions include homogeneity of variance between groups (i.e. distances to centroids is the same for each group) and normality of residuals.
+
+Homogeneity of variance between groups is what is tested by betadisper, but we can also visualize it with a boxplot of distances to group centroids.
+
+```{r}
+# Boxplot of distances to centroid
+plot(disp_test, 
+     main = "Distances to Group Centroids",
+     col = "lightblue",
+     las = 1)
+```
+
+Normality of residuals can be assessed with a QQ plot (where residuals should fall along the line) and a histogram of residuals.
+
+```{r}
+# view diagnostic plots
+par(mfrow = c(1, 2))
+# QQ plot for normality check
+qqnorm(disp_test$distances)
+qqline(disp_test$distances)
+
+# Histogram of distances to centroid
+# should look normally distributed
+hist(disp_test$distances, 
+     main = "Histogram of Distances",
+     xlab = "Distance to centroid",
+     col = "lightgray")
+```
+
+Given the betadisper results are insignificant, we can safely run a PERMANOVA to test whether centroid positions are significantly different between groups.
+
+```{r}
+
+# Permutation-based pairwise test
+permanova_results <- pairwise.adonis(
+  distance_matrix,
+  factors = metadata %>% pull(stand_type), 
+  sim.method = "bray",
+  p.adjust.m = "bonferroni"
+)
+
+# Extract p-values
+p_values <- permanova_results$p.adjusted
+names(p_values) <- str_replace(permanova_results$pairs, ' vs ', '-')
+
+str(permanova_results)
+```
+
+We can also calculate centroid positions for each group, and assign letters indicating groups that are significantly different.
+
+```{r}
+# Calculate centroids
+centroids <- aggregate(cbind(MDS1, MDS2) ~ metadata[['stand_type']], 
+                       data = metadata, 
+                       FUN = mean)
+colnames(centroids)[1] <- 'stand_type'
+# Convert p-values to letters
+letters <- multcompLetters(p_values)
+letter_df <- tibble(
+  level = names(letters$Letters), 
+  letter = letters$Letters
+)
+colnames(letter_df)[1] <- 'stand_type'
+
+# Merge letters with centroid positions
+final_labels <- left_join(centroids, letter_df, by = 'stand_type')
+print(final_labels)
+```
+
+Finally, we can plot the permanova results by coloring stakes/samples by our categorical variable of interest, adding ellipses capturing confidence intervals, and adding letters at centroid positions indicating significant differences.
+
+```{r}
+
+# Add ellipses to the plot 
+ggplot() +
+  # Reference lines
+  geom_vline(xintercept = 0, linetype = 'dashed', alpha = 0.5) + 
+  geom_hline(yintercept = 0, linetype = 'dashed', alpha = 0.5) +
+  # Ellipses and points
+  stat_ellipse(data = metadata, 
+               aes(x = MDS1, y = MDS2, 
+                   color = stand_type, 
+                   fill = stand_type), 
+               geom = 'polygon', alpha = 0.1) +
+  geom_point(data = metadata, 
+             aes(x = MDS1, y = MDS2, 
+                 color = stand_type, 
+                 fill = stand_type), 
+             size = 4, alpha = 0.5) +
+  # Statistical letters (with white outline effect)
+  geom_text(data = final_labels, 
+            aes(x = MDS1, y = MDS2, label = letter), 
+            color = 'white', size = 10, fontface = "bold") +
+  geom_text(data = final_labels, 
+            aes(x = MDS1, y = MDS2, label = letter, color = stand_type), 
+            size = 8, fontface = "bold") +
+  # Color scale
+  scale_color_viridis_d(name = 'oak wilt', begin = 0.2, end = 0.8) +
+  scale_fill_viridis_d(name = 'oak wilt', guide = "none", begin = 0.2, end = 0.8) +
+  theme_minimal() +
+  theme(
+    axis.title = element_text(size = 12),
+    axis.text = element_text(size = 12),
+    legend.text = element_text(size = 12),
+    legend.title = element_text(size = 12, face = "bold"),
+    plot.title = element_text(size = 28, face = "bold", hjust = 0.5)
+  ) +
+  labs(
+       x = "MDS1", 
+       y = "MDS2")
+```
+
+## Species scores and indicator species analysis
+
+Save the species scores automatically calculated by metaMDS into a dataframe for plotting
+
+```{r}
+# indicator species scores 
+sppscores(NMDS_object) <- community_data_m_rel
+# save to a dataframe with MDS for plotting
+species_scores <- data.frame(
+  species = rownames(NMDS_object$species),
+  MDS1 = NMDS_object$species[,'MDS1'],
+  MDS2 = NMDS_object$species[,'MDS2']
+)
+```
+
+Plot the species scores on your NMDS. stakes that fall along species vectors have a higher abundance of those species.
+
+```{r}
+# add species scores 
+ggplot() +
+  # Reference lines
+  geom_vline(xintercept = 0, linetype = 'dashed', alpha = 0.5) + 
+  geom_hline(yintercept = 0, linetype = 'dashed', alpha = 0.5) +
+  # Ellipses and points
+  stat_ellipse(data = metadata, 
+               aes(x = MDS1, y = MDS2, 
+                   color = stand_type, 
+                   fill = stand_type), 
+               geom = 'polygon', alpha = 0.1) +
+  geom_point(data = metadata, 
+             aes(x = MDS1, y = MDS2, 
+                 color = stand_type, 
+                 fill = stand_type), 
+             size = 4, alpha = 0.25) +
+  # Species scores
+  geom_segment(data = species_scores, 
+               aes(x = 0, xend = MDS1, y = 0, yend = MDS2), 
+               col = 'darkgray', alpha = 0.7) +
+  geom_text_repel(data = species_scores, 
+                  aes(x = MDS1, y = MDS2, label = species), 
+                  col = 'black', size = 5, alpha = 0.8, max.overlaps = 50) +
+  # Color scale
+  scale_color_viridis_d(name = 'oak wilt', begin = 0.2, end = 0.8) +
+  scale_fill_viridis_d(name = 'oak wilt', guide = "none", begin = 0.2, end = 0.8) +
+  theme_minimal() +
+  theme(
+    axis.title = element_text(size = 12),
+    axis.text = element_text(size = 12),
+    legend.text = element_text(size = 12),
+    legend.title = element_text(size = 12, face = "bold"),
+    plot.title = element_text(size = 28, face = "bold", hjust = 0.5)
+  ) +
+  labs(
+       x = "MDS1", 
+       y = "MDS2")
+```
+
+Indicator species analysis tells you which specific herbaceous and woody species were associated with each categorical variable (e.g. treatment). This is in contrast to species scores (above), which simply present species relationships to the ordination space.
+
+Indicator species analysis is run with the `multipatt` function from the indicspecies package. The parameter `func` has two options, `'IndVal'` and `'r'`. `'IndVal'` only considers positive associations between species and group membership, ranging from 0 to 1, while `'r'` is based on pearson's correlation coefficient between species and group membership, capturing negative and positive associations and ranging from -1 to 1.
+
+A `'.g'` suffix is added to this parameter to indicate group normalization. You should use `'r.g'` or `'IndVal.g'` when you have groups of unequal sizes.
+
+```{r}
+# run indicator species analysis
+indicator_values <- multipatt(community_data_m, 
+                              metadata$stand_type, 
+                              func = "r.g",  # Using correlation index
+                              control = how(nperm = 999)) 
+
+# view summary of results
+summary(indicator_values)
+```
+
+Consider that we have just run n significance tests, where n is the number of species in your data. That means that we should expect $n\cdot 0.05$ spurious significant results by chance alone. Therefore, we should consider selecting a reduced significance cutoff $\alpha$ to account for multiple significance testing. A very conservative option is the bonferroni correction, with formula
+
+$$\alpha = \frac{0.05}{n}$$
+
+i.e. for 100 species, we would instead use a significance cutoff of 0.0005. There are also other less conservative corrections available.
+
+## Environmental fits
+
+Environmental fits fit continuous plot-level environmental data (e.g. light availability or soil moisture) to your NMDS. The points, representing stakes/samples, have maximum correlation with corresponding environmental vectors. p-values indicate whether fits are significant.
+
+```{r}
+# subset for only numeric (continuous) plot variables
+stakes_numeric <- metadata %>%
+  select(where(is.numeric)) %>%
+  select(-c('MDS1', 'MDS2'))
+# extract the names of the environmental variables      
+env_vars = names(stakes_numeric)
+
+# create an empty data frame to store the envfit variable name and MDS scores
+envfits = data.frame(
+  variable = character(),
+  env_MDS1 = numeric(),
+  env_MDS2 = numeric()
+)
+for (var in env_vars) {
+  # Create dataset with only this variable (removing NAs for this var only)
+  env_subset <- metadata %>%
+    select(all_of(c('stake', var))) %>% # all_of(c()) is used for strings
+    drop_na() %>%
+    filter(stake %in% unique(NMDS_df$stake)) # may need to change your plot name here
+  
+  # Subset NMDS points to match
+  NMDS_points_var <- NMDS_df %>%
+    filter(stake %in% unique(env_subset$stake)) %>% # may need to change your plot name here
+    select(starts_with("MDS")) %>%
+    as.matrix()
+  
+  permutations = 100
+  # Run envfit for this variable
+  envfit_result <- envfit(NMDS_points_var, 
+                          env_subset[var], 
+                          permutations = permutations,
+                          na.rm = FALSE)
+  
+  # save the variable name and MDS vectors from the envfit_result
+  envfit_i <- data.frame(
+    variable = dimnames(scores(envfit_result, 'vectors'))[[1]],
+    env_MDS1 = scores(envfit_result, 'vectors')[,1],
+    env_MDS2 = scores(envfit_result, 'vectors')[,2],
+    p_val = envfit_result$vectors$pvals
+  )
+  # rowbind to the dataframe
+  envfits <- bind_rows(envfits, envfit_i)
+}
+# view the results
+print(envfits)
+```
+
+The resulting table provides environmental vectors for plotting, and p-values indicating whether they are significant.
+
+```{r}
+# add envfits
+ggplot() +
+  # Reference lines
+  geom_vline(xintercept = 0, linetype = 'dashed', alpha = 0.5) + 
+  geom_hline(yintercept = 0, linetype = 'dashed', alpha = 0.5) +
+  # Ellipses and points
+  stat_ellipse(data = metadata, 
+               aes(x = MDS1, y = MDS2, 
+                   color = stand_type, 
+                   fill = stand_type), 
+               geom = 'polygon', alpha = 0.1) +
+  geom_point(data = metadata, 
+             aes(x = MDS1, y = MDS2, 
+                 color = stand_type, 
+                 fill = stand_type), 
+             size = 4, alpha = 0.25) +
+  # Species scores
+  geom_segment(data = species_scores, 
+               aes(x = 0, xend = MDS1, y = 0, yend = MDS2), 
+               col = 'aquamarine3', alpha = 0.4) +
+  geom_text_repel(data = species_scores, 
+                  aes(x = MDS1, y = MDS2, label = species), 
+                  col = 'aquamarine4', size = 5, alpha = 0.6, max.overlaps = 50) +
+  # Environmental fits
+  geom_segment(data = envfits, 
+               aes(x = 0, xend = env_MDS1, y = 0, yend = env_MDS2), 
+               color = "black") +
+  geom_text_repel(data = envfits, 
+                  aes(x = env_MDS1, y = env_MDS2, label = variable), 
+                  color = "black", alpha = 0.8, size = 5, max.overlaps = 50) + 
+  # Color scale
+  scale_color_viridis_d(name = 'oak wilt', begin = 0.2, end = 0.8) +
+  scale_fill_viridis_d(name = 'oak wilt', guide = "none", begin = 0.2, end = 0.8) +
+  theme_minimal() +
+  theme(
+    axis.title = element_text(size = 12),
+    axis.text = element_text(size = 12),
+    legend.text = element_text(size = 12),
+    legend.title = element_text(size = 12, face = "bold"),
+    plot.title = element_text(size = 28, face = "bold", hjust = 0.5)
+  ) +
+  labs(
+       x = "MDS1", 
+       y = "MDS2")
+```
+
+## Packages and versions for reproducibility
+
+```{r}
+sessionInfo()
+```
+
