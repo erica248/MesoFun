@@ -259,7 +259,7 @@ design <- "
 ggplot(census[which(census$latin_name %in% selected_species), ], aes(x = dbh)) +
   geom_histogram(bins = 30, fill = "blue", color = "black", alpha = 0.7) +
   facet_manual(~ latin_name, scales = "free_y", design = design) +  # Facet by species
-  labs(x = "DBH (cm)", y = "Frequency") +
+  labs(x = "Diameter at breast height (cm)", y = "Count") +
   theme_minimal()
 ggsave('./figs/histograms/Acer_Quercus_Pinus_sp_dbh_histograms.png', height = 4, width = 3.5, dpi = 300)
 
@@ -268,15 +268,22 @@ design <- "
   C
   B
 "
+
+custom_labels <- as_labeller(c(
+  "Acer" = "Maple",
+  "Pinus" = "Pine",
+  "Quercus" = "Oak"
+))
+
 ggplot(census[which(census$genus %in% c('Acer', 'Quercus', 'Pinus')), ], aes(x = dbh)) +
   geom_histogram(bins = 30, fill = "blue", color = "black", alpha = 0.7) +
-  labs(x = "DBH (cm)", y = "Frequency") +
-  facet_manual(~ genus, scales = "free_y", design = design) +  # Facet by species
+  labs(x = "Diameter at breast height (cm)", y = "Count") +
+  facet_manual(~ genus, scales = "free_y", design = design, labeller = custom_labels) +  # Facet by species
   theme_minimal() +
-  theme(text = element_text(size = 30))
-ggsave('./figs/histograms/Acer_Quercus_Pinus_dbh_histograms.png', height = 4, width = 2, dpi = 300)
+  theme(text = element_text(size = 30)) +
+  scale_fill_discrete(labels = c("New A", "New B", "New C"))
+ggsave('./figs/histograms/Acer_Quercus_Pinus_dbh_histograms.png', height = 7, width = 5, dpi = 300)
 ggsave('./figs/histograms/Acer_Quercus_Pinus_dbh_histograms.pdf', height = 11, width = 8.5, dpi = 300)
-
 
 ggplot(subset_census) + 
   geom_histogram(aes(x = dbh)) +
