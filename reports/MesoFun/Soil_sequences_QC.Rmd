@@ -342,13 +342,13 @@ We lose 30% of samples here, meaning we are also likely losing some rare OTUs.
 ITS_fungi <- ITS_index_bleed %>%
   filter(Kingdom == 'Fungi')
 
-# initial number of reads
+# initial number of OTUs
 dim(ITS_index_bleed)[1]
-# final number of reads
+# final number of OTUs
 dim(ITS_fungi)[1]
-# number of reads removed
+# number of OTUs removed
 dim(ITS_index_bleed)[1] - dim(ITS_fungi)[1]
-# percent reads removed
+# percent OTUs removed
 (dim(ITS_index_bleed)[1] - dim(ITS_fungi)[1])/dim(ITS_index_bleed)[1] * 100
 ```
 
@@ -359,13 +359,13 @@ ITS_filtered <- ITS_fungi
 #%>%
 #  filter(Genus_bootstrap >= 70)
 
-# initial number of reads
+# initial number of OTUs
 # dim(ITS_fungi)[1]
-# # final number of reads
+# # final number of OTUs
 # dim(ITS_filtered)[1]
-# # number of reads removed
+# # number of OTUs removed
 # dim(ITS_fungi)[1] - dim(ITS_filtered)[1]
-# # percent reads removed
+# # percent OTUs removed
 # (dim(ITS_fungi)[1] - dim(ITS_filtered)[1])/dim(ITS_fungi)[1] * 100
 
 # total reads after filtering
@@ -374,14 +374,14 @@ sum(colSums(ITS_filtered[,3:53]))
 
 ```{r}
 AMF_filtered <- AMF_index_bleed %>%
-  filter(Genus_bootstrap >= 70)
-# initial number of reads 
+  filter(Genus_bootstrap >= 60)
+# initial number of OTUs 
 dim(AMF_index_bleed)[1] 
-# final number of reads
+# final number of OTUs
 dim(AMF_filtered)[1]
-# number of reads removed
+# number of OTUs removed
 dim(AMF_index_bleed)[1] - dim(AMF_filtered)[1]
-# percent reads removed
+# percent OTUs removed
 (dim(AMF_index_bleed)[1] - dim(AMF_filtered)[1])/dim(AMF_index_bleed)[1] * 100
 
 # total reads after filtering
@@ -473,13 +473,20 @@ Based on the above results for AMF and ITS2, I decided not to rarefy, since it s
 ## Supplemental figures
 ```{r}
 # ITS
+png('./figs/MesoFun supplemental figures/ITS_rarefaction_curves.png', width = 5, height = 4, units = "in", res = 300)
+
 rarecurve(ITS_t, step = 100, sample = min(rowSums(ITS_t)), 
           xlab = "Number of reads", ylab = "Number of ITS2 OTUs", 
           label = F, col = "blue")
+dev.off()
+```
+```{r}
 # AMF
+png('./figs/MesoFun supplemental figures/18S_AMF_rarefaction_curves.png', width = 5, height = 4, units = "in", res = 300)
 rarecurve(AMF_t, step = 100, sample = min(rowSums(AMF_t)), 
           xlab = "Number of reads", ylab = "Number of 18S AMF OTUs", 
           label = F, col = "blue")
+dev.off()
 ```
 
 ## Random sample accumulation
@@ -573,28 +580,6 @@ for (fn_i in stake_fns) {
   ITS_long[[fn_i]] = unname(sapply(ITS_long$stake, fn))
 }
 
-# fn. primary_lifestyle_to_guild
-primary_lifestyle_to_guild <- function(primary_lifestyle) {
-  pathogens <- c('algal_parasite', 'animal_parasite', 'mycoparasite', 'plant_pathogen', 'unspecified_pathotroph', 'lichen_parasite')
-  saprotrophs <- c('litter_saprotroph', 'soil_saprotoph', 'wood_saprotoph', 
-                   'unspecified_saprotroph', 'nectar/tap_saprotoph', 
-                   'dung_saprotroph', 'pollen_saprotroph')
-  mycorrhizal <- c('ectomycorrhizal', 'arbuscular_mycorrhizal')
-  endosymbiont <- c('animal_endosymbiont', 'foliar_endophyte', 'root_endophyte')
-  epiphyte <- c('epiphyte', 'sooty_mold')
-  lichen <- c('lichenized')
-  case_when(
-    primary_lifestyle %in% pathogens ~ 'pathogen',
-    primary_lifestyle %in% saprotrophs ~ 'saprotroph',
-    primary_lifestyle  %in% mycorrhizal ~ 'mycorrhizal_fungi',
-    primary_lifestyle %in% endosymbiont ~ 'endosymbiont',
-    primary_lifestyle %in% epiphyte ~ 'epiphyte',
-    primary_lifestyle %in% lichen ~ 'lichen',
-    TRUE ~ 'Other'
-  )
-}
-
-ITS_long$guild <- sapply(ITS_long$primary_lifestyle, primary_lifestyle_to_guild)
 ```
 
 ```{r}
@@ -649,31 +634,5 @@ ggplot(ITS_basidiomycota) +
 ITS_ascomycota <- ITS_long[which(ITS_long$Phylum == 'Ascomycota'),]
 ggplot(ITS_ascomycota) + 
   geom_bar(aes(stake, read_count, fill = Class), stat = 'identity') +
-  theme(axis.text.x = element_text(angle = 90, hjust = 1, vjust = 0.5))
-```
-
-### ITS samples by guild
-
-```{r}
-# all primary_lifestyle categories
-ggplot(ITS_long) + 
-  geom_bar(aes(stand_type, read_count, fill = primary_lifestyle), stat = 'identity', position = 'fill') +
-  theme_minimal() +
-  theme(axis.text.x = element_text(angle = 90, hjust = 1, vjust = 0.5))
-```
-```{r}
-# primary lifestyles of interest
-primary_lifestyles_of_interest <- c('plant_pathogen', 'litter_saprotroph', 'wood_saprotroph', 'soil_saprotroph', 'ectomycorrhizal')
-ggplot(ITS_long[which(ITS_long$primary_lifestyle %in% primary_lifestyles_of_interest),]) + 
-  geom_bar(aes(stand_type, read_count, fill = primary_lifestyle), stat = 'identity', position = 'fill') +
-  theme_minimal() +
-  theme(axis.text.x = element_text(angle = 90, hjust = 1, vjust = 0.5))
-```
-
-```{r}
-# major guilds lumped together
-ggplot(ITS_long) + 
-  geom_bar(aes(stand_type, read_count, fill = guild), stat = 'identity', position = 'fill') +
-  theme_minimal() +
   theme(axis.text.x = element_text(angle = 90, hjust = 1, vjust = 0.5))
 ```

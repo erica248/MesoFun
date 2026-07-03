@@ -24,21 +24,30 @@
 
 # load libraries ----
 library(tidyverse)
+library(spatstat) # for tree census summary statistics
 
 # read in data ----
 stakes <- read_csv('./data/stakes/stakes.csv')
-soil_moisture_raw <- read_csv('./data/soil_moisture/soil_moisture_2024.csv')
+
+soil_moisture_raw <- read_csv('./data/soil_moisture/soil_moisture_20260701.csv')
 CWD_main_plot <- read_csv('./data/coarse_woody_debris/CWD_main_plot.csv')
 CWD_North_plot <- read_csv('./data/coarse_woody_debris/CWD_North_plot.csv')
 CN <- read_csv('./data/soil_carbon_nitrogen_ratios/ForestGEO_Soils_CN_Combined.csv')
+pH <- read_csv('./data/pH/pH.csv')
+
+myco_type <- read_csv('./data/speciesList2023_ed.csv')
+
 tree_census <- read_csv('./data/tree_census/first_census.csv')
+woody_tallies <- read_csv('./data/woody_tallies/woody_tallies.csv')
+herbs <- read_csv('./data/herbs/herbaceous_percent_cover.csv')
+
 AMF <- read_csv('./data/soil_sequences/ASV_and_OTU_tables/18S_AMF/18S_AMF_clean.csv')
 ITS <- read_csv('./data/soil_sequences/ASV_and_OTU_tables/ITS2/ITS_clean.csv')
 
-# SOIL MOISTURE ----
-
 # define the origin coordinates just in case you need them in the future
 #(-95.1688119556, 47.2184254944)
+
+# SOIL MOISTURE ----
 
 # remove rows with missing VWC%
 soil_moisture <- soil_moisture_raw %>%
@@ -51,7 +60,7 @@ soil_moisture <- soil_moisture %>%
   rename(vwc = `vwc%`) 
 
 # convert date to date type
-soil_moisture$date <- as.Date(soil_moisture$date, format = "%m/%d/%Y")
+#soil_moisture$date <- as.Date(soil_moisture$date, format = "%m/%d/%Y")
 
 soil_moisture <- soil_moisture %>%
   mutate(
@@ -66,10 +75,15 @@ soil_moisture <- soil_moisture %>%
 # export soil moisture data
 write_csv(soil_moisture, './data/soil_moisture/soil_moisture_clean.csv')
 
+# for campaign - 2026-06-15, filter out stakes with x_rel == 0
+
+
 # pivot soil moisture wider to give one line per stake
 soil_moisture_stakes <- soil_moisture %>%
-  select(date, vwc, stake) %>%
-  pivot_wider(names_from = date,
+  # remove test stakes
+  filter(!(campaign == '2026-06-15' & x_rel == 0 & col != 20)) %>%
+  select(campaign, vwc, stake) %>%
+  pivot_wider(names_from = campaign,
               names_prefix = 'vwc_',
               values_from = vwc)
 
@@ -92,23 +106,32 @@ CN_stakes$Carbon_per_cent <- as.numeric(CN_stakes$Carbon_per_cent)
 
 # add a column for C:N
 CN_stakes$CN_ratio <- CN_stakes$Carbon_mg/CN_stakes$Nitrogen_mg
+# rename Nitrogen percent
+CN_stakes$N_percent <- CN_stakes$Nitrogen_per_cent
 
 # add CN to overall stake data
-stakes <- left_join(stakes, CN_stakes %>% select(stake, CN_ratio))
+stakes <- left_join(stakes, CN_stakes %>% select(stake, CN_ratio, N_percent))
 
-# tree_census ----
-# basal_area_cm2_per_m2
-# relative EM basal area
+# pH ----
+
+pH$stake <- paste(
+  str_pad(pH$col, width = 2, side = 'left', pad = '0'), 
+  str_pad(pH$row, width = 2, side = 'left', pad = '0'), 
+  sep = '-'
+  )
+
+stakes <- left_join(stakes, pH %>% select(pH, stake))
+# woody ----
+
+# total basal area
 # diversity by basal area
+# relative EM basal area
+# basal area by species
 
-# to be added to seedling census
-# stems_per_m2
-# relative EM stems per m2
-
-# stems per m2 by species
-
-library(spatstat)
-library(data.table)
+# total stem density
+# diversity by stem density
+# relative EM stem density
+# stems density by species
 
 # Setup parameters
 radius <- 10
@@ -126,51 +149,227 @@ study_window <- owin(xrange = c(xmin, xmax), yrange = c(ymin, ymax))
 tree_census_ppp <- ppp(x = tree_census$x, y = tree_census$y, window = study_window)
 grid_ppp <- ppp(x = stakes$x, y = stakes$y, window = study_window)
 
-# Calculate distance matrix
+# Calculate distance matrix with 
+# rows: stakes
+# cols: woody stems from first census
+# values: distance of a given tree to a given stake
 dist_matrix <- crossdist(grid_ppp, tree_census_ppp)
 dist_matrix <- as.matrix(dist_matrix)
 
-# Calculate metrics for each grid point
-# Initialize results
-tree_census_stakes <- copy(as.data.table(stakes %>% select(x, y)))
-tree_census_stakes[, `:=`(
-  n_trees = 0,
-  stems_per_m2 = 0,
-  basal_area_cm2_per_m2 = 0,
-  tree_diversity_by_basal_area = 0
-)]
+# initialize list to store all trees in a 10m radius of a given stake
+stake_trees_list <- list()
 
-# Process each grid point
+# assign trees within 10m radius to appropriate stakes
 for(i in 1:nrow(stakes %>% select(x, y))) {
   # Find trees within 10m
   trees_in_plot <- which(dist_matrix[i, ] <= radius)
+  
+  # extract the name of the stake we are currently on
+  stake_i = stakes$stake[i]
   
   if(length(trees_in_plot) > 0) {
     # Subset tree data
     plot_trees <- tree_census[trees_in_plot, ]
     
-    # Number of trees
-    tree_census_stakes$n_trees[i] <- length(trees_in_plot)
-    
-    # Stem density (stems per m²)
-    tree_census_stakes$stems_per_m2[i] <- length(trees_in_plot) / circle_area_m2
-    
-    # Basal area (m² per m²)
-    basal_area_cm2 <- sum(plot_trees$basal_area, na.rm = T)  # in cm²
-    tree_census_stakes$basal_area_cm2_per_m2[i] <- basal_area_cm2 / circle_area_m2
-    
-    # hill number for q=1 by basal area
-    basal_by_species <- plot_trees %>%
-      group_by(species_code) %>%
-      summarise(total_basal = sum(basal_area, na.rm = T))
-    basal_props <- basal_by_species$total_basal / sum(basal_by_species$total_basal)
-    shannon_basal <- -sum(basal_props * log(basal_props))
-    tree_census_stakes$tree_diversity_by_basal_area[i] <- exp(shannon_basal)
+    # save the set of trees within a 10m radius of a given stake
+    stake_trees_list[[stake_i]] <- plot_trees
   }
 }
 
-# add tree_census metrics to overall stake data
-stakes <- left_join(stakes, tree_census_stakes)
+# combine list data frames into one data frame
+stake_trees <- purrr::list_rbind(stake_trees_list, names_to = 'assigned_stake')
+
+# select only needed variables
+stake_trees <- stake_trees %>% 
+  select(species_code, assigned_stake, basal_area, state, mycorrhizal_type) %>%
+  rename(stake = assigned_stake)
+
+# woody by basal area ----
+
+# total basal area and diversity by basal area
+tree_census_basal_area_by_stakes <- stake_trees %>%
+  group_by(stake, species_code) %>%
+  summarise(
+    basal_area_cm2_per_m2 = sum(basal_area, na.rm = T)/circle_area_m2,
+    ) %>%
+  group_by(stake) %>%
+  summarise(
+    total_basal_area_cm2_per_m2 = sum(basal_area_cm2_per_m2, na.rm = T),
+    tree_diversity_by_basal_area = exp(-sum(basal_area_cm2_per_m2/total_basal_area_cm2_per_m2*log(basal_area_cm2_per_m2/total_basal_area_cm2_per_m2), na.rm = T)),
+  )
+
+# percent EM by basal area
+tree_census_EM_basal_area_by_stakes <- stake_trees %>%
+  group_by(stake, mycorrhizal_type) %>%
+  summarise(
+    basal_area_cm2_per_m2 = sum(basal_area, na.rm = T)/circle_area_m2,
+  ) %>%
+  pivot_wider(
+    names_from = mycorrhizal_type,
+    names_prefix = 'basal_area_cm2_per_m2_',
+    values_from = basal_area_cm2_per_m2,
+    values_fill = 0
+  ) %>%
+  mutate(
+    total_basal_area = basal_area_cm2_per_m2_EM + basal_area_cm2_per_m2_AM,
+    EM_percent_basal_area = basal_area_cm2_per_m2_EM / total_basal_area * 100
+  ) %>% 
+  select(EM_percent_basal_area) %>%
+  ungroup()
+stakes <- left_join(stakes, tree_census_EM_basal_area_by_stakes)
+# Note: Populus species were marked EM here rather than dual. May want to reconsider.
+
+# woody species abundances by basal area
+stakes <- left_join(stakes, tree_census_basal_area_by_stakes)
+
+tree_census_basal_area_by_stake_x_species <- stake_trees %>%
+  group_by(stake, species_code) %>%
+  summarise(
+    basal_area_cm2_per_m2 = sum(basal_area, na.rm = T)/circle_area_m2
+  ) %>%
+  pivot_wider(
+    names_from = species_code,
+    values_from = basal_area_cm2_per_m2,
+    values_fill = 0
+  )
+stakes <- left_join(stakes, tree_census_basal_area_by_stake_x_species)
+
+# woody by stem density ----
+
+# tree census woody stems per m2 by species and stake
+tree_census_stem_density_by_stakes <- stake_trees %>%
+  group_by(stake, species_code) %>%
+  summarise(
+    stems_per_m2 = n()/circle_area_m2
+  )
+
+# woody tallies to a stems per m2 by species and stake
+woody_tallies_by_stake_x_species <- woody_tallies %>%
+  rename(
+    stake = `Stake (##-## or N##-##)`,
+    species_code = `Species code`
+  ) %>%
+  group_by(stake, species_code) %>%
+  summarise(
+    stems_per_m2 = sum(Tally, na.rm = T)
+  )
+
+# concatenate tree census and woody tally stem counts by species and stake
+woody_by_stakes_x_species <- bind_rows(trees = tree_census_stem_density_by_stakes[,c('stake', 'species_code', 'stems_per_m2'),],
+                       woody_tallies = woody_tallies_by_stake_x_species[,c('stake', 'species_code', 'stems_per_m2'),],
+                       .id = 'size_class')
+
+woody_by_stakes <- woody_tallies_by_stake_x_species %>%
+  group_by(stake, species_code) %>%
+  # add tree census and woody tallies for a total stem count
+  summarise(
+    stems_per_m2 = sum(stems_per_m2, na.rm = T)
+  ) %>%
+  group_by(stake) %>%
+  summarise(
+    total_stems_per_m2 = sum(stems_per_m2, na.rm = T),
+    tree_diversity_by_stem_density = exp(-sum(stems_per_m2/total_stems_per_m2 * log(stems_per_m2/total_stems_per_m2), na.rm = T))
+  ) %>%
+  ungroup()
+
+stakes <- left_join(stakes, woody_by_stakes)
+
+# percent EM by stem count
+
+# fn. species_code_to_mycorrhizal_type
+species_code_to_mycorrhizal_type <- function(species_code) {
+  ifelse(species_code %in% myco_type$species_code, 
+         myco_type[which(myco_type$species_code == species_code),]$mycorrhizal_type,
+         'unknown'
+  )
+}
+# assign mycorrhizal type
+woody_by_stakes_x_species$mycorrhizal_type <- unlist(
+  unname(
+    sapply(woody_by_stakes_x_species$species_code, species_code_to_mycorrhizal_type)
+  )
+)
+
+# calculate EM percent by stem count
+woody_EM_stem_count_by_stakes <- woody_by_stakes_x_species %>%
+  group_by(stake, mycorrhizal_type) %>%
+  summarise(
+    stems_per_m2 = sum(stems_per_m2, na.rm = T)/circle_area_m2,
+  ) %>%
+  pivot_wider(
+    names_from = mycorrhizal_type,
+    names_prefix = 'stems_per_m2_',
+    values_from = stems_per_m2,
+    values_fill = 0
+  ) %>%
+  mutate(
+    total_stems = stems_per_m2_EM + stems_per_m2_AM,
+    EM_percent_stems_per_m2 = stems_per_m2_EM / total_stems * 100
+  ) %>% 
+  select(EM_percent_stems_per_m2) %>%
+  ungroup()
+stakes <- left_join(stakes, woody_EM_stem_count_by_stakes)
+# Note: Populus species were marked EM here rather than dual. May want to reconsider.
+
+
+# woody species abundances by stem count
+# good code, but commented out since species envfits were the same whether basal area or stem count was used as abundance metric
+# tree_census_stem_density_by_stakes <- stake_trees %>%
+#   group_by(stake, species_code) %>%
+#   summarise(
+#     stems_per_m2 = n()/circle_area_m2
+#   ) %>%
+#   pivot_wider(
+#     names_from = species_code,
+#     names_prefix = 'stem_density_',
+#     values_from = stems_per_m2,
+#     values_fill = 0
+#   )
+# stakes <- left_join(stakes, tree_census_stem_density_by_stakes)
+
+# NOTE: stem density metrics should really only be used for HTS stakes and odd-odds and even-evens stakes
+
+# export stake trees - note that this data frame only contains trees within a 10m radius of a given stake
+write_csv(stake_trees, './data/tree_census/first_census_stake_trees.csv')
+
+
+# herbs ----
+
+herb_species_by_stake <- herbs %>%
+  rename(
+    cover = `Percent cover`,
+    stake = `Stake (##-## or N##-##)`,
+    species_code = `Species code`
+  ) %>%
+  select(stake, species_code, cover) %>%
+  distinct() %>%
+  pivot_wider(
+    names_from = species_code,
+    values_from = cover,
+    values_fill = 0
+  )
+stakes <- left_join(stakes, herb_species_by_stake)
+
+
+herbs_by_stake <- herbs %>%
+  rename(
+    cover = `Percent cover`,
+    stake = `Stake (##-## or N##-##)`,
+    species_code = `Species code`
+  ) %>%
+  select(stake, species_code, cover) %>%
+  distinct() %>%
+  # remove bareground
+  filter(!species_code == 'BRGRND') %>%
+  # calculate herb richness and diversity for each stake
+  group_by(stake) %>%
+  summarise(
+    total_cover = sum(cover, na.rm = T),
+    herb_richness = n(),
+    herb_diversity = exp(-sum(cover/total_cover*log(cover/total_cover), na.rm = T)),
+  ) %>%
+  select(!total_cover)
+stakes <- left_join(stakes, herbs_by_stake)
 
 # fungal community ----
 # total reads, richness and diversity
@@ -188,6 +387,46 @@ ITS_stakes <- ITS %>%
   )
 
 stakes <- left_join(stakes, ITS_stakes)
+
+# EMF diversity
+EM_diversity <- ITS[which(ITS$primary_lifestyle == 'ectomycorrhizal'),] %>%
+  group_by(stake) %>%
+  summarise(
+    total_reads = sum(read_count, na.rm = T),
+    EMF_OTU_richness = n(),
+    # Hill Numbers for q = 1
+    EMF_OTU_diversity = exp(-sum(read_count/total_reads*log(read_count/total_reads), na.rm = T))
+  ) %>%
+  select(!total_reads)
+stakes <- left_join(stakes, EM_diversity)
+
+# plant pathogen diversity
+path_diversity <- ITS[which(ITS$primary_lifestyle == 'plant_pathogen'),] %>%
+  group_by(stake) %>%
+  summarise(
+    total_reads = sum(read_count, na.rm = T),
+    plant_pathogen_OTU_richness = n(),
+    # Hill Numbers for q = 1
+    plant_pathogen_OTU_diversity = exp(-sum(read_count/total_reads*log(read_count/total_reads), na.rm = T))
+  ) %>%
+  select(!total_reads)
+stakes <- left_join(stakes, path_diversity)
+
+# saprotroph diversity
+saprotroph_guilds <- c('litter_saprotroph', 'soil_saprotroph', 'wood_saprotroph', 
+                       'unspecified_saprotroph', 'nectar/tap_saprotroph', 
+                       'dung_saprotroph', 'pollen_saprotroph')
+sap_diversity <- ITS[which(ITS$primary_lifestyle %in% saprotroph_guilds),] %>%
+  group_by(stake) %>%
+  summarise(
+    total_reads = sum(read_count, na.rm = T),
+    saprotroph_OTU_richness = n(),
+    # Hill Numbers for q = 1
+    saprotroph_OTU_diversity = exp(-sum(read_count/total_reads*log(read_count/total_reads), na.rm = T))
+  ) %>%
+  select(!total_reads)
+
+stakes <- left_join(stakes, sap_diversity)
 
 # AMF 
 AMF_stakes <- AMF %>%

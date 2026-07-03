@@ -5,6 +5,13 @@ date: "2026-06-16"
 output: html_document
 ---
 
+```{r setup, include=FALSE}
+# Increase text line width
+options(width = 120)
+# set root directory to the parent directory 
+knitr::opts_knit$set(root.dir = "../../")
+```
+
 ## Load libraries and data
 
 ```{r}

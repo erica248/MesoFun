@@ -40,7 +40,6 @@ library(purrr)
 # read in data ----
 census_raw <- read_csv("./data/tree_census/summer24_fin.csv")
 myco_type <- read_csv('./data/speciesList2023_ed.csv')
-sequenced_stakes <- read_csv('./data/stakes/soil_sequencing_stakes.csv')
 
 # clean data ----
 
@@ -234,17 +233,17 @@ census$mycorrhizal_type_size_class <- as.factor(
 # (rather than the stake it was measured from)
 
 # fn. col: given tree x,y-coordinate, returns nearest col
-col <- function(x, y) {
+col <- function(x) {
   round(x/20, digits = 0)
 }
 # fn. row: given tree x,y-coordinate, returns nearest row
-row <- function(x, y) {
+row <- function(y) {
   round(y/20, digits = 0)
 }
 
 # apply to the data frame
-census$col <- mapply(col, census$x, census$y)
-census$row <- mapply(row, census$x, census$y)
+census$col <- sapply(census$x, col)
+census$row <- sapply(census$y, row)
 census$stake = paste(census$col, '-', census$row, sep = ' ')
 
 # add distance to nearest stake
@@ -313,3 +312,5 @@ final_census <- census[which(
     ),]
 # export final census
 write_csv(final_census, './data/tree_census/first_census_subset_data.csv')
+
+view(final_census[,c('x', 'y', 'col_raw', 'row_raw', 'stake_raw', 'col', 'row', 'stake')])
