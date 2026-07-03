@@ -1,0 +1,438 @@
+ASV to OTU Pipeline Log — UMN MSI Cluster Version
+Run started:   Thu Apr 16 11:13:15 CDT 2026
+SLURM job ID:  6648621
+Project dir:   /users/8/house327/forestGEO/data/soil_sequences/ASV_and_OTU_tables/16S/VSEARCH_mumu
+ASV table:     /users/8/house327/forestGEO/data/soil_sequences/ASV_and_OTU_tables/16S/ForestGEO_16S_combined_sequences_taxa_silva_boot.txt
+Project name:  forestGEO
+Primer set:    16S-V4
+Database:      /projects/standard/kennedyp/shared/taxonomy/silva_nr99_v138.1_train_set.fa (SILVA)
+ITSx:          not applicable for 16S-V4
+  Using 40 threads (SLURM allocation)
+
+============================================================
+  Step 0: Conda Environment
+============================================================
+  itsx_env already exists, skipping.
+
+============================================================
+  Checking R package dependencies
+============================================================
+  Using conda R from itsx_env
+  dada2: OK
+
+============================================================
+  Step 1: Prepare Input FASTA and Abundance Table
+============================================================
+
+Attaching package: ‘dplyr’
+
+The following objects are masked from ‘package:stats’:
+
+    filter, lag
+
+The following objects are masked from ‘package:base’:
+
+    intersect, setdiff, setequal, union
+
+ASV table path: /users/8/house327/forestGEO/data/soil_sequences/ASV_and_OTU_tables/16S/ForestGEO_16S_combined_sequences_taxa_silva_boot.txt 
+Working dir:    /users/8/house327/forestGEO/data/soil_sequences/ASV_and_OTU_tables/16S/VSEARCH_mumu/01_input 
+New names:
+• `` -> `...1`
+• `Kingdom` -> `Kingdom...46`
+• `Phylum` -> `Phylum...47`
+• `Class` -> `Class...48`
+• `Order` -> `Order...49`
+• `Family` -> `Family...50`
+• `Genus` -> `Genus...51`
+• `Kingdom` -> `Kingdom...52`
+• `Phylum` -> `Phylum...53`
+• `Class` -> `Class...54`
+• `Order` -> `Order...55`
+• `Family` -> `Family...56`
+• `Genus` -> `Genus...57`
+Columns retained (ASV + sample counts):  45 
+ASVs after removing zero-abundance entries: 35258 
+ASVs loaded:   35258 
+Samples:       44 
+Sample mapping:
+   BioInf_Sample               Sample_name
+1           S001  Geo-0006-All-16S-V4-S929
+2           S002  Geo-0007-All-16S-V4-S933
+3           S003  Geo-0008-All-16S-V4-S937
+4           S004  Geo-0106-All-16S-V4-S941
+5           S005  Geo-0107-All-16S-V4-S945
+6           S006  Geo-0502-All-16S-V4-S949
+7           S007  Geo-0507-All-16S-V4-S953
+8           S008  Geo-0508-All-16S-V4-S957
+9           S009  Geo-0601-All-16S-V4-S961
+10          S010  Geo-0602-All-16S-V4-S965
+11          S011  Geo-0603-All-16S-V4-S969
+12          S012  Geo-0607-All-16S-V4-S973
+13          S013  Geo-0608-All-16S-V4-S977
+14          S014  Geo-0701-All-16S-V4-S981
+15          S015  Geo-1018-All-16S-V4-S985
+16          S016  Geo-1101-All-16S-V4-S989
+17          S017  Geo-1102-All-16S-V4-S993
+18          S018  Geo-1117-All-16S-V4-S997
+19          S019 Geo-1118-All-16S-V4-S1001
+20          S020 Geo-1202-All-16S-V4-S1005
+21          S021 Geo-1203-All-16S-V4-S1009
+22          S022 Geo-1204-All-16S-V4-S1013
+23          S023 Geo-1208-All-16S-V4-S1017
+24          S024 Geo-1211-All-16S-V4-S1021
+25          S025 Geo-1212-All-16S-V4-S1025
+26          S026 Geo-1213-All-16S-V4-S1029
+27          S027 Geo-1217-All-16S-V4-S1033
+28          S028 Geo-1218-All-16S-V4-S1037
+29          S029 Geo-1308-All-16S-V4-S1041
+30          S030 Geo-1311-All-16S-V4-S1045
+31          S031 Geo-1312-All-16S-V4-S1049
+32          S032 Geo-1408-All-16S-V4-S1053
+33          S033 Geo-1703-All-16S-V4-S1057
+34          S034 Geo-1704-All-16S-V4-S1061
+35          S035 Geo-1707-All-16S-V4-S1065
+36          S036 Geo-1708-All-16S-V4-S1069
+37          S037 Geo-1802-All-16S-V4-S1073
+38          S038 Geo-1803-All-16S-V4-S1077
+39          S039 Geo-1804-All-16S-V4-S1081
+40          S040 Geo-1807-All-16S-V4-S1085
+41          S041 Geo-1808-All-16S-V4-S1089
+42          S042  Geo-Neg-All-16S-V4-S1093
+43          S043 UMGC-SynMock-16S-V4-S1101
+44          S044 Zymo-ITS2-V4-16S-V4-S1103
+Map file written to: Map_file.csv
+Warning message:
+Setting row names on a tibble is deprecated. 
+ASV abundance table written to: asv_abundance_table.txt
+Combined FASTA written to: Centroid.fasta ( 35258 sequences )
+  ASVs in input FASTA: 35258
+  [FILE] /users/8/house327/forestGEO/data/soil_sequences/ASV_and_OTU_tables/16S/VSEARCH_mumu/01_input/Centroid.fasta (9.3M)
+         All input ASVs with size= annotations
+  [FILE] /users/8/house327/forestGEO/data/soil_sequences/ASV_and_OTU_tables/16S/VSEARCH_mumu/01_input/asv_abundance_table.txt (3.5M)
+         ASV abundance matrix (SeqXXXXXX rows x sample columns)
+  [FILE] /users/8/house327/forestGEO/data/soil_sequences/ASV_and_OTU_tables/16S/VSEARCH_mumu/01_input/Map_file.csv (1.5K)
+         Mapping of bioinformatics sample IDs to original sample names
+
+============================================================
+  Step 2: ITSx — Skipped
+============================================================
+  ITSx not applicable for 16S-V4 — using full ASV sequences
+
+============================================================
+  Step 3: VSEARCH Clustering and Cleaning
+============================================================
+vsearch v2.30.5_linux_x86_64, 377.3GB RAM, 128 cores
+https://github.com/torognes/vsearch
+
+Reading file /tmp/tmp.K2unHy40LW 100%
+8946073 nt in 35258 seqs, min 223, max 380, avg 254
+Sorting by abundance 100%
+Counting k-mers 100%
+Clustering 100%
+Sorting clusters 100%
+Writing clusters 100%
+Clusters: 14382 Size min 2, max 244115, avg 2.5
+Singletons: 0, 0.0% of seqs, 0.0% of clusters
+  OTUs after clustering at 0.97 identity: 14382
+  Sequences collapsed by clustering:   20876
+WARNING: The uchime_denovo command does not support multithreading.
+Only 1 thread used.
+vsearch v2.30.5_linux_x86_64, 377.3GB RAM, 128 cores
+https://github.com/torognes/vsearch
+
+Reading file /tmp/tmp.Cb7DUxwA32 100%
+3652650 nt in 14382 seqs, min 223, max 380, avg 254
+Sorting by abundance 100%
+Counting k-mers 100%
+Detecting chimeras 100%
+Found 905 (6.3%) chimeras, 13468 (93.6%) non-chimeras,
+and 9 (0.1%) borderline sequences in 14382 unique sequences.
+Taking abundance information into account, this corresponds to
+34131 (0.4%) chimeras, 9424140 (99.6%) non-chimeras,
+and 1103 (0.0%) borderline sequences in 9459374 total sequences.
+  OTUs after chimera removal:          13468
+  Chimeras removed:                    914 (6.3%)
+vsearch v2.30.5_linux_x86_64, 377.3GB RAM, 128 cores
+https://github.com/torognes/vsearch
+
+Reading file /users/8/house327/forestGEO/data/soil_sequences/ASV_and_OTU_tables/16S/VSEARCH_mumu/03_vsearch/forestGEO.centroids 100%
+3420998 nt in 13468 seqs, min 223, max 380, avg 254
+Masking 100%
+Counting k-mers 100%
+Creating k-mer index 100%
+Searching 100%
+Matching unique query sequences: 34172 of 35258 (96.92%)
+
+Attaching package: ‘dplyr’
+
+The following objects are masked from ‘package:stats’:
+
+    filter, lag
+
+The following objects are masked from ‘package:base’:
+
+    intersect, setdiff, setequal, union
+
+UC file:            /users/8/house327/forestGEO/data/soil_sequences/ASV_and_OTU_tables/16S/VSEARCH_mumu/03_vsearch/forestGEO.uc 
+ASV abundance file: /users/8/house327/forestGEO/data/soil_sequences/ASV_and_OTU_tables/16S/VSEARCH_mumu/01_input/asv_abundance_table.txt 
+Output file:        /users/8/house327/forestGEO/data/soil_sequences/ASV_and_OTU_tables/16S/VSEARCH_mumu/03_vsearch/forestGEO.otutable 
+Parsing .uc file...
+ASVs mapped to OTUs: 34172 
+Unique OTUs:         13468 
+Loading ASV abundance table...
+ASVs in abundance table: 35258 
+Building OTU table...
+OTUs in final table: 13468 
+OTU table written to: /users/8/house327/forestGEO/data/soil_sequences/ASV_and_OTU_tables/16S/VSEARCH_mumu/03_vsearch/forestGEO.otutable 
+  OTUs in table before mumu:           13468
+  [FILE] /users/8/house327/forestGEO/data/soil_sequences/ASV_and_OTU_tables/16S/VSEARCH_mumu/03_vsearch/forestGEO.centroids (3.6M)
+         OTU centroid sequences after clustering and chimera removal
+  [FILE] /users/8/house327/forestGEO/data/soil_sequences/ASV_and_OTU_tables/16S/VSEARCH_mumu/03_vsearch/forestGEO.otutable (1.4M)
+         OTU abundance table (OTUs x samples) before mumu curation
+
+============================================================
+  Step 4: Mumu Curation
+============================================================
+  mumu binary found, skipping compilation.
+  mumu BLAST identity threshold: 94%
+  mumu minimum_ratio: 100
+parse OTU table... done, 13468 entries
+parse match list... done
+sort lists of matches... (mumu order) ... done
+search for potential parent OTUs... done
+merge OTUs... done
+update spread values... done
+write new OTU table... done, 13372 entries
+  OTUs after mumu curation: 13372
+  OTUs removed by mumu: 96
+  [FILE] /users/8/house327/forestGEO/data/soil_sequences/ASV_and_OTU_tables/16S/VSEARCH_mumu/04_mumu/forestGEO_mumu_curated.txt (1.4M)
+         Mumu-curated OTU table with artefactual OTUs removed
+  [FILE] /users/8/house327/forestGEO/data/soil_sequences/ASV_and_OTU_tables/16S/VSEARCH_mumu/04_mumu/mumu.log (4.0M)
+         Detailed mumu curation log showing which OTUs were merged and why
+  [FILE] /users/8/house327/forestGEO/data/soil_sequences/ASV_and_OTU_tables/16S/VSEARCH_mumu/04_mumu/match_list.txt (2.8M)
+         BLAST pairwise match list used as mumu input
+  [FILE] /users/8/house327/forestGEO/data/soil_sequences/ASV_and_OTU_tables/16S/VSEARCH_mumu/04_mumu/Centroid_mumu_curated.fas (3.4M)
+         Centroid sequences for mumu-curated OTUs — used for taxonomy assignment
+
+============================================================
+  Step 5: RDP Taxonomy Assignment via DADA2
+============================================================
+
+Attaching package: ‘dplyr’
+
+The following objects are masked from ‘package:stats’:
+
+    filter, lag
+
+The following objects are masked from ‘package:base’:
+
+    intersect, setdiff, setequal, union
+
+Loading required package: Rcpp
+Loading required package: BiocGenerics
+Loading required package: generics
+
+Attaching package: ‘generics’
+
+The following object is masked from ‘package:dplyr’:
+
+    explain
+
+The following objects are masked from ‘package:base’:
+
+    as.difftime, as.factor, as.ordered, intersect, is.element, setdiff,
+    setequal, union
+
+
+Attaching package: ‘BiocGenerics’
+
+The following object is masked from ‘package:dplyr’:
+
+    combine
+
+The following objects are masked from ‘package:stats’:
+
+    IQR, mad, sd, var, xtabs
+
+The following objects are masked from ‘package:base’:
+
+    anyDuplicated, aperm, append, as.data.frame, basename, cbind,
+    colnames, dirname, do.call, duplicated, eval, evalq, Filter, Find,
+    get, grep, grepl, is.unsorted, lapply, Map, mapply, match, mget,
+    order, paste, pmax, pmax.int, pmin, pmin.int, Position, rank,
+    rbind, Reduce, rownames, sapply, saveRDS, table, tapply, unique,
+    unsplit, which.max, which.min
+
+Loading required package: S4Vectors
+Loading required package: stats4
+
+Attaching package: ‘S4Vectors’
+
+The following object is masked from ‘package:tidyr’:
+
+    expand
+
+The following objects are masked from ‘package:dplyr’:
+
+    first, rename
+
+The following object is masked from ‘package:utils’:
+
+    findMatches
+
+The following objects are masked from ‘package:base’:
+
+    expand.grid, I, unname
+
+Loading required package: IRanges
+
+Attaching package: ‘IRanges’
+
+The following object is masked from ‘package:purrr’:
+
+    reduce
+
+The following objects are masked from ‘package:dplyr’:
+
+    collapse, desc, slice
+
+Loading required package: XVector
+
+Attaching package: ‘XVector’
+
+The following object is masked from ‘package:purrr’:
+
+    compact
+
+Loading required package: Seqinfo
+
+Attaching package: ‘Biostrings’
+
+The following object is masked from ‘package:base’:
+
+    strsplit
+
+Input FASTA:   /users/8/house327/forestGEO/data/soil_sequences/ASV_and_OTU_tables/16S/VSEARCH_mumu/04_mumu/Centroid_mumu_curated.fas 
+Database:      /projects/standard/kennedyp/shared/taxonomy/silva_nr99_v138.1_train_set.fa 
+Output:        /users/8/house327/forestGEO/data/soil_sequences/ASV_and_OTU_tables/16S/VSEARCH_mumu/05_taxonomy/Taxonomy_rdp_16S-V4.txt 
+Sequences to classify: 13372 
+Running assignTaxonomy...
+Finished processing reference fasta.Taxonomy assigned and written to:         /users/8/house327/forestGEO/data/soil_sequences/ASV_and_OTU_tables/16S/VSEARCH_mumu/05_taxonomy/Taxonomy_rdp_16S-V4.txt 
+Bootstrap values written to:              /users/8/house327/forestGEO/data/soil_sequences/ASV_and_OTU_tables/16S/VSEARCH_mumu/05_taxonomy/Taxonomy_rdp_16S-V4_bootstraps.txt 
+Combined taxonomy+bootstraps written to:  /users/8/house327/forestGEO/data/soil_sequences/ASV_and_OTU_tables/16S/VSEARCH_mumu/05_taxonomy/Taxonomy_rdp_16S-V4_combined.txt 
+  Taxonomy assignment runtime: 2 min 12 sec
+  OTUs with Kingdom assigned:          13305 of 13372
+  [FILE] /users/8/house327/forestGEO/data/soil_sequences/ASV_and_OTU_tables/16S/VSEARCH_mumu/05_taxonomy/Taxonomy_rdp_16S-V4.txt (4.3M)
+         RDP taxonomy assignments
+  [FILE] /users/8/house327/forestGEO/data/soil_sequences/ASV_and_OTU_tables/16S/VSEARCH_mumu/05_taxonomy/Taxonomy_rdp_16S-V4_bootstraps.txt (3.7M)
+         Per-rank bootstrap confidence values
+  [FILE] /users/8/house327/forestGEO/data/soil_sequences/ASV_and_OTU_tables/16S/VSEARCH_mumu/05_taxonomy/Taxonomy_rdp_16S-V4_combined.txt (4.6M)
+         Taxonomy + bootstraps combined table
+
+============================================================
+  Step 6: Combine OTU Table with Taxonomy
+============================================================
+
+Attaching package: ‘dplyr’
+
+The following objects are masked from ‘package:stats’:
+
+    filter, lag
+
+The following objects are masked from ‘package:base’:
+
+    intersect, setdiff, setequal, union
+
+Project name:   forestGEO 
+Primer set:     16S-V4 
+OTU table:      /users/8/house327/forestGEO/data/soil_sequences/ASV_and_OTU_tables/16S/VSEARCH_mumu/04_mumu/forestGEO_mumu_curated.txt 
+Taxonomy file:  /users/8/house327/forestGEO/data/soil_sequences/ASV_and_OTU_tables/16S/VSEARCH_mumu/05_taxonomy/Taxonomy_rdp_16S-V4_combined.txt 
+Map file:       /users/8/house327/forestGEO/data/soil_sequences/ASV_and_OTU_tables/16S/VSEARCH_mumu/01_input/Map_file.csv 
+Output file:    /users/8/house327/forestGEO/data/soil_sequences/ASV_and_OTU_tables/16S/VSEARCH_mumu/forestGEO_OTU_with_taxonomy_16S-V4_SILVA.txt 
+
+Loading taxonomy table...
+  OTUs in taxonomy table:  13372 
+  Taxonomy columns:  OTUId, Sequence, Kingdom, Phylum, Class, Order, Family, Genus, Kingdom_bootstrap, Phylum_bootstrap, Class_bootstrap, Order_bootstrap, Family_bootstrap, Genus_bootstrap 
+
+Loading OTU abundance table...
+  OTUs in mumu-curated table:  13372 
+
+Loading sample map file...
+  Samples in map:  44 
+# A tibble: 44 × 2
+   BioInf_Sample Sample_name             
+   <chr>         <chr>                   
+ 1 S001          Geo-0006-All-16S-V4-S929
+ 2 S002          Geo-0007-All-16S-V4-S933
+ 3 S003          Geo-0008-All-16S-V4-S937
+ 4 S004          Geo-0106-All-16S-V4-S941
+ 5 S005          Geo-0107-All-16S-V4-S945
+ 6 S006          Geo-0502-All-16S-V4-S949
+ 7 S007          Geo-0507-All-16S-V4-S953
+ 8 S008          Geo-0508-All-16S-V4-S957
+ 9 S009          Geo-0601-All-16S-V4-S961
+10 S010          Geo-0602-All-16S-V4-S965
+# ℹ 34 more rows
+
+Sample columns already have original names, skipping rename.
+
+OTUs after joining OTU table with taxonomy:  13372 
+
+Final output written to:  /users/8/house327/forestGEO/data/soil_sequences/ASV_and_OTU_tables/16S/VSEARCH_mumu/forestGEO_OTU_with_taxonomy_16S-V4_SILVA.txt 
+  OTUs:     13372 
+  Samples:  44 
+  Columns: OTU_ID + 44 sample columns + 13 taxonomy/bootstrap columns
+  [FILE] /users/8/house327/forestGEO/data/soil_sequences/ASV_and_OTU_tables/16S/VSEARCH_mumu/forestGEO_OTU_with_taxonomy_16S-V4_SILVA.txt (5.8M)
+         Final output — OTU abundance table with original sample names and taxonomy
+
+============================================================
+  Pipeline Summary — Quality Control
+============================================================
+  Primer set:                                      16S-V4
+  SLURM job ID:                                    6648621
+  Input ASVs:                                      35258
+  After clustering (0.97 identity):                14382
+  Chimeras removed:                                914 (6.3%)
+  OTUs after chimera removal:                      13468
+  OTUs removed by mumu:                            96 (.7%)
+  Final OTU count (post-mumu):                     13372
+  OTUs with taxonomy assigned:                     13305 of 13372
+
+============================================================
+  Output Files
+============================================================
+  01_input/
+  [FILE] /users/8/house327/forestGEO/data/soil_sequences/ASV_and_OTU_tables/16S/VSEARCH_mumu/01_input/Centroid.fasta (9.3M)
+         All input ASVs with size annotations
+  [FILE] /users/8/house327/forestGEO/data/soil_sequences/ASV_and_OTU_tables/16S/VSEARCH_mumu/01_input/asv_abundance_table.txt (3.5M)
+         ASV abundance matrix used for OTU reconstruction
+  [FILE] /users/8/house327/forestGEO/data/soil_sequences/ASV_and_OTU_tables/16S/VSEARCH_mumu/01_input/Map_file.csv (1.5K)
+         Sample ID mapping (S001... to original names)
+  03_vsearch/
+  [FILE] /users/8/house327/forestGEO/data/soil_sequences/ASV_and_OTU_tables/16S/VSEARCH_mumu/03_vsearch/forestGEO.centroids (3.6M)
+         OTU centroids post-clustering and chimera removal
+  [FILE] /users/8/house327/forestGEO/data/soil_sequences/ASV_and_OTU_tables/16S/VSEARCH_mumu/03_vsearch/forestGEO.otutable (1.4M)
+         OTU abundance table before mumu
+  04_mumu/
+  [FILE] /users/8/house327/forestGEO/data/soil_sequences/ASV_and_OTU_tables/16S/VSEARCH_mumu/04_mumu/match_list.txt (2.8M)
+         BLAST pairwise match list for mumu
+  [FILE] /users/8/house327/forestGEO/data/soil_sequences/ASV_and_OTU_tables/16S/VSEARCH_mumu/04_mumu/mumu.log (4.0M)
+         Detailed mumu curation decisions
+  [FILE] /users/8/house327/forestGEO/data/soil_sequences/ASV_and_OTU_tables/16S/VSEARCH_mumu/04_mumu/forestGEO_mumu_curated.txt (1.4M)
+         OTU table after mumu curation
+  [FILE] /users/8/house327/forestGEO/data/soil_sequences/ASV_and_OTU_tables/16S/VSEARCH_mumu/04_mumu/Centroid_mumu_curated.fas (3.4M)
+         Centroid sequences for mumu-curated OTUs
+  05_taxonomy/
+  [FILE] /users/8/house327/forestGEO/data/soil_sequences/ASV_and_OTU_tables/16S/VSEARCH_mumu/05_taxonomy/Taxonomy_rdp_16S-V4.txt (4.3M)
+         RDP taxonomy assignments
+  [FILE] /users/8/house327/forestGEO/data/soil_sequences/ASV_and_OTU_tables/16S/VSEARCH_mumu/05_taxonomy/Taxonomy_rdp_16S-V4_bootstraps.txt (3.7M)
+         Bootstrap confidence values per rank
+  [FILE] /users/8/house327/forestGEO/data/soil_sequences/ASV_and_OTU_tables/16S/VSEARCH_mumu/05_taxonomy/Taxonomy_rdp_16S-V4_combined.txt (4.6M)
+         Taxonomy + bootstraps combined table
+  (top level)
+  [FILE] /users/8/house327/forestGEO/data/soil_sequences/ASV_and_OTU_tables/16S/VSEARCH_mumu/pipeline_run.log (19K)
+         This log file
+  [FILE] /users/8/house327/forestGEO/data/soil_sequences/ASV_and_OTU_tables/16S/VSEARCH_mumu/forestGEO_OTU_with_taxonomy_16S-V4_SILVA.txt (5.8M)
+         FINAL OUTPUT — OTU table with original sample names and taxonomy
+
+Run completed: Thu Apr 16 11:17:13 CDT 2026

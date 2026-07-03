@@ -1,0 +1,36 @@
+,species_code,latin_name,mycorrhizal_type,littleMap,lifeform
+1,FRNI,Fraxinus nigra,AM,yes,canopy
+2,FRPE,Fraxinus pennsylvanica,AM,yes,canopy
+3,OSVI,Ostrya virginiana,EM,yes,understory
+4,ACSA,Acer saccharum,AM,yes,canopy
+5,ULAM,Ulmus americana,AM,yes,canopy
+6,ACRU,Acer rubrum,AM,yes,canopy
+7,TIAM,Tilia americana,EM,yes,canopy
+8,QUMA,Quercus macrocarpa,EM,yes,canopy
+9,BEPA,Betula papyrifera,EM,yes,canopy
+10,COCO,Corylus cornuta,EM,yes,understory
+11,PIRE,Pinus resinosa,EM,yes,canopy
+12,PIST,Pinus strobus,EM,yes,canopy
+13,QURU,Quercus rubra,EM,yes,canopy
+14,CACA,Carpinus caroliniana,EM,yes,understory
+15,UNKN,unknown,NA,no,
+16,POGR,Populus grandidentata,EM,yes,canopy
+17,CORU,Cornus rugosa,AM,yes,understory
+18,POTR,Populus tremuloides,EM,yes,canopy
+19,ACSP,Acer spicatum,AM,yes,understory
+20,COAL,Cornus alternifolia,AM,yes,understory
+21,PRVI,Prunus virginiana,AM,yes,understory
+22,UNKP,unknown,NA,no,
+23,FRXX,Fraxinus spp. ,AM,no,canopy
+24,ALIN,Alnus incana,EM,yes,understory
+25,VIRA,Viburnum rafinesquianum,AM,no,understory
+26,QUXX,Quercus spp.,EM,no,canopy
+27,POXX,Populus spp.,EM,no,canopy
+28,BEAL,Betula alleghaniensis,EM,yes,canopy
+29,CR,Crataegus spp. ,AM,no,understory
+30,ACXX,Acer spp. ,AM,no,canopy
+31,CRCH,Crataegus chrysocarpa,AM,yes,understory
+32,CRXX,Crataegus spp. ,,,
+33,PIGL,Picea glauca,,,
+34,PRSE,Prunus serotina,AM,,
+35,VIAM,Viburnum opulus,AM,,

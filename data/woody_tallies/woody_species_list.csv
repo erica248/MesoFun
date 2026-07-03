@@ -1,0 +1,81 @@
+species_code,latin_name,genus,common_name,form
+ACRU,Acer rubrum,Acer,Red maple,tree
+ACSA,Acer saccharum,Acer,Sugar maple,tree
+ACSP,Acer spicatum,Acer,Mountain maple,shrub
+ACXX,Acer sp.,Acer,Maple sp.,tree
+ALIN,Alnus incana,Alnus,Speckled alder,shrub
+AMAR,Amelanchier arborea,Amelanchier,Downy serviceberry,shrub
+AMIN,Amelanchier interior,Amelanchier,Inland serviceberry,shrub
+AMXX,Amelanchier spp.,Amelanchier,Serviceberry spp.,shrub
+ARUV,Arctostaphylos uva-ursi,Arctostaphylos,Bearberry,ground layer
+BEAL,Betula alleghaniensis,Betula,Yellow birch,tree
+BEPA,Betula papyrifera,Betula,Paper birch,tree
+CACA,Carpinus caroliniana,Carpinus,Blue beech,shrub
+CACO,Carya cordiformis,Carya,Bitternut hickory,tree
+CESC,Celastrus scandens,Celastrus,Climbing bittersweet,vine
+CHUM,Chimaphila umbellata,Chimaphila,Pipsissewa,ground layer
+COAL,Cornus alternifolia,Cornus,Pagoda dogwood,shrub
+COAM,Corylus americana,Corylus,American hazelnut,shrub
+COCO,Corylus cornuta,Corylus,Beaked hazelnut,shrub
+CORA,Cornus racemosa,Cornus,Gray dogwood,shrub
+CORU,Cornus rugosa,Cornus,Round-leaved dogwood,small tree
+COSE,Cornus sericea,Cornus,Red-osier dogwood,shrub
+CRCH,Crataegus chrysocarpa,Crataegus,Fireberry hawthorn,small tree
+CRXX,Crataegus sp.,Crataegus,Hawthorn sp.,small tree
+DILO,Diervilla lonicera,Diervilla,Bush honeysuckle,shrub
+DIPA,Dirca palustris,Dirca,Leatherwood,shrub
+EPRE,Epigaea repens,Epigaea,Trailing arbutus,ground layer
+FRNI,Fraxinus nigra,Fraxinus,Black ash,tree
+FRPE,Fraxinus pennsylvanica,Fraxinus,Green ash,tree
+FRXX,Fraxinus sp.,Fraxinus,Ash sp.,tree
+GAPR,Gaultheria procumbens,Gaultheria,Wintergreen,shrub
+LOCA,Lonicera canadensis,Lonicera,Fly honeysuckle,shrub
+LODI,Lonicera dioica,Lonicera,Wild honeysuckle,shrub
+LOHI,Lonicera hirsuta,Lonicera,Hairy honeysuckle,shrub
+LOOB,Lonicera oblongifolia,Lonicera,Swamp fly honeysuckle,shrub
+NA,NA,NA,NA,NA
+OSVI,Ostrya virginiana,Ostrya,Ironwood,small tree
+PAIN,Parthenocissus inserta,Parthenocissus,Five-leaved Virginia creeper,vine
+PIGL,Picea glauca,Picea,White spruce,tree
+PIRE,Pinus resinosa,Pinus,Red pine,tree
+PIST,Pinus strobus,Pinus,White pine,tree
+POGR,Populus grandidentata,Populus,Bigtooth aspen,tree
+POTR,Populus tremuloides,Populus,Trembling aspen,tree
+POXX,Populus spp.,Populus,Aspen sp.,tree
+PRPE,Prunus pensylvanica,Prunus,Pin cherry,tree
+PRNI,Prunus nigra,Prunus,Canada plum,tree
+PRSE,Prunus serotina,Prunus,Black cherry,tree
+PRVI,Prunus virginiana,Prunus,Chokecherry,small tree
+QUMA,Quercus macrocarpa,Quercus,Bur oak,tree
+QURU,Quercus rubra,Quercus,Northern red oak,tree
+QUXX,Quercus sp.,Quercus,Oak sp.,tree
+RHAL,Rhamnus alnifolia,Rhamnus,Dwarf alder,shrub
+RIAM,Ribes americanum,Ribes,Wild black currant,shrub
+RICY,Ribes cynosbati,Ribes,Prickly gooseberry,shrub
+RIGL,Ribes glandulosum,Ribes,Skunk currant,shrub
+RIHI,Ribes hirtellum,Ribes,Swamp gooseberry,shrub
+RIHU,Ribes hudsonianum,Ribes,Northern black currant,shrub
+RIMI,Ribes missouriense,Ribes,Missouri gooseberry,shrub
+RITR,Ribes triste,Ribes,Swamp red currant,shrub
+ROAC,Rosa acicularis,Rosa,Prickly rose,shrub
+ROBL,Rosa blanda,Rosa,Smooth wild rose,shrub
+RUAL,Rubus allegheniensis,Rubus,High-bush blackberry,shrub
+RUID,Rubus idaeus,Rubus,Red raspberry,shrub
+SAHU,Salix humilis,Salix,Prairie willow,shrub
+SACA,Sambucus canadensis,Sambucus,Elderberry,shrub
+SMEC,Smilax echirrhata,Smilax,Upright carrion flower,vine
+SOXX,Sorbus spp.,Sorbus,Mountain ashes,shrub
+SPAL,Spiraea alba,Spiraea,Meadowsweet,ground layer
+SYAL,Symphoricarpos albus,Symphoricarpos,Snowberry,ground layer
+SYOC,Symphoricarpos occidentalis,Symphoricarpos,Wolfberry,ground layer
+TIAM,Tilia americana,Tilia,Basswood,tree
+TORY,Toxicodendron rydbergii,Toxicodendron,Western poison-ivy,ground layer
+ULAM,Ulmus americana,Ulmus,American elm,tree
+UNKN,Unknown,Unknown,Unknown,NA
+VAAN,Vaccinium angustifolium,Vaccinium,Lowbush blueberry,ground layer
+VAMY,Vaccinium myrtilloides,Vaccinium,Velvet-leaved blueberry,ground layer
+VILE,Viburnum lentago,Viburnum,Nannyberry,shrub
+VIOP,Viburnum opulus,Viburnum,Highbush cranberry,shrub
+VIAM,Viburnum opulus var. americanum,Viburnum,Highbush cranberry,shrub
+VIRA,Viburnum rafinesquianum,Viburnum,Downy arrowwood,shrub
+ZAAM,Zanthoxylum americanum,Zanthoxylum,Prickly ash,shrub
