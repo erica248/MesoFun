@@ -44,3 +44,41 @@ glmm_nb_cld <- function(values, groups, group_order, threshold = 0.05) {
 
   list(letters = letters, model_type = model_type, converged = TRUE, pairwise = pw)
 }
+
+# Tweedie GLM (compound-Poisson-Gamma) for continuous zero-inflated pseudo-genome counts.
+# values: numeric vector of pseudo-genome counts (count / geo_mean; >=0, possibly 0-inflated)
+# Returns same structure as glmm_nb_cld().
+tweedie_cld <- function(values, groups, group_order, threshold = 0.05) {
+  groups <- factor(groups, levels = group_order)
+  d <- data.frame(value = values, group = groups)
+  letters <- setNames(rep("a", length(group_order)), group_order)
+
+  result <- tryCatch(suppressWarnings({
+    m <- glmmTMB(value ~ group, family = tweedie(link = "log"), data = d)
+    emm <- emmeans(m, ~ group, type = "response")
+    pw  <- as.data.frame(pairs(emm, adjust = "tukey"))
+    list(model = m, pw = pw, model_type = "tweedie")
+  }), error = function(e) NULL)
+
+  if (is.null(result)) {
+    # Fallback: round pgc to integer counts and use ZINB
+    raw_approx <- round(values * mean(values[values > 0], na.rm = TRUE) /
+                          mean(values, na.rm = TRUE) * length(values))
+    fb <- tryCatch(suppressWarnings(glmm_nb_cld(raw_approx, groups, group_order, threshold)),
+                   error = function(e) NULL)
+    if (!is.null(fb) && fb$converged) {
+      fb$model_type <- paste0("fallback_", fb$model_type)
+      return(fb)
+    }
+    return(list(letters = letters, model_type = "failed", converged = FALSE))
+  }
+
+  pw <- result$pw
+  nms <- gsub(" / ", "-", pw$contrast)
+  pvals <- pw$p.value
+  names(pvals) <- nms
+  cld <- tryCatch(multcompLetters(pvals, threshold = threshold)$Letters, error = function(e) NULL)
+  if (!is.null(cld)) letters[names(cld)] <- unname(cld)
+
+  list(letters = letters, model_type = result$model_type, converged = TRUE, pairwise = pw)
+}

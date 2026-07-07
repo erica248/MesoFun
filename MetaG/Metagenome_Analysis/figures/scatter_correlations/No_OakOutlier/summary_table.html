@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html><head><meta charset="UTF-8">
+<title>Correlation Summary — No_OakOutlier</title>
+<style>
+  body  { font-family: Arial, sans-serif; font-size: 13px; margin: 24px; }
+  h2    { margin-bottom: 4px; }
+  p.sub { color: #555; margin-top: 0; font-size: 12px; }
+  table { border-collapse: collapse; width: 100%; max-width: 860px; }
+  th, td { border: 1px solid #ccc; padding: 5px 10px; text-align: left; }
+  th     { background: #f0f0f0; }
+  .group-hdr { background: #dce8f5; font-weight: bold; font-style: italic;
+               letter-spacing: 0.04em; }
+  .sig  { font-weight: bold; color: #b00; }
+  tfoot td { font-size: 11px; color: #555; border: none; padding-top: 6px; }
+</style></head><body>
+<h2>Correlation Summary &mdash; No_OakOutlier</h2>
+<p class="sub">Response variables: Predicted Protein Richness and CAZyme Richness.
+Predictors fit by OLS; 95% CI shown on scatter plots.<br>
+* p &lt; 0.05 &nbsp; ** p &lt; 0.01 &nbsp; *** p &lt; 0.001</p>
+<table>
+<thead><tr><th>Variable</th><th>Protein R<sup>2</sup></th><th>Protein <i>p</i></th><th>n</th><th>CAZyme R<sup>2</sup></th><th>CAZyme <i>p</i></th><th>n</th></tr></thead>
+<tbody><tr><td colspan="7" class="group-hdr">Abiotic</td></tr>
+<tr><td>Volumetric Water Content (2026-06-15)</td><td class="sig">0.417</td><td class="sig">0.0000***</td><td>38</td><td class="sig">0.490</td><td class="sig">0.0000***</td><td>38</td></tr>
+<tr><td>Carbon:Nitrogen Ratio</td><td class="sig">0.116</td><td class="sig">0.0336*</td><td>39</td><td class="sig">0.187</td><td class="sig">0.0059**</td><td>39</td></tr>
+<tr><td>Soil pH</td><td class="sig">0.407</td><td class="sig">0.0000***</td><td>39</td><td class="sig">0.366</td><td class="sig">0.0000***</td><td>39</td></tr>
+<tr><td colspan="7" class="group-hdr">Plant</td></tr>
+<tr><td>Total Basal Area (cm2 per m2)</td><td>0.015</td><td>0.4511</td><td>39</td><td>0.027</td><td>0.3175</td><td>39</td></tr>
+<tr><td>EM Trees (% Basal Area)</td><td class="sig">0.132</td><td class="sig">0.0229*</td><td>39</td><td class="sig">0.256</td><td class="sig">0.0010**</td><td>39</td></tr>
+<tr><td>Tree Diversity by Basal Area</td><td>0.028</td><td>0.3054</td><td>39</td><td>0.033</td><td>0.2666</td><td>39</td></tr>
+<tr><td>Total Stems (per m2)</td><td>0.024</td><td>0.3567</td><td>38</td><td>0.013</td><td>0.4941</td><td>38</td></tr>
+<tr><td>Tree Diversity by Stem Density</td><td>0.033</td><td>0.2781</td><td>38</td><td>0.031</td><td>0.2911</td><td>38</td></tr>
+<tr><td>EM Stems (% of Total)</td><td>0.001</td><td>0.8911</td><td>39</td><td>0.001</td><td>0.8448</td><td>39</td></tr>
+<tr><td>Herbaceous Richness</td><td>0.047</td><td>0.2132</td><td>35</td><td>0.096</td><td>0.0703</td><td>35</td></tr>
+<tr><td colspan="7" class="group-hdr">Fungal</td></tr>
+<tr><td>ITS Total Reads</td><td>0.073</td><td>0.0961</td><td>39</td><td class="sig">0.129</td><td class="sig">0.0248*</td><td>39</td></tr>
+<tr><td>ITS OTU Richness</td><td class="sig">0.337</td><td class="sig">0.0001***</td><td>39</td><td class="sig">0.379</td><td class="sig">0.0000***</td><td>39</td></tr>
+<tr><td>EMF OTU Richness</td><td class="sig">0.113</td><td class="sig">0.0485*</td><td>35</td><td class="sig">0.160</td><td class="sig">0.0172*</td><td>35</td></tr>
+<tr><td>Saprotroph OTU Richness</td><td class="sig">0.347</td><td class="sig">0.0001***</td><td>39</td><td class="sig">0.390</td><td class="sig">0.0000***</td><td>39</td></tr></tbody>
+<tfoot><tr><td colspan="7">n = observations with complete data for that predictor pair.</td></tr></tfoot>
+</table>
+</body></html>

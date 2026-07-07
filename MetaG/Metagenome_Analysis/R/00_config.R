@@ -1,12 +1,14 @@
 # Shared config sourced by every script in this analysis.
 # Flip NORM_METHOD to change how abundance is expressed everywhere downstream.
 
-NORM_METHOD <- "pct_cazy"   # one of: "raw", "pct_cazy", "pct_total"
+NORM_METHOD <- "pgc"   # one of: "raw", "pct_cazy", "pct_total", "log_genome_equiv", "pgc"
 
 DATA_DIR    <- "data"
 FIG_DIR     <- "figures"
 
-PATH_CAZY_MATRIX   <- file.path(DATA_DIR, "cazy_count_matrix.tsv")
+PATH_CAZY_MATRIX      <- file.path(DATA_DIR, "cazy_count_matrix.tsv")
+PATH_CAZY_MATRIX_NORM <- file.path(DATA_DIR, "cazy_count_matrix_normalized_orthodb.tsv")
+PATH_ORTHODB_GEQ      <- file.path(DATA_DIR, "orthodb_genome_equivalents.tsv")
 PATH_STAKES        <- file.path(DATA_DIR, "stakes.csv")
 PATH_SUMMARY_STATS <- file.path(DATA_DIR, "summary_stats.tsv")
 PATH_CATEGORY_LUT  <- file.path(DATA_DIR, "cazy_category_lookup.csv")
@@ -59,7 +61,9 @@ CLASS_COLORS <- c(
 # Kept parallel to (not replacing) the v1 lookup/colors above, since origin label
 # capitalization differs ("Plant Biomass" vs "Plant biomass") and v1 scripts 01-08
 # keep working unmodified against the old table.
-PATH_LOOKUP_XLSX_V2 <- "/Users/peterfalb/Documents/Research/Kennedy/Databases/Metagenomics/Cazy_lookup_table_fungi.xlsx"
+PATH_STAKE_DATA     <- "/Users/peterfalb/Documents/Research/Kennedy/ForestGEO/MesoFun/data/stake_data.csv"
+PATH_LOOKUP_XLSX_V2 <- "/Users/peterfalb/Documents/Research/Kennedy/Databases/Metagenomics/Cazy_lookup_table_fungi.xlsx"  # kept for reference; scripts now use PATH_LOOKUP_CSV_V2
+PATH_LOOKUP_CSV_V2  <- file.path(DATA_DIR, "Cazy_lookup_table_fungi.csv")
 PATH_CAZY_LONG_V2_RDS <- file.path(DATA_DIR, "cazy_long_v2.rds")
 
 # Figures 1 & 2 exclude ash/elm for this round (small n, held out deliberately).
@@ -93,18 +97,22 @@ plot_resolution = 600
 # Column in cazy_long to use for plotting/stats, given the active NORM_METHOD.
 abundance_col <- function(method = NORM_METHOD) {
   switch(method,
-    raw      = "count",
-    pct_cazy = "pct_of_cazy",
-    pct_total = "pct_of_total_reads",
+    raw              = "count",
+    pct_cazy         = "pct_of_cazy",
+    pct_total        = "pct_of_total_reads",
+    log_genome_equiv = "log_genome_equiv_count",
+    pgc              = "pgc",
     stop("Unknown NORM_METHOD: ", method)
   )
 }
 
 abundance_label <- function(method = NORM_METHOD) {
   switch(method,
-    raw      = "Raw read-pair count",
-    pct_cazy = "% of total CAZyme reads",
-    pct_total = "% of total annotated reads",
+    raw              = "Raw read-pair count",
+    pct_cazy         = "% of total CAZyme reads",
+    pct_total        = "% of total annotated reads",
+    log_genome_equiv = "log(reads / genome equiv.)",
+    pgc              = "Pseudo-genome counts",
     stop("Unknown NORM_METHOD: ", method)
   )
 }

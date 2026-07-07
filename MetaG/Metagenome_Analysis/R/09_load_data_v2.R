@@ -9,11 +9,10 @@ suppressMessages({
   library(dplyr)
   library(tidyr)
   library(stringr)
-  library(readxl)
 })
 source("R/00_config.R")
 
-NORM_METHOD <- "raw"  # this round uses raw counts; swap when normalized counts arrive
+NORM_METHOD <- "log_genome_equiv"  # log((count+1)/(orthodb_geo_mean+1))
 
 # --- per-sample family counts, long ---
 mat <- read.delim(PATH_CAZY_MATRIX, check.names = FALSE)
@@ -36,13 +35,13 @@ if (n_unmatched > 0) {
 }
 
 # --- new lookup table, deduplicated at (family_base, Origin, Substrate) ---
-lookup_raw <- read_excel(PATH_LOOKUP_XLSX_V2)
+lookup_raw <- read.csv(PATH_LOOKUP_CSV_V2, check.names = FALSE)
 lookup <- lookup_raw %>%
   transmute(
-    family_base = str_remove(Family, "_[0-9]+$"),
-    origin = Origin,
-    substrate = Substrate,
-    decay_type_signal = Decay_type_signal
+    family_base       = str_remove(family, "_[0-9]+$"),
+    origin            = origin,
+    substrate         = compound,
+    decay_type_signal = decay_type_signal
   ) %>%
   distinct(family_base, origin, substrate, .keep_all = TRUE)
 
@@ -61,6 +60,16 @@ cazy_long_v2 <- cazy_counts %>%
 
 cat("cazy_counts rows:", nrow(cazy_counts), "-> cazy_long_v2 rows:", nrow(cazy_long_v2),
     "(expansion from multi-mapped families)\n")
+
+norm_mat <- read.delim(PATH_CAZY_MATRIX_NORM, check.names = FALSE) %>%
+  tidyr::pivot_longer(-family, names_to = "sample", values_to = "log_genome_equiv_count")
+
+orthodb <- read.delim(PATH_ORTHODB_GEQ, check.names = FALSE) %>%
+  select(sample, orthodb_geo_mean)
+
+cazy_long_v2 <- cazy_long_v2 %>%
+  left_join(norm_mat, by = c("family", "sample")) %>%
+  left_join(orthodb,  by = "sample")
 
 saveRDS(cazy_long_v2, PATH_CAZY_LONG_V2_RDS)
 cat("Saved", PATH_CAZY_LONG_V2_RDS, "\n")

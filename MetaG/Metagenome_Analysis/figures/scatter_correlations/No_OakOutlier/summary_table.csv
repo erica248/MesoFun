@@ -1,0 +1,15 @@
+"Variable_Type","Variable","Protein_R2","Protein_p","Protein_n","CAZyme_R2","CAZyme_p","CAZyme_n"
+"Abiotic","Volumetric Water Content (2026-06-15)",0.417,0,38,0.49,0,38
+"Abiotic","Carbon:Nitrogen Ratio",0.116,0.0336,39,0.187,0.0059,39
+"Abiotic","Soil pH",0.407,0,39,0.366,0,39
+"Plant","Total Basal Area (cm2 per m2)",0.015,0.4511,39,0.027,0.3175,39
+"Plant","EM Trees (% Basal Area)",0.132,0.0229,39,0.256,0.001,39
+"Plant","Tree Diversity by Basal Area",0.028,0.3054,39,0.033,0.2666,39
+"Plant","Total Stems (per m2)",0.024,0.3567,38,0.013,0.4941,38
+"Plant","Tree Diversity by Stem Density",0.033,0.2781,38,0.031,0.2911,38
+"Plant","EM Stems (% of Total)",0.001,0.8911,39,0.001,0.8448,39
+"Plant","Herbaceous Richness",0.047,0.2132,35,0.096,0.0703,35
+"Fungal","ITS Total Reads",0.073,0.0961,39,0.129,0.0248,39
+"Fungal","ITS OTU Richness",0.337,1e-04,39,0.379,0,39
+"Fungal","EMF OTU Richness",0.113,0.0485,35,0.16,0.0172,35
+"Fungal","Saprotroph OTU Richness",0.347,1e-04,39,0.39,0,39
