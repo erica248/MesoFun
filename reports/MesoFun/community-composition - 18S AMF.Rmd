@@ -2746,6 +2746,90 @@ distance_matrix <- vegdist(community_data_m_rel,
                            na.rm = TRUE)
 ```
 
+## Mantel tests
+
+### Spatial autocorrelation
+ 
+Mantel tests will be performed on Euclidean distance matrix of stake x and y, and on Bray-Curtis of community composition to determine whether we observe spatial autocorrelation. The test consists of calculating the correlation of the entries in the matrices, then permuting the matrices and calculating the same test statistic under each permutation and comparing the original test statistic to the distribution of test statistics from the permutations to generate a p-value. The number of permutations defines the precision with which the p-value can be calculated. 
+
+```{r}
+# select stakes for which we have fungal community data
+stake_list <- unique(community_data$stake)
+
+# calculate Euclidean distance matrix
+stake_matrix <- as.matrix(stakes %>% filter(stake %in% stake_list) %>% select(x, y))
+rownames(stake_matrix) <- stakes[which((stakes$stake %in% stake_list)),]$stake
+
+stake_distance_matrix <- dist(stake_matrix, method = 'euclidean')
+
+ecodist::mantel(distance_matrix ~ stake_distance_matrix)
+# pval1 is the one tailed pval null hypothesis r<= 0 
+# pval 3 is the two tailed p value (the one we want)
+```
+
+The Mantel test indicates there is not significant spatial autocorrelation of AMF fungal community composition.
+
+### Fungal community dissimilarity by woody community dissimilarity
+Read in community data and plot/sample-level metadata.
+
+```{r}
+# read in  woody data
+woody_community_long <- read_csv('./data/tree_census/first_census_stake_trees.csv', show_col_types = FALSE)
+woody_community_data <- woody_community_long %>%
+  # filter for only HTS stakes
+  filter(stake %in% stake_list) %>%
+  # sum basal areas of each species by stake
+  group_by(stake, species_code) %>%
+  summarise(
+    basal_area = sum(basal_area, na.rm = T)
+  ) %>%
+  drop_na(species_code, basal_area) %>%
+  # remove unknown genera
+  filter(species_code != 'NA_NA') %>%
+  pivot_wider(names_from = species_code, 
+              values_from = basal_area,
+              values_fill = 0)
+# Convert to matrix and calculate relative abundances
+woody_community_data_m <- as.matrix(woody_community_data[-1])
+woody_community_data_m_rel <- decostand(woody_community_data_m, method = 'total', na.rm = TRUE)
+# Set rownames
+rownames(woody_community_data_m_rel) <- pull(woody_community_data, stake)
+# calculate distance matrix, which contains pairwise dissimilarity values for all stakes/samples
+woody_distance_matrix <- vegdist(woody_community_data_m_rel, 
+                           method = 'bray', 
+                           binary = F,
+                           na.rm = TRUE)
+```
+```{r}
+# is the difference in woody composition between stakes related to the difference in fungal composition between sites?
+ecodist::mantel(distance_matrix ~ woody_distance_matrix)
+```
+
+The Mantel test indicates that differences in woody composition between stakes do not significantly predict differences in AMF fungal composition.
+
+```{r}
+ecodist::mantel(distance_matrix ~ woody_distance_matrix + stake_distance_matrix)
+```
+The Mantel test of Bray-Curtis dissimilarities between the woody and fungal community composition indicates that differences in woody composition between stakes **do not** significantly predict differences in fungal composition, even after the linear effects of geographic distance are removed.
+
+```{r}
+df <- data.frame(
+  woody_dissimilarity = woody_distance_matrix,
+  fungal_dissimilarity = distance_matrix
+)
+ggplot(df, aes(woody_dissimilarity, fungal_dissimilarity)) +
+  geom_point(alpha = 0.4) +
+  geom_smooth(method = 'lm', se = F, color = 'black') +
+  theme_minimal() +
+  labs(x = 'Woody Bray-Curtis dissimilarity', y = 'AMF fungal Bray-Curtis dissimilarity')
+ggsave(
+  './figs/MesoFun potential figures/scatterplot_fungal_AMF_dissimilarity_by_woody_dissimilarity.png',
+  height = 3, width = 4, dpi = 300
+  )
+```
+## Run NMDS
+
+
 Define parameters for the metaMDS algorithm, trymax and k. trymax is the number of iterations the algorithm will attempt before stopping. k is the number of dimensions in the final ordination, in this case 2.
 
 Run the metaMDS algorithm with these parameters.

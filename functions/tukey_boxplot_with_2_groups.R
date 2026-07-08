@@ -64,7 +64,8 @@ tukey_boxplot_with_2_groups <- function(data, group1, group2, y_value, facet_wra
               aes_string(x = group2_str, y = "y_pos", label = "letter")) +
     facet_wrap(as.formula(paste("~", group1_str)), scales = facet_wrap_scales) +
     theme_minimal() +
-    scale_color_viridis_d()
+    theme(panel.grid = element_blank()) +
+    scale_color_viridis_d(begin = 0, end = 0.9)
   
   return(p)
 }

@@ -20,8 +20,8 @@ tukey_boxplot_with_1_group <- function(data, group, y_value, y_pos_multiplier = 
   aov_model <- aov(as.formula(paste(y_value_str, "~", group_str)), data = data)
   tukey <- TukeyHSD(aov_model)
   cld <- multcompLetters4(aov_model, tukey)
-  print(cld)
-  # Extract letters
+
+    # Extract letters
   letters_df <- as.data.frame.list(cld[[group_str]]$Letters)
   tukey_results <- data.frame(
     group = names(letters_df),
@@ -46,6 +46,7 @@ tukey_boxplot_with_1_group <- function(data, group, y_value, y_pos_multiplier = 
     geom_text(data = Tukey_letters, color = 'black',
               aes_string(x = group_str, y = 'y_pos', label = 'letter')) +
     theme_minimal() +
+    theme(panel.grid = element_blank()) +
     scale_color_viridis_d()
 }
 

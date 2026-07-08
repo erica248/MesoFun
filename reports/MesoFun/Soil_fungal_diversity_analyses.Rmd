@@ -19,8 +19,8 @@ Remove single corrplots unless significant
 
 ## Call libraries and load data
 
-```{r, warning  = F}
-# load libraries ----
+```{r, warning  = F, message = F}
+# load libraries
 library(tidyverse)
 library(ggplot2)
 library(viridis)
@@ -33,12 +33,20 @@ library(effects) # for effects of one predictor while holding another constant
 library(lme4)  # for fitting random-effects models
 library(nlme) # for fitting random-effects models
 library(lmerTest) # for test statistics and p-values on mixed effects models
+library(splines) # for natural splines model on water content
+
 ```
 
 ```{r}
-stakes <- read_csv('./data/stake_data.csv')
-AMF <- read_csv('./data/soil_sequences/ASV_and_OTU_tables/18S_AMF/18S_AMF_clean.csv')
-ITS <- read_csv('./data/soil_sequences/ASV_and_OTU_tables/ITS2/ITS_clean.csv')
+# color palette
+palette <- c("#6A2E9C", "#FCA311", "#008899", "#4C8C2A")
+
+```
+
+```{r}
+stakes <- read_csv('./data/stake_data.csv', show_col_types = F)
+AMF <- read_csv('./data/soil_sequences/ASV_and_OTU_tables/18S_AMF/18S_AMF_clean.csv', show_col_types = F)
+ITS <- read_csv('./data/soil_sequences/ASV_and_OTU_tables/ITS2/ITS_clean.csv', show_col_types = F)
 
 ```
 
@@ -95,78 +103,6 @@ for (stand_type_i in unique(ITS$stand_type)) {
 *Sebacina*: basids, ectomycorrhizal; coral-like basidiocarps or growing in engulfing white masses
 
 # Fungal diversity by stand type
-```{r}
-tukey_boxplot_with_1_group(
-  stakes[which(!is.na(stakes$stand_type)),], 
-  group = stand_type, 
-  y_value = AMF_OTU_richness
-  ) + labs(x = 'Stand type', y = 'AMF OTU richness')
-```
-
-```{r}
-tukey_boxplot_with_1_group(
-  stakes[which(!is.na(stakes$stand_type)),], 
-  group = stand_type, 
-  y_value = AMF_OTU_diversity
-  ) + labs(x = 'Stand type', y = 'AMF OTU diversity')
-#ggsave('./figs/boxplots/boxplot_AMF_OTU_diversity_by_stand_type.png', height = 4, width = 6, dpi = 300)
-summary(aov(AMF_OTU_diversity ~ stand_type, stakes))
-```
-
-```{r}
-tukey_boxplot_with_1_group(
-  stakes[which(!is.na(stakes$stand_type)),], 
-  group = stand_type, 
-  y_value = ITS_OTU_diversity
-  ) + labs(x = 'Stand type', y = 'ITS OTU diversity')
-ggsave('./figs/MesoFun potential figures/boxplot_ITS_OTU_diversity_by_stand_type.png', height = 3, width = 4, dpi = 300)
-summary(aov(ITS_OTU_diversity ~ stand_type, stakes[which(!is.na(stakes$stand_type)),]))
-```
-
-There were no significant differences in AMF diversity by stand type.
-
-Pine had significantly higher fungal diversity ITS than 'ash or elm' stands.
-
-### Ectomycorrhizal diversity across stand types
-
-```{r}
-fungal_species <- unique(ITS$latin_name)[!grepl('_NA', unique(ITS$latin_name))]
-
-EM_species <- unique(ITS[which(ITS$primary_lifestyle == 'ectomycorrhizal'),]$latin_name)
-EM_species <- EM_species[!grepl('_NA', EM_species)]
-
-# percent EM species in the data set
-length(EM_species) / length(fungal_species) * 100
-# number of EM species in the data set
-length(EM_species)
-```
-
-```{r}
-# convert ash or elm to ash_or_elm for function to work properly
-stakes$stand_type <- gsub(' ', '_', stakes$stand_type)
-
-tukey_boxplot_with_1_group(
-  stakes[which(!is.na(stakes$stand_type)),], 
-  group = stand_type, 
-  y_value = EMF_OTU_diversity
-  ) + labs(x = 'Stand type', y = 'Ectomycorrhizal OTU diversity')
-ggsave('./figs/MesoFun potential figures/boxplot_EM_OTU_diversity_by_stand_type.png', height = 3, width = 4, dpi = 300)
-
-stakes$stand_type <- gsub('_', ' ', stakes$stand_type)
-
-```
-
-# Guilds and taxa by stand type
-
-## All guilds by stand type
-```{r}
-ggplot(ITS) + 
-  geom_bar(aes(stand_type, read_count, fill = primary_lifestyle), stat = 'identity', position = 'fill') +
-  theme_minimal() +
-  theme(axis.text.x = element_text(angle = 90, hjust = 1, vjust = 0.5))
-```
-
-Soil saprotrophs are more abundant in the mixed stands. 
 
 ```{r}
 # fn. primary_lifestyle_to_guild
@@ -192,17 +128,80 @@ ITS$guild <- sapply(ITS$primary_lifestyle, primary_lifestyle_to_guild)
 ```
 
 ```{r}
+x_vars <- c('stake', 'stand_type', 'tree_diversity_by_basal_area', 'EM_percent_basal_area', 'EM_percent_stems_per_m2', 'pH', 'CN_ratio', 'vwc_2026-06-15', 'vwc_2024-05-17', 'vwc_2024-10-16')
+guild_diversity <- c('EMF_OTU_diversity', 'plant_pathogen_OTU_diversity', 'saprotroph_OTU_diversity', 'AMF_OTU_diversity')
+stakes_by_guild_level_diversity <- stakes %>%
+  select(all_of(c(x_vars, guild_diversity))) %>%
+  pivot_longer(
+    cols = !x_vars,
+    names_to = 'guild',
+    values_to = 'OTU_diversity'
+  )
+stakes_by_guild_level_diversity$guild <- gsub('_OTU_diversity', '', stakes_by_guild_level_diversity$guild)
+```
+
+```{r, warning = F}
+tukey_boxplot_with_2_groups(
+  stakes_by_guild_level_diversity[which(!is.na(stakes_by_guild_level_diversity$OTU_diversity)),], 
+  guild, 
+  stand_type, 
+  OTU_diversity
+  ) +
+  labs(x = 'Stand type', color = 'Stand type', y = 'OTU diversity') +
+  scale_color_manual(values = palette)
+ggsave('./figs/MesoFun potential figures/boxplot_EM_OTU_diversity_by_guild_and_stand_type.png', height = 4, width = 5, dpi = 300)
+```
+There were no significant differences in AMF diversity by stand type.
+
+```{r}
+fungal_species <- unique(ITS$latin_name)[!grepl('_NA', unique(ITS$latin_name))]
+
+EM_species <- unique(ITS[which(ITS$primary_lifestyle == 'ectomycorrhizal'),]$latin_name)
+EM_species <- EM_species[!grepl('_NA', EM_species)]
+
+# percent EM species in the data set
+length(EM_species) / length(fungal_species) * 100
+# number of EM species in the data set
+length(EM_species)
+```
+
+
+
+```{r}
+sap_species <- unique(ITS[which(ITS$guild == 'Saprotroph'),]$latin_name)
+sap_species <- sap_species[!grepl('_NA', sap_species)]
+
+# percent sap species in the data set
+length(sap_species) / length(fungal_species) * 100
+# number of sap species in the data set
+length(sap_species)
+```
+
+
+# Strip charts: Guilds and taxa by stand type
+
+## All guilds by stand type
+```{r}
+ggplot(ITS) + 
+  geom_bar(aes(stand_type, read_count, fill = primary_lifestyle), stat = 'identity', position = 'fill') +
+  theme_minimal() +
+  theme(axis.text.x = element_text(angle = 90, hjust = 1, vjust = 0.5))
+```
+
+Soil saprotrophs are more abundant in the mixed stands. 
+
+```{r}
 # major guilds lumped together as in Nieves thesis
 
 # assign viridis colors to each group
 viridis_colors <- viridis_pal()(length(unique(ITS$guild)))
-viridis_colors[6] <- 'lightgray'
+viridis_colors[6] <- NA
 ggplot(ITS) + 
   geom_bar(aes(stand_type, read_count, fill = guild), stat = 'identity', position = 'fill') +
   theme_minimal() +
   scale_fill_manual(values = viridis_colors) +
   labs(x = 'Stand type', y = 'Proportion ITS2 read count', fill = 'Guild')
-ggsave('./figs/MesoFun potential figures/percent_read_count_guilds_by_stand_type.png', height = 3, width = 4, dpi = 300)
+ggsave('./figs/MesoFun potential figures/barplot_percent_read_count_guilds_by_stand_type.png', height = 3, width = 4, dpi = 300)
 ```
 **Figure X**: Fungal guild composition varied across forest stand types. 
 
@@ -218,7 +217,7 @@ ggplot(ITS[which(ITS$primary_lifestyle %in% saprotroph_guilds),]) +
   theme_minimal() +
   scale_fill_viridis_d() +
   labs(x = 'Stand type', y = 'Proportion ITS2 read count', fill = 'Guild')
-ggsave('./figs/MesoFun potential figures/percent_read_count_saprotroph_guilds_by_stand_type.png', height = 3, width = 4.5, dpi = 300)
+ggsave('./figs/MesoFun potential figures/barplot_percent_read_count_saprotroph_guilds_by_stand_type.png', height = 3, width = 4.5, dpi = 300)
 ```
 
 ```{r}
@@ -238,7 +237,9 @@ most_abundant_taxa <- ITS[which(ITS$latin_name %in% nectar_tap_saprotrophs),] %>
 head(most_abundant_taxa %>% select(Family, Genus, Species, read_count))
 ```
 
-## Ectomycorrhizal taxa by stand type
+## Taxa by stand type
+
+### Ectomycorrhizal orders by stand type
 
 ```{r}
 # identify EMF orders that comprise < 5% of EMF reads for each stand type
@@ -273,11 +274,123 @@ ggplot(ITS_EMF[which(ITS_EMF$Order %in% EM_orders),]) +
   theme_minimal() +
   scale_fill_viridis_d(option = 'H') +
   labs(x = 'Stand type', y = 'Proportion ITS2 read count', fill = 'Order')
-ggsave('./figs/MesoFun potential figures/percent_read_count_ectomycorrhizal_order_by_stand_type.png', height = 3, width = 4, dpi = 300)
+ggsave('./figs/MesoFun potential figures/barplot_percent_read_count_ectomycorrhizal_order_by_stand_type.png', height = 3, width = 4, dpi = 300)
 ```
 **Figure X**: Ectomycorrhizal orders across forest stand types. Orders that comprise < 5% of EMF reads for each stand type were removed for visual clarity.
 
-## Arbuscular mycorrhizal taxa by stand type
+### Top 10 ectomycorrhizal genera
+
+```{r}
+top_10_EM_genera <- ITS_EMF %>%
+  filter(!str_detect(Genus, 'gen_Incertae_sedis')) %>%
+  group_by(Genus) %>%
+  summarise(read_count = sum(read_count, na.rm = T)) %>%
+  arrange(desc(read_count)) %>%
+  pull(Genus)
+
+top_10_EM_genera <- top_10_EM_genera[1:10]
+
+# select only ectomycorrhizal genera, excluding NA or gen_Incertae_sedis genera
+ITS_EMF_by_stand_type <- ITS_EMF %>%
+  filter(!str_detect(Genus, 'gen_Incertae_sedis')) %>%
+  # group taxa by stand type and genera, sum read counts
+  group_by(stand_type, Genus) %>%
+  summarise(
+    read_count = sum(read_count, na.rm = T)
+  ) %>%
+  mutate(fill_Genus = ifelse(Genus %in% top_10_EM_genera, Genus, 'Other'))
+
+
+viridis_colors <- viridis_pal(option = 'H')(10)
+viridis_colors[11] <- NA
+
+ggplot(ITS_EMF_by_stand_type) +
+  geom_bar(aes(stand_type, read_count, fill = reorder(fill_Genus, -read_count)), stat = 'identity', position = 'fill') +
+  scale_fill_manual(
+    values = viridis_colors
+  ) +
+  theme_minimal() +
+  labs(x = 'Stand type', y = 'Read count frequency (ITS2)', fill = 'Genus')
+ggsave('./figs/MesoFun potential figures/barplot_top_10_EM_genera_by_stand_type.png', height = 3.5, width = 4.5, dpi = 300)
+```
+
+### Top 10 saprotroph genera
+
+```{r}
+top_10_saprotroph_genera <- ITS %>%
+  filter(guild == 'Saprotroph') %>%
+  filter(!str_detect(Genus, 'gen_Incertae_sedis')) %>%
+  group_by(Genus) %>%
+  summarise(read_count = sum(read_count, na.rm = T)) %>%
+  arrange(desc(read_count)) %>%
+  pull(Genus)
+
+top_10_saprotroph_genera <- top_10_saprotroph_genera[1:10]
+
+# select only ectomycorrhizal genera, excluding NA or gen_Incertae_sedis genera
+ITS_saprotroph_by_stand_type <-  ITS %>%
+  filter(guild == 'Saprotroph') %>%
+  filter(!str_detect(Genus, 'gen_Incertae_sedis')) %>%
+  # group taxa by stand type and genera, sum read counts
+  group_by(stand_type, Genus) %>%
+  summarise(
+    read_count = sum(read_count, na.rm = T)
+  ) %>%
+  mutate(fill_Genus = ifelse(Genus %in% top_10_saprotroph_genera, Genus, 'Other'))
+
+
+viridis_colors <- viridis_pal(option = 'H')(10)
+viridis_colors[11] <- NA
+
+ggplot(ITS_saprotroph_by_stand_type) +
+  geom_bar(aes(stand_type, read_count, fill = reorder(fill_Genus, -read_count)), stat = 'identity', position = 'fill') +
+  scale_fill_manual(
+    values = viridis_colors
+  ) +
+  theme_minimal() +
+  labs(x = 'Stand type', y = 'Read count frequency (ITS2)', fill = 'Genus')
+ggsave('./figs/MesoFun potential figures/barplot_top_10_saprotroph_genera_by_stand_type.png', height = 3.5, width = 4.5, dpi = 300)
+```
+
+### Top 10 pathogen genera
+
+```{r}
+top_10_pathogen_genera <- ITS %>%
+  filter(guild == 'Plant pathogen') %>%
+  filter(!str_detect(Genus, 'gen_Incertae_sedis')) %>%
+  group_by(Genus) %>%
+  summarise(read_count = sum(read_count, na.rm = T)) %>%
+  arrange(desc(read_count)) %>%
+  pull(Genus)
+
+top_10_pathogen_genera <- top_10_pathogen_genera[1:10]
+
+# select only ectomycorrhizal genera, excluding NA or gen_Incertae_sedis genera
+ITS_pathogen_by_stand_type <-  ITS %>%
+  filter(guild == 'Plant pathogen') %>%
+  filter(!str_detect(Genus, 'gen_Incertae_sedis')) %>%
+  # group taxa by stand type and genera, sum read counts
+  group_by(stand_type, Genus) %>%
+  summarise(
+    read_count = sum(read_count, na.rm = T)
+  ) %>%
+  mutate(fill_Genus = ifelse(Genus %in% top_10_pathogen_genera, Genus, 'Other'))
+
+
+viridis_colors <- viridis_pal(option = 'H')(10)
+viridis_colors[11] <- NA
+
+ggplot(ITS_pathogen_by_stand_type) +
+  geom_bar(aes(stand_type, read_count, fill = reorder(fill_Genus, -read_count)), stat = 'identity', position = 'fill') +
+  scale_fill_manual(
+    values = viridis_colors
+  ) +
+  theme_minimal() +
+  labs(x = 'Stand type', y = 'Read count frequency (ITS2)', fill = 'Genus')
+ggsave('./figs/MesoFun potential figures/barplot_top_10_pathogen_genera_by_stand_type.png', height = 3.5, width = 4.5, dpi = 300)
+```
+
+### Arbuscular mycorrhizal taxa by stand type
 
 ```{r}
 ggplot(AMF) +
@@ -285,102 +398,243 @@ ggplot(AMF) +
   theme_minimal() +
   scale_fill_viridis_d(option = 'H') +
   labs(x = 'Stand type', y = 'Proportion AMF 18S read count', fill = 'Genus')
-ggsave('./figs/MesoFun potential figures/percent_read_count_arbuscular_mycorrhizal_genus_by_stand_type.png', height = 3, width = 4.5, dpi = 300)
+ggsave('./figs/MesoFun potential figures/barplot_percent_read_count_arbuscular_mycorrhizal_genus_by_stand_type.png', height = 3, width = 4.5, dpi = 300)
 ```
 
-# Continuous metrics (need to update)
+# Continuous metrics
 
-## Fungal guild-level diversity by %EM trees
+
+## Fungal guild-level diversity 
 
 ```{r}
-x_vars <- c('stake', 'stand_type', 'tree_diversity_by_basal_area', 'EM_percent_basal_area', 'EM_percent_stems_per_m2', 'pH', 'CN_ratio', 'vwc_2026-06-15')
-guild_diversity <- c('EMF_OTU_diversity', 'plant_pathogen_OTU_diversity', 'saprotroph_OTU_diversity')
-stakes_by_guild_level_diversity <- stakes %>%
-  select(all_of(c(x_vars, guild_diversity))) %>%
+# use a for loop to run linear models on all combinations of predictor vars and guilds
+# save R2 and p-vals in a table
+
+predictors = c('tree_diversity_by_basal_area', 'EM_percent_basal_area', 'EM_percent_stems_per_m2', 'pH', 'CN_ratio', 'vwc_2026-06-15', 'vwc_2024-05-17', 'vwc_2024-10-16')
+guilds <- unique(stakes_by_guild_level_diversity$guild)
+
+# initialize table to save results
+linear_predictors <- data.frame(
+  guild = character(),
+  predictor = character(),
+  R2 = numeric(),
+  p_val = numeric()
+)
+
+for (predictor in predictors) {
+  for (guild in guilds) {
+    data = stakes_by_guild_level_diversity[which(stakes_by_guild_level_diversity$guild == guild), c('guild', predictor, 'OTU_diversity')] %>%
+      drop_na()
+    lm = lm(data$OTU_diversity ~ data %>% pull(predictor))
+    p_val = summary(lm)$coefficients[2,4]
+    R2 = summary(lm)$r.squared
+    row = data.frame(guild = guild, predictor = predictor, R2 = R2, p_val = p_val)
+    #print(str(row))
+    linear_predictors <- bind_rows(linear_predictors, row)
+  }
+}
+
+# fn. significant: takes guild and predictor, and returns whether a single linear model was significant or not
+significant <- function(guild, predictor) {
+  p_val = linear_predictors[which(linear_predictors$guild == guild & linear_predictors$predictor == predictor), 'p_val']
+  significant = ifelse(p_val <= 0.05, 'significant', 'insignificant')
+  return(significant)
+}
+
+fungal_diversity <- stakes_by_guild_level_diversity %>%
   pivot_longer(
-    cols = !x_vars,
-    names_to = 'guild',
-    values_to = 'OTU_diversity'
+    cols = predictors,
+    names_to = 'predictor',
+    values_to = 'value'
   )
-stakes_by_guild_level_diversity$guild <- gsub('_OTU_diversity', '', stakes_by_guild_level_diversity$guild)
+
+# create a col in stakes_by_guild_level diversity called significant, with T for sig and F for not
+fungal_diversity$significant <- mapply(
+  significant, 
+  fungal_diversity$guild, 
+  fungal_diversity$predictor
+  )
 ```
 
-```{r}
-# guild OTU diversity by tree diversity
-ggplot(stakes_by_guild_level_diversity, aes(tree_diversity_by_basal_area, OTU_diversity, color = guild)) + 
-  geom_point(alpha = 0.6, size = 3) +
-  geom_smooth(method = 'lm', se = F) +
-  scale_color_viridis_d(begin = 0.2, end = 0.8) +
-  theme_minimal() +
-  labs(x = 'Tree diversity by basal area (Hill number, q = 1)', y = 'OTU diversity', color = 'Guild')
-ggsave('./figs/MesoFun potential figures/scatterplot_OTU_diversity_by_tree_diversity_by_basal_area_by_guild.png', height = 3, width = 5, dpi = 300)
-```
+### by biotic vars
 
-```{r}
+```{r, warning = F}
 # guild OTU diversity by EM percent basal area
-ggplot(stakes_by_guild_level_diversity, aes(EM_percent_basal_area, OTU_diversity, color = guild)) + 
-  geom_point(alpha = 0.6, size = 3) +
-  geom_smooth(method = 'lm', se = F) +
-  scale_color_viridis_d(begin = 0.2, end = 0.8) +
-  theme_minimal() +
-  labs(x = 'Ectomycorrhizal basal area (%)', y = 'OTU diversity', color = 'Guild')
-ggsave('./figs/MesoFun potential figures/scatterplot_OTU_diversity_by_EM_percent_basal_area_by_guild.png', height = 3, width = 5, dpi = 300)
+ggplot(fungal_diversity[which(fungal_diversity$predictor == 'tree_diversity_by_basal_area'),]) + 
+  geom_point(
+    aes(value, OTU_diversity, color = guild),
+    alpha = 0.6, size = 3
+    ) +
+  geom_smooth(
+    aes(value, OTU_diversity, group = guild, linetype = significant, color = guild, fill = guild),
+    method = 'lm', , alpha = 0.2
+    ) +
+  scale_color_viridis_d(option = 'H', end = .9) +
+  scale_fill_viridis_d(option = 'H', end = .9) +
+  scale_linetype_manual(
+    values = c(
+      'significant' = 'solid',
+      'insignificant' = 'dotted'
+    )
+  ) +
+  theme_bw() +
+  theme(panel.grid = element_blank()) +
+  labs(x = 'Tree species diversity by basal area', y = 'Effective OTU number', color = 'Guild', fill = 'Guild')
+ggsave('./figs/MesoFun potential figures/scatterplot_OTU_diversity_by_tree_diversity_by_basal_area_by_guild.png', height = 4, width = 6, dpi = 300)
 ```
 
-```{r}
+```{r, warning = F}
+# guild OTU diversity by EM percent basal area
+ggplot(fungal_diversity[which(fungal_diversity$predictor == 'EM_percent_basal_area'),]) + 
+  geom_point(
+    aes(value, OTU_diversity, color = guild),
+    alpha = 0.6, size = 3
+    ) +
+  geom_smooth(
+    aes(value, OTU_diversity, group = guild, linetype = significant, color = guild, fill = guild),
+    method = 'lm', , alpha = 0.2
+    ) +
+  scale_color_viridis_d(option = 'H', end = .9) +
+  scale_fill_viridis_d(option = 'H', end = .9) +
+  scale_linetype_manual(
+    values = c(
+      'significant' = 'solid',
+      'insignificant' = 'dotted'
+    )
+  ) +
+  theme_bw() +
+  theme(panel.grid = element_blank()) +
+  labs(x = 'Ectomycorrhizal basal area (%)', y = 'Effective OTU number', color = 'Guild', fill = 'Guild')
+ggsave('./figs/MesoFun potential figures/scatterplot_OTU_diversity_by_EM_percent_basal_area_by_guild.png', height = 4, width = 6, dpi = 300)
+```
+
+```{r, warning = F}
 # guild OTU diversity by EM percent stems per m2
-ggplot(stakes_by_guild_level_diversity, aes(EM_percent_stems_per_m2, OTU_diversity, color = guild)) + 
-  geom_point(alpha = 0.6, size = 3) +
-  geom_smooth(method = 'lm', se = F) +
-  scale_color_viridis_d(begin = 0.2, end = 0.8) +
-  theme_minimal() +
-  labs(x = 'Ectomycorrhizal stems per m2 (%)', y = 'OTU diversity', color = 'Guild')
-ggsave('./figs/MesoFun potential figures/scatterplot_OTU_diversity_by_EM_percent_stems_per_m2_by_guild.png', height = 3, width = 5, dpi = 300)
+ggplot(fungal_diversity[which(fungal_diversity$predictor == 'EM_percent_stems_per_m2'),]) + 
+  geom_point(
+    aes(value, OTU_diversity, color = guild),
+    alpha = 0.6, size = 3
+    ) +
+  geom_smooth(
+    aes(value, OTU_diversity, group = guild, linetype = significant, color = guild, fill = guild),
+    method = 'lm', , alpha = 0.2
+    ) +
+  scale_color_viridis_d(option = 'H', end = .9) +
+  scale_fill_viridis_d(option = 'H', end = .9) +
+  scale_linetype_manual(
+    values = c(
+      'significant' = 'solid',
+      'insignificant' = 'dotted'
+    )
+  ) +
+  theme_bw() +
+  theme(panel.grid = element_blank()) +
+  scale_x_log10() +
+  labs(x = 'Ectomycorrhizal stems per m2 (%)', y = 'Effective OTU number', color = 'Guild', fill = 'Guild')
+ggsave('./figs/MesoFun potential figures/scatterplot_OTU_diversity_by_EM_percent_stems_per_m2_by_guild.png', height = 4, width = 6, dpi = 300)
 ```
 
-## Fungal guild-level diversity by abiotic vars
+Note log-transformed x axis
 
-```{r}
+### by abiotic vars
+
+pH
+
+```{r, warning = F}
 # guild OTU diversity by pH
-ggplot(stakes_by_guild_level_diversity, aes(pH, OTU_diversity, color = guild)) + 
-  geom_point(alpha = 0.6, size = 3) +
-  geom_smooth(method = 'lm', se = F) +
-  scale_color_viridis_d(begin = 0.2, end = 0.8) +
-  theme_minimal() +
-  labs(x = 'pH', y = 'OTU diversity', color = 'Guild')
-ggsave('./figs/MesoFun potential figures/scatterplot_OTU_diversity_by_pH_by_guild.png', height = 3, width = 5, dpi = 300)
+ggplot(fungal_diversity[which(fungal_diversity$predictor == 'pH'),]) + 
+  geom_point(
+    aes(value, OTU_diversity, color = guild),
+    alpha = 0.6, size = 3
+    ) +
+  geom_smooth(
+    aes(value, OTU_diversity, group = guild, linetype = significant, color = guild, fill = guild),
+    method = 'lm', , alpha = 0.2
+    ) +
+  scale_color_viridis_d(option = 'H', end = .9) +
+  scale_fill_viridis_d(option = 'H', end = .9) +
+  scale_linetype_manual(
+    values = c(
+      'significant' = 'solid',
+      'insignificant' = 'dotted'
+    )
+  ) +
+  theme_bw() +
+  theme(panel.grid = element_blank()) +
+  labs(x = 'pH', y = 'Effective OTU number', color = 'Guild', fill = 'Guild')
+ggsave('./figs/MesoFun potential figures/scatterplot_OTU_diversity_by_pH_by_guild.png', height = 4, width = 6, dpi = 300)
 ```
 
-```{r}
+Soil moisture
+
+```{r, warning = F}
 # Guild OTU diversity by soil moisture
-ggplot(stakes_by_guild_level_diversity, aes(`vwc_2026-06-15`, OTU_diversity, color = guild)) + 
-  geom_point(alpha = 0.6, size = 3) +
-  geom_smooth(method = 'lm', se = F) +
-  scale_color_viridis_d(begin = 0.2, end = 0.8) +
-  theme_minimal() +
-  labs(x = 'VWC (%) 15 June 2026', y = 'OTU diversity', color = 'Guild')
-ggsave('./figs/MesoFun potential figures/scatterplot_OTU_diversity_by_vwc_by_guild.png', height = 3, width = 5, dpi = 300)
+ggplot(fungal_diversity[which(fungal_diversity$predictor == 'vwc_2026-06-15'),]) + 
+  geom_point(
+    aes(value, OTU_diversity, color = guild),
+    alpha = 0.6, size = 3
+    ) +
+  geom_smooth(
+    aes(value, OTU_diversity, group = guild, linetype = significant, color = guild, fill = guild),
+    method = 'lm', , alpha = 0.2
+    ) +
+  scale_color_viridis_d(option = 'H', end = .9) +
+  scale_fill_viridis_d(option = 'H', end = .9) +
+  scale_linetype_manual(
+    values = c(
+      'significant' = 'solid',
+      'insignificant' = 'dotted'
+    )
+  ) +
+  theme_bw() +
+  theme(panel.grid = element_blank()) +
+  labs(x = 'VWC (%) 15 June 2026', y = 'Effective OTU number', color = 'Guild', fill = 'Guild')
+ggsave('./figs/MesoFun potential figures/scatterplot_OTU_diversity_by_vwc_by_guild.png', height = 4, width = 6, dpi = 300)
 ```
 
-```{r}
+```{r, warning = F}
+ggplot(stakes_by_guild_level_diversity[which(!is.na(stakes_by_guild_level_diversity$OTU_diversity)),], aes(`vwc_2024-05-17`, OTU_diversity, color = guild)) + 
+  geom_point(alpha = 0.6, size = 3) +
+  geom_smooth(method = 'lm', se = F) +
+  scale_color_viridis_d(begin = 0, end = 0.9) +
+  theme_minimal() +
+  labs(x = 'VWC (%) 17 May 2024', y = 'OTU diversity', color = 'Guild')
+```
+```{r, warning = F}
+ggplot(stakes_by_guild_level_diversity[which(!is.na(stakes_by_guild_level_diversity$OTU_diversity)),], aes(`vwc_2024-10-16`, OTU_diversity, color = guild)) + 
+  geom_point(alpha = 0.6, size = 3) +
+  geom_smooth(method = 'lm', se = F) +
+  scale_color_viridis_d(begin = 0, end = 0.9) +
+  theme_minimal() +
+  labs(x = 'VWC (%) 16 October 2024', y = 'OTU diversity', color = 'Guild')
+```
+
+C:N ratio
+
+```{r, warning = F}
 # Guild OTU diversity by C:N ratio
-ggplot(stakes_by_guild_level_diversity, aes(CN_ratio, OTU_diversity, color = guild)) + 
-  geom_point(alpha = 0.6, size = 3) +
-  geom_smooth(method = 'lm', se = F) +
-  scale_color_viridis_d(begin = 0.2, end = 0.8) +
-  theme_minimal() +
-  labs(x = 'Soil C:N ratio', y = 'OTU diversity', color = 'Guild') +
+ggplot(fungal_diversity[which(fungal_diversity$predictor == 'CN_ratio'),]) + 
+  geom_point(
+    aes(value, OTU_diversity, color = guild),
+    alpha = 0.6, size = 3
+    ) +
+  geom_smooth(
+    aes(value, OTU_diversity, group = guild, linetype = significant, color = guild, fill = guild),
+    method = 'lm', , alpha = 0.2
+    ) +
+  scale_color_viridis_d(option = 'H', end = .9) +
+  scale_fill_viridis_d(option = 'H', end = .9) +
+  scale_linetype_manual(
+    values = c(
+      'significant' = 'solid',
+      'insignificant' = 'dotted'
+    )
+  ) +
+  theme_bw() +
+  theme(panel.grid = element_blank()) +
+  labs(x = 'Soil C:N ratio', y = 'Effective OTU number', color = 'Guild', fill = 'Guild') +
   xlim(14, 26)
-ggsave('./figs/MesoFun potential figures/scatterplot_OTU_diversity_by_CN_ratio_by_guild.png', height = 3, width = 5, dpi = 300)
-```
-
-## Linear model of fungal OTU diversity
-
-```{r}
-random_intercept_model <- lmer(
-  ITS_OTU_diversity ~ pH + `vwc_2026-06-15` + CN_ratio + EM_percent_basal_area + (1 | stand_type),
-  data = stakes)
-summary(random_intercept_model)
+ggsave('./figs/MesoFun potential figures/scatterplot_OTU_diversity_by_CN_ratio_by_guild.png', height = 4, width = 6, dpi = 300)
 ```
 
 # Correlation plots
@@ -405,36 +659,242 @@ abiotic_vars <- c('vwc_2024-05-17', 'vwc_2024-06-05', 'vwc_2024-06-14',
               'vwc_2024-07-07', 'vwc_2024-10-16','vwc_2026-06-15', 'pH', 'CN_ratio')
 ```
 
-# Abiotic collinearity
+# Abiotic collinearity check
 
-```{r}
+```{r, error = F}
 # plot the correlation matrix with correlation coefficients and insignificant
 # p-values crossed out
-cor_plot(cor_mat$r[abiotic_vars, abiotic_vars], label = T, p.mat = cor_mat$P[abiotic_vars, abiotic_vars])
+p_matrix <- cor_mat$P[abiotic_vars, abiotic_vars]
+diag(p_matrix) <- 0
+cor_plot(cor_mat$r[abiotic_vars, abiotic_vars], label = T, p.mat = p_matrix)
+```
+
+C:N ratio and pH have a weak positive correlation. C:N ratio has a weak negative correlation with volumetric water content.
+
+Volumetric water content values in 2024 were more strongly correlated to each other, with decreasing correlation through time. June 2024 VWC was more correlated with Oct 2024 VWC than June 2026 VWC.
+
+Let's check on June 2024 vs June 2026 VWC and why that correlation might be weaker.
+```{r, warning = F}
+# June 2024 vs June 2026
+ggplot(stakes, aes(`vwc_2024-06-14`, `vwc_2026-06-15`, color = stand_type)) +
+  geom_point(size = 3, alpha = 0.6) +
+  geom_smooth(method = 'lm', se = F, color = 'black') +
+  theme_minimal()
+```
+
+Variability in VWC seems to come primarily from the ash stands. It might make sense to fit a generalized linear model with variability dependent on the mean. 2026 appears to be a drier year than 2024 overall, which fits with my recollection!
+
+
+```{r, warning = F}
+# 5 June 2024 vs 14 June 2024
+ggplot(stakes, aes(`vwc_2024-06-05`, `vwc_2024-06-14`, color = stand_type)) +
+  geom_point(size = 3, alpha = 0.6) +
+  geom_smooth(method = 'lm', se = F, color = 'black') +
+  theme_minimal()
+```
+The soil is certainly drier after just 9 days in June. Most points that were saturated at the max value of 68.2 on 5 June have dried down below the maximum by 14 June. 
+
+Let's check on pH vs C:N ratio.
+
+```{r, warning = F}
+ggplot(stakes[which(!is.na(stakes$stand_type)),], aes(pH, CN_ratio)) +
+  geom_point(size = 3, alpha = 0.6) +
+  geom_smooth(method = 'lm', se = F, color = 'black') +
+  theme_minimal() +
+  ylim(14, 26) +
+  labs(x = 'pH', y = 'C:N ratio')
+ggsave('./figs/MesoFun potential figures/scatterplot_CN_ratio_by_pH.png', height = 3, width = 3, dpi = 300)
+```
+
+C:N ratio increases with increasing pH. This is unexpected. Lower pH typically suppresses decomposition, leading to higher C:N ratio. Al3+ becomes exchangeable in low pH, stabilizing C on mineral surfaces.
+
+**C:N ratio thresholds**
+
+Less than 15:1: Very rapid decomposition; nitrogen is released (mineralized) but may be prone to leaching.
+
+20:1 to 30:1: The optimal range. Mineralization and immobilization occur at fairly equal rates, offering balanced nutrient release.
+
+Greater than 30:1: Slow decomposition. Microbes tie up (immobilize) available inorganic nitrogen in the soil to break down the carbon, making it temporarily unavailable to plants.
+
+```{r}
+summary(lm(CN_ratio ~ pH, stakes))
+```
+
+```{r}
+ggplot(stakes[which(!is.na(stakes$stand_type)),], aes(pH, CN_ratio, color = stand_type)) +
+  geom_point(size = 3, alpha = 0.6) +
+  geom_smooth(method = 'lm', se = F) +
+  theme_minimal() +
+  scale_color_manual(values = palette) +
+  ylim(14, 26) +
+  labs(x = 'pH', y = 'C:N ratio', color = 'Stand type')
+ggsave('./figs/MesoFun potential figures/scatterplot_CN_ratio_by_pH_and_stand_type.png', height = 3, width = 4, dpi = 300)
+```
+
+The mixed stands are evidently the only exception to the trend.
+
+```{r}
+summary(lm(CN_ratio ~ pH*stand_type, stakes))
+```
+The mixed stand does have a negative interaction with pH, but it is not significant.
+
+## Linear mixed effects models of fungal OTU diversity
+
+Lets first check collinearity of all variables under consideration in the following section.
+
+```{r}
+# define numeric variables
+stakes_numeric <- stakes %>%  
+  select(!c(col, row, x, y, order_sequenced)) %>%
+  select(where(is.numeric))
+```
+
+
+```{r, error = T, fig.width = 10, fig.height = 10}
+cor_mat <- rcorr(as.matrix(stakes_numeric), type = 'spearman')
+```
+
+```{r}
+# abiotic vars
+vars <- c('vwc_2024-05-17', 'vwc_2024-06-05', 'vwc_2024-06-14', 
+              'vwc_2024-07-07', 'vwc_2024-10-16','vwc_2026-06-15', 
+              'pH', 'CN_ratio', 
+              'EM_percent_basal_area', 'tree_diversity_by_basal_area', 
+              'ITS_OTU_diversity', 'EMF_OTU_diversity', 
+              'saprotroph_OTU_diversity', 'plant_pathogen_OTU_diversity',
+              'AMF_OTU_diversity')
+```
+
+```{r, fig.width = 8.5, fig.height = 8.5}
+
+# plot the correlation matrix with correlation coefficients and insignificant
+# p-values crossed out
+p_matrix <- cor_mat$P[vars, vars]
+diag(p_matrix) <- 0
+cor_plot(cor_mat$r[vars, vars], label = T, p.mat = p_matrix)
+```
+
+Looks like vwc has the strongest impact on plant pathogens relative to other guilds, and the best vwc predictor is from May 2024. Comparaitively, the best predictor for EMF diversity is from Oct 2024. Saprotrophs and AMF appear unresponsive to VWC. However, saprotrophs and AMF have a positive relationship with pH.
+
+Surprisingly, pH has a weakly positive relationship with C:N ratio and EM percent basal area. EM percent basal area had a positive relationship with all fungal guild diversity except AMF. Plant pathogen and EMF diversity was positively associated with C:N ratio.
+
+
+```{r}
+# OTU_diversity
+
+full_model <- lm(
+  ITS_OTU_diversity ~ pH + `vwc_2026-06-15` + CN_ratio + EM_percent_basal_area + tree_diversity_by_basal_area,
+  data = stakes)
+summary(full_model)
+
+
+# abiotic vars only
+abiotic_vars_model <- lm(
+  ITS_OTU_diversity ~ CN_ratio + pH + `vwc_2026-06-15`,
+  data = stakes)
+summary(abiotic_vars_model)
+
+# biotic vars only
+biotic_vars_model <- lm(
+  ITS_OTU_diversity ~ EM_percent_basal_area + EM_percent_stems_per_m2 + tree_diversity_by_basal_area,
+  data = stakes)
+summary(biotic_vars_model)
+
+# top vars
+best_model <- lm(
+  ITS_OTU_diversity ~ pH + EM_percent_basal_area,
+  data = stakes)
+summary(best_model)
+```
+
+```{r}
+# EMF
+full_model <- lm(
+  EMF_OTU_diversity ~ EM_percent_basal_area + tree_diversity_by_basal_area + pH + `vwc_2024-10-16` + CN_ratio,
+  data = stakes[which(!is.na(stakes$stand_type)),])
+summary(full_model)
+# impute soil moisture? 28 points deleted using data from 2024, but the significance is still greater
+
+# abiotic vars only
+abiotic_vars_model <- lm(
+  EMF_OTU_diversity ~ CN_ratio + pH + `vwc_2024-10-16`,
+  data = stakes[which(!is.na(stakes$stand_type)),])
+summary(abiotic_vars_model)
+# impute soil moisture? 28 points deleted using data from 2024, but the significance is still greater
+
+
+# biotic vars only
+biotic_vars_model <- lm(
+  EMF_OTU_diversity ~ EM_percent_basal_area + tree_diversity_by_basal_area,
+  data = stakes[which(!is.na(stakes$stand_type)),])
+summary(biotic_vars_model)
+
+# 'best' model
+best_model <- lm(
+  EMF_OTU_diversity ~ EM_percent_basal_area + `vwc_2024-10-16`,
+  data = stakes[which(!is.na(stakes$stand_type)),]
+)
+summary(best_model)
+# impute soil moisture? 28 points deleted using data from 2024, but the significance is still greater
+
+```
+
+
+```{r}
+# saprotrophs
+full_model <- lm(
+  saprotroph_OTU_diversity ~ EM_percent_basal_area + pH + `vwc_2026-06-15` + CN_ratio,
+  data = stakes[which(!is.na(stakes$stand_type)),])
+summary(full_model)
+
+# abiotic vars only
+abiotic_vars_model <- lm(
+  saprotroph_OTU_diversity ~ CN_ratio + pH + `vwc_2026-06-15`,
+  data = stakes[which(!is.na(stakes$stand_type)),])
+summary(abiotic_vars_model)
+
+# single predictors
+# VWC
+vwc_model <- lm(
+  saprotroph_OTU_diversity ~ ns(`vwc_2026-06-15`, df = 2),
+  data = stakes[which(!is.na(stakes$stand_type)),])
+summary(vwc_model)
+
+```
+In a linear model with abiotic predictors, both pH and volumetric water content are significant predictors
+
+```{r}
+# pathogens
+full_model <- lm(
+  plant_pathogen_OTU_diversity ~ tree_diversity_by_basal_area + pH + `vwc_2024-05-17` + CN_ratio,
+  data = stakes[which(!is.na(stakes$stand_type)),])
+summary(full_model)
+str(full_model)
+# impute soil moisture? 27 points deleted using data from 2024, but the significance is still greater
+
+# abiotic vars only
+abiotic_vars_model <- lm(
+  plant_pathogen_OTU_diversity ~ CN_ratio + pH + `vwc_2024-05-17`,
+  data = stakes[which(!is.na(stakes$stand_type)),])
+summary(abiotic_vars_model)
+# impute soil moisture? 27 points deleted using data from 2024, but the significance is still greater
+
+# biotic vars only
+biotic_vars_model <- lm(
+  plant_pathogen_OTU_diversity ~ tree_diversity_by_basal_area + EM_percent_basal_area,
+  data = stakes[which(!is.na(stakes$stand_type)),])
+summary(biotic_vars_model)
+
+best_model <- lm(
+  plant_pathogen_OTU_diversity ~ `vwc_2024-05-17` + EM_percent_basal_area,
+  data = stakes[which(!is.na(stakes$stand_type)),])
+summary(best_model)
+# impute soil moisture? 27 points deleted using data from 2024, but the significance is still greater
+
 ```
 
 
 
-## Fungal metrics by abiotic metrics: soil moisture and C:N
-
-```{r, error = T}
-# plot abiotic vars against all other vars
-cor_plot(cor_mat$r[abiotic_vars,], label = T, p.mat = cor_mat$P[abiotic_vars,])
-```
-
-C:N has a consistent negative relationship with volumetric water content. Other variables do not seem well correlated.
-
-VWC does not seem to affect fungal diversity for 18S AMF or ITS region, though most show a weakly positive relationship.
-
-C:N does not seem to impact AMF or ITS2 fungal diversity.
 
 
-## Fungal diversity by tree metrics
-
-```{r, error = T}
-# define soil moisture vars
-tree_vars <- c('stems_per_m2', 'basal_area_cm2_per_m2', 'tree_diversity_by_basal_area')
-# plot abiotic vars against all other vars
-cor_plot(cor_mat$r[tree_vars,], label = T, p.mat = cor_mat$P[tree_vars,])
-```
 

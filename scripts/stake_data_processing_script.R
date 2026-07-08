@@ -101,16 +101,18 @@ CN_stakes <- CN %>%
 CN_stakes$stake <- gsub('_', '-', CN_stakes$Sample_ID)
 
 # change C to numeric
-CN_stakes$Carbon_mg <- as.numeric(CN_stakes$Carbon_mg)
-CN_stakes$Carbon_per_cent <- as.numeric(CN_stakes$Carbon_per_cent)
+CN_stakes$C_mg <- as.numeric(CN_stakes$Carbon_mg)
+CN_stakes$C_percent <- as.numeric(CN_stakes$Carbon_per_cent)
 
-# add a column for C:N
-CN_stakes$CN_ratio <- CN_stakes$Carbon_mg/CN_stakes$Nitrogen_mg
 # rename Nitrogen percent
 CN_stakes$N_percent <- CN_stakes$Nitrogen_per_cent
+CN_stakes$N_mg <- as.numeric(CN_stakes$Nitrogen_mg)
+
+# add a column for C:N
+CN_stakes$CN_ratio <- CN_stakes$C_mg/CN_stakes$N_mg
 
 # add CN to overall stake data
-stakes <- left_join(stakes, CN_stakes %>% select(stake, CN_ratio, N_percent))
+stakes <- left_join(stakes, CN_stakes %>% select(stake, CN_ratio, N_percent, N_mg, C_percent, C_mg))
 
 # pH ----
 
@@ -445,3 +447,64 @@ stakes <- left_join(stakes, AMF_stakes)
 # export all stake-level data ----
 view(stakes)
 write_csv(stakes, './data/stake_data.csv')
+
+# summarise select data to stand level
+stand_types <- stakes %>%
+  filter(!is.na(stand_type)) %>%
+  group_by(stand_type) %>%
+  summarise(
+    `vwc_2026-06-15` = mean(`vwc_2026-06-15`, na.rm = T),
+    CN_ratio = mean(CN_ratio, na.rm = T),
+    pH = mean(pH, na.rm = T),
+    EM_percent_basal_area = mean(EM_percent_basal_area, na.rm = T),
+    stems_per_m2 = mean(total_stems_per_m2, na.rm = T),
+    basal_area_cm2_per_m2 = mean(total_basal_area_cm2_per_m2, na.rm = T),
+    tree_diversity_by_basal_area = mean(tree_diversity_by_basal_area, na.rm = T),
+    herb_diversity = mean(herb_diversity, na.rm = T),
+    ITS_OTU_diversity = mean(ITS_OTU_diversity, na.rm = T),
+    plant_pathogen_OTU_diversity = mean(plant_pathogen_OTU_diversity, na.rm =T),
+    EMF_OTU_diversity = mean(EMF_OTU_diversity, na.rm = T),
+    saprotroph_OTU_diversity = mean(saprotroph_OTU_diversity, na.rm = T),
+    AMF_OTU_diversity = mean(AMF_OTU_diversity, na.rm = T)
+  ) %>%
+  rename(
+    `Volumetric water content (%)` = `vwc_2026-06-15`,
+    `C:N ratio` = CN_ratio,
+    `EM woody basal area (%)` = EM_percent_basal_area,
+    `Stem density (stems/m2)` = stems_per_m2,
+    `Basal area (cm2/m2)` = basal_area_cm2_per_m2,
+    `Tree diversity` = tree_diversity_by_basal_area,
+    `Herb diversity` = herb_diversity,
+    `Fungal OTU diversity (ITS2)` = ITS_OTU_diversity,
+    `Plant pathogen OTU diversity (ITS2)` = plant_pathogen_OTU_diversity,
+    `Ectomycorrhizal OTU diversity (ITS2)` = EMF_OTU_diversity,
+    `Saprotroph OTU diversity (ITS2)` = saprotroph_OTU_diversity,
+    `Arbuscular mycorrhizal OTU diversity (18S)` = AMF_OTU_diversity
+    )
+stand_types <- t(stand_types)
+colnames(stand_types) <- stand_types[1,]
+stand_types <- stand_types[-1,]
+
+stand_types <- cbind(rownames(stand_types), stand_types)
+rownames(stand_types) <- NULL
+stand_types <- cbind(compartment = c(rep('soil', 3), rep('plant', 5), rep('fungi', 5)), stand_types)
+
+view(stand_types)
+
+library(knitr)
+library(kableExtra)
+
+# Basic publication-ready table
+stand_types_summary_table <- stand_types %>%
+  kbl(
+    #caption = "Table 1: Motor Trend Car Data",
+    #label = "mtcars-summary",
+  ) %>%
+  collapse_rows(columns = 1, valign = 'middle') %>%
+  footnote(
+    general = "Diversity calculated as Hill number with q = 1. Tree diversity calculated from relative basal area in a 10m radius around a soil sample, herb diversity calculated from percent cover of 1x1m2 subplots near soil samples.",
+    #general_title = "*",
+    footnote_as_chunk = TRUE
+  ) %>%
+  kable_paper('hover', full_width = F, position = 'center')
+save_kable(stand_types_summary_table, file = './figs/MesoFun potential figures/stand_type_summary_table.png', zoom =  3)
