@@ -76,7 +76,7 @@ draw_ph_scatter <- function(ph_vals, pgc_vals, stand_types, stand_order,
 }
 
 ash_subsets <- list(
-  list(name = "with_ash",    stands = c("pine", "oak", "mixed", "ash or elm")),
+  list(name = "with_ash",    stands = c("pine", "oak", "mixed", "ash")),
   list(name = "without_ash", stands = STAND_ORDER_V2)
 )
 

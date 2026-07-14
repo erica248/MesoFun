@@ -43,33 +43,83 @@ box_panel <- function(values, groups, col_lookup, stand_order, ylab = "", main =
        labels = stand_order, srt = 30, adj = c(1, 1), xpd = NA, cex = 0.75)
 }
 
-# Crossbar-at-group-mean panel (like ggplot2's stat_summary(fun = mean,
-# geom = "crossbar")): a thick horizontal segment at the mean, NOT a bar rising from
-# zero, with jittered raw points and optional significance letters above each group.
+# Mean-rectangle panel: a filled polygon rectangle centered at the group mean,
+# with jittered raw points and optional significance letters above each group.
+# bar_height defaults to 2.5% of the data range; set explicitly to override.
 mean_crossbar_panel <- function(values, groups, col_lookup, stand_order, ylab = "", main = "",
-                                 letters = NULL, bar_width = 0.6) {
+                                 main_col = "black", yaxis_col = "black",
+                                 letters = NULL, bar_width = 0.7, bar_height = NULL) {
   groups <- factor(groups, levels = stand_order)
-  means <- sapply(stand_order, function(g) mean(values[groups == g], na.rm = TRUE))
-  x_pos <- seq_along(stand_order)
+  means  <- sapply(stand_order, function(g) mean(values[groups == g], na.rm = TRUE))
+  x_pos  <- seq_along(stand_order)
 
   yrange <- range(values, na.rm = TRUE)
-  ypad <- diff(yrange) * 0.18 + 1e-9
-  ylim <- c(yrange[1] - ypad * 0.3, yrange[2] + ypad)
+  ypad   <- diff(yrange) * 0.18 + 1e-9
+  ylim   <- c(yrange[1] - ypad * 0.3, yrange[2] + ypad)
+
+  if (is.null(bar_height)) bar_height <- diff(yrange) * 0.042
 
   plot(NA, xlim = c(0.4, length(stand_order) + 0.6), ylim = ylim,
-       axes = FALSE, xlab = "", ylab = ylab, main = main, cex.main = 0.85)
-  axis(2)
-  for (i in x_pos) {
+       axes = FALSE, xlab = "", ylab = "", main = main, cex.main = 0.85,
+       col.main = main_col)
+  axis(2, cex.axis = 0.7, col = yaxis_col, col.axis = yaxis_col, col.ticks = yaxis_col)
+  title(ylab = ylab, col.lab = yaxis_col)
+  axis(1, at = x_pos, labels = stand_order,
+       lwd = 1, lwd.ticks = 0.8, cex.axis = 0.68, mgp = c(3, 0.45, 0))
+  box(bty="o")
+  for (i in seq_along(x_pos)) {
     pts <- values[groups == stand_order[i]]
-    points(i + runif(length(pts), -0.15, 0.15), pts, pch = 16, col = "gray50", cex = 0.6)
+    points(i + runif(length(pts), -0.15, 0.15), pts, pch = 16, col = adjustcolor(col_lookup[stand_order[i]], alpha.f=0.4), cex = 0.6)
+    m <- means[i]
+    polygon(c(i - bar_width/2, i + bar_width/2, i + bar_width/2, i - bar_width/2),
+            c(m - bar_height/2, m - bar_height/2, m + bar_height/2, m + bar_height/2),
+            col = adjustcolor(col_lookup[stand_order[i]], alpha.f=0.9), border = NA)
   }
-  segments(x_pos - bar_width / 2, means, x_pos + bar_width / 2, means,
-           col = col_lookup[stand_order], lwd = 4)
+
   if (!is.null(letters)) {
     text(x = x_pos, y = ylim[2] * 0.97, labels = letters[stand_order], cex = 0.8, font = 2)
   }
-  text(x = x_pos, y = par("usr")[3] - 0.04 * diff(par("usr")[3:4]), labels = stand_order,
-       srt = 30, adj = c(1, 1), xpd = NA, cex = 0.7)
+  invisible(x_pos)
+}
+
+# Boxplot panel with stand-colored fills, jittered points, and optional CLD letters.
+# Same signature as mean_crossbar_panel so it can be used as a drop-in replacement.
+boxplot_panel <- function(values, groups, col_lookup, stand_order, ylab = "", main = "",
+                           main_col = "black", yaxis_col = "black",
+                           letters = NULL) {
+  groups <- factor(groups, levels = stand_order)
+  x_pos  <- seq_along(stand_order)
+
+  yrange <- range(values, na.rm = TRUE)
+  ypad   <- diff(yrange) * 0.18 + 1e-9
+  ylim   <- c(yrange[1] - ypad * 0.3, yrange[2] + ypad)
+
+  boxplot(values ~ groups,
+          outline  = FALSE,
+          col      = adjustcolor(col_lookup[stand_order], alpha.f = 0.35),
+          border   = col_lookup[stand_order],
+          ylim     = ylim,
+          axes     = FALSE,
+          xlab     = "", ylab = "",
+          main     = main, cex.main = 0.85, col.main = main_col,
+          names    = rep("", length(stand_order)),
+          lwd      = 1.2, whisklty = 1)
+
+  axis(2, cex.axis = 0.7, col = yaxis_col, col.axis = yaxis_col, col.ticks = yaxis_col)
+  title(ylab = ylab, col.lab = yaxis_col)
+  axis(1, at = x_pos, labels = stand_order,
+       lwd = 1, lwd.ticks = 0.8, cex.axis = 0.68, mgp = c(3, 0.45, 0))
+  box(bty = "o")
+
+  for (i in seq_along(stand_order)) {
+    pts <- values[groups == stand_order[i]]
+    points(i + runif(length(pts), -0.15, 0.15), pts,
+           pch = 16, col = adjustcolor(col_lookup[stand_order[i]], alpha.f = 0.5), cex = 0.6)
+  }
+
+  if (!is.null(letters)) {
+    text(x = x_pos, y = ylim[2] * 0.97, labels = letters[stand_order], cex = 0.8, font = 2)
+  }
   invisible(x_pos)
 }
 

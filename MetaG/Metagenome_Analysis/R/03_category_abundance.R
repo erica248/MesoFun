@@ -18,7 +18,7 @@ compound_order <- c("cellulose", "hemicellulose", "lignin", "chitin", "glucans",
 
 ash_subsets <- list(
   list(name = "with_ash",    stands = STAND_ORDER),
-  list(name = "without_ash", stands = setdiff(STAND_ORDER, "ash or elm"))
+  list(name = "without_ash", stands = setdiff(STAND_ORDER, "ash"))
 )
 
 for (sub in ash_subsets) {

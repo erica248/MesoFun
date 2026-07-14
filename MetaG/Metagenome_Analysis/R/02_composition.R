@@ -17,7 +17,7 @@ class_levels <- intersect(names(CLASS_COLORS), unique(all_cazy$cazy_class))
 
 ash_subsets <- list(
   list(name = "with_ash",    stands = STAND_ORDER),
-  list(name = "without_ash", stands = setdiff(STAND_ORDER, "ash or elm"))
+  list(name = "without_ash", stands = setdiff(STAND_ORDER, "ash"))
 )
 
 for (sub in ash_subsets) {
@@ -63,7 +63,7 @@ for (sub in ash_subsets) {
   open_png(file.path(out_dir, "02_class_composition_by_standtype.png"), width_px = 700, height_px = 500)
   minimal_par(mar = c(5, 4, 3, 8))
   bp <- barplot(t(mat_stand), beside = FALSE, col = CLASS_COLORS[class_levels], border = NA,
-                ylab = paste("Mean", abund_lab), main = "Mean CAZy class composition by stand type",
+                ylab = abund_lab, main = "Mean CAZy class composition by stand type",
                 cex.main = 0.95, las = 1, names.arg = rep("", length(stand_order)))
   text(x = bp, y = par("usr")[3] - 0.04 * diff(par("usr")[3:4]),
        labels = stand_order, srt = 30, adj = c(1, 1), xpd = NA, cex = 0.85)

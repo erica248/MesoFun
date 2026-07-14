@@ -15,7 +15,7 @@ all_cazy_v2 <- readRDS(PATH_CAZY_LONG_V2_RDS)
 ORIGINS <- c("Plant Biomass", "Fungal Biomass", "Bacterial Biomass")
 
 ash_subsets <- list(
-  list(name = "with_ash",    stands = c("pine", "oak", "mixed", "ash or elm")),
+  list(name = "with_ash",    stands = c("pine", "oak", "mixed", "ash")),
   list(name = "without_ash", stands = STAND_ORDER_V2)
 )
 

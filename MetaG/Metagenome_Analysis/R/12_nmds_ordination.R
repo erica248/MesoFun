@@ -8,6 +8,7 @@ suppressMessages({
   library(dplyr)
   library(tidyr)
   library(vegan)
+  library(multcompView)
 })
 source("R/00_config.R")
 source("R/utils_base_plots.R")
@@ -19,7 +20,7 @@ cazy_long_v2_raw <- readRDS(PATH_CAZY_LONG_V2_RDS)
 cov_cols <- c("pH", "CN_ratio", "vwc_2026-06-15", "EM_percent_basal_area", "total_basal_area_cm2_per_m2")
 
 ash_subsets <- list(
-  list(name = "with_ash",    stands = c("pine", "oak", "mixed", "ash or elm")),
+  list(name = "with_ash",    stands = c("pine", "oak", "mixed", "ash")),
   list(name = "without_ash", stands = STAND_ORDER_V2)
 )
 
@@ -89,6 +90,31 @@ for (sub_info in ash_subsets) {
   cat("\nPERMANOVA (Bray-Curtis, sequential by = 'terms'):\n")
   print(perm_result)
 
+  # Pairwise PERMANOVA via adonis2 (stand type only, Bonferroni correction)
+  stand_pairs <- combn(stand_order, 2, simplify = FALSE)
+  pw_rows <- lapply(stand_pairs, function(pair) {
+    idx       <- which(sample_meta$stand_type %in% pair)
+    sub_mat   <- pgc_ordi[idx, , drop = FALSE]
+    sub_grp   <- droplevels(sample_meta$stand_type[idx])
+    set.seed(42)
+    res <- adonis2(sub_mat ~ sub_grp, method = "bray", permutations = 999)
+    data.frame(pair  = paste(pair, collapse = "-"),
+               R2    = res$R2[1],
+               F     = res$F[1],
+               p_raw = res$`Pr(>F)`[1])
+  })
+  pw_df       <- do.call(rbind, pw_rows)
+  pw_df$p_adj <- pmin(pw_df$p_raw * nrow(pw_df), 1)   # Bonferroni
+  cat("\nPairwise PERMANOVA (Bonferroni):\n")
+  print(pw_df)
+
+  pw_pvals  <- setNames(pw_df$p_adj, pw_df$pair)
+  stand_cld <- tryCatch(
+    multcompLetters(pw_pvals, threshold = 0.05)$Letters,
+    error = function(e) setNames(rep("a", length(stand_order)), stand_order)
+  )
+  cat("CLD:", paste(names(stand_cld), stand_cld, sep = "=", collapse = ", "), "\n")
+
   # Figure
   open_png(file.path(out_dir, "12_nmds_ordination.png"),
            width_px = 900, height_px = 900,
@@ -121,6 +147,18 @@ for (sub_info in ash_subsets) {
   ordibar(nmds_fit, groups = groups_fac, kind = "se", col = "grey20", lwd = 4)
   ordibar(nmds_fit, groups = groups_fac, kind = "se",
           col = STAND_COLORS[levels(groups_fac)], lwd = 3, lty = 1)
+
+  # CLD letters at group centroids, colored by stand type
+  cent    <- aggregate(nmds_pts[, c("NMDS1", "NMDS2")], list(stand_type = nmds_pts$stand_type), mean)
+  y_off   <- diff(range(nmds_pts[, "NMDS2"])) * 0.08
+  x_off   <- diff(range(nmds_pts[, "NMDS1"])) * 0.05
+  for (st in stand_order) {
+    if (!st %in% names(stand_cld)) next
+    cx <- cent$NMDS1[cent$stand_type == st]
+    cy <- cent$NMDS2[cent$stand_type == st]
+    text(cx + x_off, cy + y_off, labels = stand_cld[st],
+         col = STAND_COLORS[st], cex = 1.0, font = 2, xpd = NA)
+  }
 
   if (length(sig_substrates) > 0) {
     arr_mul <- ordiArrowMul(env_fit)

@@ -1,0 +1,533 @@
+<!DOCTYPE html><html><head><meta charset="UTF-8"><style>/*!
+ * lightable v0.0.1
+ * Copyright 2020 Hao Zhu
+ * Licensed under MIT (https://github.com/haozhu233/kableExtra/blob/master/LICENSE)
+ */
+
+.lightable-minimal {
+  border-collapse: separate;
+  border-spacing: 16px 1px;
+  width: 100%;
+  margin-bottom: 10px;
+}
+
+.lightable-minimal td {
+  margin-left: 5px;
+  margin-right: 5px;
+}
+
+.lightable-minimal th {
+  margin-left: 5px;
+  margin-right: 5px;
+}
+
+.lightable-minimal thead tr:last-child th {
+  border-bottom: 2px solid #00000050;
+  empty-cells: hide;
+
+}
+
+.lightable-minimal tbody tr:first-child td {
+  padding-top: 0.5em;
+}
+
+.lightable-minimal.lightable-hover tbody tr:hover {
+  background-color: #f5f5f5;
+}
+
+.lightable-minimal.lightable-striped tbody tr:nth-child(even) {
+  background-color: #f5f5f5;
+}
+
+.lightable-classic {
+  border-top: 0.16em solid #111111;
+  border-bottom: 0.16em solid #111111;
+  width: 100%;
+  margin-bottom: 10px;
+  margin: 10px 5px;
+}
+
+.lightable-classic tfoot tr td {
+  border: 0;
+}
+
+.lightable-classic tfoot tr:first-child td {
+  border-top: 0.14em solid #111111;
+}
+
+.lightable-classic caption {
+  color: #222222;
+}
+
+.lightable-classic td {
+  padding-left: 5px;
+  padding-right: 5px;
+  color: #222222;
+}
+
+.lightable-classic th {
+  padding-left: 5px;
+  padding-right: 5px;
+  font-weight: normal;
+  color: #222222;
+}
+
+.lightable-classic thead tr:last-child th {
+  border-bottom: 0.10em solid #111111;
+}
+
+.lightable-classic.lightable-hover tbody tr:hover {
+  background-color: #F9EEC1;
+}
+
+.lightable-classic.lightable-striped tbody tr:nth-child(even) {
+  background-color: #f5f5f5;
+}
+
+.lightable-classic-2 {
+  border-top: 3px double #111111;
+  border-bottom: 3px double #111111;
+  width: 100%;
+  margin-bottom: 10px;
+}
+
+.lightable-classic-2 tfoot tr td {
+  border: 0;
+}
+
+.lightable-classic-2 tfoot tr:first-child td {
+  border-top: 3px double #111111;
+}
+
+.lightable-classic-2 caption {
+  color: #222222;
+}
+
+.lightable-classic-2 td {
+  padding-left: 5px;
+  padding-right: 5px;
+  color: #222222;
+}
+
+.lightable-classic-2 th {
+  padding-left: 5px;
+  padding-right: 5px;
+  font-weight: normal;
+  color: #222222;
+}
+
+.lightable-classic-2 tbody tr:last-child td {
+  border-bottom: 3px double #111111;
+}
+
+.lightable-classic-2 thead tr:last-child th {
+  border-bottom: 1px solid #111111;
+}
+
+.lightable-classic-2.lightable-hover tbody tr:hover {
+  background-color: #F9EEC1;
+}
+
+.lightable-classic-2.lightable-striped tbody tr:nth-child(even) {
+  background-color: #f5f5f5;
+}
+
+.lightable-material {
+  min-width: 100%;
+  white-space: nowrap;
+  table-layout: fixed;
+  font-family: Roboto, sans-serif;
+  border: 1px solid #EEE;
+  border-collapse: collapse;
+  margin-bottom: 10px;
+}
+
+.lightable-material tfoot tr td {
+  border: 0;
+}
+
+.lightable-material tfoot tr:first-child td {
+  border-top: 1px solid #EEE;
+}
+
+.lightable-material th {
+  height: 56px;
+  padding-left: 16px;
+  padding-right: 16px;
+}
+
+.lightable-material td {
+  height: 52px;
+  padding-left: 16px;
+  padding-right: 16px;
+  border-top: 1px solid #eeeeee;
+}
+
+.lightable-material.lightable-hover tbody tr:hover {
+  background-color: #f5f5f5;
+}
+
+.lightable-material.lightable-striped tbody tr:nth-child(even) {
+  background-color: #f5f5f5;
+}
+
+.lightable-material.lightable-striped tbody td {
+  border: 0;
+}
+
+.lightable-material.lightable-striped thead tr:last-child th {
+  border-bottom: 1px solid #ddd;
+}
+
+.lightable-material-dark {
+  min-width: 100%;
+  white-space: nowrap;
+  table-layout: fixed;
+  font-family: Roboto, sans-serif;
+  border: 1px solid #FFFFFF12;
+  border-collapse: collapse;
+  margin-bottom: 10px;
+  background-color: #363640;
+}
+
+.lightable-material-dark tfoot tr td {
+  border: 0;
+}
+
+.lightable-material-dark tfoot tr:first-child td {
+  border-top: 1px solid #FFFFFF12;
+}
+
+.lightable-material-dark th {
+  height: 56px;
+  padding-left: 16px;
+  padding-right: 16px;
+  color: #FFFFFF60;
+}
+
+.lightable-material-dark td {
+  height: 52px;
+  padding-left: 16px;
+  padding-right: 16px;
+  color: #FFFFFF;
+  border-top: 1px solid #FFFFFF12;
+}
+
+.lightable-material-dark.lightable-hover tbody tr:hover {
+  background-color: #FFFFFF12;
+}
+
+.lightable-material-dark.lightable-striped tbody tr:nth-child(even) {
+  background-color: #FFFFFF12;
+}
+
+.lightable-material-dark.lightable-striped tbody td {
+  border: 0;
+}
+
+.lightable-material-dark.lightable-striped thead tr:last-child th {
+  border-bottom: 1px solid #FFFFFF12;
+}
+
+.lightable-paper {
+  width: 100%;
+  margin-bottom: 10px;
+  color: #444;
+}
+
+.lightable-paper tfoot tr td {
+  border: 0;
+}
+
+.lightable-paper tfoot tr:first-child td {
+  border-top: 1px solid #00000020;
+}
+
+.lightable-paper thead tr:last-child th {
+  color: #666;
+  vertical-align: bottom;
+  border-bottom: 1px solid #00000020;
+  line-height: 1.15em;
+  padding: 10px 5px;
+}
+
+.lightable-paper td {
+  vertical-align: middle;
+  border-bottom: 1px solid #00000010;
+  line-height: 1.15em;
+  padding: 7px 5px;
+}
+
+.lightable-paper.lightable-hover tbody tr:hover {
+  background-color: #F9EEC1;
+}
+
+.lightable-paper.lightable-striped tbody tr:nth-child(even) {
+  background-color: #00000008;
+}
+
+.lightable-paper.lightable-striped tbody td {
+  border: 0;
+}
+</style><style>body { display: inline-block; padding: 20px; background: white; font-family: Arial, Helvetica, sans-serif; }table { border-collapse: collapse; }th, td { white-space: nowrap; }</style></head><body><table class=" lightable-paper lightable-striped lightable-hover" style='font-size: 11px; font-family: "Arial Narrow", arial, helvetica, sans-serif; margin-left: auto; margin-right: auto;border-bottom: 0;'>
+ <thead>
+<tr>
+<th style="empty-cells: hide;" colspan="3"></th>
+<th style="padding-bottom:0; padding-left:3px;padding-right:3px;text-align: center; font-weight: bold; padding-right: 4px; padding-left: 4px; background-color: rgba(249, 228, 183, 255) !important;" colspan="2"><div style="TRUE">Diagnostics</div></th>
+<th style="padding-bottom:0; padding-left:3px;padding-right:3px;text-align: center; font-weight: bold; padding-right: 4px; padding-left: 4px; background-color: rgba(212, 230, 241, 255) !important;" colspan="1"><div style="TRUE">Model</div></th>
+<th style="padding-bottom:0; padding-left:3px;padding-right:3px;text-align: center; font-weight: bold; padding-right: 4px; padding-left: 4px; background-color: rgba(213, 245, 227, 255) !important;" colspan="3"><div style="TRUE">R²</div></th>
+<th style="padding-bottom:0; padding-left:3px;padding-right:3px;text-align: center; font-weight: bold; padding-right: 4px; padding-left: 4px; background-color: rgba(213, 245, 227, 255) !important;" colspan="3"><div style="TRUE">AIC</div></th>
+<th style="padding-bottom:0; padding-left:3px;padding-right:3px;text-align: center; font-weight: bold; padding-right: 4px; padding-left: 4px; background-color: rgba(232, 218, 239, 255) !important;" colspan="8"><div style="TRUE">M3 Std. β ± 95% CI</div></th>
+</tr>
+  <tr>
+   <th style="text-align:left;"> Response </th>
+   <th style="text-align:center;"> n </th>
+   <th style="text-align:center;"> Family </th>
+   <th style="text-align:center;"> Zeros </th>
+   <th style="text-align:center;"> S-W p </th>
+   <th style="text-align:center;"> Best </th>
+   <th style="text-align:center;"> <b>M1</b><br><i>abiotic</i> </th>
+   <th style="text-align:center;"> <b>M2</b><br><i>abiotic +<br>fungal</i> </th>
+   <th style="text-align:center;"> <b>M3</b><br><i>M2 +<br>stand type</i> </th>
+   <th style="text-align:center;"> <b>M1</b><br><i>abiotic</i> </th>
+   <th style="text-align:center;"> <b>M2</b><br><i>abiotic +<br>fungal</i> </th>
+   <th style="text-align:center;"> <b>M3</b><br><i>M2 +<br>stand type</i> </th>
+   <th style="text-align:center;"> pH </th>
+   <th style="text-align:center;"> C:N </th>
+   <th style="text-align:center;"> VWC </th>
+   <th style="text-align:center;"> ITS<br>copies </th>
+   <th style="text-align:center;"> ITS<br>richness </th>
+   <th style="text-align:center;"> Saprotroph<br>% </th>
+   <th style="text-align:center;"> oak<br>vs pine </th>
+   <th style="text-align:center;"> mix<br>vs pine </th>
+  </tr>
+ </thead>
+<tbody>
+  <tr grouplength="1"><td colspan="20" style="border-bottom: 1px solid;"><strong>Total</strong></td></tr>
+<tr>
+   <td style="text-align:left;padding-left: 2em;width: 9em; font-weight: bold;" indentlevel="1"> Total CAZy </td>
+   <td style="text-align:center;width: 4em; "> 29 </td>
+   <td style="text-align:center;width: 4em; "> Gaussian </td>
+   <td style="text-align:center;border-left:2px solid #777;"> 0% </td>
+   <td style="text-align:center;"> 0.3906 </td>
+   <td style="text-align:center;border-left:2px solid #777;"> M3 </td>
+   <td style="text-align:center;border-left:2px solid #777;"> 0.309 </td>
+   <td style="text-align:center;"> 0.611 </td>
+   <td style="text-align:center;"> 0.715 </td>
+   <td style="text-align:center;border-left:2px solid #777;"> 356.2 </td>
+   <td style="text-align:center;"> 345.5 </td>
+   <td style="text-align:center;"> <span style=" font-weight: bold;    color: seagreen !important;border-radius: 4px; padding-right: 4px; padding-left: 4px; background-color: rgba(200, 245, 216, 255) !important;">340.5</span> </td>
+   <td style="text-align:center;border-left:2px solid #777;"> <span style=" font-weight: bold;    color: rgba(123, 36, 28, 255) !important;">-0.72±0.31</span> </td>
+   <td style="text-align:center;"> <span style="     color: rgba(26, 82, 118, 255) !important;">+0.22±0.30</span> </td>
+   <td style="text-align:center;"> <span style="     color: rgba(123, 36, 28, 255) !important;">-0.00±0.30</span> </td>
+   <td style="text-align:center;"> <span style=" font-weight: bold;    color: rgba(123, 36, 28, 255) !important;">-0.48±0.31</span> </td>
+   <td style="text-align:center;"> <span style="     color: rgba(123, 36, 28, 255) !important;">-0.26±0.28</span> </td>
+   <td style="text-align:center;"> <span style="     color: rgba(26, 82, 118, 255) !important;">+0.01±0.25</span> </td>
+   <td style="text-align:center;"> <span style=" font-weight: bold;    color: rgba(26, 82, 118, 255) !important;">+0.39±0.31</span> </td>
+   <td style="text-align:center;"> <span style="     color: rgba(26, 82, 118, 255) !important;">+0.00±0.33</span> </td>
+  </tr>
+  <tr grouplength="3"><td colspan="20" style="border-bottom: 1px solid;"><strong>Origin</strong></td></tr>
+<tr>
+   <td style="text-align:left;padding-left: 2em;width: 9em; font-weight: bold;" indentlevel="1"> Plant Biomass </td>
+   <td style="text-align:center;width: 4em; "> 29 </td>
+   <td style="text-align:center;width: 4em; "> Gaussian </td>
+   <td style="text-align:center;border-left:2px solid #777;"> 7% </td>
+   <td style="text-align:center;"> 0.9859 </td>
+   <td style="text-align:center;border-left:2px solid #777;"> M2 </td>
+   <td style="text-align:center;border-left:2px solid #777;"> 0.371 </td>
+   <td style="text-align:center;"> 0.613 </td>
+   <td style="text-align:center;"> 0.616 </td>
+   <td style="text-align:center;border-left:2px solid #777;"> 298.8 </td>
+   <td style="text-align:center;"> <span style=" font-weight: bold;    color: seagreen !important;border-radius: 4px; padding-right: 4px; padding-left: 4px; background-color: rgba(200, 245, 216, 255) !important;">290.7</span> </td>
+   <td style="text-align:center;"> 294.5 </td>
+   <td style="text-align:center;border-left:2px solid #777;"> <span style=" font-weight: bold;    color: rgba(123, 36, 28, 255) !important;">-0.75±0.36</span> </td>
+   <td style="text-align:center;"> <span style="     color: rgba(26, 82, 118, 255) !important;">+0.25±0.35</span> </td>
+   <td style="text-align:center;"> <span style="     color: rgba(26, 82, 118, 255) !important;">+0.04±0.35</span> </td>
+   <td style="text-align:center;"> <span style=" font-weight: bold;    color: rgba(123, 36, 28, 255) !important;">-0.52±0.36</span> </td>
+   <td style="text-align:center;"> <span style="     color: rgba(123, 36, 28, 255) !important;">-0.34±0.33</span> </td>
+   <td style="text-align:center;"> <span style="     color: rgba(123, 36, 28, 255) !important;">-0.05±0.30</span> </td>
+   <td style="text-align:center;"> <span style="  font-style: italic;   color: rgba(179, 179, 179, 255) !important;">+0.01±0.36</span> </td>
+   <td style="text-align:center;"> <span style="  font-style: italic;   color: rgba(179, 179, 179, 255) !important;">-0.06±0.38</span> </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;padding-left: 2em;width: 9em; font-weight: bold;" indentlevel="1"> Fungal Biomass </td>
+   <td style="text-align:center;width: 4em; "> 29 </td>
+   <td style="text-align:center;width: 4em; "> Tw-GLM </td>
+   <td style="text-align:center;border-left:2px solid #777;"> 66% </td>
+   <td style="text-align:center;"> <span style=" font-weight: bold;    color: firebrick !important;">&lt;0.001</span> </td>
+   <td style="text-align:center;border-left:2px solid #777;"> M3 </td>
+   <td style="text-align:center;border-left:2px solid #777;"> 0.362 </td>
+   <td style="text-align:center;"> 0.472 </td>
+   <td style="text-align:center;"> 0.747 </td>
+   <td style="text-align:center;border-left:2px solid #777;"> 116.1 </td>
+   <td style="text-align:center;"> 109.8 </td>
+   <td style="text-align:center;"> <span style=" font-weight: bold;    color: seagreen !important;border-radius: 4px; padding-right: 4px; padding-left: 4px; background-color: rgba(200, 245, 216, 255) !important;">104.7</span> </td>
+   <td style="text-align:center;border-left:2px solid #777;"> <span style="     color: rgba(123, 36, 28, 255) !important;">-0.56±0.67</span> </td>
+   <td style="text-align:center;"> <span style="     color: rgba(26, 82, 118, 255) !important;">+0.37±0.68</span> </td>
+   <td style="text-align:center;"> <span style="     color: rgba(26, 82, 118, 255) !important;">+0.05±0.78</span> </td>
+   <td style="text-align:center;"> <span style="     color: rgba(123, 36, 28, 255) !important;">-0.40±0.68</span> </td>
+   <td style="text-align:center;"> <span style=" font-weight: bold;    color: rgba(123, 36, 28, 255) !important;">-1.77±1.25</span> </td>
+   <td style="text-align:center;"> <span style="     color: rgba(26, 82, 118, 255) !important;">+0.35±0.66</span> </td>
+   <td style="text-align:center;"> <span style=" font-weight: bold;    color: rgba(26, 82, 118, 255) !important;">+0.88±0.62</span> </td>
+   <td style="text-align:center;"> <span style="     color: rgba(26, 82, 118, 255) !important;">+0.47±0.91</span> </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;padding-left: 2em;width: 9em; font-weight: bold;" indentlevel="1"> Bacterial Biomass </td>
+   <td style="text-align:center;width: 4em; "> 29 </td>
+   <td style="text-align:center;width: 4em; "> Tw-GLM </td>
+   <td style="text-align:center;border-left:2px solid #777;"> 59% </td>
+   <td style="text-align:center;"> <span style=" font-weight: bold;    color: firebrick !important;">&lt;0.001</span> </td>
+   <td style="text-align:center;border-left:2px solid #777;"> M2 </td>
+   <td style="text-align:center;border-left:2px solid #777;"> 0.226 </td>
+   <td style="text-align:center;"> 0.687 </td>
+   <td style="text-align:center;"> 0.683 </td>
+   <td style="text-align:center;border-left:2px solid #777;"> 142.3 </td>
+   <td style="text-align:center;"> <span style=" font-weight: bold;    color: seagreen !important;border-radius: 4px; padding-right: 4px; padding-left: 4px; background-color: rgba(200, 245, 216, 255) !important;">135.6</span> </td>
+   <td style="text-align:center;"> 135.9 </td>
+   <td style="text-align:center;border-left:2px solid #777;"> <span style="     color: rgba(123, 36, 28, 255) !important;">-0.54±0.60</span> </td>
+   <td style="text-align:center;"> <span style=" font-weight: bold;    color: rgba(26, 82, 118, 255) !important;">+0.88±0.58</span> </td>
+   <td style="text-align:center;"> <span style="     color: rgba(123, 36, 28, 255) !important;">-0.08±0.56</span> </td>
+   <td style="text-align:center;"> <span style=" font-weight: bold;    color: rgba(123, 36, 28, 255) !important;">-1.31±0.92</span> </td>
+   <td style="text-align:center;"> <span style="     color: rgba(123, 36, 28, 255) !important;">-0.01±0.38</span> </td>
+   <td style="text-align:center;"> <span style=" font-weight: bold;    color: rgba(26, 82, 118, 255) !important;">+0.84±0.64</span> </td>
+   <td style="text-align:center;"> <span style="  font-style: italic;   color: rgba(179, 179, 179, 255) !important;">-0.43±0.65</span> </td>
+   <td style="text-align:center;"> <span style="  font-style: italic;   color: rgba(179, 179, 179, 255) !important;">-0.62±0.72</span> </td>
+  </tr>
+  <tr grouplength="6"><td colspan="20" style="border-bottom: 1px solid;"><strong>Substrate</strong></td></tr>
+<tr>
+   <td style="text-align:left;padding-left: 2em;width: 9em; font-weight: bold;" indentlevel="1"> Cellulose </td>
+   <td style="text-align:center;width: 4em; "> 29 </td>
+   <td style="text-align:center;width: 4em; "> Tw-GLM </td>
+   <td style="text-align:center;border-left:2px solid #777;"> 52% </td>
+   <td style="text-align:center;"> <span style=" font-weight: bold;    color: firebrick !important;">0.0021</span> </td>
+   <td style="text-align:center;border-left:2px solid #777;"> M1 </td>
+   <td style="text-align:center;border-left:2px solid #777;"> 0.067 </td>
+   <td style="text-align:center;"> 0.071 </td>
+   <td style="text-align:center;"> 0.203 </td>
+   <td style="text-align:center;border-left:2px solid #777;"> <span style=" font-weight: bold;    color: seagreen !important;border-radius: 4px; padding-right: 4px; padding-left: 4px; background-color: rgba(200, 245, 216, 255) !important;">150.0</span> </td>
+   <td style="text-align:center;"> 155.1 </td>
+   <td style="text-align:center;"> 156.4 </td>
+   <td style="text-align:center;border-left:2px solid #777;"> <span style=" font-weight: bold;    color: rgba(123, 36, 28, 255) !important;">-0.72±0.70</span> </td>
+   <td style="text-align:center;"> <span style="     color: rgba(26, 82, 118, 255) !important;">+0.27±0.68</span> </td>
+   <td style="text-align:center;"> <span style="     color: rgba(123, 36, 28, 255) !important;">-0.14±0.72</span> </td>
+   <td style="text-align:center;"> <span style="  font-style: italic;   color: rgba(179, 179, 179, 255) !important;">-0.46±0.67</span> </td>
+   <td style="text-align:center;"> <span style="  font-style: italic;   color: rgba(179, 179, 179, 255) !important;">-0.06±0.69</span> </td>
+   <td style="text-align:center;"> <span style="  font-style: italic;   color: rgba(179, 179, 179, 255) !important;">-0.14±0.56</span> </td>
+   <td style="text-align:center;"> <span style="  font-style: italic;   color: rgba(179, 179, 179, 255) !important;">-0.16±0.65</span> </td>
+   <td style="text-align:center;"> <span style="  font-style: italic;   color: rgba(179, 179, 179, 255) !important;">+0.40±0.66</span> </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;padding-left: 2em;width: 9em; font-weight: bold;" indentlevel="1"> Hemicellulose </td>
+   <td style="text-align:center;width: 4em; "> 29 </td>
+   <td style="text-align:center;width: 4em; "> Gaussian </td>
+   <td style="text-align:center;border-left:2px solid #777;"> 14% </td>
+   <td style="text-align:center;"> 0.1980 </td>
+   <td style="text-align:center;border-left:2px solid #777;"> M1 </td>
+   <td style="text-align:center;border-left:2px solid #777;"> 0.234 </td>
+   <td style="text-align:center;"> 0.414 </td>
+   <td style="text-align:center;"> 0.429 </td>
+   <td style="text-align:center;border-left:2px solid #777;"> <span style=" font-weight: bold;    color: seagreen !important;border-radius: 4px; padding-right: 4px; padding-left: 4px; background-color: rgba(200, 245, 216, 255) !important;">280.2</span> </td>
+   <td style="text-align:center;"> 278.4 </td>
+   <td style="text-align:center;"> 281.7 </td>
+   <td style="text-align:center;border-left:2px solid #777;"> <span style=" font-weight: bold;    color: rgba(123, 36, 28, 255) !important;">-0.47±0.44</span> </td>
+   <td style="text-align:center;"> <span style="     color: rgba(26, 82, 118, 255) !important;">+0.16±0.43</span> </td>
+   <td style="text-align:center;"> <span style="     color: rgba(123, 36, 28, 255) !important;">-0.13±0.43</span> </td>
+   <td style="text-align:center;"> <span style="  font-style: italic;   color: rgba(179, 179, 179, 255) !important;">-0.34±0.44</span> </td>
+   <td style="text-align:center;"> <span style=" font-weight: bold; font-style: italic;   color: rgba(179, 179, 179, 255) !important;">-0.43±0.40</span> </td>
+   <td style="text-align:center;"> <span style="  font-style: italic;   color: rgba(179, 179, 179, 255) !important;">+0.03±0.36</span> </td>
+   <td style="text-align:center;"> <span style="  font-style: italic;   color: rgba(179, 179, 179, 255) !important;">+0.13±0.44</span> </td>
+   <td style="text-align:center;"> <span style="  font-style: italic;   color: rgba(179, 179, 179, 255) !important;">-0.02±0.47</span> </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;padding-left: 2em;width: 9em; font-weight: bold;" indentlevel="1"> Lignin </td>
+   <td style="text-align:center;width: 4em; "> 29 </td>
+   <td style="text-align:center;width: 4em; "> Tw-GLM </td>
+   <td style="text-align:center;border-left:2px solid #777;"> 62% </td>
+   <td style="text-align:center;"> <span style=" font-weight: bold;    color: firebrick !important;">&lt;0.001</span> </td>
+   <td style="text-align:center;border-left:2px solid #777;"> M2 </td>
+   <td style="text-align:center;border-left:2px solid #777;"> 0.269 </td>
+   <td style="text-align:center;"> 0.604 </td>
+   <td style="text-align:center;"> 0.677 </td>
+   <td style="text-align:center;border-left:2px solid #777;"> 135.6 </td>
+   <td style="text-align:center;"> <span style=" font-weight: bold;    color: seagreen !important;border-radius: 4px; padding-right: 4px; padding-left: 4px; background-color: rgba(200, 245, 216, 255) !important;">132.4</span> </td>
+   <td style="text-align:center;"> 132.0 </td>
+   <td style="text-align:center;border-left:2px solid #777;"> <span style=" font-weight: bold;    color: rgba(123, 36, 28, 255) !important;">-0.74±0.64</span> </td>
+   <td style="text-align:center;"> <span style="     color: rgba(26, 82, 118, 255) !important;">+0.32±0.70</span> </td>
+   <td style="text-align:center;"> <span style=" font-weight: bold;    color: rgba(26, 82, 118, 255) !important;">+0.85±0.78</span> </td>
+   <td style="text-align:center;"> <span style="     color: rgba(123, 36, 28, 255) !important;">-0.69±0.91</span> </td>
+   <td style="text-align:center;"> <span style="     color: rgba(26, 82, 118, 255) !important;">+0.21±0.62</span> </td>
+   <td style="text-align:center;"> <span style="     color: rgba(123, 36, 28, 255) !important;">-0.50±0.63</span> </td>
+   <td style="text-align:center;"> <span style="  font-style: italic;   color: rgba(179, 179, 179, 255) !important;">-0.43±0.53</span> </td>
+   <td style="text-align:center;"> <span style="  font-style: italic;   color: rgba(179, 179, 179, 255) !important;">-0.74±0.78</span> </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;padding-left: 2em;width: 9em; font-weight: bold;" indentlevel="1"> Chitin </td>
+   <td style="text-align:center;width: 4em; "> 29 </td>
+   <td style="text-align:center;width: 4em; "> Tw-GLM </td>
+   <td style="text-align:center;border-left:2px solid #777;"> 66% </td>
+   <td style="text-align:center;"> <span style=" font-weight: bold;    color: firebrick !important;">&lt;0.001</span> </td>
+   <td style="text-align:center;border-left:2px solid #777;"> M2 </td>
+   <td style="text-align:center;border-left:2px solid #777;"> 0.211 </td>
+   <td style="text-align:center;"> 0.361 </td>
+   <td style="text-align:center;"> 0.423 </td>
+   <td style="text-align:center;border-left:2px solid #777;"> 108.2 </td>
+   <td style="text-align:center;"> <span style=" font-weight: bold;    color: seagreen !important;border-radius: 4px; padding-right: 4px; padding-left: 4px; background-color: rgba(200, 245, 216, 255) !important;">100.9</span> </td>
+   <td style="text-align:center;"> 102.2 </td>
+   <td style="text-align:center;border-left:2px solid #777;"> <span style="     color: rgba(123, 36, 28, 255) !important;">-0.29±0.68</span> </td>
+   <td style="text-align:center;"> <span style="     color: rgba(26, 82, 118, 255) !important;">+0.49±0.65</span> </td>
+   <td style="text-align:center;"> <span style="     color: rgba(26, 82, 118, 255) !important;">+0.24±0.82</span> </td>
+   <td style="text-align:center;"> <span style="     color: rgba(123, 36, 28, 255) !important;">-0.35±0.67</span> </td>
+   <td style="text-align:center;"> <span style=" font-weight: bold;    color: rgba(123, 36, 28, 255) !important;">-1.65±1.23</span> </td>
+   <td style="text-align:center;"> <span style="     color: rgba(26, 82, 118, 255) !important;">+0.18±0.65</span> </td>
+   <td style="text-align:center;"> <span style="  font-style: italic;   color: rgba(179, 179, 179, 255) !important;">+0.54±0.67</span> </td>
+   <td style="text-align:center;"> <span style="  font-style: italic;   color: rgba(179, 179, 179, 255) !important;">+0.27±0.90</span> </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;padding-left: 2em;width: 9em; font-weight: bold;" indentlevel="1"> Glucans </td>
+   <td style="text-align:center;width: 4em; "> 29 </td>
+   <td style="text-align:center;width: 4em; "> Gaussian* </td>
+   <td style="text-align:center;border-left:2px solid #777;"> 97% </td>
+   <td style="text-align:center;"> <span style=" font-weight: bold;    color: firebrick !important;">&lt;0.001</span> </td>
+   <td style="text-align:center;border-left:2px solid #777;"> M1 </td>
+   <td style="text-align:center;border-left:2px solid #777;"> 0.163 </td>
+   <td style="text-align:center;"> 0.200 </td>
+   <td style="text-align:center;"> 0.312 </td>
+   <td style="text-align:center;border-left:2px solid #777;"> <span style=" font-weight: bold;    color: seagreen !important;border-radius: 4px; padding-right: 4px; padding-left: 4px; background-color: rgba(200, 245, 216, 255) !important;">201.7</span> </td>
+   <td style="text-align:center;"> 206.4 </td>
+   <td style="text-align:center;"> 206.0 </td>
+   <td style="text-align:center;border-left:2px solid #777;"> <span style="     color: rgba(123, 36, 28, 255) !important;">-0.36±0.48</span> </td>
+   <td style="text-align:center;"> <span style="     color: rgba(123, 36, 28, 255) !important;">-0.14±0.47</span> </td>
+   <td style="text-align:center;"> <span style="     color: rgba(123, 36, 28, 255) !important;">-0.21±0.47</span> </td>
+   <td style="text-align:center;"> <span style="  font-style: italic;   color: rgba(179, 179, 179, 255) !important;">-0.10±0.49</span> </td>
+   <td style="text-align:center;"> <span style="  font-style: italic;   color: rgba(179, 179, 179, 255) !important;">-0.12±0.44</span> </td>
+   <td style="text-align:center;"> <span style="  font-style: italic;   color: rgba(179, 179, 179, 255) !important;">+0.07±0.40</span> </td>
+   <td style="text-align:center;"> <span style="  font-style: italic;   color: rgba(179, 179, 179, 255) !important;">+0.44±0.49</span> </td>
+   <td style="text-align:center;"> <span style="  font-style: italic;   color: rgba(179, 179, 179, 255) !important;">+0.17±0.52</span> </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;padding-left: 2em;width: 9em; font-weight: bold;" indentlevel="1"> Peptidoglycan </td>
+   <td style="text-align:center;width: 4em; "> 29 </td>
+   <td style="text-align:center;width: 4em; "> Tw-GLM </td>
+   <td style="text-align:center;border-left:2px solid #777;"> 59% </td>
+   <td style="text-align:center;"> <span style=" font-weight: bold;    color: firebrick !important;">&lt;0.001</span> </td>
+   <td style="text-align:center;border-left:2px solid #777;"> M2 </td>
+   <td style="text-align:center;border-left:2px solid #777;"> 0.226 </td>
+   <td style="text-align:center;"> 0.687 </td>
+   <td style="text-align:center;"> 0.683 </td>
+   <td style="text-align:center;border-left:2px solid #777;"> 142.3 </td>
+   <td style="text-align:center;"> <span style=" font-weight: bold;    color: seagreen !important;border-radius: 4px; padding-right: 4px; padding-left: 4px; background-color: rgba(200, 245, 216, 255) !important;">135.6</span> </td>
+   <td style="text-align:center;"> 135.9 </td>
+   <td style="text-align:center;border-left:2px solid #777;"> <span style="     color: rgba(123, 36, 28, 255) !important;">-0.54±0.60</span> </td>
+   <td style="text-align:center;"> <span style=" font-weight: bold;    color: rgba(26, 82, 118, 255) !important;">+0.88±0.58</span> </td>
+   <td style="text-align:center;"> <span style="     color: rgba(123, 36, 28, 255) !important;">-0.08±0.56</span> </td>
+   <td style="text-align:center;"> <span style=" font-weight: bold;    color: rgba(123, 36, 28, 255) !important;">-1.31±0.92</span> </td>
+   <td style="text-align:center;"> <span style="     color: rgba(123, 36, 28, 255) !important;">-0.01±0.38</span> </td>
+   <td style="text-align:center;"> <span style=" font-weight: bold;    color: rgba(26, 82, 118, 255) !important;">+0.84±0.64</span> </td>
+   <td style="text-align:center;"> <span style="  font-style: italic;   color: rgba(179, 179, 179, 255) !important;">-0.43±0.65</span> </td>
+   <td style="text-align:center;"> <span style="  font-style: italic;   color: rgba(179, 179, 179, 255) !important;">-0.62±0.72</span> </td>
+  </tr>
+</tbody>
+<tfoot><tr><td style="padding: 0; " colspan="100%">
+<span style="font-style: italic;">Note: </span> <sup></sup> <i>All betas from M3 (full model; Wald tests). <i><i>Grey italic β = predictor not in best AIC model; bold β = p &lt; 0.05 (M3 Wald). <i><i>Green AIC = best model (2-ΔAIC rule). <i><i>Gaussian β: sd(x)/sd(y) | Tw-GLM β: sd(x)×coef [log(μ) per SD of x]. <i><i>R²: r² or cor(fitted,obs)². Gaussian* = Tweedie fallback. <i></i></i></i></i></i></i></i></i></i></i>
+</td></tr></tfoot>
+</table></body></html>

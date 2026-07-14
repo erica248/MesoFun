@@ -18,7 +18,8 @@ source("R/utils_base_plots.R")
 
 # Load shared data once
 mat_raw    <- read.delim(PATH_CAZY_MATRIX, check.names = FALSE)
-stakes_raw <- read.csv(PATH_STAKES) %>% filter(metagenomics == "yes") %>% select(stake, stand_type)
+stakes_raw <- read.csv(PATH_STAKES) %>% filter(metagenomics == "yes") %>% select(stake, stand_type) %>%
+  mutate(stand_type = ifelse(stand_type == "ash or elm", "ash", stand_type))
 lookup_raw <- read.csv(PATH_LOOKUP_CSV_V2, check.names = FALSE)
 orthodb    <- read.delim(PATH_ORTHODB_GEQ, check.names = FALSE) %>% select(sample, orthodb_geo_mean)
 stake_abiotic_raw <- read.csv(PATH_STAKE_DATA, check.names = FALSE) %>%
@@ -38,7 +39,7 @@ white_rot_families <- lookup_raw %>%
   pull(family_base)
 
 ash_subsets <- list(
-  list(name = "with_ash",    stands = c("pine", "oak", "mixed", "ash or elm"), width_px = 2600),
+  list(name = "with_ash",    stands = c("pine", "oak", "mixed", "ash"), width_px = 2600),
   list(name = "without_ash", stands = STAND_ORDER_V2, width_px = 2200)
 )
 

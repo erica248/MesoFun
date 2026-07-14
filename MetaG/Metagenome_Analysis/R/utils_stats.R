@@ -45,6 +45,53 @@ glmm_nb_cld <- function(values, groups, group_order, threshold = 0.05) {
   list(letters = letters, model_type = model_type, converged = TRUE, pairwise = pw)
 }
 
+# Gaussian LM with Tukey-adjusted pairwise contrasts via emmeans.
+# Same return structure as tweedie_cld / glmm_nb_cld.
+gaussian_cld <- function(values, groups, group_order, threshold = 0.05) {
+  groups <- factor(groups, levels = group_order)
+  d <- data.frame(value = values, group = groups)
+  letters <- setNames(rep("a", length(group_order)), group_order)
+
+  result <- tryCatch(suppressWarnings({
+    m   <- lm(value ~ group, data = d)
+    emm <- emmeans(m, ~ group)
+    pw  <- as.data.frame(pairs(emm, adjust = "tukey"))
+    list(pw = pw)
+  }), error = function(e) NULL)
+
+  if (is.null(result)) {
+    return(list(letters = letters, model_type = "failed", converged = FALSE))
+  }
+
+  pw    <- result$pw
+  nms   <- gsub(" - ", "-", pw$contrast)
+  pvals <- pw$p.value
+  names(pvals) <- nms
+  cld <- tryCatch(multcompLetters(pvals, threshold = threshold)$Letters,
+                  error = function(e) NULL)
+  if (!is.null(cld)) letters[names(cld)] <- unname(cld)
+
+  list(letters = letters, model_type = "gaussian", converged = TRUE, pairwise = pw)
+}
+
+# Diagnostic dispatcher: runs Shapiro-Wilk + zero-% check and routes to
+# tweedie_cld() or gaussian_cld() accordingly.
+# zero_thresh: proportion of zeros above which Tweedie is used (default 0.15).
+# sw_alpha:    Shapiro-Wilk p threshold below which Tweedie is used (default 0.05).
+auto_cld <- function(values, groups, group_order,
+                     zero_thresh = 0.15, sw_alpha = 0.05, threshold = 0.05) {
+  zero_pct <- mean(values == 0, na.rm = TRUE)
+  # Test residuals of a preliminary LM (matching script-17 logic: SW on model
+  # residuals, not raw data, so between-group structure doesn't inflate skew).
+  m0   <- tryCatch(lm(values ~ factor(groups, levels = group_order)), error = function(e) NULL)
+  sw_p <- if (!is.null(m0)) tryCatch(shapiro.test(residuals(m0))$p.value, error = function(e) 1) else 1
+  if (zero_pct > zero_thresh || sw_p < sw_alpha) {
+    tweedie_cld(values, groups, group_order, threshold)
+  } else {
+    gaussian_cld(values, groups, group_order, threshold)
+  }
+}
+
 # Tweedie GLM (compound-Poisson-Gamma) for continuous zero-inflated pseudo-genome counts.
 # values: numeric vector of pseudo-genome counts (count / geo_mean; >=0, possibly 0-inflated)
 # Returns same structure as glmm_nb_cld().

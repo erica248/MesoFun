@@ -13,7 +13,8 @@ cazy_long <- mat %>%
 # --- attach stand_type via stake ID embedded in the sample name ---
 stakes <- read_csv(PATH_STAKES, show_col_types = FALSE) %>%
   filter(metagenomics == "yes") %>%
-  select(stake, stand_type)
+  select(stake, stand_type) %>%
+  mutate(stand_type = ifelse(stand_type == "ash or elm", "ash", stand_type))
 
 cazy_long <- cazy_long %>%
   mutate(stake = str_extract(sample, "\\d{2}-\\d{2}")) %>%

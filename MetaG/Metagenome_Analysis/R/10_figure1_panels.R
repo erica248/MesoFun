@@ -21,7 +21,7 @@ MAIN_SUBSTRATES <- list(
 )
 
 ash_subsets <- list(
-  list(name = "with_ash",    stands = c("pine", "oak", "mixed", "ash or elm")),
+  list(name = "with_ash",    stands = c("pine", "oak", "mixed", "ash")),
   list(name = "without_ash", stands = STAND_ORDER_V2)
 )
 
@@ -109,16 +109,21 @@ for (sub_info in ash_subsets) {
       }
       d <- d %>% mutate(pgc = raw_sum / geo_mean)
 
-      stat <- tweedie_cld(d$pgc, d$stand_type, stand_order)
+      stat <- auto_cld(d$pgc, d$stand_type, stand_order, zero_thresh = 0.15)
       if (!stat$converged) {
         cat("WARNING: model failed to converge for panel:", spec$origin, "/", spec$label, "\n")
-      } else if (stat$model_type != "tweedie") {
-        cat("NOTE: panel", spec$origin, "/", spec$label, "fell back to", stat$model_type, "\n")
+      } else {
+        cat("INFO: panel", spec$origin, "/", spec$label, "->", stat$model_type, "\n")
       }
-      mean_crossbar_panel(d$pgc, d$stand_type, STAND_COLORS, stand_order,
-                           ylab    = if (spec$kind == "all") "Pseudo-genome counts" else "",
-                           main    = spec$label,
-                           letters = if (stat$converged) stat$letters else NULL)
+      boxplot_panel(d$pgc, d$stand_type, STAND_COLORS, stand_order,
+                    ylab    = if (spec$kind == "all") "Pseudo-genome counts" else "",
+                    main    = spec$label,
+                    letters = if (stat$converged) stat$letters else NULL)
+      # mean_crossbar_panel(d$pgc, d$stand_type, STAND_COLORS, stand_order,
+      #                      ylab      = if (spec$kind == "all") "Pseudo-genome counts" else "",
+      #                      main      = spec$label,
+      #                      #yaxis_col = ORIGIN_COLORS_V2[spec$origin],
+      #                      letters   = if (stat$converged) stat$letters else NULL)
     }
   }
 

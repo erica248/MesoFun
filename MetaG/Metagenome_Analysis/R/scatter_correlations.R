@@ -39,12 +39,7 @@ cat("Samples joined:", nrow(df), "\n")
 cat("Stand types:   ", paste(sort(unique(df$stand_type)), collapse = ", "), "\n")
 
 # ── Colors ────────────────────────────────────────────────────────────────────
-STAND_COLORS <- c(
-  "ash"   = "dodgerblue3",
-  "pine"  = "firebrick3",
-  "oak"   = "darkorange2",
-  "mixed" = "darkolivegreen4"
-)
+source("R/00_config.R")
 STAND_ORDER <- c("pine", "oak", "mixed", "ash")
 
 # ── Oak outlier ───────────────────────────────────────────────────────────────

@@ -71,7 +71,7 @@ draw_ba_scatter <- function(x_vals, y_vals, stand_types,
 }
 
 ash_subsets <- list(
-  list(name = "with_ash",    stands = c("pine", "oak", "mixed", "ash or elm")),
+  list(name = "with_ash",    stands = c("pine", "oak", "mixed", "ash")),
   list(name = "without_ash", stands = STAND_ORDER_V2)
 )
 

@@ -18,7 +18,8 @@ source("R/utils_base_plots.R")
 # ── Shared data loaded once ────────────────────────────────────────────────────
 
 mat_raw    <- read.delim(PATH_CAZY_MATRIX, check.names = FALSE)
-stakes_raw <- read.csv(PATH_STAKES) %>% filter(metagenomics == "yes") %>% select(stake, stand_type)
+stakes_raw <- read.csv(PATH_STAKES) %>% filter(metagenomics == "yes") %>% select(stake, stand_type) %>%
+  mutate(stand_type = ifelse(stand_type == "ash or elm", "ash", stand_type))
 lookup_raw <- read.csv(PATH_LOOKUP_CSV_V2, check.names = FALSE)
 orthodb    <- read.delim(PATH_ORTHODB_GEQ, check.names = FALSE) %>% select(sample, orthodb_geo_mean)
 sum_stats  <- read.delim(file.path("data", "summary_stats.tsv"), check.names = FALSE)
@@ -34,21 +35,34 @@ cat("Pine BA species included: ", paste(pine_cols,  collapse = ", "), "\n")
 cat("Oak BA species included:  ", paste(oak_cols,   collapse = ", "), "\n")
 cat("Maple BA species included:", paste(maple_cols, collapse = ", "), "\n")
 
+vwc_2024_cols      <- intersect(c("vwc_2024-05-17", "vwc_2024-06-05", "vwc_2024-06-14",
+                                   "vwc_2024-07-07", "vwc_2024-10-16"), names(stake_raw))
+stake_raw$vwc_2024_avg <- rowMeans(stake_raw[, vwc_2024_cols, drop = FALSE], na.rm = TRUE)
+cat("2024 VWC average from:", paste(vwc_2024_cols, collapse = ", "), "\n")
+
+its_qpcr <- read.csv(PATH_ITS_QPCR, check.names = FALSE) %>%
+  mutate(stake      = sprintf("%02d-%02d", Column, Row),
+         its_copies = as.numeric(gsub("[, ]", "", ITS_Copies))) %>%
+  select(stake, its_copies)
+stake_raw <- stake_raw %>% left_join(its_qpcr, by = "stake")
+cat("ITS qPCR copies joined:", sum(!is.na(stake_raw$its_copies)), "of", nrow(stake_raw), "stakes\n")
+
 lookup_primary <- lookup_raw %>%
   transmute(family_base = str_remove(family, "_[0-9]+$"),
             origin = origin, substrate = compound) %>%
   arrange(family_base, origin, substrate) %>%
   distinct(family_base, .keep_all = TRUE)
 
-PRED_COLS <- c("pH", "CN_ratio", "vwc_2026-06-15",
-               "ITS_total_reads", "ITS_OTU_richness",
+PRED_COLS <- c("pH", "CN_ratio", "vwc_2024_avg", "vwc_2026-06-15",
+               "its_copies", "ITS_OTU_richness",
                "pine_ba", "oak_ba", "maple_ba")
 
 PRED_GROUPS <- c(
   "pH"               = "Abiotic",
   "CN_ratio"         = "Abiotic",
+  "vwc_2024_avg"     = "Abiotic",
   "vwc_2026-06-15"   = "Abiotic",
-  "ITS_total_reads"  = "Fungal ITS",
+  "its_copies"       = "Fungal ITS",
   "ITS_OTU_richness" = "Fungal ITS",
   "pine_ba"          = "Tree Basal Area (BA)",
   "oak_ba"           = "Tree Basal Area (BA)",
@@ -58,8 +72,9 @@ PRED_GROUPS <- c(
 PRED_LABELS <- c(
   "pH"               = "pH",
   "CN_ratio"         = "C:N",
-  "vwc_2026-06-15"   = "VWC",
-  "ITS_total_reads"  = "ITS reads",
+  "vwc_2024_avg"     = "VWC (2024 avg)",
+  "vwc_2026-06-15"   = "VWC (June 2026)",
+  "its_copies"       = "ITS copies",
   "ITS_OTU_richness" = "ITS richness",
   "pine_ba"          = "Pine BA",
   "oak_ba"           = "Oak BA",
@@ -96,7 +111,7 @@ col_labels <- PRED_LABELS[PRED_COLS]
 # ── Ash subset loop ────────────────────────────────────────────────────────────
 
 ash_subsets <- list(
-  list(name = "with_ash",    stands = c("pine", "oak", "mixed", "ash or elm"), width_px = 1600),
+  list(name = "with_ash",    stands = c("pine", "oak", "mixed", "ash"), width_px = 1600),
   list(name = "without_ash", stands = STAND_ORDER_V2,                          width_px = 1600)
 )
 
@@ -188,8 +203,9 @@ for (sub_info in ash_subsets) {
   sig_mat <- matrix("", nrow = nrow(pval_mat), ncol = ncol(pval_mat),
                     dimnames = dimnames(pval_mat))
   sig_mat[!is.na(pval_mat) & pval_mat < 0.001] <- "***"
-  sig_mat[!is.na(pval_mat) & pval_mat < 0.01 & sig_mat == ""] <- "**"
-  sig_mat[!is.na(pval_mat) & pval_mat < 0.05 & sig_mat == ""] <- "*"
+  sig_mat[!is.na(pval_mat) & pval_mat < 0.01  & sig_mat == ""] <- "**"
+  sig_mat[!is.na(pval_mat) & pval_mat < 0.05  & sig_mat == ""] <- "*"
+  sig_mat[!is.na(pval_mat) & pval_mat < 0.10  & sig_mat == ""] <- "+"
 
   n_sig <- sum(sig_mat != "")
   cat("\nSignificant gene x predictor pairs (p < 0.05, uncorrected):", n_sig,
@@ -235,8 +251,9 @@ for (sub_info in ash_subsets) {
 
   sig_bottom <- matrix("", nrow = 2, ncol = length(PRED_COLS), dimnames = dimnames(rho_bottom))
   sig_bottom[!is.na(pval_bottom) & pval_bottom < 0.001] <- "***"
-  sig_bottom[!is.na(pval_bottom) & pval_bottom < 0.01 & sig_bottom == ""] <- "**"
-  sig_bottom[!is.na(pval_bottom) & pval_bottom < 0.05 & sig_bottom == ""] <- "*"
+  sig_bottom[!is.na(pval_bottom) & pval_bottom < 0.01  & sig_bottom == ""] <- "**"
+  sig_bottom[!is.na(pval_bottom) & pval_bottom < 0.05  & sig_bottom == ""] <- "*"
+  sig_bottom[!is.na(pval_bottom) & pval_bottom < 0.10  & sig_bottom == ""] <- "+"
   cat("Bottom annotation significant pairs:\n"); print(sig_bottom)
 
   # ── 5. ComplexHeatmap ────────────────────────────────────────────────────────
@@ -310,7 +327,7 @@ for (sub_info in ash_subsets) {
     legend_gp = gpar(fill = class_color_ext[present_classes])
   )
   lgd_sig <- Legend(
-    labels    = c("*   p < 0.05", "**  p < 0.01", "*** p < 0.001"),
+    labels    = c("+   p < 0.10", "*   p < 0.05", "**  p < 0.01", "*** p < 0.001"),
     title     = "Significance",
     title_gp  = gpar(fontsize = 8, fontface = "bold"),
     labels_gp = gpar(fontsize = 8),

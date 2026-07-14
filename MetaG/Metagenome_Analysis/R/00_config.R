@@ -18,22 +18,22 @@ dir.create(FIG_DIR, showWarnings = FALSE)
 
 # Standardized stand-type colors, used by every figure that maps fill/color to stand_type.
 STAND_COLORS <- c(
-  "ash or elm" = "dodgerblue3",
-  "pine"       = "firebrick3",
-  "oak"        = "darkorange2",
-  "mixed"      = "darkolivegreen4"
+  "ash" = "#88cceeff",
+  "pine"       = "#ddcc77ff", 
+  "oak"        = "#aa4499ff", 
+  "mixed"      = "#332288ff"
 )
 
 # Order to display stand types in (roughly the pine -> oak -> ash/elm mesophication
 # gradient, with mixed placed alongside).
-STAND_ORDER <- c("pine", "oak", "mixed", "ash or elm")
+STAND_ORDER <- c("pine", "oak", "mixed", "ash")
 
 # Origin (biomass source) and compound (degradation guild) category colors, used by
 # the category-abundance plots and the gene abundance heatmap.
 ORIGIN_COLORS <- c(
-  "Plant biomass"       = "forestgreen",
-  "Fungal biomass"      = "darkorchid3",
-  "Bacterial biomass"   = "goldenrod3",
+  "Plant biomass"       = "#8ac926",
+  "Fungal biomass"      = "#7678ed",
+  "Bacterial biomass"   = "#f46036",
   "Unclassified/other"  = "gray70"
 )
 
@@ -62,6 +62,8 @@ CLASS_COLORS <- c(
 # capitalization differs ("Plant Biomass" vs "Plant biomass") and v1 scripts 01-08
 # keep working unmodified against the old table.
 PATH_STAKE_DATA     <- "/Users/peterfalb/Documents/Research/Kennedy/ForestGEO/MesoFun/data/stake_data.csv"
+PATH_ITS_QPCR       <- "/Users/peterfalb/Documents/Research/Kennedy/ForestGEO/MesoFun/data/MesoFun_ITS_qPCR.csv"
+PATH_ITS_CLEAN      <- "/Users/peterfalb/Documents/Research/Kennedy/ForestGEO/MesoFun/data/soil_sequences/ASV_and_OTU_tables/ITS2/ITS_clean.csv"
 PATH_LOOKUP_XLSX_V2 <- "/Users/peterfalb/Documents/Research/Kennedy/Databases/Metagenomics/Cazy_lookup_table_fungi.xlsx"  # kept for reference; scripts now use PATH_LOOKUP_CSV_V2
 PATH_LOOKUP_CSV_V2  <- file.path(DATA_DIR, "Cazy_lookup_table_fungi.csv")
 PATH_CAZY_LONG_V2_RDS <- file.path(DATA_DIR, "cazy_long_v2.rds")
@@ -70,9 +72,9 @@ PATH_CAZY_LONG_V2_RDS <- file.path(DATA_DIR, "cazy_long_v2.rds")
 STAND_ORDER_V2 <- c("pine", "oak", "mixed")
 
 ORIGIN_COLORS_V2 <- c(
-  "Plant Biomass"      = "forestgreen",
-  "Fungal Biomass"     = "darkorchid3",
-  "Bacterial Biomass"  = "goldenrod3",
+  "Plant Biomass"      = "#8ac926",
+  "Fungal Biomass"     = "#7678ed",
+  "Bacterial Biomass"  = "#f46036",
   "Unknown"            = "gray50",
   "Unclassified/other" = "gray70"
 )
