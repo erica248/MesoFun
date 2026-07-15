@@ -9,7 +9,7 @@ output: html_document
 knitr::opts_chunk$set(echo = TRUE)
 ```
 
-```{r, warning = F}
+```{r, warning = F, message = F}
 # load libraries ----
 library(tidyverse)
 library(ggplot2)
@@ -18,12 +18,12 @@ library(gganimate)
 library(gifski)
 library(viridis)
 library(ggh4x) # for custom facet plots
-
-
+```
+```{r}
 # load data ----
-soil_moisture <- read_csv('./data/soil_moisture/soil_moisture_clean.csv')
-census <- read_csv('./data/tree_census/first_census.csv')
-stakes <- read_csv('./data/stake_data.csv')
+soil_moisture <- read_csv('./data/soil_moisture/soil_moisture_clean.csv', show_col_types = F)
+census <- read_csv('./data/tree_census/first_census.csv', show_col_types = F)
+stakes <- read_csv('./data/stake_data.csv', show_col_types = F)
 ```
 ```{r}
 # custom color palettes ----
@@ -38,12 +38,23 @@ paired_blue_and_green <- c(
   "AM_adult"   = "#08306B",  # Dark blue
   "AM_sapling" = "#6BAED6"   # Light blue
 )
+
+# stand type color palette
+palette <- c("#6A2E9C", "#008899", "#4C8C2A", "#FCA311")
+palette_plus <- c("#6A2E9C",  "#D6287A", "#008899", "#4C8C2A", "#FCA311")
+
+cb_palette <- c('#44AA99', '#332288', '#AA4499', '#DDCC77')
+cb_palette_plus <- c('#44AA99', 'black', '#332288', '#AA4499', '#DDCC77')
+
+cb_palette_2 <- c('#88CCEE', '#117733', '#CC6677', '#882255')
+cb_palette_2_plus <- c('#88CCEE', 'black', '#117733', '#CC6677', '#882255')
+
+
+cb_pair <- c('#332288', '#DDCC77')
 ```
 
 ## Census statistics
 ```{r}
-str(census)
-
 # number of stems mapped
 dim(census)[1] - 1
 
@@ -55,7 +66,6 @@ dim(census[which(census$genus == 'Pinus'),])[1]/dim(census)[1] * 100
 dim(census[which(census$genus == 'Corylus'),])[1]/dim(census)[1] * 100
 dim(census[which(census$genus == 'Fraxinus'),])[1]/dim(census)[1] * 100
 dim(census[which(census$genus == 'Ostrya'),])[1]/dim(census)[1] * 100
-
 ```
 
 # census maps
@@ -71,6 +81,27 @@ Betula and Populus only
 shrub spp only
 pine-hazel
 
+## Canopy forming species with sequenced stakes
+
+```{r}
+# canopy forming species with sequenced stakes
+ggplot() +
+  geom_point(data = census[which(!(census$forest_type %in% c('other' ,'shrubs and small trees') )),],
+             aes(x = x, y = y, color = forest_type, size = dbh), alpha = 0.4) +
+  geom_point(data = stakes[which(stakes$HTS == 'yes'),], aes(x, y, fill = stand_type), 
+             shape = 21, color = 'black', size = 6) +
+  scale_color_manual(values = cb_palette_plus) +
+  scale_fill_manual(values = cb_palette) +
+  theme_minimal() +
+  theme(text = element_text(size = 20),
+        title = element_text(size = 20, face = "bold"),
+        panel.grid = element_blank()) +
+  guides(color = guide_legend(override.aes = list(size = 5))) +
+  labs(x = "x (m)", y = "y (m)", color = "Canopy-forming species", size = 'Diameter at breast height (cm)', fill = 'Stand type')
+ggsave('./figs/census_maps/canopy_forming_species_w_sequenced_stakes.png', height = 8, width = 12, dpi = 300)
+```
+
+**Figure X**: Canopy forming species 
 # Fungal diversity
 
 ```{r}
@@ -87,8 +118,8 @@ ggplot() +
         title = element_text(size = 20, face = "bold")) +
   guides(color = guide_legend(override.aes = list(size = 5))) +
   labs(x = "x (m)", y = "y (m)", color = "tree species", 
-       size = 'diameter at breast height (cm)', 
-       fill = 'Fungal diversity (ITS2)')
+       size = 'Diameter at breast height (cm)', 
+       fill = 'Effective fungal OTUs (ITS2)')
 ggsave('./figs/census_maps/ITS_fungal_diversity.png', height = 8, width = 12, dpi = 300)
 ```
 # Tree composition
@@ -97,7 +128,7 @@ ggsave('./figs/census_maps/ITS_fungal_diversity.png', height = 8, width = 12, dp
 ggplot() +
   geom_point(data = census[which(!(census$forest_type %in% c('other' ,'shrubs and small trees') )),],
              aes(x = x, y = y, color = forest_type, size = dbh), alpha = 0.6) +
-  scale_color_viridis_d() +
+  scale_color_manual(values = cb_palette_plus) +
   theme_minimal() +
   theme(text = element_text(size = 20),
         title = element_text(size = 20, face = "bold")) +
@@ -112,19 +143,19 @@ ggsave('./figs/census_maps/canopy_forming_species.pdf', height = 8.5, width = 11
 # canopy forming species < 10cm dbh
 ggplot() +
   geom_point(data = census[which(
-    !(census$forest_type %in% c('other' ,'shrubs and small trees', 'aspen or birch')) &
+    !(census$forest_type %in% c('other' ,'shrubs and small trees')) &
     census$dbh < 10
       ),],
              aes(x = x, y = y, color = forest_type, size = dbh), alpha = 0.6) +
   scale_size(range = c(1, 2)) +
-  scale_color_viridis_d() +
+  scale_color_manual(values = cb_palette_plus) +
   theme_minimal() +
   theme(text = element_text(size = 20),
         title = element_text(size = 20, face = "bold")) +
   guides(color = guide_legend(override.aes = list(size = 5))) +
   labs(x = "x (m)", y = "y (m)", 
-       color = "canopy-forming species", 
-       size = 'diameter at breast height (cm)')
+       color = "Canopy-forming species", 
+       size = 'Diameter at breast height (cm)')
 ggsave('./figs/census_maps/canopy_forming_species_dbh_less_than_10.png', height = 8, width = 12, dpi = 300)
 ```
 
@@ -132,40 +163,23 @@ ggsave('./figs/census_maps/canopy_forming_species_dbh_less_than_10.png', height 
 # canopy forming species >= 10cm dbh
 ggplot() +
   geom_point(data = census[which(
-    !(census$forest_type %in% c('other' ,'shrubs and small trees', 'aspen or birch')) &
+    !(census$forest_type %in% c('other' ,'shrubs and small trees')) &
       census$dbh >= 10
   ),],
   aes(x = x, y = y, color = forest_type, size = dbh), alpha = 0.6) +
-  #scale_size(range = c(3, 6)) +
-  scale_color_viridis_d() +
-  geom_point(data = stakes, aes(x, y, fill = HTS), 
-             shape = 21, color = 'black', size = 4) +
-  scale_fill_manual(values = red_and_black) +
+  scale_color_manual(values = cb_palette_plus) +
   theme_minimal() +
   theme(text = element_text(size = 20),
-        title = element_text(size = 20, face = "bold")) +
+        title = element_text(size = 20, face = "bold"),
+        panel.grid = element_blank()) +
   guides(color = guide_legend(override.aes = list(size = 5))) +
   labs(x = "x (m)", y = "y (m)", 
-       color = "canopy-forming species", 
-       size = 'diameter at breast height (cm)')
+       color = "Canopy-forming species", 
+       size = 'Diameter at breast height (cm)')
 ggsave('./figs/census_maps/canopy_forming_species_dbh_ge_10.png', height = 8, width = 12, dpi = 300)
 ```
-```{r}
-# canopy forming species with sequenced stakes
-ggplot() +
-  geom_point(data = census[which(!(census$forest_type %in% c('other' ,'shrubs and small trees') )),],
-             aes(x = x, y = y, color = forest_type, size = dbh), alpha = 0.3) +
-  geom_point(data = stakes, aes(x, y, fill = stand_type), 
-             shape = 21, color = 'black', size = 6) +
-  scale_color_viridis_d() +
-  scale_fill_viridis_d() +
-  theme_minimal() +
-  theme(text = element_text(size = 20),
-        title = element_text(size = 20, face = "bold")) +
-  guides(color = guide_legend(override.aes = list(size = 5))) +
-  labs(x = "x (m)", y = "y (m)", color = "tree species", size = 'diameter at breast height (cm)')
-ggsave('./figs/census_maps/canopy_forming_species_w_sequenced_stakes.png', height = 8, width = 12, dpi = 300)
-```
+
+
 ```{r}
 ggplot() +
   geom_point(data = census[which(!(census$forest_type %in% c('other' ,'shrubs and small trees') )),],
@@ -176,11 +190,13 @@ ggplot() +
   scale_fill_viridis_c(option = 'A') +
   theme_minimal() +
   theme(text = element_text(size = 20),
-        title = element_text(size = 20, face = "bold")) +
+        title = element_text(size = 20, face = "bold"),
+        panel.grid = element_blank()) +
   guides(color = guide_legend(override.aes = list(size = 5))) +
   labs(x = "x (m)", y = "y (m)", color = "canopy-forming species", size = 'diameter at breast height (cm)')
 ggsave('./figs/census_maps/canopy_forming_species_oak_percent_basal_area.png', height = 8, width = 12, dpi = 300)
 ```
+
 ```{r}
 # Quercus only
 ggplot() +
@@ -192,20 +208,49 @@ ggplot() +
   scale_fill_manual(values = red_and_black) +
   theme_minimal() +
   theme(text = element_text(size = 20),
-        title = element_text(size = 20, face = "bold")) +
+        title = element_text(size = 20, face = "bold"),
+        panel.grid = element_blank()) +
   guides(color = guide_legend(override.aes = list(size = 5))) +
-  labs(x = "x (m)", y = "y (m)", color = "canopy-forming species", size = 'diameter at breast height (cm)')
+  labs(x = "x (m)", y = "y (m)", color = "Canopy-forming species", size = 'Diameter at breast height (cm)')
 ggsave('./figs/census_maps/oaks_and_sequenced_stakes.png', height = 8, width = 12, dpi = 300)
 ```
 #  am/em sapling/adult distributions----
 
 ```{r}
+# mycorrhizal type only, canopy-forming species
+ggplot(
+  census[which(!(census$forest_type %in% c('other' ,'shrubs and small trees') )),], 
+  aes(x = x, y = y, color = mycorrhizal_type, size = dbh
+      )) +
+  geom_point(alpha = 0.6) +
+  scale_color_manual(values = cb_pair) +
+  theme_minimal() +
+    theme(text = element_text(size = 20),
+        title = element_text(size = 20, face = "bold"),
+        panel.grid = element_blank()) +
+  guides(color = guide_legend(override.aes = list(size = 5))) +
+  labs(x = "x (m)", y = "y (m)", color = "Mycorrhizal type" , size = 'Diameter at breast height (cm)')
+ggsave('./figs/census_maps/canopy_forming_species_by_mycorrhizal_type.png', height = 8, width = 12, dpi = 300)
+
+# mycorrhizal type only, all stems
+ggplot(census[which(!is.na(census$mycorrhizal_type)),], 
+       aes(x = x, y = y, color = mycorrhizal_type, size = dbh)) +
+  geom_point(alpha = 0.6) +
+  scale_color_manual(values = cb_pair) +
+  theme_minimal() +
+    theme(text = element_text(size = 20),
+        title = element_text(size = 20, face = "bold"),
+        panel.grid = element_blank()) +
+  guides(color = guide_legend(override.aes = list(size = 5))) +
+  labs(x = "x (m)", y = "y (m)", color = "Mycorrhizal type" , size = 'Diameter at breast height (cm)')
+ggsave('./figs/census_maps/all_stems_by_mycorrhizal_type.png', height = 8, width = 12, dpi = 300)
+
 # Plot all trees with color-coded groups
 ggplot(census, aes(x = x, y = y, color = mycorrhizal_type_size_class)) +
   geom_point(alpha = 0.6, size = 1) +
   scale_color_manual(values = paired_blue_and_green) +
   theme_minimal() +
-  labs(x = "x (m)", y = "y (m)", color = "mycorrhizal type and size class")
+  labs(x = "x (m)", y = "y (m)", color = "Mycorrhizal type and size class")
 
 # Faceted plot: EM vs. AM adults and saplings
 ggplot(census[which(!is.na(census$mycorrhizal_type_size_class)),], aes(x = x, y = y, color = mycorrhizal_type_size_class)) +
@@ -213,7 +258,7 @@ ggplot(census[which(!is.na(census$mycorrhizal_type_size_class)),], aes(x = x, y 
   facet_wrap(~ mycorrhizal_type) +
   scale_color_manual(values = paired_blue_and_green) +
   theme_minimal() +
-  labs(x = "x (m)", y = "y (m)", color = "mycorrhizal type and size class")
+  labs(x = "x (m)", y = "y (m)", color = "Mycorrhizal type and size class")
 
 plot_pair <- function(data, group1, group2) {
   ggplot(data %>% filter(mycorrhizal_type_size_class %in% c(group1, group2)),
@@ -239,22 +284,22 @@ grid.arrange(plot_em_em, plot_am_em, ncol = 2)
 # DATA STRUCTURE/QC
 
 ```{r}
-latin_names_with_pinus <- unique(subset_census$latin_name)
+latin_names_with_pinus <- unique(census$latin_name)
 latin_names_with_pinus <- append(latin_names_with_pinus, 'Pinus resinosa')
 latin_names_with_pinus <- append(latin_names_with_pinus, 'Pinus strobus')
 
 
 # histogram of species abundance counts ----
-ggplot(subset_census, aes(x = dbh)) +
+ggplot(census, aes(x = dbh)) +
   geom_histogram(bins = 30, fill = "blue", color = "black", alpha = 0.7) +
   labs(x = "DBH (cm)", y = "Frequency") +
   theme_minimal()
 
-p1 <- ggplot(subset_census, aes(x = fct_infreq(species_code))) +
+p1 <- ggplot(census, aes(x = fct_infreq(species_code))) +
   geom_bar(fill = "blue", alpha = 0.7) +
   labs(x = "Species", y = "Count") +
   theme_minimal()
-p2 <- ggplot(subset_census, aes(x = fct_infreq(species_code))) +
+p2 <- ggplot(census, aes(x = fct_infreq(species_code))) +
   geom_bar(fill = "blue", alpha = 0.7) +
   labs(x = "Species", y = "Count (log transformed)") +
   scale_y_log10() +  # Log transform y-axis
@@ -291,7 +336,7 @@ ggplot(census[which(census$latin_name %in% latin_names_with_pinus), ], aes(x = d
   theme_minimal()
 
 # final species list
-ggplot(subset_census, aes(x = dbh)) +
+ggplot(census, aes(x = dbh)) +
   geom_histogram(bins = 30, fill = "blue", color = "black", alpha = 0.7) +
   facet_wrap(~ latin_name, scales = "free_y") +  # Facet by species
   labs(x = "DBH (cm)", y = "Frequency") +
@@ -325,10 +370,6 @@ ggplot(census[which(census$genus %in% c('Acer', 'Quercus', 'Pinus')), ], aes(x =
   labs(x = "DBH (cm)", y = "Frequency") +
   theme_minimal()
 ggsave('./figs/histograms/Acer_Quercus_Pinus_dbh_histograms.png', height = 4, width = 2, dpi = 300)
-
-ggplot(subset_census) + 
-  geom_histogram(aes(x = dbh)) +
-  facet_wrap(~ mycorrhizal_type)
 ```
 # VWC
 
@@ -356,7 +397,7 @@ soil_moisture_plot <- ggplot(soil_moisture, aes(x, y, color = vwc, group = stake
   labs(title = 'Date: {frame_time}', x = "x (m)", y = "y (m)") +
   theme_minimal() +
   theme(axis.text = element_text(size = 12), axis.title = element_text(size = 14)) +
-  transition_time(date) +
+  transition_time(campaign) +
   ease_aes('linear')
 
 # Render the animation
@@ -366,6 +407,6 @@ animated_soil_moisture <- animate(soil_moisture_plot,
                                   fps = 1, renderer = gifski_renderer())
 
 # export the gif
-anim_save('./output/soil_moisture_thru_time.gif', animated_soil_moisture)
+anim_save('./figs/census_maps/soil_moisture_thru_time.gif', animated_soil_moisture)
 
 ```

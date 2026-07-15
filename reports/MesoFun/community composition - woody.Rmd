@@ -34,13 +34,14 @@ library(pairwiseAdonis) # pairwise permutation
 library(multcompView) # for Tukey letters
 source('./functions/tukey_boxplot_with_1_group.R')
 library(ecodist) # for Mantel tests with bootstrap confidence
+source('./functions/geom_rotated_se.R')
 ```
 
 ```{r}
 # read in data for mesophication bar plot
-tree_census <- read_csv('./data/tree_census/first_census.csv')
-woody_tallies <- read_csv('./data/woody_tallies/woody_tallies.csv')
-woody_species <- read_csv('./data/woody_tallies/woody_species_list.csv')
+tree_census <- read_csv('./data/tree_census/first_census.csv', show_col_types = F)
+woody_tallies <- read_csv('./data/woody_tallies/woody_tallies.csv', show_col_types = F)
+woody_species <- read_csv('./data/woody_tallies/woody_species_list.csv', show_col_types = F)
 ```
 
 Read in community data and plot/sample-level metadata for NMDS.
@@ -49,15 +50,17 @@ Read in community data and plot/sample-level metadata for NMDS.
 # read in data
 community_long <- read_csv('./data/tree_census/first_census_stake_trees.csv', show_col_types = FALSE)
 ```
+
 ```{r}
 # read in plot level metadata
-stakes <- read_csv('./data/stake_data.csv', show_col_types = FALSE)
+stakes <- readRDS('./data/stake_data.RData')
 ```
 
 Load color palette
 ```{r}
 # load color palette for stands
-palette <- c("#6A2E9C", "#FCA311", "#008899", "#4C8C2A")
+palette <- c("#6A2E9C", "#4C8C2A", "#008899", "#FCA311")
+palette <- c('#44AA99', '#332288', '#AA4499', '#DDCC77')
 ```
 
 # Mesophication bar plot
@@ -75,7 +78,7 @@ woody_tallies <- woody_tallies %>%
     height_class = `Height class`,
     tally = Tally
   ) %>%
-  select(stake, species_code, state, height_class, tally)
+  dplyr::select(stake, species_code, state, height_class, tally)
 
 # add genus and form cols to woody tallies
 # fn. species_code_to_genus
@@ -113,17 +116,17 @@ ggplot(woody_tallies[which(woody_tallies$form == 'tree'),]) +
 # create dbh bins
 dbh_to_dbh_bin <- function(dbh) {
   bin = case_when(
-    between(dbh, 0, 5) ~ '1-5',
-    between(dbh, 5, 10) ~ '5-10',
-    between(dbh, 10, 20) ~ '10-20',
-    between(dbh, 20, 30) ~ '20-30',
-    between(dbh, 30, 40) ~ '30-40',
-    between(dbh, 40, 50) ~ '40-50',
-    between(dbh, 50, 60) ~ '50-60',
-    between(dbh, 60, 70) ~ '60-70',
-    between(dbh, 70, 80) ~ '70-80',
-    between(dbh, 80, 90) ~ '80-90',
-    between(dbh, 90, 100) ~ '90-100',
+    between(dbh, 0, 5) ~ '1',
+    between(dbh, 5, 10) ~ '5',
+    between(dbh, 10, 20) ~ '10',
+    between(dbh, 20, 30) ~ '20',
+    between(dbh, 30, 40) ~ '30',
+    between(dbh, 40, 50) ~ '40',
+    between(dbh, 50, 60) ~ '50',
+    between(dbh, 60, 70) ~ '60',
+    between(dbh, 70, 80) ~ '70',
+    between(dbh, 80, 90) ~ '80',
+    between(dbh, 90, 100) ~ '90',
     NA ~ NA
   )
   return(bin)
@@ -140,7 +143,7 @@ tree_by_dbh_x_genus <- tree_census[which(tree_census$form == 'tree' & tree_censu
   summarise(
     count = n()
   ) %>%
-  select(genus, dbh_bin, count)
+  dplyr::select(genus, dbh_bin, count)
 
 # summarise woody tallies by dbh bin and genus
 woody_tallies_by_genus <- woody_tallies[which(woody_tallies$form == 'tree' & woody_tallies$state == 'L'),] %>%
@@ -149,8 +152,8 @@ woody_tallies_by_genus <- woody_tallies[which(woody_tallies$form == 'tree' & woo
     count = sum(tally, na.rm = T)
   ) %>%
   ungroup() %>%
-  select(genus, count) %>%
-  mutate(dbh_bin = '0-1')
+  dplyr::select(genus, count) %>%
+  mutate(dbh_bin = '0')
 
 # concatenate woody tallies and tree census
 woody_by_dbh_x_genus <- bind_rows(tree_by_dbh_x_genus, woody_tallies_by_genus)
@@ -158,7 +161,7 @@ woody_by_dbh_x_genus <- bind_rows(tree_by_dbh_x_genus, woody_tallies_by_genus)
 # convert dbh bin to an ordered factor for plotting
 woody_by_dbh_x_genus$dbh_bin <- factor(
   woody_by_dbh_x_genus$dbh_bin, 
-  levels = c('0-1', '1-5', '5-10', '10-20', '20-30', '30-40', '40-50', '50-60', '60-70', '70-80', '80-90', '90-100'),
+  levels = c('0', '1', '5', '10', '20', '30', '40', '50', '60', '70', '80', '90'),
   ordered = T
 )
 ```
@@ -176,12 +179,16 @@ woody_by_dbh_x_genus <- woody_by_dbh_x_genus %>%
   filter(!is.na(dbh_bin)) %>%
   filter(genus != 'Picea') %>%
   filter(genus != 'Ulmus')
+
+# export data for finalized figures
+save(woody_by_dbh_x_genus, file = './output/woody_by_dbh_x_genus.RData')
 ```
 
 ```{r}
 freq_by_dbh <- ggplot(woody_by_dbh_x_genus) +
   geom_col(aes(dbh_bin, count, fill = genus), position = 'fill') +
   theme_minimal() +
+  theme(panel.grid = element_blank()) +
   labs(x = 'Diameter at breast height (cm)', y = 'Relative frequency', fill = 'Genus') +
   scale_fill_viridis_d(option = 'H')
 freq_by_dbh
@@ -197,7 +204,7 @@ tree_by_dbh_x_species_code <- tree_census[which(tree_census$form == 'tree' & tre
   summarise(
     count = n()
   ) %>%
-  select(species_code, dbh_bin, count)
+  dplyr::select(species_code, dbh_bin, count)
 
 # summarise woody tallies by dbh bin and species_code
 woody_tallies_by_species_code <- woody_tallies[which(woody_tallies$form == 'tree' & woody_tallies$state == 'L'),] %>%
@@ -206,7 +213,7 @@ woody_tallies_by_species_code <- woody_tallies[which(woody_tallies$form == 'tree
     count = sum(tally, na.rm = T)
   ) %>%
   ungroup() %>%
-  select(species_code, count) %>%
+  dplyr::select(species_code, count) %>%
   mutate(dbh_bin = '0-1')
 
 # concatenate woody tallies and tree census
@@ -215,7 +222,7 @@ woody_by_dbh_x_species_code <- bind_rows(tree_by_dbh_x_species_code, woody_talli
 # convert dbh bin to an ordered factor for plotting
 woody_by_dbh_x_species_code$dbh_bin <- factor(
   woody_by_dbh_x_species_code$dbh_bin, 
-  levels = c('0-1', '1-5', '5-10', '10-20', '20-30', '30-40', '40-50', '50-60', '60-70', '70-80', '80-90', '90-100'),
+  levels = c('0', '1', '5', '10', '20', '30', '40', '50', '60', '70', '80', '90'),
   ordered = T
 )
 freq_by_dbh <- ggplot(woody_by_dbh_x_species_code[which(!(woody_by_dbh_x_species_code$species_code %in% c('ACXX', 'QUXX', 'PIGL', 'ULAM', 'FRXX', 'BEAL', 'POXX'))),]) +
@@ -328,8 +335,8 @@ At this stage, we need a sample point (stake), species (species_code), and abund
 
 ```{r}
 community_data <- community_long %>%
-  # filter for only HTS stakes
-  filter(!is.na(stand_type)) %>%
+  # filter for only pine oak and mixed
+  filter(stand_type %in% c('pine', 'oak', 'mixed')) %>%
   # sum basal areas of each species by stake
   group_by(stake, species_code) %>%
   summarise(
@@ -350,7 +357,7 @@ print(community_data[1:5,1:5])
 # number of unique latin names considered in the NMDS
 dim(community_data)[2]
 ```
-27 of the 33 woody species captured in the census were present in the HTS stakes.
+26 of the 33 woody species captured in the census were present in the HTS stakes.
 
 Next, relativize all the abundances to a proportion of the total community.
 
@@ -410,7 +417,7 @@ Mantel tests will be performed on Euclidean distance matrix of stake x and y, an
 stake_list <- unique(community_data$stake)
 
 # calculate Euclidean distance matrix
-stake_matrix <- as.matrix(stakes %>% filter(stake %in% stake_list) %>% select(x, y))
+stake_matrix <- as.matrix(stakes %>% filter(stake %in% stake_list) %>% dplyr::select(x, y))
 rownames(stake_matrix) <- stakes[which((stakes$stake %in% stake_list)),]$stake
 
 stake_distance_matrix <- dist(stake_matrix, method = 'euclidean')
@@ -490,7 +497,7 @@ NMDS_df[['stake']] <- rownames(NMDS_object$points)
 # left join excludes stakes not included in NMDS_df to ensure they are the same length
 metadata <- left_join(NMDS_df, stakes, by = 'stake')
 # choose metadata variables that are of interest
-# metadata <- metadata %>% select(stake, MDS1, MDS2, stand_type, 
+# metadata <- metadata %>% dplyr::select(stake, MDS1, MDS2, stand_type, 
 #                                 `vwc_2024-05-17`, `vwc_2024-06-05`, `vwc_2024-06-14`, 
 #                                 `vwc_2024-07-07`, `vwc_2024-10-16`, CN_ratio, 
 #                                 total_stems_per_m2, total_basal_area_cm2_per_m2, 
@@ -498,8 +505,8 @@ metadata <- left_join(NMDS_df, stakes, by = 'stake')
 tree_species <- unique(tree_census$species_code)
 tree_species <- tree_species[-which(tree_species == 'VIAM')]
 metadata <- metadata %>%
-  select(!c('col', 'row', 'x', 'y', 'HTS', 'order_sequenced', 'metagenomics', 'oak_percent_basal_area', 'vegetation_surveyed_2026')) %>%
-  select(!all_of(tree_species))
+  dplyr::select(!c('col', 'row', 'x', 'y', 'HTS', 'order_sequenced', 'metagenomics', 'oak_percent_basal_area', 'vegetation_surveyed_2026')) %>%
+  dplyr::select(!all_of(tree_species))
 
 ```
 
@@ -617,6 +624,10 @@ final_labels <- left_join(centroids, letter_df, by = 'stand_type')
 Finally, we can plot the permanova results by coloring stakes/samples by our categorical variable of interest, adding ellipses capturing confidence intervals, and adding letters at centroid positions indicating significant differences.
 
 ```{r}
+stand_type_Tol <- c('#DDCC77', '#AA4499', '#332288')
+```
+
+```{r}
 ggplot() +
   # Reference lines
   geom_vline(xintercept = 0, linetype = 'dashed', alpha = 0.5) + 
@@ -640,8 +651,8 @@ ggplot() +
             aes(x = MDS1, y = MDS2, label = letter, color = stand_type), 
             size = 8, fontface = "bold") +
   # Color scale
-  scale_color_manual(values = palette) +
-  scale_fill_manual(values = palette) +
+  scale_color_manual(values = stand_type_Tol) +
+  scale_fill_manual(values = stand_type_Tol) +
   theme_minimal() +
   theme(
     axis.title = element_text(size = 12),
@@ -698,7 +709,7 @@ significant_species_vectors <- species_scores[which(species_scores$p_val <= 0.00
   # remove species of unknown genus
   filter(!str_detect(species, "_gen_Incertae_sedis"))
 
-print(significant_species_vectors %>% select(species, r, p_val))
+print(significant_species_vectors %>% dplyr::select(species, r, p_val))
 ```
 
 
@@ -722,8 +733,8 @@ ggplot() +
                   aes(x = MDS1, y = MDS2, label = species), 
                   col = 'aquamarine4', size = 4, alpha = 1, max.overlaps = 50) +
   # Color scale
-  scale_color_manual(values = palette) +
-  scale_fill_manual(values = palette) +
+  scale_color_manual(values = stand_type_Tol) +
+  scale_fill_manual(values = stand_type_Tol) +
   theme_minimal() +
   theme(
     axis.title = element_text(size = 12),
@@ -745,7 +756,7 @@ A `'.g'` suffix is added to this parameter to indicate group normalization. You 
 ```{r}
 # run indicator species analysis
 indicator_values <- multipatt(community_data_m, 
-                              metadata$stand_type, 
+                              as.character(metadata$stand_type), 
                               func = "r.g",  # Using correlation index
                               control = how(nperm = 999)) 
 ```
@@ -765,7 +776,7 @@ We can set the value for alpha in the summary function.
 alpha = 0.05/dim(community_data)[2]
 
 # manually chosen
-#alpha = 0.001
+#alpha = 0.05
 
 # view summary of results
 summary(indicator_values, alpha = alpha)
@@ -786,17 +797,14 @@ species_code_to_indicator_status <- function(species_code) {
     result = NA
   }
   else if (row$p.value <= alpha) {
-    if (row$s.oak == 1 & row$s.pine == 0 & row$s.mixed == 0 & row$`s.ash` == 0) {
+    if (row$s.oak == 1 & row$s.pine == 0 & row$s.mixed == 0) {
       result = 'oak'
     }
-    else if (row$s.pine == 1 & row$s.oak == 0 & row$s.mixed == 0 & row$`s.ash` == 0) {
+    else if (row$s.pine == 1 & row$s.oak == 0 & row$s.mixed == 0) {
       result = 'pine'
     }
-    else if (row$s.mixed == 1 & row$s.oak == 0 & row$s.pine == 0 & row$`s.ash` == 0) {
+    else if (row$s.mixed == 1 & row$s.oak == 0 & row$s.pine == 0) {
       result = 'mixed'
-    }
-    else if (row$`s.ash` == 1 & row$s.oak == 0 & row$s.mixed == 0 & row$s.pine == 0) {
-      result = 'ash'
     }
     # if species score is significant for multiple habitats
     else {
@@ -841,8 +849,8 @@ ggplot() +
                   aes(x = MDS1, y = MDS2, label = species, color = indicator_status), 
                   size = 4, alpha = 1, max.overlaps = 50) +
   # Color scale
-  scale_color_manual(values = palette) +
-  scale_fill_manual(values = palette) +
+  scale_color_manual(values = stand_type_Tol) +
+  scale_fill_manual(values = stand_type_Tol) +
   theme(
     axis.title = element_text(size = 12),
     axis.text = element_text(size = 12),
@@ -862,8 +870,8 @@ Environmental fits fit continuous plot-level environmental data (e.g. light avai
 ```{r, warning = F}
 # subset for only numeric (continuous) plot variables
 stakes_numeric <- metadata %>%
-  select(where(is.numeric)) %>%
-  select(-c('MDS1', 'MDS2'))
+  dplyr::select(where(is.numeric)) %>%
+  dplyr::select(-c('MDS1', 'MDS2'))
 # extract the names of the environmental variables      
 env_vars = names(stakes_numeric)
 
@@ -878,14 +886,14 @@ envfits = data.frame(
 for (var in env_vars) {
   # Create dataset with only this variable (removing NAs for this var only)
   env_subset <- metadata %>%
-    select(all_of(c('stake', var))) %>% # all_of(c()) is used for strings
+    dplyr::select(all_of(c('stake', var))) %>% # all_of(c()) is used for strings
     drop_na() %>%
     filter(stake %in% unique(NMDS_df$stake)) # may need to change your plot name here
   
   # Subset NMDS points to match
   NMDS_points_var <- NMDS_df %>%
     filter(stake %in% unique(env_subset$stake)) %>% # may need to change your plot name here
-    select(starts_with("MDS")) %>%
+    dplyr::select(starts_with("MDS")) %>%
     as.matrix()
   
   permutations = 100
@@ -942,8 +950,8 @@ ggplot() +
                   aes(x = env_MDS1, y = env_MDS2, label = variable), 
                   color = "black", alpha = 0.8, size = 4, max.overlaps = 50) + 
   # Color scale
-  scale_color_manual(values = palette) +
-  scale_fill_manual(values = palette) +
+  scale_color_manual(values = stand_type_Tol) +
+  scale_fill_manual(values = stand_type_Tol) +
   theme_minimal() +
   theme(
     axis.title = element_text(size = 12),
@@ -961,31 +969,24 @@ print(envfits[which(envfits$p_val <= 0.05),])
 Final figure with selected significant envfits, indicator species, and PERMANOVA results. 
 
 ```{r}
+stand_type_Tol <- c('#DDCC77', '#AA4499', '#332288')
+```
+
+```{r}
 env_vars <- c('CN_ratio', 'ITS_OTU_richness', 'AMF_OTU_richness', 'vwc_2026-06-15')
 
 ggplot() +
-  theme_minimal() +
-  # Reference lines
-  geom_vline(xintercept = 0, linetype = 'dashed', alpha = 0.5) + 
-  geom_hline(yintercept = 0, linetype = 'dashed', alpha = 0.5) +
-  # ellipses
-  stat_ellipse(data = metadata,
-              aes(x = MDS1, y = MDS2,
-                  color = stand_type,
-                  fill = stand_type),
-              geom = 'path', alpha = 1) +
+  # Standard error bars
+  geom_rotated_se(metadata, MDS1, MDS2, stand_type, se_mult = 1, linewidth = 2) +
   # points
   geom_point(data = metadata,
             aes(x = MDS1, y = MDS2,
                 color = stand_type,
                 fill = stand_type),
             size = 4, alpha = 0.25) +
-  # Statistical letters (with white outline effect)
+  # PERMANOVA letters
   geom_text(data = final_labels, 
-            aes(x = MDS1, y = MDS2, label = letter), 
-            color = 'white', size = 10, fontface = "bold") +
-  geom_text(data = final_labels, 
-            aes(x = MDS1, y = MDS2, label = letter, color = stand_type), 
+            aes(x = MDS1, y = MDS2 + 0.2, label = letter, color = stand_type), 
             size = 8, fontface = "bold") +
   # Species scores
   geom_segment(data = species_scores[which(!is.na(species_scores$indicator_status)),], 
@@ -1002,16 +1003,22 @@ ggplot() +
   #                 aes(x = env_MDS1, y = env_MDS2, label = variable), 
   #                 color = "black", alpha = 0.8, size = 4, max.overlaps = 50) + 
   # Color scale
-  scale_color_manual(values = palette) +
-  scale_fill_manual(values = palette) +
+  scale_color_manual(name = 'Stand type', values = stand_type_Tol) +
+  scale_fill_manual(name = 'Stand type', values = stand_type_Tol) +
+  theme_bw() +
   theme(
-    axis.title = element_text(size = 12),
-    axis.text = element_text(size = 12),
-    legend.text = element_text(size = 12),
-    legend.title = element_text(size = 12, face = "bold")
-  )
-ggsave('./figs/MesoFun potential figures/woody_NMDS_by_basal_area_with_indicator_species_and_envfits.png', width = 4.5, height = 3, dpi = 300)
+    plot.title = element_text(hjust = 0.5, size = 14),
+    axis.title = element_text(size = 10),
+    axis.text = element_text(size = 10),
+    legend.text = element_text(size = 10),
+    legend.title = element_text(size = 10, face = "bold"),
+    panel.grid = element_blank()
+  ) +
+  labs(x = 'MDS1', y = 'MDS2', title = 'Woody plant community')
+ggsave('./figs/MesoFun potential figures/NMDS_woody_by_basal_area_with_indicator_species_and_envfits.png', width = 5, height = 4, dpi = 300)
 ```
 
 
 **Figure X**: Woody community composition of stand types was significantly different. Points represent the species composition of woody stems >=1cm DBH in a 10m radius around a given stake. Stakes were chosen to represent major dominant canopy trees. Vectors indicate species that were significantly associated with a given stand type based on indicator species analysis with a bonferroni correction. Soil moisture during spring and early summer was significantly associated with the 'ash' stand type (not shown).
+
+

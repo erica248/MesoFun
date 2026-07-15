@@ -37,18 +37,27 @@ library(ggrepel) # getting NMDS species scores to not overlap
 library(viridis) # color-blind color palettes
 library(pairwiseAdonis) # pairwise permutation
 library(multcompView) # for Tukey letters
+source('./functions/geom_rotated_se.R')
 ```
 
 Read in community data and plot/sample-level metadata.
 
 ```{r}
-# read in data
-community_long <- read_csv('./data/soil_sequences/ASV_and_OTU_tables/18S_AMF/18S_AMF_clean.csv', show_col_types = FALSE)
+# read in data from soil_sequences_QC.Rmd
+load('./data/soil_sequences/ASV_and_OTU_tables/18S_AMF/18S_AMF_and_ITS_clean.RData')
+community_long <- AMF
 ```
 
 ```{r}
 # read in plot level metadata
-stakes <- read_csv('./data/stake_data.csv', show_col_types = FALSE)
+stakes <- readRDS('./data/stake_data.RData')
+```
+
+Load in the stand type color palette.
+
+```{r}
+palette <- c("#6A2E9C", "#4C8C2A", "#008899", "#FCA311")
+palette <- c('#44AA99', '#332288', '#AA4499', '#DDCC77')
 ```
 
 ```{r}
@@ -85,7 +94,7 @@ At this stage, we need a sample point (stake), species (latin_name), and abundan
 
 community_data <- community_long %>%
   ungroup %>%
-  select(stake, latin_name, read_count) %>%
+  dplyr::select(stake, latin_name, read_count) %>%
   # lump together known species with different OTUs
   group_by(stake, latin_name) %>%
   summarise(
@@ -223,13 +232,13 @@ NMDS_df[['stake']] <- rownames(NMDS_object$points)
 metadata <- left_join(NMDS_df, stakes, by = 'stake')
 # choose metadata variables that are of interest
 names(metadata)
-# metadata <- metadata %>% select(stake, MDS1, MDS2, stand_type, 
+# metadata <- metadata %>% dplyr::select(stake, MDS1, MDS2, stand_type, 
 #                                 `vwc_2024-05-17`, `vwc_2024-06-05`, `vwc_2024-06-14`, 
 #                                 `vwc_2024-07-07`, `vwc_2024-10-16`, CN_ratio, 
 #                                 total_stems_per_m2, total_basal_area_cm2_per_m2, 
 #                                 tree_diversity_by_basal_area)
 metadata <- metadata %>%
-  select(!c('col', 'row', 'x', 'y', 'HTS', 'order_sequenced', 'metagenomics', 'oak_percent_basal_area', 'ITS_total_reads', 'ITS_OTU_richness', 'ITS_OTU_diversity', 'AMF_total_reads', 'AMF_OTU_richness', 'AMF_OTU_diversity', 'vegetation_surveyed_2026'))
+  dplyr::select(!c('col', 'row', 'x', 'y', 'HTS', 'order_sequenced', 'metagenomics', 'oak_percent_basal_area', 'ITS_total_reads', 'ITS_OTU_richness', 'ITS_OTU_diversity', 'AMF_total_reads', 'AMF_OTU_richness', 'AMF_OTU_diversity', 'vegetation_surveyed_2026'))
 head(metadata)
 ```
 
@@ -426,7 +435,7 @@ significant_species_vectors <- species_scores[which(species_scores$p_val <= 0.00
   # remove species of unknown genus
   filter(!str_detect(species, "_gen_Incertae_sedis"))
 
-print(significant_species_vectors %>% select(species, r, p_val))
+print(significant_species_vectors %>% dplyr::select(species, r, p_val))
 ```
 
 ```{r}
@@ -500,7 +509,7 @@ A `'.g'` suffix is added to this parameter to indicate group normalization. You 
 ```{r}
 # run indicator species analysis
 indicator_values <- multipatt(community_data_m, 
-                              metadata$stand_type, 
+                              as.character(metadata$stand_type), 
                               func = "r.g",  # Using correlation index
                               control = how(nperm = 999)) 
 ```
@@ -645,8 +654,8 @@ Environmental fits fit continuous plot-level environmental data (e.g. light avai
 ```{r, warning = F}
 # subset for only numeric (continuous) plot variables
 stakes_numeric <- metadata %>%
-  select(where(is.numeric)) %>%
-  select(-c('MDS1', 'MDS2'))
+  dplyr::select(where(is.numeric)) %>%
+  dplyr::select(-c('MDS1', 'MDS2'))
 # extract the names of the environmental variables      
 env_vars = names(stakes_numeric)
 
@@ -661,14 +670,14 @@ envfits = data.frame(
 for (var in env_vars) {
   # Create dataset with only this variable (removing NAs for this var only)
   env_subset <- metadata %>%
-    select(all_of(c('stake', var))) %>% # all_of(c()) is used for strings
+    dplyr::select(all_of(c('stake', var))) %>% # all_of(c()) is used for strings
     drop_na() %>%
     filter(stake %in% unique(NMDS_df$stake)) # may need to change your plot name here
   
   # Subset NMDS points to match
   NMDS_points_var <- NMDS_df %>%
     filter(stake %in% unique(env_subset$stake)) %>% # may need to change your plot name here
-    select(starts_with("MDS")) %>%
+    dplyr::select(starts_with("MDS")) %>%
     as.matrix()
   
   permutations = 100
@@ -741,13 +750,56 @@ ggplot() +
 print(envfits[which(envfits$p_val <= 0.05),])
 ```
 
-C:N ratio is significant only when 'ash' stands are included in the analysis. Do ash stands have a lower C:N ratio than the other stand types?
-
 ```{r}
-test <- aov(CN_ratio ~ stand_type, data = metadata)
-summary(test)
-```
+# choose significant env_vars of interest
+env_vars <- c('pH', 'vwc_2024-06-05', 'CN_ratio', 'pH', 'FRPE', 'EM_percent_stems_per_m2')
 
+# Final figure
+ggplot() +
+  # Reference lines
+  geom_vline(xintercept = 0, linetype = 'dashed', alpha = 0.5) + 
+  geom_hline(yintercept = 0, linetype = 'dashed', alpha = 0.5) +
+  # Ellipses
+  # stat_ellipse(data = metadata, 
+  #              aes(x = MDS1, y = MDS2, 
+  #                  color = stand_type), 
+  #              geom = 'path', alpha = 1, linewidth = 2) +
+  # Points
+  geom_point(data = metadata, 
+             aes(x = MDS1, y = MDS2, 
+                 color = stand_type), 
+             size = 4, alpha = 0.25) +
+  # indicator species scores
+  geom_segment(data = species_scores[which(!is.na(species_scores$indicator_status)),], 
+               aes(x = 0, xend = MDS1, y = 0, yend = MDS2, color = indicator_status), 
+               alpha = 0.7) +
+  geom_text_repel(data = species_scores[which(!is.na(species_scores$indicator_status)),], 
+                  aes(x = MDS1, y = MDS2, label = species, color = indicator_status), 
+                  size = 4, alpha = 1, max.overlaps = 50, fontface = 'bold') +
+  # Environmental fits
+  geom_segment(data = envfits[which(envfits$variable %in% env_vars),], 
+               aes(x = 0, xend = env_MDS1, y = 0, yend = env_MDS2), 
+               color = "black") +
+  geom_text_repel(data = envfits[which(envfits$variable %in% env_vars),], 
+                  aes(x = env_MDS1, y = env_MDS2, label = variable), 
+                  color = "black", alpha = 0.8, size = 4, max.overlaps = 50, fontface = 'bold') + 
+  # PERMANOVA letters
+  geom_text(data = final_labels, 
+            aes(x = MDS1, y = MDS2, label = letter, color = stand_type), 
+            size = 8, fontface = "bold") +
+  # Color scale
+  scale_color_manual(name = 'Stand type', values = palette) +
+  theme_minimal() +
+  theme(
+    axis.title = element_text(size = 12),
+    axis.text = element_text(size = 12),
+    legend.text = element_text(size = 12),
+    legend.title = element_text(size = 12, face = "bold"),
+    panel.grid = element_blank()
+  ) +
+  xlim(-1.5, 1)
+ggsave('./figs/MesoFun potential figures/AMF_NMDS_all_stands_by_species.png', height = 5, width = 7.5, dpi = 300)
+```
 # All stand types by genus ----
 
 ## Prepare data and run NMDS
@@ -759,7 +811,7 @@ At this stage, we need a sample point (stake), species (Genus), and abundance me
 ```{r}
 
 community_data <- community_long %>%
-  select(stake, Genus, read_count) %>%
+  dplyr::select(stake, Genus, read_count) %>%
   # lump together known genera with different OTUs
   group_by(stake, Genus) %>%
   summarise(
@@ -884,13 +936,13 @@ NMDS_df[['stake']] <- rownames(NMDS_object$points)
 # left join excludes stakes not included in NMDS_df to ensure they are the same length
 metadata <- left_join(NMDS_df, stakes, by = 'stake')
 # choose metadata variables that are of interest
-# metadata <- metadata %>% select(stake, MDS1, MDS2, stand_type, 
+# metadata <- metadata %>% dplyr::select(stake, MDS1, MDS2, stand_type, 
 #                                 `vwc_2024-05-17`, `vwc_2024-06-05`, `vwc_2024-06-14`, 
 #                                 `vwc_2024-07-07`, `vwc_2024-10-16`, CN_ratio, 
 #                                 total_stems_per_m2, total_basal_area_cm2_per_m2, 
 #                                 tree_diversity_by_basal_area)
 metadata <- metadata %>%
-  select(!c('col', 'row', 'x', 'y', 'HTS', 'order_sequenced', 'metagenomics', 'oak_percent_basal_area', 'ITS_total_reads', 'ITS_OTU_richness', 'ITS_OTU_diversity', 'AMF_total_reads', 'AMF_OTU_richness', 'AMF_OTU_diversity', 'vegetation_surveyed_2026'))
+  dplyr::select(!c('col', 'row', 'x', 'y', 'HTS', 'order_sequenced', 'metagenomics', 'oak_percent_basal_area', 'ITS_total_reads', 'ITS_OTU_richness', 'ITS_OTU_diversity', 'AMF_total_reads', 'AMF_OTU_richness', 'AMF_OTU_diversity', 'vegetation_surveyed_2026'))
 ```
 
 ## Betadisper and PERMANOVA
@@ -1077,7 +1129,7 @@ significant_species_vectors <- species_scores[which(species_scores$p_val <= 0.00
   # remove species of unknown genus
   filter(!str_detect(species, "_gen_Incertae_sedis"))
 
-print(significant_species_vectors %>% select(species, r, p_val))
+print(significant_species_vectors %>% dplyr::select(species, r, p_val))
 ```
 
 ```{r}
@@ -1154,7 +1206,7 @@ A `'.g'` suffix is added to this parameter to indicate group normalization. You 
 ```{r}
 # run indicator species analysis
 indicator_values <- multipatt(community_data_m, 
-                              metadata$stand_type, 
+                              as.character(metadata$stand_type), 
                               func = "r.g",  # Using correlation index
                               control = how(nperm = 999)) 
 ```
@@ -1293,8 +1345,8 @@ Environmental fits fit continuous plot-level environmental data (e.g. light avai
 ```{r, warning = F}
 # subset for only numeric (continuous) plot variables
 stakes_numeric <- metadata %>%
-  select(where(is.numeric)) %>%
-  select(-c('MDS1', 'MDS2'))
+  dplyr::select(where(is.numeric)) %>%
+  dplyr::select(-c('MDS1', 'MDS2'))
 # extract the names of the environmental variables      
 env_vars = names(stakes_numeric)
 
@@ -1307,14 +1359,14 @@ envfits = data.frame(
 for (var in env_vars) {
   # Create dataset with only this variable (removing NAs for this var only)
   env_subset <- metadata %>%
-    select(all_of(c('stake', var))) %>% # all_of(c()) is used for strings
+    dplyr::select(all_of(c('stake', var))) %>% # all_of(c()) is used for strings
     drop_na() %>%
     filter(stake %in% unique(NMDS_df$stake)) # may need to change your plot name here
   
   # Subset NMDS points to match
   NMDS_points_var <- NMDS_df %>%
     filter(stake %in% unique(env_subset$stake)) %>% # may need to change your plot name here
-    select(starts_with("MDS")) %>%
+    dplyr::select(starts_with("MDS")) %>%
     as.matrix()
   
   permutations = 100
@@ -1400,11 +1452,10 @@ Pivot the long-formatted data into a wide format with each row representing the 
 At this stage, we need a sample point (stake), species (latin_name), and abundance metric (read_count).
 
 ```{r}
-
 community_data <- community_long %>%
   filter(stand_type != 'ash') %>%
   ungroup %>%
-  select(stake, latin_name, read_count) %>%
+  dplyr::select(stake, latin_name, read_count) %>%
   # lump together known species with different OTUs
   group_by(stake, latin_name) %>%
   summarise(
@@ -1530,13 +1581,13 @@ NMDS_df[['stake']] <- rownames(NMDS_object$points)
 # left join excludes stakes not included in NMDS_df to ensure they are the same length
 metadata <- left_join(NMDS_df, stakes, by = 'stake')
 # choose metadata variables that are of interest
-# metadata <- metadata %>% select(stake, MDS1, MDS2, stand_type, 
+# metadata <- metadata %>% dplyr::select(stake, MDS1, MDS2, stand_type, 
 #                                 `vwc_2024-05-17`, `vwc_2024-06-05`, `vwc_2024-06-14`, 
 #                                 `vwc_2024-07-07`, `vwc_2024-10-16`, CN_ratio, 
 #                                 total_stems_per_m2, total_basal_area_cm2_per_m2, 
 #                                 tree_diversity_by_basal_area)
 metadata <- metadata %>%
-  select(!c('col', 'row', 'x', 'y', 'HTS', 'order_sequenced', 'metagenomics', 'oak_percent_basal_area', 'ITS_total_reads', 'ITS_OTU_richness', 'ITS_OTU_diversity', 'AMF_total_reads', 'AMF_OTU_richness', 'AMF_OTU_diversity', 'vegetation_surveyed_2026'))
+  dplyr::select(!c('col', 'row', 'x', 'y', 'HTS', 'order_sequenced', 'metagenomics', 'oak_percent_basal_area', 'ITS_total_reads', 'ITS_OTU_richness', 'ITS_OTU_diversity', 'AMF_total_reads', 'AMF_OTU_richness', 'AMF_OTU_diversity', 'vegetation_surveyed_2026'))
 ```
 
 ## Betadisper and PERMANOVA
@@ -1721,7 +1772,7 @@ significant_species_vectors <- species_scores[which(species_scores$p_val <= 0.00
   # remove species of unknown genus
   filter(!str_detect(species, "_gen_Incertae_sedis"))
 
-print(significant_species_vectors %>% select(species, r, p_val))
+print(significant_species_vectors %>% dplyr::select(species, r, p_val))
 ```
 
 ```{r}
@@ -1795,7 +1846,7 @@ A `'.g'` suffix is added to this parameter to indicate group normalization. You 
 ```{r}
 # run indicator species analysis
 indicator_values <- multipatt(community_data_m, 
-                              metadata$stand_type, 
+                              as.character(metadata$stand_type), 
                               func = "r.g",  # Using correlation index
                               control = how(nperm = 999)) 
 ```
@@ -1815,7 +1866,7 @@ We can set the value for alpha in the summary function.
 alpha = 0.05/dim(community_data)[2]
 
 # less conservative
-alpha = 0.001
+alpha = 0.01
 
 # view summary of results
 summary(indicator_values, alpha = alpha)
@@ -1934,8 +1985,8 @@ Environmental fits fit continuous plot-level environmental data (e.g. light avai
 ```{r, warning = F}
 # subset for only numeric (continuous) plot variables
 stakes_numeric <- metadata %>%
-  select(where(is.numeric)) %>%
-  select(-c('MDS1', 'MDS2'))
+  dplyr::select(where(is.numeric)) %>%
+  dplyr::select(-c('MDS1', 'MDS2'))
 # extract the names of the environmental variables      
 env_vars = names(stakes_numeric)
 
@@ -1948,14 +1999,14 @@ envfits = data.frame(
 for (var in env_vars) {
   # Create dataset with only this variable (removing NAs for this var only)
   env_subset <- metadata %>%
-    select(all_of(c('stake', var))) %>% # all_of(c()) is used for strings
+    dplyr::select(all_of(c('stake', var))) %>% # all_of(c()) is used for strings
     drop_na() %>%
     filter(stake %in% unique(NMDS_df$stake)) # may need to change your plot name here
   
   # Subset NMDS points to match
   NMDS_points_var <- NMDS_df %>%
     filter(stake %in% unique(env_subset$stake)) %>% # may need to change your plot name here
-    select(starts_with("MDS")) %>%
+    dplyr::select(starts_with("MDS")) %>%
     as.matrix()
   
   permutations = 100
@@ -2032,6 +2083,49 @@ ggplot() +
 print(envfits[which(envfits$p_val <= 0.05),])
 ```
 
+
+```{r}
+stand_type_Tol <- c('#DDCC77', '#AA4499', '#332288')
+```
+
+```{r}
+ggplot() +
+  # Standard error bars
+  geom_rotated_se(metadata, MDS1, MDS2, stand_type, se_mult = 1, linewidth = 2) +
+  # points
+  geom_point(data = metadata,
+            aes(x = MDS1, y = MDS2,
+                color = stand_type,
+                fill = stand_type),
+            size = 4, alpha = 0.25) +
+  # PERMANOVA letters
+  geom_text(data = final_labels, 
+            aes(x = MDS1, y = MDS2 + 0.2, label = letter, color = stand_type), 
+            size = 8, fontface = "bold") +
+  # Species scores
+  geom_segment(data = species_scores[which(!is.na(species_scores$indicator_status)),], 
+               aes(x = 0, xend = MDS1, y = 0, yend = MDS2, color = indicator_status), 
+               alpha = 0.7) +
+  geom_text_repel(data = species_scores[which(!is.na(species_scores$indicator_status)),], 
+                  aes(x = MDS1, y = MDS2, label = species, color = indicator_status), 
+                  size = 4, alpha = 1, max.overlaps = 50) +
+  # Color scale
+  scale_color_manual(name = 'Stand type', values = stand_type_Tol) +
+  scale_fill_manual(name = 'Stand type', values = stand_type_Tol) +
+  theme_bw() +
+  theme(
+    plot.title = element_text(hjust = 0.5, size = 22),
+    axis.title = element_text(size = 16),
+    axis.text = element_text(size = 16),
+    legend.text = element_text(size = 16),
+    legend.title = element_text(size = 16, face = "bold"),
+    panel.grid = element_blank()
+  ) +
+  labs(x = 'MDS1', y = 'MDS2', title = 'AMF community (18S)') +
+  xlim(-1, 1.5)
+ggsave('./figs/MesoFun potential figures/NMDS_AMF_with_indicator_species.png', width = 7, height = 5.5, dpi = 300)
+```
+
 # Subset to pine, oak, and mixed, by genus ----
 
 ## Prepare data and run NMDS
@@ -2044,7 +2138,7 @@ At this stage, we need a sample point (stake), species (Genus), and abundance me
 
 community_data <- community_long %>%
   filter(stand_type != 'ash') %>%
-  select(stake, Genus, read_count) %>%
+  dplyr::select(stake, Genus, read_count) %>%
   # lump together known genera with different OTUs
   group_by(stake, Genus) %>%
   summarise(
@@ -2169,13 +2263,13 @@ NMDS_df[['stake']] <- rownames(NMDS_object$points)
 # left join excludes stakes not included in NMDS_df to ensure they are the same length
 metadata <- left_join(NMDS_df, stakes, by = 'stake')
 # choose metadata variables that are of interest
-# metadata <- metadata %>% select(stake, MDS1, MDS2, stand_type, 
+# metadata <- metadata %>% dplyr::select(stake, MDS1, MDS2, stand_type, 
 #                                 `vwc_2024-05-17`, `vwc_2024-06-05`, `vwc_2024-06-14`, 
 #                                 `vwc_2024-07-07`, `vwc_2024-10-16`, CN_ratio, 
 #                                 total_stems_per_m2, total_basal_area_cm2_per_m2, 
 #                                 tree_diversity_by_basal_area)
 metadata <- metadata %>%
-  select(!c('col', 'row', 'x', 'y', 'HTS', 'order_sequenced', 'metagenomics', 'oak_percent_basal_area', 'ITS_total_reads', 'ITS_OTU_richness', 'ITS_OTU_diversity', 'AMF_total_reads', 'AMF_OTU_richness', 'AMF_OTU_diversity', 'vegetation_surveyed_2026'))
+  dplyr::select(!c('col', 'row', 'x', 'y', 'HTS', 'order_sequenced', 'metagenomics', 'oak_percent_basal_area', 'ITS_total_reads', 'ITS_OTU_richness', 'ITS_OTU_diversity', 'AMF_total_reads', 'AMF_OTU_richness', 'AMF_OTU_diversity', 'vegetation_surveyed_2026'))
 ```
 
 ## Betadisper and PERMANOVA
@@ -2362,7 +2456,7 @@ significant_species_vectors <- species_scores[which(species_scores$p_val <= 0.00
   # remove species of unknown genus
   filter(!str_detect(species, "_gen_Incertae_sedis"))
 
-print(significant_species_vectors %>% select(species, r, p_val))
+print(significant_species_vectors %>% dplyr::select(species, r, p_val))
 ```
 
 ```{r}
@@ -2439,7 +2533,7 @@ A `'.g'` suffix is added to this parameter to indicate group normalization. You 
 ```{r}
 # run indicator species analysis
 indicator_values <- multipatt(community_data_m, 
-                              metadata$stand_type, 
+                              as.character(metadata$stand_type), 
                               func = "r.g",  # Using correlation index
                               control = how(nperm = 999)) 
 ```
@@ -2578,8 +2672,8 @@ Environmental fits fit continuous plot-level environmental data (e.g. light avai
 ```{r, warning = F}
 # subset for only numeric (continuous) plot variables
 stakes_numeric <- metadata %>%
-  select(where(is.numeric)) %>%
-  select(-c('MDS1', 'MDS2'))
+  dplyr::select(where(is.numeric)) %>%
+  dplyr::select(-c('MDS1', 'MDS2'))
 # extract the names of the environmental variables      
 env_vars = names(stakes_numeric)
 
@@ -2592,14 +2686,14 @@ envfits = data.frame(
 for (var in env_vars) {
   # Create dataset with only this variable (removing NAs for this var only)
   env_subset <- metadata %>%
-    select(all_of(c('stake', var))) %>% # all_of(c()) is used for strings
+    dplyr::select(all_of(c('stake', var))) %>% # all_of(c()) is used for strings
     drop_na() %>%
     filter(stake %in% unique(NMDS_df$stake)) # may need to change your plot name here
   
   # Subset NMDS points to match
   NMDS_points_var <- NMDS_df %>%
     filter(stake %in% unique(env_subset$stake)) %>% # may need to change your plot name here
-    select(starts_with("MDS")) %>%
+    dplyr::select(starts_with("MDS")) %>%
     as.matrix()
   
   permutations = 100
@@ -2688,7 +2782,7 @@ At this stage, we need a sample point (stake), species (OTU), and abundance metr
 # prepare community_data for NMDS by pivoting to a wide format
 community_data <- community_long %>%
   ungroup %>%
-  select(stake, OTU_ID, read_count) %>%
+  dplyr::select(stake, OTU_ID, read_count) %>%
   drop_na(OTU_ID, read_count) %>%
   pivot_wider(names_from = OTU_ID, 
               values_from = read_count,
@@ -2757,7 +2851,7 @@ Mantel tests will be performed on Euclidean distance matrix of stake x and y, an
 stake_list <- unique(community_data$stake)
 
 # calculate Euclidean distance matrix
-stake_matrix <- as.matrix(stakes %>% filter(stake %in% stake_list) %>% select(x, y))
+stake_matrix <- as.matrix(stakes %>% filter(stake %in% stake_list) %>% dplyr::select(x, y))
 rownames(stake_matrix) <- stakes[which((stakes$stake %in% stake_list)),]$stake
 
 stake_distance_matrix <- dist(stake_matrix, method = 'euclidean')
@@ -2880,13 +2974,13 @@ NMDS_df[['stake']] <- rownames(NMDS_object$points)
 # left join excludes stakes not included in NMDS_df to ensure they are the same length
 metadata <- left_join(NMDS_df, stakes, by = 'stake')
 # choose metadata variables that are of interest
-# metadata <- metadata %>% select(stake, MDS1, MDS2, stand_type, 
+# metadata <- metadata %>% dplyr::select(stake, MDS1, MDS2, stand_type, 
 #                                 `vwc_2024-05-17`, `vwc_2024-06-05`, `vwc_2024-06-14`, 
 #                                 `vwc_2024-07-07`, `vwc_2024-10-16`, CN_ratio, 
 #                                 total_stems_per_m2, total_basal_area_cm2_per_m2, 
 #                                 tree_diversity_by_basal_area)
 metadata <- metadata %>%
-  select(!c('col', 'row', 'x', 'y', 'HTS', 'order_sequenced', 'metagenomics', 'oak_percent_basal_area', 'ITS_total_reads', 'ITS_OTU_richness', 'ITS_OTU_diversity', 'AMF_total_reads', 'AMF_OTU_richness', 'AMF_OTU_diversity', 'vegetation_surveyed_2026'))
+  dplyr::select(!c('col', 'row', 'x', 'y', 'HTS', 'order_sequenced', 'metagenomics', 'oak_percent_basal_area', 'ITS_total_reads', 'ITS_OTU_richness', 'ITS_OTU_diversity', 'AMF_total_reads', 'AMF_OTU_richness', 'AMF_OTU_diversity', 'vegetation_surveyed_2026'))
 ```
 
 ## Betadisper and PERMANOVA
@@ -3015,10 +3109,7 @@ ggplot() +
                  color = stand_type, 
                  fill = stand_type), 
              size = 4, alpha = 0.5) +
-  # Statistical letters (with white outline effect)
-  geom_text(data = final_labels, 
-            aes(x = MDS1, y = MDS2, label = letter), 
-            color = 'white', size = 10, fontface = "bold") +
+  # Statistical letters
   geom_text(data = final_labels, 
             aes(x = MDS1, y = MDS2, label = letter, color = stand_type), 
             size = 8, fontface = "bold") +
@@ -3052,8 +3143,8 @@ Environmental fits fit continuous plot-level environmental data (e.g. light avai
 ```{r, warning = F}
 # subset for only numeric (continuous) plot variables
 stakes_numeric <- metadata %>%
-  select(where(is.numeric)) %>%
-  select(-c('MDS1', 'MDS2'))
+  dplyr::select(where(is.numeric)) %>%
+  dplyr::select(-c('MDS1', 'MDS2'))
 # extract the names of the environmental variables      
 env_vars = names(stakes_numeric)
 
@@ -3066,14 +3157,14 @@ envfits = data.frame(
 for (var in env_vars) {
   # Create dataset with only this variable (removing NAs for this var only)
   env_subset <- metadata %>%
-    select(all_of(c('stake', var))) %>% # all_of(c()) is used for strings
+    dplyr::select(all_of(c('stake', var))) %>% # all_of(c()) is used for strings
     drop_na() %>%
     filter(stake %in% unique(NMDS_df$stake)) # may need to change your plot name here
   
   # Subset NMDS points to match
   NMDS_points_var <- NMDS_df %>%
     filter(stake %in% unique(env_subset$stake)) %>% # may need to change your plot name here
-    select(starts_with("MDS")) %>%
+    dplyr::select(starts_with("MDS")) %>%
     as.matrix()
   
   permutations = 100

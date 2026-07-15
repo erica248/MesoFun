@@ -26,6 +26,11 @@
 library(tidyverse)
 library(spatstat) # for tree census summary statistics
 
+library(knitr) # for kable table
+library(kableExtra) # for kable table
+
+library(multcomp)
+
 # read in data ----
 stakes <- read_csv('./data/stakes/stakes.csv')
 
@@ -46,6 +51,9 @@ ITS <- read_csv('./data/soil_sequences/ASV_and_OTU_tables/ITS2/ITS_clean.csv')
 
 # define the origin coordinates just in case you need them in the future
 #(-95.1688119556, 47.2184254944)
+
+# define stand type as an ordered factor ----
+stakes$stand_type = factor(stakes$stand_type, levels = c('pine', 'oak', 'mixed', 'ash'))
 
 # SOIL MOISTURE ----
 
@@ -82,7 +90,7 @@ write_csv(soil_moisture, './data/soil_moisture/soil_moisture_clean.csv')
 soil_moisture_stakes <- soil_moisture %>%
   # remove test stakes
   filter(!(campaign == '2026-06-15' & x_rel == 0 & col != 20)) %>%
-  select(campaign, vwc, stake) %>%
+  dplyr::select(campaign, vwc, stake) %>%
   pivot_wider(names_from = campaign,
               names_prefix = 'vwc_',
               values_from = vwc)
@@ -112,7 +120,7 @@ CN_stakes$N_mg <- as.numeric(CN_stakes$Nitrogen_mg)
 CN_stakes$CN_ratio <- CN_stakes$C_mg/CN_stakes$N_mg
 
 # add CN to overall stake data
-stakes <- left_join(stakes, CN_stakes %>% select(stake, CN_ratio, N_percent, N_mg, C_percent, C_mg))
+stakes <- left_join(stakes, CN_stakes %>% dplyr::select(stake, CN_ratio, N_percent, N_mg, C_percent, C_mg))
 
 # pH ----
 
@@ -122,7 +130,7 @@ pH$stake <- paste(
   sep = '-'
   )
 
-stakes <- left_join(stakes, pH %>% select(pH, stake))
+stakes <- left_join(stakes, pH %>% dplyr::select(pH, stake))
 # woody ----
 
 # total basal area
@@ -162,7 +170,7 @@ dist_matrix <- as.matrix(dist_matrix)
 stake_trees_list <- list()
 
 # assign trees within 10m radius to appropriate stakes
-for(i in 1:nrow(stakes %>% select(x, y))) {
+for(i in 1:nrow(stakes %>% dplyr::select(x, y))) {
   # Find trees within 10m
   trees_in_plot <- which(dist_matrix[i, ] <= radius)
   
@@ -183,7 +191,7 @@ stake_trees <- purrr::list_rbind(stake_trees_list, names_to = 'assigned_stake')
 
 # select only needed variables
 stake_trees <- stake_trees %>% 
-  select(species_code, assigned_stake, basal_area, state, mycorrhizal_type) %>%
+  dplyr::select(species_code, assigned_stake, basal_area, state, mycorrhizal_type) %>%
   rename(stake = assigned_stake)
 
 # woody by basal area ----
@@ -214,9 +222,10 @@ tree_census_EM_basal_area_by_stakes <- stake_trees %>%
   ) %>%
   mutate(
     total_basal_area = basal_area_cm2_per_m2_EM + basal_area_cm2_per_m2_AM,
-    EM_percent_basal_area = basal_area_cm2_per_m2_EM / total_basal_area * 100
+    EM_percent_basal_area = basal_area_cm2_per_m2_EM / total_basal_area * 100, 
+    AM_percent_basal_area = 100 - EM_percent_basal_area
   ) %>% 
-  select(EM_percent_basal_area) %>%
+  dplyr::select(EM_percent_basal_area, AM_percent_basal_area) %>%
   ungroup()
 stakes <- left_join(stakes, tree_census_EM_basal_area_by_stakes)
 # Note: Populus species were marked EM here rather than dual. May want to reconsider.
@@ -306,9 +315,10 @@ woody_EM_stem_count_by_stakes <- woody_by_stakes_x_species %>%
   ) %>%
   mutate(
     total_stems = stems_per_m2_EM + stems_per_m2_AM,
-    EM_percent_stems_per_m2 = stems_per_m2_EM / total_stems * 100
+    EM_percent_stems_per_m2 = stems_per_m2_EM / total_stems * 100,
+    AM_percent_stems_per_m2 = 100 - EM_percent_stems_per_m2
   ) %>% 
-  select(EM_percent_stems_per_m2) %>%
+  dplyr::select(EM_percent_stems_per_m2, AM_percent_stems_per_m2) %>%
   ungroup()
 stakes <- left_join(stakes, woody_EM_stem_count_by_stakes)
 # Note: Populus species were marked EM here rather than dual. May want to reconsider.
@@ -343,7 +353,7 @@ herb_species_by_stake <- herbs %>%
     stake = `Stake (##-## or N##-##)`,
     species_code = `Species code`
   ) %>%
-  select(stake, species_code, cover) %>%
+  dplyr::select(stake, species_code, cover) %>%
   distinct() %>%
   pivot_wider(
     names_from = species_code,
@@ -359,7 +369,7 @@ herbs_by_stake <- herbs %>%
     stake = `Stake (##-## or N##-##)`,
     species_code = `Species code`
   ) %>%
-  select(stake, species_code, cover) %>%
+  dplyr::select(stake, species_code, cover) %>%
   distinct() %>%
   # remove bareground
   filter(!species_code == 'BRGRND') %>%
@@ -370,7 +380,7 @@ herbs_by_stake <- herbs %>%
     herb_richness = n(),
     herb_diversity = exp(-sum(cover/total_cover*log(cover/total_cover), na.rm = T)),
   ) %>%
-  select(!total_cover)
+  dplyr::select(!total_cover)
 stakes <- left_join(stakes, herbs_by_stake)
 
 # fungal community ----
@@ -399,7 +409,7 @@ EM_diversity <- ITS[which(ITS$primary_lifestyle == 'ectomycorrhizal'),] %>%
     # Hill Numbers for q = 1
     EMF_OTU_diversity = exp(-sum(read_count/total_reads*log(read_count/total_reads), na.rm = T))
   ) %>%
-  select(!total_reads)
+  dplyr::select(!total_reads)
 stakes <- left_join(stakes, EM_diversity)
 
 # plant pathogen diversity
@@ -411,7 +421,7 @@ path_diversity <- ITS[which(ITS$primary_lifestyle == 'plant_pathogen'),] %>%
     # Hill Numbers for q = 1
     plant_pathogen_OTU_diversity = exp(-sum(read_count/total_reads*log(read_count/total_reads), na.rm = T))
   ) %>%
-  select(!total_reads)
+  dplyr::select(!total_reads)
 stakes <- left_join(stakes, path_diversity)
 
 # saprotroph diversity
@@ -426,7 +436,7 @@ sap_diversity <- ITS[which(ITS$primary_lifestyle %in% saprotroph_guilds),] %>%
     # Hill Numbers for q = 1
     saprotroph_OTU_diversity = exp(-sum(read_count/total_reads*log(read_count/total_reads), na.rm = T))
   ) %>%
-  select(!total_reads)
+  dplyr::select(!total_reads)
 
 stakes <- left_join(stakes, sap_diversity)
 
@@ -445,66 +455,83 @@ AMF_stakes <- AMF %>%
 stakes <- left_join(stakes, AMF_stakes)
 
 # export all stake-level data ----
-view(stakes)
-write_csv(stakes, './data/stake_data.csv')
+saveRDS(stakes, file = './data/stake_data.RData')
 
-# summarise select data to stand level
-stand_types <- stakes %>%
-  filter(!is.na(stand_type)) %>%
-  group_by(stand_type) %>%
-  summarise(
-    `vwc_2026-06-15` = mean(`vwc_2026-06-15`, na.rm = T),
-    CN_ratio = mean(CN_ratio, na.rm = T),
-    pH = mean(pH, na.rm = T),
-    EM_percent_basal_area = mean(EM_percent_basal_area, na.rm = T),
-    stems_per_m2 = mean(total_stems_per_m2, na.rm = T),
-    basal_area_cm2_per_m2 = mean(total_basal_area_cm2_per_m2, na.rm = T),
-    tree_diversity_by_basal_area = mean(tree_diversity_by_basal_area, na.rm = T),
-    herb_diversity = mean(herb_diversity, na.rm = T),
-    ITS_OTU_diversity = mean(ITS_OTU_diversity, na.rm = T),
-    plant_pathogen_OTU_diversity = mean(plant_pathogen_OTU_diversity, na.rm =T),
-    EMF_OTU_diversity = mean(EMF_OTU_diversity, na.rm = T),
-    saprotroph_OTU_diversity = mean(saprotroph_OTU_diversity, na.rm = T),
-    AMF_OTU_diversity = mean(AMF_OTU_diversity, na.rm = T)
-  ) %>%
-  rename(
-    `Volumetric water content (%)` = `vwc_2026-06-15`,
-    `C:N ratio` = CN_ratio,
-    `EM woody basal area (%)` = EM_percent_basal_area,
-    `Stem density (stems/m2)` = stems_per_m2,
-    `Basal area (cm2/m2)` = basal_area_cm2_per_m2,
-    `Tree diversity` = tree_diversity_by_basal_area,
-    `Herb diversity` = herb_diversity,
-    `Fungal OTU diversity (ITS2)` = ITS_OTU_diversity,
-    `Plant pathogen OTU diversity (ITS2)` = plant_pathogen_OTU_diversity,
-    `Ectomycorrhizal OTU diversity (ITS2)` = EMF_OTU_diversity,
-    `Saprotroph OTU diversity (ITS2)` = saprotroph_OTU_diversity,
-    `Arbuscular mycorrhizal OTU diversity (18S)` = AMF_OTU_diversity
-    )
-stand_types <- t(stand_types)
-colnames(stand_types) <- stand_types[1,]
-stand_types <- stand_types[-1,]
+# generate stand types summary table ----
+# run one way ANOVA on list of predictors
+# extract stand means and 95% confidence intervals
+# in table: mean^tukey_letter, 95% CI [lower, upper] 
 
-stand_types <- cbind(rownames(stand_types), stand_types)
-rownames(stand_types) <- NULL
-stand_types <- cbind(compartment = c(rep('soil', 3), rep('plant', 5), rep('fungi', 5)), stand_types)
+variable_list <- c('pH', 'CN_ratio', 'N_percent', 'vwc_2026-06-15', 
+                   'total_stems_per_m2', 'total_basal_area_cm2_per_m2', 
+                   'AM_percent_basal_area', 'AM_percent_stems_per_m2', 
+                   'herb_diversity')
 
-view(stand_types)
+ANOVA_results_df = data.frame(
+  Variable = character(),
+  Pine = character(),
+  Oak = character(),
+  Mixed = character()
+)
 
-library(knitr)
-library(kableExtra)
+for (variable in variable_list) {
+  my_stakes <- stakes[which(stakes$stand_type %in% c('pine', 'oak', 'mixed')),]
+  stand_type = my_stakes %>% pull(stand_type)
+  model <- aov(my_stakes %>% pull(variable) ~ stand_type - 1)
+  # compact letter display of general linear hypothesis test,
+  # with linear function on multiple comparison procedures for stand type
+  tukey_letters <- cld(glht(model, linfct = mcp(stand_type = 'Tukey')))
+  ANOVA_results <- character()
+  for (stand_type_i in c('pine', 'oak', 'mixed')) {
+    sti = paste('stand_type', stand_type_i, sep = '')
+    # extract mean
+    mean = round(model$coefficients[sti], 2)
+    # extract lower and upper confidence intervals
+    lower = round(confint(model)[sti, 1], 2)
+    upper = round(confint(model)[sti, 2], 2)
+    # extract Tukey letter
+    letter = unname(tukey_letters$mcletters$Letters[stand_type_i])
+    # concatenate all into a string
+    result <- paste(mean, '<sup>', letter, '</sup> [', lower, ', ', upper, ']', sep = '')
+    ANOVA_results[stand_type_i] <- result
+  }
+  row <- data.frame(
+    Variable = variable,
+    Pine = ANOVA_results['pine'],
+    Oak = ANOVA_results['oak'],
+    Mixed = ANOVA_results['mixed']
+  )
+  ANOVA_results_df <- rbind(ANOVA_results_df, row)
+}
+rownames(ANOVA_results_df) <- NULL
 
-# Basic publication-ready table
-stand_types_summary_table <- stand_types %>%
-  kbl(
-    #caption = "Table 1: Motor Trend Car Data",
-    #label = "mtcars-summary",
+ANOVA_results_df$Compartment <- c(rep('Soil', 4), rep('Plant', 5))
+
+# make compartment the first column
+ANOVA_results_df <- ANOVA_results_df %>% relocate(Compartment)
+
+ANOVA_results_df$Variable <- c('pH', 'C:N ratio', 'Nitrogen (%)', 
+                               'Volumetric water content (%)', 
+                               'Stem density (stems/m<sup>2</sup>)',
+                               'Basal area (cm<sup>2</sup>/m<sup>2</sup>)',
+                               'Arbuscular mycorrhizal basal area (% cm<sup>2</sup>/m<sup>2</sup>)',
+                               'Arbuscular mycorrhizal stem density (% stems/m<sup>2</sup> )',
+                               'Herb diversity (Hill number, q=1)'
+)
+
+# kable table
+stand_types_summary_table <- ANOVA_results_df %>%
+  kable(
+    format = 'html',
+    escape = F,
+    table.attr = 'style="background-color: white;"',
+    html_font = "Arial"
   ) %>%
   collapse_rows(columns = 1, valign = 'middle') %>%
-  footnote(
-    general = "Diversity calculated as Hill number with q = 1. Tree diversity calculated from relative basal area in a 10m radius around a soil sample, herb diversity calculated from percent cover of 1x1m2 subplots near soil samples.",
-    #general_title = "*",
-    footnote_as_chunk = TRUE
-  ) %>%
-  kable_paper('hover', full_width = F, position = 'center')
-save_kable(stand_types_summary_table, file = './figs/MesoFun potential figures/stand_type_summary_table.png', zoom =  3)
+  row_spec(0:0, color = "black", background = "white") %>%
+  row_spec(1:nrow(ANOVA_results_df), color = "black", background = "white")  %>%
+  kable_styling('bordered', full_width = T, position = 'center') # can add bootstrap_options = c('striped', 'bordered') here if desired
+save_kable(
+  stand_types_summary_table, 
+  file = './figs/MesoFun potential figures/stand_type_summary_table.png',
+  zoom = 2)

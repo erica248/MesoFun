@@ -11,7 +11,7 @@ library(ggsignif) # for Tukey
 library(multcompView) # For compact letter display
 
 
-tukey_boxplot_with_2_groups <- function(data, group1, group2, y_value, facet_wrap_scales = 'free') {
+tukey_boxplot_with_2_groups <- function(data, group1, group2, y_value, facet_wrap_scales = 'free', y_pos_multiplier = 1.15) {
   # Convert to strings
   group1_str <- deparse(substitute(group1))
   group2_str <- deparse(substitute(group2))
@@ -51,20 +51,30 @@ tukey_boxplot_with_2_groups <- function(data, group1, group2, y_value, facet_wra
   Tukey_letters <- data %>%
     group_by_at(c(group1_str, group2_str)) %>%
     summarise(
-      y_pos = 1.15*quantile(.data[[y_value_str]], probs = 0.75, na.rm = TRUE),
+      y_pos = y_pos_multiplier*quantile(.data[[y_value_str]], probs = 0.75, na.rm = TRUE),
       .groups = 'drop'
     ) %>%
     left_join(tukey_results, by = c(group1_str, group2_str))
   
   # Create plot
   p <- ggplot(data, aes_string(x = group2_str, y = y_value_str, color = group2_str)) + 
-    geom_boxplot(outlier.shape = NA) + 
+    stat_summary(fun = 'mean', geom = 'crossbar') +
     geom_jitter(width = 0.3, alpha = 0.5) +
-    geom_text(data = Tukey_letters, color = 'black',
-              aes_string(x = group2_str, y = "y_pos", label = "letter")) +
+    geom_text(data = Tukey_letters,
+              aes_string(x = group2_str, y = Inf, label = "letter"), vjust = 1.5, fontface = 'bold') +
     facet_wrap(as.formula(paste("~", group1_str)), scales = facet_wrap_scales) +
     theme_minimal() +
-    theme(panel.grid = element_blank()) +
+    theme(
+      panel.grid = element_blank(),
+      # Box around each facet (perimeter border)
+      panel.border = element_rect(color = "black", fill = NA, linewidth = 0.5),
+      # Bold facet labels (strip text)
+      strip.text = element_text(face = "bold"),
+      
+      # Position strip text at top (it's already there by default)
+      # But ensure it has space above the box
+      strip.placement = "outside",  # Puts label outside the box
+    )
     scale_color_viridis_d(begin = 0, end = 0.9)
   
   return(p)

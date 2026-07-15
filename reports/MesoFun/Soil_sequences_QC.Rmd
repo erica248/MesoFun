@@ -43,7 +43,7 @@ ITS_raw <- read_delim('./data/soil_sequences/ASV_and_OTU_tables/ITS2/ITS_OTU97_c
 #bac_16S_raw <- read_delim('./data/soil_sequences/ASV_and_OTU_tables/16S/VSEARCH_mumu/forestGEO_OTU_with_taxonomy_16S-V4_SILVA.txt')
 
 # clean formatting ----
-AMF <- AMF_raw %>%
+AMF_wide <- AMF_raw %>%
   dplyr::rename(synmock1 = `AMFMock1-WANDA-AML2-AMF_S885`,
          synmock2 = `AMFMock2-WANDA-AML2-AMF_S889`,
          synmock3 = `AMFMock3-WANDA-AML2-AMF_S893`,
@@ -61,7 +61,7 @@ AMF <- AMF_raw %>%
     Species_bootstrap = ifelse(is.na(Species), NA, Species_bootstrap)
   )
 
-ITS <- ITS_raw %>%
+ITS_wide <- ITS_raw %>%
   rename(negative = `Geo-Neg-All-ITS2_S1096`,
           synmock = `UMGC-SynMock-ITS2_S1102`,
           zymock = `Zymo-ITS2-V4-ITS2_S1104`
@@ -100,14 +100,14 @@ ITS <- ITS_raw %>%
 ```{r}
 # check how abundant each OTU_sequence is
 # for AMF synmock includes 5 AM fungi from Egan et al., 2018
-arrange(AMF[,c('synmock1', 'Genus', 'Species', 'OTU_sequence')], desc(synmock1))[1:sum(AMF$synmock1 != 0),]
-arrange(AMF[,c('synmock2', 'Genus', 'Species', 'OTU_sequence')], desc(synmock2))[1:sum(AMF$synmock2 != 0),]
-arrange(AMF[,c('synmock3', 'Genus', 'Species', 'OTU_sequence')], desc(synmock3))[1:sum(AMF$synmock3 != 0),]
-arrange(AMF[,c('synmock4', 'Genus', 'Species', 'OTU_sequence')], desc(synmock4))[1:sum(AMF$synmock4 != 0),]
+arrange(AMF_wide[,c('synmock1', 'Genus', 'Species', 'OTU_sequence')], desc(synmock1))[1:sum(AMF_wide$synmock1 != 0),]
+arrange(AMF_wide[,c('synmock2', 'Genus', 'Species', 'OTU_sequence')], desc(synmock2))[1:sum(AMF_wide$synmock2 != 0),]
+arrange(AMF_wide[,c('synmock3', 'Genus', 'Species', 'OTU_sequence')], desc(synmock3))[1:sum(AMF_wide$synmock3 != 0),]
+arrange(AMF_wide[,c('synmock4', 'Genus', 'Species', 'OTU_sequence')], desc(synmock4))[1:sum(AMF_wide$synmock4 != 0),]
 # should be Gigaspora!
-arrange(AMF[,c('synmock5', 'Genus', 'Species', 'OTU_sequence')], desc(synmock5))[1:sum(AMF$synmock5 != 0),]
+arrange(AMF_wide[,c('synmock5', 'Genus', 'Species', 'OTU_sequence')], desc(synmock5))[1:sum(AMF_wide$synmock5 != 0),]
 # Gigaspora is missing!
-print(arrange(AMF[,c('synmock6', 'Genus', 'Species', 'OTU_sequence')], desc(synmock6))[1:sum(AMF$synmock6 != 0),], n = sum(AMF$synmock6 != 0))
+print(arrange(AMF_wide[,c('synmock6', 'Genus', 'Species', 'OTU_sequence')], desc(synmock6))[1:sum(AMF_wide$synmock6 != 0),], n = sum(AMF_wide$synmock6 != 0))
 ```
 Syncom1-5 are each only 1 AM species from Egan et al., 2018. We should see Kuklospora PT6/Acaulospora, Ambispora leptoticha, Scutellosporax2, Claroideoglomus lemellosum, and Gigaspora. Note, kuklospora = acaulospora.
 
@@ -116,15 +116,15 @@ Syncom5 should be Gigaspora, this was not captured for whatever reason.
 The AMF synmock includes 5 AM fungi from Egan et al., 2018. The original study used 16 sp with genera: Gigaspora, Scutellospora, Dentisculara, Claroideoglomus, Rhizophagus, FUnneliformis, Acaulospora, Ambispora, Paraglomus. In their 'even' samples, they had best evenness at 97% OTU clustering, esp. in gigasporaceae.
 
 ```{r}
-ITS_synmock <- arrange(ITS[,c('synmock', 'Genus', 'Species', 'OTU_sequence')], desc(synmock))
-ITS_synmock[1:sum(ITS$synmock != 0),]
+ITS_synmock <- arrange(ITS_wide[,c('synmock', 'Genus', 'Species', 'OTU_sequence')], desc(synmock))
+ITS_synmock[1:sum(ITS_wide$synmock != 0),]
 # index bleed or contamination
 ```
 For ITS, we have used the 12 member synthetic mock community outlined in Palmer et al. 2018
 should be 12 highly abundant poorly identified OTU_sequences (since they are made up sequences). Species 2 is missing, but all others are present.
 
 ```{r}
-arrange(ITS[,c('zymock', 'Genus', 'Species', 'OTU_sequence')], desc(zymock))[1:sum(ITS$zymock != 0),]
+arrange(ITS_wide[,c('zymock', 'Genus', 'Species', 'OTU_sequence')], desc(zymock))[1:sum(ITS_wide$zymock != 0),]
 ```
 
 For the ITS zymock, expecting 2, Cryptococcus neoformans & Saccharomyces bayanus. Looks like Trichoderma contaminants. The 11 synmock reads are almost certainly index bleed.
@@ -140,11 +140,11 @@ For the ITS zymock, expecting 2, Cryptococcus neoformans & Saccharomyces bayanus
 
 ```{r}
 # check sequences identified in the negative controls
-arrange(AMF[,c('negative', 'Genus', 'Species', 'OTU_sequence')], desc(negative))[1:sum(AMF$negative != 0),]
+arrange(AMF_wide[,c('negative', 'Genus', 'Species', 'OTU_sequence')], desc(negative))[1:sum(AMF_wide$negative != 0),]
 ```
 
 ```{r}
-arrange(ITS[,c('negative', 'Genus', 'Species', 'OTU_sequence')], desc(negative))[1:sum(ITS$negative != 0),]
+arrange(ITS_wide[,c('negative', 'Genus', 'Species', 'OTU_sequence')], desc(negative))[1:sum(ITS_wide$negative != 0),]
 ```
 
 Likely contaminants and possible index bleed. They were present in higher abundances in the syncoms.
@@ -154,7 +154,7 @@ Likely contaminants and possible index bleed. They were present in higher abunda
 ```
 
 ```{r}
-AMF_negative <- AMF %>%
+AMF_negative <- AMF_wide %>%
   # subtract negative controls
   mutate(across(
     .cols = synmock1:negative,
@@ -172,13 +172,13 @@ AMF_negative <- AMF %>%
   select(!negative)
 
 # check how many OTU_sequences were removed
-dim(AMF)[1] - dim(AMF_negative)[1]
+dim(AMF_wide)[1] - dim(AMF_negative)[1]
 ```
 
 Subtract 3x the number of contaminants in negative controls to account for the higher reads of contaminants observed in the syncoms. No sequences were fully removed.
 
 ```{r}
-ITS_negative <- ITS %>%
+ITS_negative <- ITS_wide %>%
   # subtract negative controls
   mutate(across(
     .cols = `Geo-0006-All-ITS2_S932`:zymock,
@@ -196,7 +196,7 @@ ITS_negative <- ITS %>%
   select(!negative)
 
 # check how many OTU_sequences were removed
-dim(ITS)[1] - dim(ITS_negative)[1]
+dim(ITS_wide)[1] - dim(ITS_negative)[1]
 ```
 Subtract 3x the number of contaminants in negative controls to account for the higher reads of contaminants observed in the syncoms. Only 1 OTU sequence was fully removed.
 
@@ -512,7 +512,7 @@ Looks like we have not quite captured the AMF fungal diversity (based on 18S AMF
 # Long formatting
 
 ```{r}
-AMF_long <- AMF_filtered %>% 
+AMF <- AMF_filtered %>% 
   # remove sample with insufficient read depth
   select(!`Geo-1203-All-AMF_S1011`) %>%
   # pivot the table to have sample ID as a column
@@ -524,7 +524,7 @@ AMF_long <- AMF_filtered %>%
   # remove zeros
   filter(read_count != 0)
 
-ITS_long <- ITS_filtered %>% 
+ITS <- ITS_filtered %>% 
   select(!`Geo-1312-All-ITS2_S1052`) %>%
   pivot_longer(
     cols = 3:52, 
@@ -544,20 +544,20 @@ ITS_long <- ITS_filtered %>%
 ## Adding stake and guild
 ```{r}
 # extract the stake number from the sample ID
-AMF_long$stake <- paste(substr(AMF_long$sample_ID, 5, 6), '-', substr(AMF_long$sample_ID, 7, 8), sep = '') 
-ITS_long$stake <- paste(substr(ITS_long$sample_ID, 5, 6), '-', substr(ITS_long$sample_ID, 7, 8), sep = '')
+AMF$stake <- paste(substr(AMF$sample_ID, 5, 6), '-', substr(AMF$sample_ID, 7, 8), sep = '') 
+ITS$stake <- paste(substr(ITS$sample_ID, 5, 6), '-', substr(ITS$sample_ID, 7, 8), sep = '')
 ```
 
 ```{r}
 # add latin name
-AMF_long$latin_name <- paste(AMF_long$Genus, AMF_long$Species, sep = '_')
-ITS_long$latin_name <- paste(ITS_long$Genus, ITS_long$Species, sep = '_')
+AMF$latin_name <- paste(AMF$Genus, AMF$Species, sep = '_')
+ITS$latin_name <- paste(ITS$Genus, ITS$Species, sep = '_')
 
 ```
 
 ```{r}
 # add stake-level data
-stakes <- read_csv('./data/stake_data.csv')
+stakes <- readRDS('./data/stake_data.RData')
 
 stake_fns <- c('stand_type')
 
@@ -576,42 +576,44 @@ for (fn_i in stake_fns) {
     }
   }
   # apply the function to create new columns in the community data frame
-  AMF_long[[fn_i]] = unname(sapply(AMF_long$stake, fn))
-  ITS_long[[fn_i]] = unname(sapply(ITS_long$stake, fn))
+  AMF[[fn_i]] = unname(sapply(AMF$stake, fn))
+  ITS[[fn_i]] = unname(sapply(ITS$stake, fn))
 }
 
 ```
 
 ```{r}
 # export data
-write_csv(AMF_long, './data/soil_sequences/ASV_and_OTU_tables/18S_AMF/18S_AMF_clean.csv')
-write_csv(ITS_long, './data/soil_sequences/ASV_and_OTU_tables/ITS2/ITS_clean.csv')
+write_csv(AMF, './data/soil_sequences/ASV_and_OTU_tables/18S_AMF/18S_AMF_clean.csv')
+write_csv(ITS, './data/soil_sequences/ASV_and_OTU_tables/ITS2/ITS_clean.csv')
+save(AMF, ITS, file = './data/soil_sequences/ASV_and_OTU_tables/18S_AMF/18S_AMF_and_ITS_clean.RData')
+
 ```
 
 ```{r}
 # total reads after filtering
-sum(AMF_long$read_count)
-sum(ITS_long$read_count)
+sum(AMF$read_count)
+sum(ITS$read_count)
 ```
 # Visualize
 
 ```{r}
 # check OTU_sequence counts
-ggplot(AMF_long) + geom_histogram(aes(read_count)) + scale_y_log10() + theme_minimal()
-ggplot(ITS_long) + geom_histogram(aes(read_count)) + scale_y_log10() + theme_minimal()
+ggplot(AMF) + geom_histogram(aes(read_count)) + scale_y_log10() + theme_minimal()
+ggplot(ITS) + geom_histogram(aes(read_count)) + scale_y_log10() + theme_minimal()
 ```
 
 ### AMF samples by taxonomy
 
 ```{r}
 # AMF all reads by order
-ggplot(AMF_long) + 
+ggplot(AMF) + 
   geom_bar(aes(stake, read_count, fill = Order), stat = 'identity') +
   theme_minimal() +
   theme(axis.text.x = element_text(angle = 90, hjust = 1, vjust = 0.5))
 
 # excluding NAs
-ggplot(AMF_long[which(!is.na(AMF_long$Order)),]) + 
+ggplot(AMF[which(!is.na(AMF$Order)),]) + 
   geom_bar(aes(stake, read_count, fill = Order), stat = 'identity') +
   theme_minimal() +
   theme(axis.text.x = element_text(angle = 90, hjust = 1, vjust = 0.5))
@@ -621,17 +623,17 @@ ggplot(AMF_long[which(!is.na(AMF_long$Order)),]) +
 
 ```{r}
 # ITS fungi by Phylum
-ggplot(ITS_long) + 
+ggplot(ITS) + 
   geom_bar(aes(stake, read_count, fill = Phylum), stat = 'identity') +
   theme_minimal() +
   theme(axis.text.x = element_text(angle = 90, hjust = 1, vjust = 0.5))
 
-ITS_basidiomycota <- ITS_long[which(ITS_long$Phylum == 'Basidiomycota'),]
+ITS_basidiomycota <- ITS[which(ITS$Phylum == 'Basidiomycota'),]
 ggplot(ITS_basidiomycota) + 
   geom_bar(aes(stake, read_count, fill = Class), stat = 'identity') +
   theme(axis.text.x = element_text(angle = 90, hjust = 1, vjust = 0.5))
 
-ITS_ascomycota <- ITS_long[which(ITS_long$Phylum == 'Ascomycota'),]
+ITS_ascomycota <- ITS[which(ITS$Phylum == 'Ascomycota'),]
 ggplot(ITS_ascomycota) + 
   geom_bar(aes(stake, read_count, fill = Class), stat = 'identity') +
   theme(axis.text.x = element_text(angle = 90, hjust = 1, vjust = 0.5))

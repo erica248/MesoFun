@@ -41,12 +41,20 @@ tukey_boxplot_with_1_group <- function(data, group, y_value, y_pos_multiplier = 
   
   # Create plot
   ggplot(data, aes_string(x = group_str, y = y_value_str, color = group_str)) + 
-    geom_boxplot(outlier.shape = NA) + 
+    stat_summary(fun = 'mean', geom = 'crossbar') +
     geom_jitter(width = 0.3, alpha = 0.5) +
-    geom_text(data = Tukey_letters, color = 'black',
-              aes_string(x = group_str, y = 'y_pos', label = 'letter')) +
+    geom_text(data = Tukey_letters,
+              aes_string(x = group_str, y = Inf, label = "letter"), vjust = 1.5, fontface = 'bold') +
     theme_minimal() +
-    theme(panel.grid = element_blank()) +
+    theme(panel.grid = element_blank(),
+          # Box around each facet (perimeter border)
+          panel.border = element_rect(color = "black", fill = NA, linewidth = 0.5),
+          # Bold facet labels (strip text)
+          strip.text = element_text(face = "bold"),
+          # Position strip text at top (it's already there by default)
+          # But ensure it has space above the box
+          strip.placement = "outside",  # Puts label outside the box
+          ) +
     scale_color_viridis_d()
 }
 

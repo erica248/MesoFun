@@ -1,0 +1,419 @@
+---
+title: "MesoFun_final_figures"
+output: html_document
+---
+
+Load libraries
+
+```{r}
+library(tidyverse)
+library(ggplot2)
+source('./functions/geom_rotated_se.R')
+library(cowplot)
+library(viridis)
+source('./functions/tukey_boxplot_with_1_group.R')
+```
+
+# Figure 1
+
+Load data
+
+```{r}
+stakes <- readRDS('./data/stake_data.RData')
+load('./output/woody_by_dbh_x_genus.RData')
+census <- read_csv('./data/tree_census/first_census.csv', show_col_types = F)
+```
+
+## Mesophication bar plot
+
+```{r}
+my_Tol <- c('#332288', '#44AA99', '#88CCEE', '#DDCC77', '#CC6677', '#AA4499', '#882255')
+freq_by_dbh <- ggplot(woody_by_dbh_x_genus) +
+  geom_col(aes(dbh_bin, count, fill = genus), position = 'fill') +
+  theme_minimal() +
+  theme(text = element_text(size = 7),
+        axis.title = element_text(size = 9),
+        legend.title = element_text(size = 8),
+        legend.text = element_text(size = 8),
+        panel.grid = element_blank(),
+        # adjust x-axis values left to show bin breaks
+        axis.text.x = element_text(hjust = 5)) +
+  labs(x = 'Diameter at breast height (cm)', y = 'Relative frequency', fill = 'Genus') +
+  scale_fill_manual(values = my_Tol)
+freq_by_dbh
+ggsave('./figs/MesoFun potential figures/frequency_by_dbh_by_genus_tree_species_only_finer_bins.png', width = 6, height = 3, dpi = 300)
+```
+
+**Figure X**: Relative frequency of tree genera by diameter class. Pine (Pinus) and oak (Quercus) dominate the largest size class, oak (Quercus) the intermediate size class, and maple (Acer) all regenerating size classes, indicating a transition from pine to oak to maple dominated forest. Only canopy-forming woody species were included. Spruce (Picea) and Elm (Ulmus) were excluded as they represented less than 1% of stems. Frequencies for 0-1cm size class were estimated from 1x1m2 survey plots distributed evenly through the plot, and all other frequencies were computed over all stems in the plot.
+
+## Stem map
+
+Load census map color palettes
+```{r}
+# stand type color palette
+palette <- c("#6A2E9C", "#008899", "#4C8C2A", "#FCA311")
+palette_plus <- c("#6A2E9C",  "#D6287A", "#008899", "#4C8C2A", "#FCA311")
+
+cb_palette <- c( '#DDCC77', '#AA4499', '#332288', '#44AA99')
+cb_palette_plus <- c('#44AA99', 'black', '#332288', '#AA4499', '#DDCC77')
+
+cb_palette_2 <- c('#88CCEE', '#117733', '#CC6677', '#882255')
+cb_palette_2_plus <- c('#88CCEE', 'black', '#117733', '#CC6677', '#882255')
+```
+
+```{r}
+viridis_colors <- viridis_pal(option = 'H')(7)
+stand_type_palette <- c(viridis_colors[4], viridis_colors[6], viridis_colors[1])
+
+map <- # canopy forming species with sequenced stakes
+ggplot() +
+  geom_point(data = census[which((census$genus %in% c('Acer', 'Betula', 'Fraxinus', 'Pinus', 'Populus', 'Quercus', 'Tilia') )),],
+             aes(x = x, y = y, color = genus, size = dbh), alpha = 0.4) +
+  # set min and max dbh point sizes
+  scale_size(range = c(0.1, 2)) +
+  geom_point(data = stakes[which(stakes$stand_type %in% c('pine', 'oak', 'mixed')),], aes(x, y, fill = stand_type), 
+             shape = 21, color = 'black', size = 4) +
+  scale_color_viridis_d(option = 'H') +
+  scale_fill_manual(values = stand_type_palette) +
+  theme_minimal() +
+  theme(text = element_text(size = 7),
+        axis.title = element_text(size = 9),
+        panel.grid = element_blank(),
+        legend.key.size = unit(0.5, "cm"),
+        legend.text = element_text(size = 7),
+        legend.title = element_text(size = 8),
+        legend.spacing.y = unit(0.03, "cm"),
+        legend.margin = margin(2, 2, 2, 2)
+        ) +
+  guides(color = guide_legend(override.aes = list(size = 5))) +
+  labs(x = "x (m)", y = "y (m)", color = "Canopy-forming genera", size = 'Diameter at breast height (cm)', fill = 'Soil sample stand type')
+map
+```
+```{r}
+# "#FABA39FF" 
+viridis_simplified <- c("#1AE4B6FF",  "#4686FBFF", "#30123BFF", "#E4460AFF", "#A2FC3CFF")
+stand_type_palette <- c("#A2FC3CFF",  "#E4460AFF",  "#30123BFF")
+
+map <- # canopy forming species with sequenced stakes
+ggplot() +
+  geom_point(data = census[which(!(census$forest_type %in% c('shrubs and small trees', 'other') )),],
+             aes(x = x, y = y, color = forest_type, size = dbh), alpha = 0.4) +
+  # set min and max dbh point sizes
+  scale_size(range = c(0.1, 2)) +
+  geom_point(data = stakes[which(stakes$stand_type %in% c('pine', 'oak', 'mixed')),], aes(x, y, fill = stand_type), 
+             shape = 21, color = 'black', size = 4) +
+  scale_color_manual(values = viridis_simplified) +
+  scale_fill_manual(values = stand_type_palette) +
+  theme_minimal() +
+  theme(text = element_text(size = 7),
+        axis.title = element_text(size = 9),
+        panel.grid = element_blank(),
+        legend.key.size = unit(0.5, "cm"),
+        legend.text = element_text(size = 7),
+        legend.title = element_text(size = 8),
+        legend.spacing.y = unit(0.03, "cm"),
+        legend.margin = margin(2, 2, 2, 2)
+        ) +
+  guides(color = guide_legend(override.aes = list(size = 5))) +
+  labs(x = "x (m)", y = "y (m)", color = "Canopy-forming genera", size = 'Diameter at breast height (cm)', fill = 'Soil sample stand type')
+map
+```
+
+```{r}
+Tol <- c('#332288', '#117733', '#44AA99', '#88CCEE', '#DDCC77', '#CC6677', '#AA4499', '#882255')
+my_Tol <- c('#332288', '#44AA99', '#88CCEE', '#DDCC77', '#CC6677', '#AA4499', '#882255')
+stand_type_Tol <- c('#DDCC77', '#AA4499', '#332288')
+map <- # canopy forming species with sequenced stakes
+ggplot() +
+  geom_point(data = census[which((census$genus %in% c('Acer', 'Betula', 'Fraxinus', 'Pinus', 'Populus', 'Quercus', 'Tilia') )),],
+             aes(x = x, y = y, color = genus, size = dbh), alpha = 0.4) +
+  # set min and max dbh point sizes
+  scale_size(range = c(0.1, 2)) +
+  geom_point(data = stakes[which(stakes$stand_type %in% c('pine', 'oak', 'mixed')),], aes(x, y, fill = stand_type), 
+             shape = 21, color = 'black', size = 4) +
+  scale_color_manual(values = my_Tol) +
+  scale_fill_manual(values = stand_type_Tol) +
+  theme_minimal() +
+  theme(text = element_text(size = 7),
+        axis.title = element_text(size = 9),
+        panel.grid = element_blank(),
+        legend.key.size = unit(0.5, "cm"),
+        legend.text = element_text(size = 7),
+        legend.title = element_text(size = 8),
+        legend.spacing.y = unit(0.01, "cm"),
+        legend.margin = margin(1, 1, 1, 1)
+        ) +
+  guides(color = guide_legend(override.aes = list(size = 5))) +
+  labs(x = "x (m)", y = "y (m)", color = "Canopy-forming genera", size = 'Diameter at breast height (cm)', fill = 'Soil sample stand type')
+map
+```
+```{r}
+stand_type_Tol <- c('#DDCC77', '#AA4499', '#332288')
+Tol_simplified <- c('#88CCEE', '#44AA99', '#332288', '#AA4499', '#DDCC77')
+
+map <- # canopy forming species with sequenced stakes
+ggplot() +
+  geom_point(data = census[which(!(census$forest_type %in% c('other' ,'shrubs and small trees') )),],
+             aes(x = x, y = y, color = forest_type, size = dbh), alpha = 0.4) +
+  # set min and max dbh point sizes
+  scale_size(range = c(0.1, 2)) +
+  geom_point(data = stakes[which(stakes$stand_type %in% c('pine', 'oak', 'mixed') & stakes$HTS == 'yes'),], aes(x, y, fill = stand_type), 
+             color = 'black', size = 3, shape = 21) +
+  scale_color_manual(values = Tol_simplified) +
+  scale_fill_manual(values = stand_type_Tol) +
+  theme_minimal() +
+  theme(text = element_text(size = 7),
+        axis.title = element_text(size = 9),
+        panel.grid = element_blank(),
+        legend.key.size = unit(0.5, "cm"),
+        legend.text = element_text(size = 7),
+        legend.title = element_text(size = 8),
+        legend.spacing.y = unit(0.01, "cm"),
+        legend.margin = margin(1, 1, 1, 1)
+        ) +
+  guides(color = guide_legend(override.aes = list(size = 5))) +
+  labs(x = "x (m)", y = "y (m)", color = "Canopy-forming genera", size = 'Diameter at breast height (cm)', fill = 'Soil sample stand type')
+map
+ggsave('./figs/MesoFun potential figures/stem_map_by_genus_with_soil_sample_locations.png', height = 4, width = 6, dpi = 300)
+```
+## caption
+```{r}
+wrapped_caption <- '<b>Figure 1:</b> Itasca ForestGEO plot summary. (a) Geographic location (b) Relative frequency of canopy-forming woody genera by\ndiameter class. Spruce (Picea) and Elm (Ulmus) were excluded as they represented less than 1% of stems. (c) Stem map of first\ncensus with soil sampling locations. (d) Table of summary values for abiotic soil variables and plant community for each stand type. Superscripts indicate significant differences between stand types by one-way ANOVA, brackets indicate 95% confidence intervals. Arbuscular mycorrhizal basal area/ stem density (%) = 1 - ectomycorrhizal basal area/stem density (%)'
+```
+
+## Stitched figure
+
+```{r, height = 10, width = 7.5}
+fig1 <- ggdraw() +
+  # top row
+  draw_image('https://cdn.britannica.com/32/247932-050-10207FF8/Locator-map-Lake-Itasca.jpg', x = 0.02, y = 0.7, width = 0.36, height = 0.28) +
+  draw_plot(freq_by_dbh, x = 0.4, y = 0.7, width = 0.6, height = 0.3) +
+  # middle row
+  draw_plot(map, x = 0.15, y = 0.35, width = 0.7, height = 0.35) +
+  # bottom row
+  draw_image('./figs/MesoFun potential figures/stand_type_summary_table.png', x = 0, y = 0.05, width = 1, height = 0.3) +
+  # Add panel labels
+  draw_plot_label(
+    label = c('a', 'b', 'c', 'd'),
+    x = c(0, 0.38, 0.14, 0),
+    y = c(1, 1, 0.69, 0.38),
+    size = 14,
+    fontface = "bold"
+  ) +
+  # add caption
+  draw_label(
+    label = wrapped_caption,
+    x = 0.01, y = 0.01,
+    size = 9,
+    hjust = 0,
+    vjust = 0,
+  )
+fig1
+# Save
+ggsave("./figs/MesoFun final figures/fig1_Tol_simplified.png", fig1, width = 7.5, height = 10, dpi = 300)
+```
+
+# Figure 2: Abundance, alpha diversity, and abiotic trends with diversity
+
+Load data
+
+```{r}
+qPCR_raw <- read_csv('./data/MesoFun_ITS_qPCR.csv')
+
+qPCR <- qPCR_raw %>%
+  rename(stand_type = StandType) %>%
+  filter(!(stand_type == 'Ash_Elm')) %>%
+  mutate(stand_type = recode(stand_type,
+                        "Oak" = "oak",
+                        'Maple_Mixed' = 'mixed',
+                        'Pine' = 'pine'))
+```
+
+```{r}
+stand_type_Tol <- c('#DDCC77', '#AA4499', '#332288')
+tukey_boxplot_with_1_group(qPCR, stand_type, ITS_Copies) +
+  labs(x = 'Stand type', y = 'ITS2 copies') +
+  scale_color_manual(values = stand_type_Tol)
+ggsave('./figs/MesoFun potential figures/boxplot_ITS_copies_by_stand_type.png', height = 3, width = 4.5, dpi = 300)
+```
+
+# Figure 3
+Load data
+
+```{r}
+load('./output/ITS_composition.RData')
+```
+
+```{r}
+ITS_composition <- ggplot() +
+  # Standard error bars
+  geom_rotated_se(ITS_metadata, MDS1, MDS2, stand_type, se_mult = 1, linewidth = 2) +
+  # Points
+  geom_point(data = ITS_metadata, 
+             aes(x = MDS1, y = MDS2, 
+                 color = stand_type, 
+                 fill = stand_type), 
+             size = 4, alpha = 0.25) +
+   # PERMANOVA letters
+  geom_text(data = ITS_final_labels,
+            aes(x = MDS1, y = MDS2 + 0.15, label = letter, color = stand_type),
+            size = 8, fontface = "bold") +
+  # Indicator species scores
+  geom_segment(data = ITS_species_scores[which(ITS_species_scores$species %in% ITS_indicator_species),], 
+               aes(x = 0, xend = MDS1, y = 0, yend = MDS2, color = indicator_status), 
+               alpha = 0.7) +
+  geom_text_repel(data = ITS_species_scores[which(ITS_species_scores$species %in% ITS_indicator_species),], 
+                  aes(x = MDS1, y = MDS2, label = species, color = indicator_status), 
+                  size = 4, alpha = 1, fontface = 'italic') +
+  # Color scale
+  # scale_color_manual(name = 'Stand type', values = palette) +
+  scale_color_viridis_d(name = 'Stand type', guide = "none", begin = 0.8, end = 0) +
+  scale_fill_viridis_d(name = 'Stand type', guide = "none", begin = 0.8, end = 0) +
+  theme_bw() +
+  theme(
+    axis.title = element_text(size = 16),
+    axis.text = element_text(size = 16),
+    legend.text = element_text(size = 16),
+    legend.title = element_text(size = 16, face = "bold"),
+    panel.grid = element_blank()
+  ) +
+  xlim(-1.5, 1.5) +
+  labs(x = 'MDS1', y = 'MDS2')
+ITS_composition
+```
+
+
+
+## Top 10 genera
+
+### ectomycorrhizal
+
+```{r}
+top_10_EM_genera <- ITS[which(ITS$primary_lifestyle == 'ectomycorrhizal'),] %>%
+  filter(!str_detect(Genus, 'gen_Incertae_sedis')) %>%
+  group_by(Genus) %>%
+  summarise(read_count = sum(read_count, na.rm = T)) %>%
+  arrange(desc(read_count)) %>%
+  pull(Genus)
+
+top_10_EM_genera <- top_10_EM_genera[1:10]
+
+# select only ectomycorrhizal genera, excluding NA or gen_Incertae_sedis genera
+ITS_EMF_by_stand_type <- ITS_EMF %>%
+  filter(!str_detect(Genus, 'gen_Incertae_sedis')) %>%
+  # group taxa by stand type and genera, sum read counts
+  group_by(stand_type, Genus) %>%
+  summarise(
+    read_count = sum(read_count, na.rm = T)
+  ) %>%
+  mutate(fill_Genus = ifelse(Genus %in% top_10_EM_genera, Genus, 'Other'))
+```
+
+```{r}
+# plot top 10 EM taxa
+viridis_colors <- viridis_pal(option = 'H')(10)
+viridis_colors[11] <- NA
+
+ggplot(ITS_EMF_by_stand_type) +
+  geom_bar(aes(stand_type, read_count, fill = reorder(fill_Genus, -read_count)), stat = 'identity', position = position_fill(reverse = T)) +
+  scale_fill_manual(
+    values = viridis_colors
+  ) +
+  theme_minimal() +
+  labs(x = 'Stand type', y = 'Read count frequency (ITS2)', fill = 'Genus')
+ggsave('./figs/MesoFun potential figures/barplot_top_10_EM_genera_by_stand_type.png', height = 3.5, width = 4.5, dpi = 300)
+```
+
+### saprotroph
+
+```{r}
+top_10_saprotroph_genera <- ITS %>%
+  filter(guild == 'Saprotroph') %>%
+  filter(!str_detect(Genus, 'gen_Incertae_sedis')) %>%
+  group_by(Genus) %>%
+  summarise(read_count = sum(read_count, na.rm = T)) %>%
+  arrange(desc(read_count)) %>%
+  pull(Genus)
+
+top_10_saprotroph_genera <- top_10_saprotroph_genera[1:10]
+
+# select only ectomycorrhizal genera, excluding NA or gen_Incertae_sedis genera
+ITS_saprotroph_by_stand_type <-  ITS %>%
+  filter(guild == 'Saprotroph') %>%
+  filter(!str_detect(Genus, 'gen_Incertae_sedis')) %>%
+  # group taxa by stand type and genera, sum read counts
+  group_by(stand_type, Genus) %>%
+  summarise(
+    read_count = sum(read_count, na.rm = T)
+  ) %>%
+  mutate(fill_Genus = ifelse(Genus %in% top_10_saprotroph_genera, Genus, 'Other'))
+```
+
+```{r}
+# plot top 10 saprotroph genera
+viridis_colors <- viridis_pal(option = 'H')(10)
+viridis_colors[11] <- NA
+
+ggplot(ITS_saprotroph_by_stand_type) +
+  geom_bar(aes(stand_type, read_count, fill = reorder(fill_Genus, -read_count)), stat = 'identity', position = position_fill(reverse = T)) +
+  scale_fill_manual(
+    values = viridis_colors
+  ) +
+  theme_minimal() +
+  labs(x = 'Stand type', y = 'Read count frequency (ITS2)', fill = 'Genus')
+ggsave('./figs/MesoFun potential figures/barplot_top_10_saprotroph_genera_by_stand_type.png', height = 3.5, width = 4.5, dpi = 300)
+```
+
+### pathogen
+
+```{r}
+top_10_pathogen_genera <- ITS %>%
+  filter(guild == 'Plant pathogen') %>%
+  filter(!str_detect(Genus, 'gen_Incertae_sedis')) %>%
+  group_by(Genus) %>%
+  summarise(read_count = sum(read_count, na.rm = T)) %>%
+  arrange(desc(read_count)) %>%
+  pull(Genus)
+
+top_10_pathogen_genera <- top_10_pathogen_genera[1:10]
+
+# select only ectomycorrhizal genera, excluding NA or gen_Incertae_sedis genera
+ITS_pathogen_by_stand_type <-  ITS %>%
+  filter(guild == 'Plant pathogen') %>%
+  filter(!str_detect(Genus, 'gen_Incertae_sedis')) %>%
+  # group taxa by stand type and genera, sum read counts
+  group_by(stand_type, Genus) %>%
+  summarise(
+    read_count = sum(read_count, na.rm = T)
+  ) %>%
+  mutate(fill_Genus = ifelse(Genus %in% top_10_pathogen_genera, Genus, 'Other'))
+```
+
+```{r}
+# plot top 10 pathogen genera
+viridis_colors <- viridis_pal(option = 'H')(10)
+viridis_colors[11] <- NA
+
+ggplot(ITS_pathogen_by_stand_type) +
+  geom_bar(aes(stand_type, read_count, fill = reorder(fill_Genus, -read_count)), stat = 'identity', position = position_fill(reverse = T)) +
+  scale_fill_manual(
+    values = viridis_colors
+  ) +
+  theme_minimal() +
+  labs(x = 'Stand type', y = 'Read count frequency (ITS2)', fill = 'Genus')
+ggsave('./figs/MesoFun potential figures/barplot_top_10_pathogen_genera_by_stand_type.png', height = 3.5, width = 4.5, dpi = 300)
+```
+
+### Arbuscular mycorrhizal 
+
+```{r}
+# align colors
+viridis_colors <- viridis_pal(option = 'H')(10)[1:8]
+
+ggplot(AMF) +
+  geom_bar(aes(stand_type, read_count, fill = Genus), stat = 'identity', position = 'fill') +
+  theme_minimal() +
+  scale_fill_manual(values = viridis_colors) +
+  labs(x = 'Stand type', y = 'Proportion AMF 18S read count', fill = 'Genus')
+ggsave('./figs/MesoFun potential figures/barplot_percent_read_count_arbuscular_mycorrhizal_genus_by_stand_type.png', height = 3, width = 4.5, dpi = 300)
+```
