@@ -56,12 +56,20 @@ gaussian_cld <- function(values, groups, group_order, threshold = 0.05) {
     m   <- lm(value ~ group, data = d)
     emm <- emmeans(m, ~ group)
     pw  <- as.data.frame(pairs(emm, adjust = "tukey"))
-    list(pw = pw)
+    list(m = m, pw = pw)
   }), error = function(e) NULL)
 
   if (is.null(result)) {
     return(list(letters = letters, model_type = "failed", converged = FALSE))
   }
+
+  # Omnibus F-test from ANOVA table
+  aov_tbl <- tryCatch(anova(result$m), error = function(e) NULL)
+  omnibus <- if (!is.null(aov_tbl))
+    list(stat = aov_tbl$`F value`[1], stat_type = "F",
+         df1 = aov_tbl$Df[1], df2 = aov_tbl$Df[2],
+         p   = aov_tbl$`Pr(>F)`[1])
+  else list(stat = NA_real_, stat_type = "F", df1 = NA_real_, df2 = NA_real_, p = NA_real_)
 
   pw    <- result$pw
   nms   <- gsub(" - ", "-", pw$contrast)
@@ -71,7 +79,8 @@ gaussian_cld <- function(values, groups, group_order, threshold = 0.05) {
                   error = function(e) NULL)
   if (!is.null(cld)) letters[names(cld)] <- unname(cld)
 
-  list(letters = letters, model_type = "gaussian", converged = TRUE, pairwise = pw)
+  list(letters = letters, model_type = "gaussian", converged = TRUE,
+       pairwise = pw, omnibus = omnibus)
 }
 
 # Diagnostic dispatcher: runs Shapiro-Wilk + zero-% check and routes to
@@ -120,6 +129,18 @@ tweedie_cld <- function(values, groups, group_order, threshold = 0.05) {
     return(list(letters = letters, model_type = "failed", converged = FALSE))
   }
 
+  # Omnibus LRT: full vs. intercept-only
+  m_null <- tryCatch(suppressWarnings(
+    glmmTMB(value ~ 1, family = tweedie(link = "log"), data = d)
+  ), error = function(e) NULL)
+  omnibus <- if (!is.null(m_null)) {
+    lrt <- tryCatch(anova(m_null, result$model), error = function(e) NULL)
+    if (!is.null(lrt))
+      list(stat = lrt$Chisq[2], stat_type = "chi-sq",
+           df1 = lrt$Df[2], df2 = NA_real_, p = lrt$`Pr(>Chisq)`[2])
+    else list(stat = NA_real_, stat_type = "chi-sq", df1 = NA_real_, df2 = NA_real_, p = NA_real_)
+  } else   list(stat = NA_real_, stat_type = "chi-sq", df1 = NA_real_, df2 = NA_real_, p = NA_real_)
+
   pw <- result$pw
   nms <- gsub(" / ", "-", pw$contrast)
   pvals <- pw$p.value
@@ -127,5 +148,6 @@ tweedie_cld <- function(values, groups, group_order, threshold = 0.05) {
   cld <- tryCatch(multcompLetters(pvals, threshold = threshold)$Letters, error = function(e) NULL)
   if (!is.null(cld)) letters[names(cld)] <- unname(cld)
 
-  list(letters = letters, model_type = result$model_type, converged = TRUE, pairwise = pw)
+  list(letters = letters, model_type = result$model_type, converged = TRUE,
+       pairwise = pw, omnibus = omnibus)
 }

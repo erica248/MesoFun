@@ -80,6 +80,8 @@ for (sub_info in ash_subsets) {
 
   col_widths <- c(1.2, 0.3, rep(1, max_subcols))
 
+  csv_rows <- list()
+
   open_png(file.path(out_dir, "10_figure1_panels.png"),
            width_px = 230 * ncol_total, height_px = 280 * length(ORIGINS) + 200,
            res = plot_resolution)
@@ -115,18 +117,74 @@ for (sub_info in ash_subsets) {
       } else {
         cat("INFO: panel", spec$origin, "/", spec$label, "->", stat$model_type, "\n")
       }
-      boxplot_panel(d$pgc, d$stand_type, STAND_COLORS, stand_order,
-                    ylab    = if (spec$kind == "all") "Pseudo-genome counts" else "",
-                    main    = spec$label,
-                    letters = if (stat$converged) stat$letters else NULL)
-      # mean_crossbar_panel(d$pgc, d$stand_type, STAND_COLORS, stand_order,
-      #                      ylab      = if (spec$kind == "all") "Pseudo-genome counts" else "",
-      #                      main      = spec$label,
-      #                      #yaxis_col = ORIGIN_COLORS_V2[spec$origin],
-      #                      letters   = if (stat$converged) stat$letters else NULL)
+      # Accumulate summary stats for CSV
+      summ <- d %>%
+        group_by(stand_type) %>%
+        summarise(n        = n(),
+                  mean_pgc = mean(pgc, na.rm = TRUE),
+                  sd_pgc   = sd(pgc,   na.rm = TRUE),
+                  se_pgc   = sd_pgc / sqrt(n),
+                  .groups  = "drop")
+
+      # Omnibus test fields
+      omn      <- if (!is.null(stat$omnibus)) stat$omnibus else
+                    list(stat=NA_real_, stat_type=NA_character_, df1=NA_real_, df2=NA_real_, p=NA_real_)
+
+      # Pairwise p-values as named vector (contrast "A-B" -> p)
+      pw_named <- if (!is.null(stat$pairwise)) {
+        pw <- stat$pairwise
+        nms <- gsub(" [/-] ", "-", pw$contrast)
+        setNames(round(pw$p.value, 4), nms)
+      } else c()
+
+      # Pairwise p-values as a single-row df (same for every stand in this panel)
+      pw_wide <- if (length(pw_named) > 0)
+        as.data.frame(as.list(setNames(pw_named, paste0("p_", names(pw_named)))))
+      else data.frame()
+
+      for (st in stand_order) {
+        row_st <- summ[as.character(summ$stand_type) == st, ]
+        if (nrow(row_st) == 0) next
+        base_row <- data.frame(
+          origin          = spec$origin,
+          substrate       = spec$label,
+          model_type      = stat$model_type,
+          converged       = stat$converged,
+          omnibus_stat    = omn$stat_type,
+          omnibus_value   = round(omn$stat, 3),
+          omnibus_df1     = omn$df1,
+          omnibus_df2     = omn$df2,
+          omnibus_p       = round(omn$p, 4),
+          stand_type      = st,
+          n               = row_st$n,
+          mean_pgc        = round(row_st$mean_pgc, 4),
+          sd_pgc          = round(row_st$sd_pgc,   4),
+          se_pgc          = round(row_st$se_pgc,   4),
+          cld_letter      = if (stat$converged) stat$letters[[st]] else NA_character_
+        )
+        if (nrow(pw_wide) > 0) base_row <- cbind(base_row, pw_wide)
+        csv_rows[[length(csv_rows) + 1]] <- base_row
+      }
+
+      #boxplot_panel(d$pgc, d$stand_type, STAND_COLORS, stand_order,
+      #              ylab    = if (spec$kind == "all") "Pseudo-genome counts" else "",
+      #              main    = spec$label,
+      #              letters = if (stat$converged) stat$letters else NULL)
+       mean_crossbar_panel(d$pgc, d$stand_type, STAND_COLORS, stand_order,
+                            ylab      = if (spec$kind == "all") "Pseudo-genome counts" else "",
+                            main      = spec$label,
+                            #yaxis_col = ORIGIN_COLORS_V2[spec$origin],
+                            letters   = if (stat$converged) stat$letters else NULL)
     }
   }
 
   dev.off()
   cat("Figure 1 written to", file.path(out_dir, "10_figure1_panels.png"), "\n")
+
+  if (length(csv_rows) > 0) {
+    csv_df <- do.call(rbind, csv_rows)
+    csv_path <- file.path(out_dir, "10_figure1_summary.csv")
+    write.csv(csv_df, csv_path, row.names = FALSE)
+    cat("Summary table written to", csv_path, "\n")
+  }
 }
