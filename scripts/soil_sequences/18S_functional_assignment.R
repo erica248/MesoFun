@@ -1,4 +1,4 @@
-# 18S functional assignment
+# 18S functional assignment: deprecated for MesoFun analysis
 
 # summary ----
 # This script adds spore traits and functional guild data to OTU tables

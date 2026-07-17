@@ -95,6 +95,7 @@ ITS_wide <- ITS_raw %>%
 #   )
 ```
 
+
 # Check synthetic communities
 
 ```{r}
@@ -222,6 +223,7 @@ Subtract 3x the number of contaminants in negative controls to account for the h
 # dim(bac_16S)[1] - dim(bac_16S_QC)[1]
 ```
 
+
 # Index bleed 
 
 Check syncoms again post negative control filtering. 
@@ -243,15 +245,10 @@ Not sure what to use for index bleed cutoff honestly, seems very low, maybe 1??
 
 ```{r}
 AMF_index_bleed <- AMF_negative %>%
-  # subtract index bleed
+  # remove OTU/sample combinations with 1 or fewer reads
   mutate(across(
     .cols = synmock1:`Geo-1918-all-AMF_S56`,
-    .fns = ~ . - 1
-  )) %>%
-  # make negative values zero
-  mutate(across(
-    .cols = synmock1:`Geo-1918-all-AMF_S56`,
-    .fns = ~ ifelse(.<0, 0, .)
+    .fns = ~ ifelse(.<= 4, 0, .)
   )) %>%
   # remove OTU_sequences (rows) that now have all zeros
   rowwise() %>%
@@ -262,8 +259,13 @@ AMF_index_bleed <- AMF_negative %>%
 # check how many OTU_sequences were removed
 dim(AMF_negative)[1] - dim(AMF_index_bleed)[1]
 ```
-Subtract 1 from all counts to account for index bleed. Only 37 sequences were lost at this cutoff.
+Subtract 4 from all counts to account for index bleed. Only 37 sequences were lost at this cutoff.
 
+```{r}
+# percent sequences removed
+(dim(AMF_negative)[1] - dim(AMF_index_bleed)[1])/dim(AMF_negative)[1] * 100
+```
+We lose 16.8% of samples here, meaning we are also likely losing some rare OTUs.
 
 ```{r}
 ITS_negative_synmock <- arrange(ITS_negative[,c('synmock', 'Genus', 'Species', 'OTU_sequence')], desc(synmock))
@@ -283,15 +285,10 @@ synmock is certainly index bleed, at 11 reads. Setting index bleed cutoff to 11.
 
 ```{r}
 ITS_index_bleed <- ITS_negative %>%
-  # subtract index bleed
+  # remove OTU/sample combinations with 11 or fewer reads
   mutate(across(
     .cols = `Geo-0006-All-ITS2_S932`:zymock,
-    .fns = ~ . - 11
-  )) %>%
-  # make negative values zero
-  mutate(across(
-    .cols = `Geo-0006-All-ITS2_S932`:zymock,
-    .fns = ~ ifelse(.<0, 0, .)
+    .fns = ~ ifelse(.<= 11, 0, .)
   )) %>%
   # remove OTU_sequences (rows) that now have all zeros
   rowwise() %>%
@@ -335,42 +332,30 @@ We lose 30% of samples here, meaning we are also likely losing some rare OTUs.
 #   # remove the synmock
 #   select(!synmock)
 ```
+
+
 # Filter by fungi and bootstrap confidence
 
 ```{r}
 # filter for fungi only
-ITS_fungi <- ITS_index_bleed %>%
-  filter(Kingdom == 'Fungi')
+ITS_filtered <- ITS_index_bleed %>%
+  filter(Kingdom == 'Fungi') %>%
+  filter(Kingdom_bootstrap >= 80)
 
 # initial number of OTUs
 dim(ITS_index_bleed)[1]
 # final number of OTUs
-dim(ITS_fungi)[1]
+dim(ITS_filtered)[1]
 # number of OTUs removed
-dim(ITS_index_bleed)[1] - dim(ITS_fungi)[1]
+dim(ITS_index_bleed)[1] - dim(ITS_filtered)[1]
 # percent OTUs removed
-(dim(ITS_index_bleed)[1] - dim(ITS_fungi)[1])/dim(ITS_index_bleed)[1] * 100
-```
+(dim(ITS_index_bleed)[1] - dim(ITS_filtered)[1])/dim(ITS_index_bleed)[1] * 100
 
-```{r}
-ITS_filtered <- ITS_fungi 
-
-
-#%>%
-#  filter(Genus_bootstrap >= 70)
-
-# initial number of OTUs
-# dim(ITS_fungi)[1]
-# # final number of OTUs
-# dim(ITS_filtered)[1]
-# # number of OTUs removed
-# dim(ITS_fungi)[1] - dim(ITS_filtered)[1]
-# # percent OTUs removed
-# (dim(ITS_fungi)[1] - dim(ITS_filtered)[1])/dim(ITS_fungi)[1] * 100
 
 # total reads after filtering
 sum(colSums(ITS_filtered[,3:53]))
 ```
+
 
 ```{r}
 AMF_filtered <- AMF_index_bleed %>%

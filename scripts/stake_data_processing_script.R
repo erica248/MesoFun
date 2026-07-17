@@ -40,7 +40,7 @@ CWD_North_plot <- read_csv('./data/coarse_woody_debris/CWD_North_plot.csv')
 CN <- read_csv('./data/soil_carbon_nitrogen_ratios/ForestGEO_Soils_CN_Combined.csv')
 pH <- read_csv('./data/pH/pH.csv')
 
-myco_type <- read_csv('./data/speciesList2023_ed.csv')
+woody_species_data <- read_csv('./data/woody_species_data.csv')
 
 tree_census <- read_csv('./data/tree_census/first_census.csv')
 woody_tallies <- read_csv('./data/woody_tallies/woody_tallies.csv')
@@ -143,6 +143,11 @@ stakes <- left_join(stakes, pH %>% dplyr::select(pH, stake))
 # relative EM stem density
 # stems density by species
 
+# select for only living and identified trees
+tree_census <- tree_census %>%
+  filter(state == 'L') %>%
+  filter(species_code != 'UNKN')
+
 # Setup parameters
 radius <- 10
 circle_area_m2 <- pi * radius^2  # 314.159 m²
@@ -194,6 +199,9 @@ stake_trees <- stake_trees %>%
   dplyr::select(species_code, assigned_stake, basal_area, state, mycorrhizal_type) %>%
   rename(stake = assigned_stake)
 
+# export stake trees - note that this data frame only contains trees within a 10m radius of a given stake
+write_csv(stake_trees, './data/tree_census/first_census_stake_trees.csv')
+
 # woody by basal area ----
 
 # total basal area and diversity by basal area
@@ -225,8 +233,11 @@ tree_census_EM_basal_area_by_stakes <- stake_trees %>%
     EM_percent_basal_area = basal_area_cm2_per_m2_EM / total_basal_area * 100, 
     AM_percent_basal_area = 100 - EM_percent_basal_area
   ) %>% 
-  dplyr::select(EM_percent_basal_area, AM_percent_basal_area) %>%
+  rename(EM_basal_area_cm2_per_m2 = basal_area_cm2_per_m2_EM,
+         AM_basal_area_cm2_per_m2 = basal_area_cm2_per_m2_AM) %>%
+  dplyr::select(!c(total_basal_area, basal_area_cm2_per_m2_NA)) %>%
   ungroup()
+  
 stakes <- left_join(stakes, tree_census_EM_basal_area_by_stakes)
 # Note: Populus species were marked EM here rather than dual. May want to reconsider.
 
@@ -256,6 +267,9 @@ tree_census_stem_density_by_stakes <- stake_trees %>%
 
 # woody tallies to a stems per m2 by species and stake
 woody_tallies_by_stake_x_species <- woody_tallies %>%
+  # remove dead and unknown
+  filter(`Status (L/D)` == 'L') %>%
+  filter(`Species code` != 'UNKN') %>%
   rename(
     stake = `Stake (##-## or N##-##)`,
     species_code = `Species code`
@@ -265,17 +279,21 @@ woody_tallies_by_stake_x_species <- woody_tallies %>%
     stems_per_m2 = sum(Tally, na.rm = T)
   )
 
+unique(woody_tallies$`Species code`)
 # concatenate tree census and woody tally stem counts by species and stake
 woody_by_stakes_x_species <- bind_rows(trees = tree_census_stem_density_by_stakes[,c('stake', 'species_code', 'stems_per_m2'),],
                        woody_tallies = woody_tallies_by_stake_x_species[,c('stake', 'species_code', 'stems_per_m2'),],
-                       .id = 'size_class')
-
-woody_by_stakes <- woody_tallies_by_stake_x_species %>%
+                       .id = 'size_class') %>%
   group_by(stake, species_code) %>%
   # add tree census and woody tallies for a total stem count
   summarise(
     stems_per_m2 = sum(stems_per_m2, na.rm = T)
-  ) %>%
+  )
+
+# export the stem count stakes by species
+write_csv(woody_by_stakes_x_species, './data/woody_tallies/stem_counts_by_stake_x_species_census_and_tallies.csv')
+
+woody_by_stakes <- woody_by_stakes_x_species %>%
   group_by(stake) %>%
   summarise(
     total_stems_per_m2 = sum(stems_per_m2, na.rm = T),
@@ -289,8 +307,8 @@ stakes <- left_join(stakes, woody_by_stakes)
 
 # fn. species_code_to_mycorrhizal_type
 species_code_to_mycorrhizal_type <- function(species_code) {
-  ifelse(species_code %in% myco_type$species_code, 
-         myco_type[which(myco_type$species_code == species_code),]$mycorrhizal_type,
+  ifelse(species_code %in% woody_species_data$species_code, 
+         woody_species_data[which(woody_species_data$species_code == species_code),]$mycorrhizal_type,
          'unknown'
   )
 }
@@ -301,6 +319,7 @@ woody_by_stakes_x_species$mycorrhizal_type <- unlist(
   )
 )
 
+setdiff(unique(woody_by_stakes_x_species$species_code), woody_species_data$species_code)
 # calculate EM percent by stem count
 woody_EM_stem_count_by_stakes <- woody_by_stakes_x_species %>%
   group_by(stake, mycorrhizal_type) %>%
@@ -318,7 +337,9 @@ woody_EM_stem_count_by_stakes <- woody_by_stakes_x_species %>%
     EM_percent_stems_per_m2 = stems_per_m2_EM / total_stems * 100,
     AM_percent_stems_per_m2 = 100 - EM_percent_stems_per_m2
   ) %>% 
-  dplyr::select(EM_percent_stems_per_m2, AM_percent_stems_per_m2) %>%
+  rename(AM_stems_per_m2 = stems_per_m2_AM,
+         EM_stems_per_m2 = stems_per_m2_EM) %>%
+  dplyr::select(!c(total_stems, stems_per_m2_ER)) %>%
   ungroup()
 stakes <- left_join(stakes, woody_EM_stem_count_by_stakes)
 # Note: Populus species were marked EM here rather than dual. May want to reconsider.
@@ -340,10 +361,6 @@ stakes <- left_join(stakes, woody_EM_stem_count_by_stakes)
 # stakes <- left_join(stakes, tree_census_stem_density_by_stakes)
 
 # NOTE: stem density metrics should really only be used for HTS stakes and odd-odds and even-evens stakes
-
-# export stake trees - note that this data frame only contains trees within a 10m radius of a given stake
-write_csv(stake_trees, './data/tree_census/first_census_stake_trees.csv')
-
 
 # herbs ----
 

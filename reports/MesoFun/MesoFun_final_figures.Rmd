@@ -226,15 +226,18 @@ qPCR <- qPCR_raw %>%
   mutate(stand_type = recode(stand_type,
                         "Oak" = "oak",
                         'Maple_Mixed' = 'mixed',
-                        'Pine' = 'pine'))
+                        'Pine' = 'pine')) %>%
+  mutate(stand_type = factor(stand_type, levels = c('pine', 'oak', 'mixed')))
 ```
 
 ```{r}
 stand_type_Tol <- c('#DDCC77', '#AA4499', '#332288')
 tukey_boxplot_with_1_group(qPCR, stand_type, ITS_Copies) +
   labs(x = 'Stand type', y = 'ITS2 copies') +
-  scale_color_manual(values = stand_type_Tol)
-ggsave('./figs/MesoFun potential figures/boxplot_ITS_copies_by_stand_type.png', height = 3, width = 4.5, dpi = 300)
+  scale_color_manual(values = stand_type_Tol) +
+  theme(axis.title.x = element_blank(),
+        legend.position = 'none')
+ggsave('./figs/MesoFun potential figures/boxplot_ITS_copies_by_stand_type.png', height = 4, width = 4, dpi = 300)
 ```
 
 # Figure 3

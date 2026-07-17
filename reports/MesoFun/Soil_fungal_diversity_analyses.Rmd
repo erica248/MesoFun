@@ -259,30 +259,7 @@ view(test2)
 
 # Core microbiomes??
 
-# assign major guild
 
-```{r}
-# fn. primary_lifestyle_to_guild
-primary_lifestyle_to_guild <- function(primary_lifestyle) {
-  parasites <- c('algal_parasite', 'animal_parasite', 'mycoparasite', 'unspecified_pathotroph', 'lichen_parasite')
-  plant_pathogen <- c('plant_pathogen')
-  saprotrophs <- c('litter_saprotroph', 'soil_saprotroph', 'wood_saprotroph', 
-                   'unspecified_saprotroph', 'nectar/tap_saprotroph', 
-                   'dung_saprotroph', 'pollen_saprotroph')
-  ectomycorrhizal <- c('ectomycorrhizal')
-  other_guilds <- c('lichenized', 'animal_endosymbiont', 'epiphyte', 'sooty_mold', 'arbuscular_mycorrhizal', 'foliar_endophyte', 'root_endophyte')
-  case_when(
-    primary_lifestyle %in% parasites ~ 'Parasite',
-    primary_lifestyle %in% plant_pathogen ~ 'Plant pathogen',
-    primary_lifestyle %in% saprotrophs ~ 'Saprotroph',
-    primary_lifestyle  %in% ectomycorrhizal ~ 'Ectomycorrhizal',
-    primary_lifestyle %in% other_guilds ~ 'Other guild',
-    TRUE ~ 'Unknown/missing'
-  )
-}
-
-ITS$guild <- sapply(ITS$primary_lifestyle, primary_lifestyle_to_guild)
-```
 
 # Fungal diversity by stand type
 
@@ -296,13 +273,16 @@ stakes_by_guild_level_diversity <- stakes %>%
     names_to = 'guild',
     values_to = 'OTU_diversity'
   )
+
 stakes_by_guild_level_diversity$guild <- gsub('_OTU_diversity', '', stakes_by_guild_level_diversity$guild)
+stakes_by_guild_level_diversity$guild <- recode(stakes_by_guild_level_diversity$guild, 'EMF' = 'Ectomycorrhizal', 'AMF' = 'Arbuscular mycorrhizal', 'plant_pathogen' = 'Plant pathogen', 'saprotroph' = 'Saprotroph')
+stakes_by_guild_level_diversity$guild <- factor(stakes_by_guild_level_diversity$guild, levels = c('Saprotroph', 'Ectomycorrhizal', 'Plant pathogen', 'Arbuscular mycorrhizal'))
 ```
 
 ```{r, warning = F}
 stand_type_Tol <- c('#DDCC77', '#AA4499', '#332288')
 fungal_div_by_guild_df <- stakes_by_guild_level_diversity[which(!is.na(stakes_by_guild_level_diversity$OTU_diversity) & stakes_by_guild_level_diversity$stand_type %in% c('pine', 'oak', 'mixed')),]
-fungal_div_by_guild_df$guild <- gsub('_', ' ', fungal_div_by_guild_df$guild)
+
 tukey_boxplot_with_2_groups(
   fungal_div_by_guild_df, 
   guild, 
@@ -310,9 +290,11 @@ tukey_boxplot_with_2_groups(
   OTU_diversity,
   y_pos_multiplier = 1.4
   ) +
+  theme(axis.title.x = element_blank(),
+        legend.position = 'none') +
   labs(x = 'Stand type', color = 'Stand type', y = 'Effective OTU number') +
   scale_color_manual(values = stand_type_Tol)
-ggsave('./figs/MesoFun potential figures/boxplot_EM_OTU_diversity_by_guild_and_stand_type.png', height = 4, width = 5, dpi = 300)
+ggsave('./figs/MesoFun potential figures/boxplot_OTU_diversity_by_guild_and_stand_type.png', height = 4, width = 4, dpi = 300)
 ```
 There were no significant differences in AMF diversity by stand type.
 
@@ -408,7 +390,6 @@ head(most_abundant_taxa %>% dplyr::select(Family, Genus, Species, read_count))
 ```{r}
 # identify EMF orders that comprise < 5% of EMF reads for each stand type
 ITS_EMF <- ITS[which(ITS$primary_lifestyle == 'ectomycorrhizal'),]
-ash_reads = sum(ITS_EMF[which(ITS_EMF$stand_type == 'ash'),]$read_count, na.rm = T)
 mixed_reads = sum(ITS_EMF[which(ITS_EMF$stand_type == 'mixed'),]$read_count, na.rm = T)
 oak_reads = sum(ITS_EMF[which(ITS_EMF$stand_type == 'oak'),]$read_count, na.rm = T)
 pine_reads = sum(ITS_EMF[which(ITS_EMF$stand_type == 'pine'),]$read_count, na.rm = T)
@@ -424,11 +405,10 @@ ITS_ecto_orders <- ITS[which(ITS$primary_lifestyle == 'ectomycorrhizal'),] %>%
     values_fill = 0
   ) %>%
   mutate(
-    ash_percent = ash / ash_reads * 100,
     mixed_percent = mixed / mixed_reads * 100,
     oak_percent = oak / oak_reads * 100,
     pine_percent = pine / pine_reads * 100,
-    remove = ifelse(ash_percent < 5 & mixed_percent <5 & oak_percent < 5 & pine_percent < 5, T, F)
+    remove = ifelse(mixed_percent <5 & oak_percent < 5 & pine_percent < 5, T, F)
   )
 EM_orders <- ITS_ecto_orders[which(ITS_ecto_orders$remove == F),]$Order
 
@@ -479,11 +459,17 @@ ggplot(ITS_EMF_by_stand_type) +
     values = viridis_colors
   ) +
   theme_minimal() +
-  theme(panel.grid = element_blank(),
-        plot.title = element_text(hjust = 0.5),
-        legend.text = element_text(face = "italic")) +
-  labs(x = 'Stand type', y = 'Read count frequency (ITS2)', fill = 'Genus', title = 'EMF')
-ggsave('./figs/MesoFun potential figures/barplot_top_10_EM_genera_by_stand_type.png', height = 3, width = 4, dpi = 300)
+  theme(legend.text = element_text(face = "italic", size = 5),
+        legend.key.size = unit(0.1, "in"),
+        legend.margin = margin(0.1, 0.1, 0.1, 0.1),
+        plot.title = element_text(hjust = 0.5, size = 8),
+        axis.title = element_text(size = 5),
+        axis.text = element_text(size = 5),
+        legend.title = element_text(size = 5, face = "bold"),
+        panel.grid = element_blank()
+        ) +
+  labs(x = 'Stand type', y = 'Read count frequency (ITS2)', fill = 'Genus', title = 'Ectomycorrhizal')
+ggsave('./figs/MesoFun potential figures/barplot_top_10_EM_genera_by_stand_type.png', height = 1.8, width = 2.23, dpi = 300)
 ```
 
 ### Top 10 saprotroph genera
@@ -520,11 +506,17 @@ ggplot(ITS_saprotroph_by_stand_type) +
     values = viridis_colors
   ) +
   theme_minimal() +
-  theme(panel.grid = element_blank(),
-        plot.title = element_text(hjust = 0.5),
-        legend.text = element_text(face = "italic")) +
-  labs(x = 'Stand type', y = 'Read count frequency (ITS2)', fill = 'Genus', title = 'saprotroph')
-ggsave('./figs/MesoFun potential figures/barplot_top_10_saprotroph_genera_by_stand_type.png', height = 3, width = 4.3, dpi = 300)
+  theme(legend.text = element_text(face = "italic", size = 5),
+        legend.key.size = unit(0.1, "in"),
+        legend.margin = margin(0.1, 0.1, 0.1, 0.1),
+        plot.title = element_text(hjust = 0.5, size = 8),
+        axis.title = element_text(size = 5),
+        axis.text = element_text(size = 5),
+        legend.title = element_text(size = 5, face = "bold"),
+        panel.grid = element_blank()
+        ) +
+  labs(x = 'Stand type', y = 'Read count frequency (ITS2)', fill = 'Genus', title = 'Saprotroph')
+ggsave('./figs/MesoFun potential figures/barplot_top_10_saprotroph_genera_by_stand_type.png', height = 1.8, width = 2.31, dpi = 300)
 ```
 
 ### Top 10 pathogen genera
@@ -561,11 +553,17 @@ ggplot(ITS_pathogen_by_stand_type) +
     values = viridis_colors
   ) +
   theme_minimal() +
-  theme(panel.grid = element_blank(),
-        plot.title = element_text(hjust = 0.5),
-        legend.text = element_text(face = "italic")) +
-  labs(x = 'Stand type', y = 'Read count frequency (ITS2)', fill = 'Genus', title = 'plant pathogen')
-ggsave('./figs/MesoFun potential figures/barplot_top_10_pathogen_genera_by_stand_type.png', height = 3, width = 4.5, dpi = 300)
+  theme(legend.text = element_text(face = "italic", size = 5),
+        legend.key.size = unit(0.1, "in"),
+        legend.margin = margin(0.1, 0.1, 0.1, 0.1),
+        plot.title = element_text(hjust = 0.5, size = 8),
+        axis.title = element_text(size = 5),
+        axis.text = element_text(size = 5),
+        legend.title = element_text(size = 5, face = "bold"),
+        panel.grid = element_blank()
+        ) +
+  labs(x = 'Stand type', y = 'Read count frequency (ITS2)', fill = 'Genus', title = 'Plant pathogen')
+ggsave('./figs/MesoFun potential figures/barplot_top_10_pathogen_genera_by_stand_type.png', height = 1.8, width = 2.27, dpi = 300)
 ```
 
 ### Arbuscular mycorrhizal taxa by stand type
@@ -578,12 +576,18 @@ viridis_colors[9] <- 'lightgray'
 ggplot(AMF[which(AMF$stand_type != 'ash'),]) +
   geom_bar(aes(stand_type, read_count, fill = Genus), stat = 'identity', position = position_fill(reverse = T)) +
   theme_minimal() +
-  theme(panel.grid = element_blank(),
-        plot.title = element_text(hjust = 0.5),
-        legend.text = element_text(face = "italic")) +
+  theme(legend.text = element_text(face = "italic", size = 5),
+        legend.key.size = unit(0.1, "in"),
+        legend.margin = margin(0.1, 0.1, 0.1, 0.1),
+        plot.title = element_text(hjust = 0.5, size = 8),
+        axis.title = element_text(size = 5),
+        axis.text = element_text(size = 5),
+        legend.title = element_text(size = 5, face = "bold"),
+        panel.grid = element_blank()
+        ) +
   scale_fill_manual(values = viridis_colors) +
-  labs(x = 'Stand type', y = 'Read count frequency (18S)', fill = 'Genus', title = 'AMF')
-ggsave('./figs/MesoFun potential figures/barplot_percent_read_count_arbuscular_mycorrhizal_genus_by_stand_type.png', height = 3, width = 4.2, dpi = 300)
+  labs(x = 'Stand type', y = 'Read count frequency (18S)', fill = 'Genus', title = 'Arbuscular mycorrhizal')
+ggsave('./figs/MesoFun potential figures/barplot_percent_read_count_arbuscular_mycorrhizal_genus_by_stand_type.png', height = 1.8, width = 2.24, dpi = 300)
 ```
 
 ```{r}
