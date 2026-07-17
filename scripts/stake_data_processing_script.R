@@ -279,7 +279,6 @@ woody_tallies_by_stake_x_species <- woody_tallies %>%
     stems_per_m2 = sum(Tally, na.rm = T)
   )
 
-unique(woody_tallies$`Species code`)
 # concatenate tree census and woody tally stem counts by species and stake
 woody_by_stakes_x_species <- bind_rows(trees = tree_census_stem_density_by_stakes[,c('stake', 'species_code', 'stems_per_m2'),],
                        woody_tallies = woody_tallies_by_stake_x_species[,c('stake', 'species_code', 'stems_per_m2'),],
@@ -319,12 +318,11 @@ woody_by_stakes_x_species$mycorrhizal_type <- unlist(
   )
 )
 
-setdiff(unique(woody_by_stakes_x_species$species_code), woody_species_data$species_code)
 # calculate EM percent by stem count
 woody_EM_stem_count_by_stakes <- woody_by_stakes_x_species %>%
   group_by(stake, mycorrhizal_type) %>%
   summarise(
-    stems_per_m2 = sum(stems_per_m2, na.rm = T)/circle_area_m2,
+    stems_per_m2 = sum(stems_per_m2, na.rm = T),
   ) %>%
   pivot_wider(
     names_from = mycorrhizal_type,
@@ -480,8 +478,8 @@ saveRDS(stakes, file = './data/stake_data.RData')
 # in table: mean^tukey_letter, 95% CI [lower, upper] 
 
 variable_list <- c('pH', 'CN_ratio', 'N_percent', 'vwc_2026-06-15', 
-                   'total_stems_per_m2', 'total_basal_area_cm2_per_m2', 
-                   'AM_percent_basal_area', 'AM_percent_stems_per_m2', 
+                   'total_basal_area_cm2_per_m2', 'total_stems_per_m2',
+                   'AM_basal_area_cm2_per_m2', 'AM_stems_per_m2', 
                    'herb_diversity')
 
 ANOVA_results_df = data.frame(
@@ -529,10 +527,10 @@ ANOVA_results_df <- ANOVA_results_df %>% relocate(Compartment)
 
 ANOVA_results_df$Variable <- c('pH', 'C:N ratio', 'Nitrogen (%)', 
                                'Volumetric water content (%)', 
-                               'Stem density (stems/m<sup>2</sup>)',
                                'Basal area (cm<sup>2</sup>/m<sup>2</sup>)',
-                               'Arbuscular mycorrhizal basal area (% cm<sup>2</sup>/m<sup>2</sup>)',
-                               'Arbuscular mycorrhizal stem density (% stems/m<sup>2</sup> )',
+                               'Stem density (stems/m<sup>2</sup>)',
+                               'Arbuscular mycorrhizal basal area (cm<sup>2</sup>/m<sup>2</sup>)',
+                               'Arbuscular mycorrhizal stem density (stems/m<sup>2</sup> )',
                                'Herb diversity (Hill number, q=1)'
 )
 
