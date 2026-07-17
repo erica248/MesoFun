@@ -19,6 +19,23 @@ orthodb       <- read.delim(PATH_ORTHODB_GEQ, check.names = FALSE) %>% select(sa
 cazy_long_v2_raw <- readRDS(PATH_CAZY_LONG_V2_RDS)
 cov_cols      <- c("pH", "CN_ratio", "vwc_2026-06-15", "EM_percent_basal_area", "total_basal_area_cm2_per_m2")
 
+its_qpcr <- read.csv(PATH_ITS_QPCR, check.names = FALSE) %>%
+  mutate(stake      = sprintf("%02d-%02d", Column, Row),
+         its_copies = as.numeric(gsub("[, ]", "", ITS_Copies))) %>%
+  select(stake, its_copies)
+
+its_clean  <- read.csv(PATH_ITS_CLEAN, check.names = FALSE)
+sap_pct_df <- its_clean %>%
+  group_by(stake) %>%
+  summarise(
+    total_reads = sum(read_count, na.rm = TRUE),
+    sap_reads   = sum(read_count[grepl("saprotroph", primary_lifestyle,
+                                        ignore.case = TRUE)], na.rm = TRUE),
+    sap_pct     = sap_reads / total_reads,
+    .groups     = "drop"
+  ) %>%
+  select(stake, sap_pct)
+
 annotated_bases <- lookup_raw %>%
   transmute(family_base = str_remove(family, "_[0-9]+$"), origin = origin) %>%
   filter(!is.na(origin), origin != "Unknown") %>%
@@ -83,14 +100,19 @@ for (sub_info in ash_subsets) {
   # PERMANOVA
   perm_meta <- sample_meta %>%
     mutate(stake = regmatches(sample, regexpr("[0-9]{2}-[0-9]{2}", sample))) %>%
-    left_join(stake_data[, c("stake", cov_cols)], by = "stake")
+    left_join(stake_data[, c("stake", cov_cols, "ITS_OTU_richness")], by = "stake") %>%
+    rename(its_richness = ITS_OTU_richness) %>%
+    left_join(its_qpcr,   by = "stake") %>%
+    left_join(sap_pct_df, by = "stake")
 
-  complete_rows <- complete.cases(perm_meta[, c("stand_type", cov_cols)])
+  all_perm_vars <- c("stand_type", cov_cols, "its_richness", "its_copies", "sap_pct")
+  complete_rows <- complete.cases(perm_meta[, all_perm_vars])
   cat("PERMANOVA: using", sum(complete_rows), "of", nrow(perm_meta), "samples (complete cases)\n")
 
   perm_result <- adonis2(
     pgc_ordi[complete_rows, ] ~ stand_type + pH + CN_ratio + `vwc_2026-06-15` +
-      EM_percent_basal_area + total_basal_area_cm2_per_m2,
+      EM_percent_basal_area + total_basal_area_cm2_per_m2 +
+      its_copies + its_richness + sap_pct,
     data         = perm_meta[complete_rows, ],
     method       = "bray",
     permutations = 999,
@@ -212,4 +234,44 @@ for (sub_info in ash_subsets) {
 
   dev.off()
   cat("NMDS figure written to", file.path(out_dir, "12b_nmds_annotated.png"), "\n")
+
+  # ── CSV outputs ──────────────────────────────────────────────────────────────
+
+  # 1. Omnibus PERMANOVA
+  perm_tbl <- as.data.frame(perm_result)
+  perm_csv <- data.frame(
+    term       = rownames(perm_tbl),
+    stress     = round(nmds_fit$stress, 4),
+    n_samples  = nrow(pgc_ordi),
+    n_families = ncol(pgc_ordi),
+    n_permanova_samples = sum(complete_rows),
+    df         = perm_tbl$Df,
+    SumOfSqs   = round(perm_tbl$SumOfSqs, 4),
+    R2         = round(perm_tbl$R2, 4),
+    F_stat     = round(perm_tbl$F, 3),
+    p_value    = perm_tbl$`Pr(>F)`
+  )
+  write.csv(perm_csv, file.path(out_dir, "12b_permanova.csv"), row.names = FALSE)
+
+  # 2. Pairwise PERMANOVA with CLD
+  pw_csv <- pw_df
+  pw_csv$R2    <- round(pw_csv$R2, 4)
+  pw_csv$F     <- round(pw_csv$F,  3)
+  pw_csv$cld_A <- sapply(strsplit(pw_csv$pair, "-"), function(x) stand_cld[x[1]])
+  pw_csv$cld_B <- sapply(strsplit(pw_csv$pair, "-"), function(x) stand_cld[x[2]])
+  pw_csv$sig_adj <- pw_csv$p_adj < 0.05
+  write.csv(pw_csv, file.path(out_dir, "12b_pairwise_permanova.csv"), row.names = FALSE)
+
+  # 3. Envfit (all substrates)
+  ef_csv <- data.frame(
+    variable    = rownames(env_fit$vectors$arrows),
+    NMDS1_arrow = round(env_fit$vectors$arrows[, 1], 4),
+    NMDS2_arrow = round(env_fit$vectors$arrows[, 2], 4),
+    r2          = round(env_fit$vectors$r,    4),
+    p_value     = env_fit$vectors$pvals,
+    significant = env_fit$vectors$pvals < 0.05
+  )
+  write.csv(ef_csv, file.path(out_dir, "12b_envfit.csv"), row.names = FALSE)
+
+  cat("CSV tables written to", out_dir, "\n")
 }

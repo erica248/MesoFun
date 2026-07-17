@@ -1,0 +1,7 @@
+"variable","NMDS1_arrow","NMDS2_arrow","r2","p_value","significant"
+"Cellulose",0.4788,-0.8779,0.0928,0.158,FALSE
+"Chitin",0.6412,-0.7674,0.0451,0.436,FALSE
+"Glucans",0.8933,-0.4494,0.0527,0.359,FALSE
+"Hemicellulose",0.6099,-0.7925,0.0723,0.251,FALSE
+"Lignin",0.9071,-0.421,0.0657,0.272,FALSE
+"Peptidoglycan",-0.998,-0.0632,0.0545,0.348,FALSE

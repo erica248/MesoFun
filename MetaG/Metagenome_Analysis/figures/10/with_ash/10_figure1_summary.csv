@@ -1,0 +1,41 @@
+"origin","substrate","model_type","converged","omnibus_stat","omnibus_value","omnibus_df1","omnibus_df2","omnibus_p","stand_type","n","mean_pgc","sd_pgc","se_pgc","cld_letter","p_pine.oak","p_pine.mixed","p_pine.ash","p_oak.mixed","p_oak.ash","p_mixed.ash"
+"Plant Biomass","All Plant Biomass","tweedie",TRUE,"chi-sq",18.981,6,NA,3e-04,"pine",10,55.2641,36.5515,11.5586,"a",0.9958,0.8721,0.0038,0.756,0.0081,2e-04
+"Plant Biomass","All Plant Biomass","tweedie",TRUE,"chi-sq",18.981,6,NA,3e-04,"oak",10,61.3545,56.5395,17.8794,"a",0.9958,0.8721,0.0038,0.756,0.0081,2e-04
+"Plant Biomass","All Plant Biomass","tweedie",TRUE,"chi-sq",18.981,6,NA,3e-04,"mixed",10,38.4917,38.9455,12.3157,"a",0.9958,0.8721,0.0038,0.756,0.0081,2e-04
+"Plant Biomass","All Plant Biomass","tweedie",TRUE,"chi-sq",18.981,6,NA,3e-04,"ash",10,227.3028,299.5804,94.7356,"b",0.9958,0.8721,0.0038,0.756,0.0081,2e-04
+"Plant Biomass","Cellulose","tweedie",TRUE,"chi-sq",11.835,6,NA,0.008,"pine",10,8.0778,9.5827,3.0303,"a",0.9996,0.9349,0.0369,0.8994,0.0303,0.115
+"Plant Biomass","Cellulose","tweedie",TRUE,"chi-sq",11.835,6,NA,0.008,"oak",10,7.5431,9.9245,3.1384,"a",0.9996,0.9349,0.0369,0.8994,0.0303,0.115
+"Plant Biomass","Cellulose","tweedie",TRUE,"chi-sq",11.835,6,NA,0.008,"mixed",10,11.4793,16.8825,5.3387,"ab",0.9996,0.9349,0.0369,0.8994,0.0303,0.115
+"Plant Biomass","Cellulose","tweedie",TRUE,"chi-sq",11.835,6,NA,0.008,"ash",10,32.1801,32.371,10.2366,"b",0.9996,0.9349,0.0369,0.8994,0.0303,0.115
+"Plant Biomass","Hemicellulose","tweedie",TRUE,"chi-sq",13.237,6,NA,0.0042,"pine",10,31.3516,28.4968,9.0115,"a",0.9996,0.8131,0.042,0.7561,0.0548,0.0031
+"Plant Biomass","Hemicellulose","tweedie",TRUE,"chi-sq",13.237,6,NA,0.0042,"oak",10,32.9396,38.8311,12.2795,"ab",0.9996,0.8131,0.042,0.7561,0.0548,0.0031
+"Plant Biomass","Hemicellulose","tweedie",TRUE,"chi-sq",13.237,6,NA,0.0042,"mixed",10,20.1993,18.5632,5.8702,"a",0.9996,0.8131,0.042,0.7561,0.0548,0.0031
+"Plant Biomass","Hemicellulose","tweedie",TRUE,"chi-sq",13.237,6,NA,0.0042,"ash",10,95.9571,114.5938,36.2377,"b",0.9996,0.8131,0.042,0.7561,0.0548,0.0031
+"Plant Biomass","Lignin","tweedie",TRUE,"chi-sq",17.097,6,NA,7e-04,"pine",10,12.6723,19.1257,6.0481,"a",0.9976,0.5852,0.0154,0.4741,0.0242,9e-04
+"Plant Biomass","Lignin","tweedie",TRUE,"chi-sq",17.097,6,NA,7e-04,"oak",10,14.9336,26.7229,8.4505,"a",0.9976,0.5852,0.0154,0.4741,0.0242,9e-04
+"Plant Biomass","Lignin","tweedie",TRUE,"chi-sq",17.097,6,NA,7e-04,"mixed",10,3.3621,7.7359,2.4463,"a",0.9976,0.5852,0.0154,0.4741,0.0242,9e-04
+"Plant Biomass","Lignin","tweedie",TRUE,"chi-sq",17.097,6,NA,7e-04,"ash",10,110.8901,182.3765,57.6725,"b",0.9976,0.5852,0.0154,0.4741,0.0242,9e-04
+"Plant Biomass","Other","tweedie",TRUE,"chi-sq",3.172,6,NA,0.3659,"pine",10,14.622,20.6696,6.5363,"a",0.9974,0.8494,0.3934,0.9256,0.5014,0.854
+"Plant Biomass","Other","tweedie",TRUE,"chi-sq",3.172,6,NA,0.3659,"oak",10,16.3838,15.6729,4.9562,"a",0.9974,0.8494,0.3934,0.9256,0.5014,0.854
+"Plant Biomass","Other","tweedie",TRUE,"chi-sq",3.172,6,NA,0.3659,"mixed",10,22.8416,42.5103,13.4429,"a",0.9974,0.8494,0.3934,0.9256,0.5014,0.854
+"Plant Biomass","Other","tweedie",TRUE,"chi-sq",3.172,6,NA,0.3659,"ash",10,33.1459,22.3816,7.0777,"a",0.9974,0.8494,0.3934,0.9256,0.5014,0.854
+"Fungal Biomass","All Fungal Biomass","tweedie",TRUE,"chi-sq",3.752,6,NA,0.2895,"pine",10,3.1444,5.8035,1.8352,"a",0.5838,0.9993,0.5145,0.5139,0.9994,0.4479
+"Fungal Biomass","All Fungal Biomass","tweedie",TRUE,"chi-sq",3.752,6,NA,0.2895,"oak",10,9.801,18.1389,5.736,"a",0.5838,0.9993,0.5145,0.5139,0.9994,0.4479
+"Fungal Biomass","All Fungal Biomass","tweedie",TRUE,"chi-sq",3.752,6,NA,0.2895,"mixed",10,2.7474,7.1923,2.2744,"a",0.5838,0.9993,0.5145,0.5139,0.9994,0.4479
+"Fungal Biomass","All Fungal Biomass","tweedie",TRUE,"chi-sq",3.752,6,NA,0.2895,"ash",10,10.6871,22.747,7.1932,"a",0.5838,0.9993,0.5145,0.5139,0.9994,0.4479
+"Fungal Biomass","Chitin","tweedie",TRUE,"chi-sq",1.221,6,NA,0.748,"pine",10,3.1444,5.8035,1.8352,"a",0.8319,0.9985,0.9968,0.7522,0.9163,0.9831
+"Fungal Biomass","Chitin","tweedie",TRUE,"chi-sq",1.221,6,NA,0.748,"oak",10,5.852,8.7121,2.755,"a",0.8319,0.9985,0.9968,0.7522,0.9163,0.9831
+"Fungal Biomass","Chitin","tweedie",TRUE,"chi-sq",1.221,6,NA,0.748,"mixed",10,2.7474,7.1923,2.2744,"a",0.8319,0.9985,0.9968,0.7522,0.9163,0.9831
+"Fungal Biomass","Chitin","tweedie",TRUE,"chi-sq",1.221,6,NA,0.748,"ash",10,3.71,6.3851,2.0192,"a",0.8319,0.9985,0.9968,0.7522,0.9163,0.9831
+"Fungal Biomass","Glucans","tweedie",TRUE,"chi-sq",4.537,6,NA,0.209,"pine",10,0,0,0,"a",NA,NA,NA,NA,NA,NA
+"Fungal Biomass","Glucans","tweedie",TRUE,"chi-sq",4.537,6,NA,0.209,"oak",10,3.9491,12.488,3.9491,"a",NA,NA,NA,NA,NA,NA
+"Fungal Biomass","Glucans","tweedie",TRUE,"chi-sq",4.537,6,NA,0.209,"mixed",10,0,0,0,"a",NA,NA,NA,NA,NA,NA
+"Fungal Biomass","Glucans","tweedie",TRUE,"chi-sq",4.537,6,NA,0.209,"ash",10,6.9772,17.7044,5.5986,"a",NA,NA,NA,NA,NA,NA
+"Bacterial Biomass","All Bacterial Biomass","tweedie",TRUE,"chi-sq",3.788,6,NA,0.2853,"pine",10,14.1524,17.8264,5.6372,"a",0.9308,0.2791,0.6291,0.5748,0.9261,0.8927
+"Bacterial Biomass","All Bacterial Biomass","tweedie",TRUE,"chi-sq",3.788,6,NA,0.2853,"oak",10,9.7478,19.5214,6.1732,"a",0.9308,0.2791,0.6291,0.5748,0.9261,0.8927
+"Bacterial Biomass","All Bacterial Biomass","tweedie",TRUE,"chi-sq",3.788,6,NA,0.2853,"mixed",10,3.2742,5.9671,1.887,"a",0.9308,0.2791,0.6291,0.5748,0.9261,0.8927
+"Bacterial Biomass","All Bacterial Biomass","tweedie",TRUE,"chi-sq",3.788,6,NA,0.2853,"ash",10,6.2228,13.1344,4.1535,"a",0.9308,0.2791,0.6291,0.5748,0.9261,0.8927
+"Bacterial Biomass","Peptidoglycan","tweedie",TRUE,"chi-sq",3.788,6,NA,0.2853,"pine",10,14.1524,17.8264,5.6372,"a",0.9308,0.2791,0.6291,0.5748,0.9261,0.8927
+"Bacterial Biomass","Peptidoglycan","tweedie",TRUE,"chi-sq",3.788,6,NA,0.2853,"oak",10,9.7478,19.5214,6.1732,"a",0.9308,0.2791,0.6291,0.5748,0.9261,0.8927
+"Bacterial Biomass","Peptidoglycan","tweedie",TRUE,"chi-sq",3.788,6,NA,0.2853,"mixed",10,3.2742,5.9671,1.887,"a",0.9308,0.2791,0.6291,0.5748,0.9261,0.8927
+"Bacterial Biomass","Peptidoglycan","tweedie",TRUE,"chi-sq",3.788,6,NA,0.2853,"ash",10,6.2228,13.1344,4.1535,"a",0.9308,0.2791,0.6291,0.5748,0.9261,0.8927
