@@ -1,0 +1,7 @@
+"pair","R2","F","p_raw","p_adj","cld_A","cld_B","sig_adj"
+"pine-oak",0.0239,0.44,0.617,1,"a","a",FALSE
+"pine-mixed",0.051,0.968,0.38,1,"a","ab",FALSE
+"pine-ash",0.2582,6.266,0.007,0.042,"a","b",TRUE
+"oak-mixed",0.1004,2.009,0.133,0.798,"a","ab",FALSE
+"oak-ash",0.3152,8.285,0.002,0.012,"a","b",TRUE
+"mixed-ash",0.1362,2.839,0.058,0.348,"ab","b",FALSE

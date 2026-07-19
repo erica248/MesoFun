@@ -11,8 +11,8 @@ DATA_DIR <- "data"
 FIG_DIR  <- "figures"
 
 # ── Read-mapping CAZyme matrix (update filename when data arrives) ──────────
-PATH_CAZY_MATRIX      <- file.path(DATA_DIR, "cazy_readmapping_count_matrix.tsv")
-PATH_CAZY_MATRIX_NORM <- file.path(DATA_DIR, "cazy_readmapping_count_matrix_norm.tsv")
+PATH_CAZY_MATRIX      <- file.path(DATA_DIR, "cazy_readmap_fungi_matrix.tsv")
+PATH_CAZY_MATRIX_NORM <- file.path(DATA_DIR, "cazy_readmap_fungi_matrix_normalized_orthodb.tsv")
 
 # ── Shared data files (symlinked from Metagenome_Analysis/data/) ────────────
 PATH_ORTHODB_GEQ   <- file.path(DATA_DIR, "orthodb_genome_equivalents.tsv")

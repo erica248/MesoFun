@@ -1,10 +1,10 @@
 # Table 17: Model comparison across 10 CAZy response variables.
 # M1: abiotic (pH + C:N + VWC)
 # M2: abiotic + ITS fungi (ITS_copies + ITS_OTU_richness + saprotrophic relative abundance)
-# M3: abiotic + ITS fungi + stand_type
+# M3: abiotic + ITS fungi + am_ba (AM basal area, m² m⁻²)
 # Family chosen per response: Gaussian if residuals are normal and <5% zeros,
 # else Tweedie GLM via glmmTMB (log link; power p estimated by ML internally).
-# Best model selected by 2-AIC rule.
+# Best model selected by ΔAIC < 2 rule (simpler model wins only if ΔAIC strictly < 2).
 # Outputs to figures/17/with_ash/ and figures/17/without_ash/
 
 suppressMessages({
@@ -122,8 +122,8 @@ nested_p <- function(m_a, m_b) {
 best_by_2aic <- function(aic1, aic2, aic3) {
   if (any(is.na(c(aic1, aic2, aic3)))) return(NA_character_)
   best_aic <- min(aic1, aic2, aic3)
-  if (aic1 - best_aic <= 2) return("M1")
-  if (aic2 - best_aic <= 2) return("M2")
+  if (aic1 - best_aic < 2) return("M1")
+  if (aic2 - best_aic < 2) return("M2")
   return("M3")
 }
 
@@ -133,10 +133,9 @@ fit_models <- function(pgc_df, env_df, stand_order) {
     left_join(env_df, by = "stake")
   ok <- is.finite(d$pgc) & is.finite(d$pH) & is.finite(d$CN_ratio) &
         is.finite(d$vwc) & is.finite(d$its_copies) & is.finite(d$its_richness) &
-        is.finite(d$sap_pct)
+        is.finite(d$sap_pct) & is.finite(d$am_ba)
   d  <- d[ok, ]
   if (nrow(d) < 10) return(NULL)
-  d$stand_type <- factor(d$stand_type, levels = stand_order)
 
   # Scale ITS predictors to unit SD for numerical stability (standardized betas are
   # invariant to this; raw coefficient scale would otherwise span 3+ orders of magnitude).
@@ -153,9 +152,9 @@ fit_models <- function(pgc_df, env_df, stand_order) {
   if (use_tweedie) {
     tw_ok <- tryCatch({
       suppressWarnings({
-        m1 <- glmmTMB(pgc ~ pH + CN_ratio + vwc,                                         family = tweedie(link = "log"), data = d)
-        m2 <- glmmTMB(pgc ~ pH + CN_ratio + vwc + its_copies + its_richness + sap_pct,              family = tweedie(link = "log"), data = d)
-        m3 <- glmmTMB(pgc ~ pH + CN_ratio + vwc + its_copies + its_richness + sap_pct + stand_type, family = tweedie(link = "log"), data = d)
+        m1 <- glmmTMB(pgc ~ pH + CN_ratio + vwc,                                                                    family = tweedie(link = "log"), data = d)
+        m2 <- glmmTMB(pgc ~ pH + CN_ratio + vwc + its_copies + its_richness + sap_pct,                             family = tweedie(link = "log"), data = d)
+        m3 <- glmmTMB(pgc ~ pH + CN_ratio + vwc + its_copies + its_richness + sap_pct + am_ba, family = tweedie(link = "log"), data = d)
       })
       all(is.finite(c(AIC(m1), AIC(m2), AIC(m3))))
     }, error = function(e) FALSE)
@@ -170,9 +169,9 @@ fit_models <- function(pgc_df, env_df, stand_order) {
   }
 
   if (!use_tweedie) {
-    m1 <- lm(pgc ~ pH + CN_ratio + vwc,                                         data = d)
-    m2 <- lm(pgc ~ pH + CN_ratio + vwc + its_copies + its_richness + sap_pct,              data = d)
-    m3 <- lm(pgc ~ pH + CN_ratio + vwc + its_copies + its_richness + sap_pct + stand_type, data = d)
+    m1 <- lm(pgc ~ pH + CN_ratio + vwc,                                                                    data = d)
+    m2 <- lm(pgc ~ pH + CN_ratio + vwc + its_copies + its_richness + sap_pct,                             data = d)
+    m3 <- lm(pgc ~ pH + CN_ratio + vwc + its_copies + its_richness + sap_pct + am_ba, data = d)
     family_label <- if (exists("family_label") && family_label == "Gaussian*") "Gaussian*" else "Gaussian"
   }
 
@@ -187,8 +186,7 @@ fit_models <- function(pgc_df, env_df, stand_order) {
   b_its_copies    <- .get_b(bc, "its_copies")
   b_its_richness  <- .get_b(bc, "its_richness")
   b_sap_pct        <- .get_b(bc, "sap_pct")
-  b_oak           <- .get_b(bc, "stand_typeoak")
-  b_mix           <- .get_b(bc, "stand_typemixed")
+  b_am_ba <- .get_b(bc, "am_ba")
   hci <- function(b) if (all(is.na(b))) NA_real_ else (b["hi"] - b["lo"]) / 2
 
   list(
@@ -206,17 +204,15 @@ fit_models <- function(pgc_df, env_df, stand_order) {
     m3_vwc_p           = get_coef_p(m3, "vwc"),
     m3_its_copies_p    = get_coef_p(m3, "its_copies"),
     m3_its_richness_p  = get_coef_p(m3, "its_richness"),
-    m3_sap_pct_p        = get_coef_p(m3, "sap_pct"),
-    m3_oak_p           = get_coef_p(m3, "stand_typeoak"),
-    m3_mixed_p         = get_coef_p(m3, "stand_typemixed"),
+    m3_sap_pct_p       = get_coef_p(m3, "sap_pct"),
+    m3_am_ba_p      = get_coef_p(m3, "am_ba"),
     beta_pH            = b_pH["est"],           beta_pH_hci           = hci(b_pH),
     beta_CN            = b_CN["est"],           beta_CN_hci           = hci(b_CN),
     beta_vwc           = b_vwc["est"],          beta_vwc_hci          = hci(b_vwc),
     beta_its_copies    = b_its_copies["est"],   beta_its_copies_hci   = hci(b_its_copies),
     beta_its_richness  = b_its_richness["est"], beta_its_richness_hci = hci(b_its_richness),
-    beta_sap_pct        = b_sap_pct["est"],       beta_sap_pct_hci       = hci(b_sap_pct),
-    beta_oak           = b_oak["est"],          beta_oak_hci          = hci(b_oak),
-    beta_mixed         = b_mix["est"],          beta_mixed_hci        = hci(b_mix)
+    beta_sap_pct       = b_sap_pct["est"],      beta_sap_pct_hci      = hci(b_sap_pct),
+    beta_am_ba      = b_am_ba["est"],     beta_am_ba_hci     = hci(b_am_ba)
   )
 }
 
@@ -258,10 +254,13 @@ for (sub_info in ash_subsets) {
     filter(stand_type %in% stand_order) %>%
     mutate(stand_type = factor(stand_type, levels = stand_order))
 
-  stake_env <- read.csv(PATH_STAKE_DATA, check.names = FALSE) %>%
-    filter(metagenomics == "yes") %>%
-    select(stake, pH, CN_ratio, vwc = `vwc_2026-06-15`, its_richness = ITS_OTU_richness) %>%
-    left_join(its_qpcr,  by = "stake") %>%
+  stake_raw_env <- read.csv(PATH_STAKE_DATA, check.names = FALSE) %>%
+    filter(metagenomics == "yes")
+  stake_raw_env$am_ba <- stake_raw_env$basal_area_cm2_per_m2_AM
+  stake_env <- stake_raw_env %>%
+    select(stake, pH, CN_ratio, vwc = `vwc_2026-06-15`, its_richness = ITS_OTU_richness,
+           am_ba) %>%
+    left_join(its_qpcr,   by = "stake") %>%
     left_join(sap_pct_df, by = "stake")
 
   results_list <- lapply(RESPONSE_DEFS, function(rd) {
@@ -284,16 +283,15 @@ for (sub_info in ash_subsets) {
       M1_R2             = res$M1_R2,             M2_R2              = res$M2_R2,              M3_R2             = res$M3_R2,
       m3_pH_p           = res$m3_pH_p,           m3_CN_p            = res$m3_CN_p,            m3_vwc_p          = res$m3_vwc_p,
       m3_its_copies_p    = res$m3_its_copies_p,    m3_its_richness_p  = res$m3_its_richness_p,
-      m3_sap_pct_p        = res$m3_sap_pct_p,
-      m3_oak_p          = res$m3_oak_p,          m3_mixed_p         = res$m3_mixed_p,
+      m3_sap_pct_p      = res$m3_sap_pct_p,
+      m3_am_ba_p     = res$m3_am_ba_p,
       beta_pH           = res$beta_pH,           beta_pH_hci           = res$beta_pH_hci,
       beta_CN           = res$beta_CN,           beta_CN_hci           = res$beta_CN_hci,
       beta_vwc          = res$beta_vwc,          beta_vwc_hci          = res$beta_vwc_hci,
-      beta_its_copies    = res$beta_its_copies,    beta_its_copies_hci   = res$beta_its_copies_hci,
-      beta_its_richness  = res$beta_its_richness, beta_its_richness_hci = res$beta_its_richness_hci,
-      beta_sap_pct        = res$beta_sap_pct,       beta_sap_pct_hci       = res$beta_sap_pct_hci,
-      beta_oak          = res$beta_oak,          beta_oak_hci          = res$beta_oak_hci,
-      beta_mixed        = res$beta_mixed,        beta_mixed_hci        = res$beta_mixed_hci,
+      beta_its_copies   = res$beta_its_copies,   beta_its_copies_hci   = res$beta_its_copies_hci,
+      beta_its_richness = res$beta_its_richness, beta_its_richness_hci = res$beta_its_richness_hci,
+      beta_sap_pct      = res$beta_sap_pct,      beta_sap_pct_hci      = res$beta_sap_pct_hci,
+      beta_am_ba     = res$beta_am_ba,     beta_am_ba_hci     = res$beta_am_ba_hci,
       stringsAsFactors = FALSE
     )
   })
@@ -330,7 +328,7 @@ for (sub_info in ash_subsets) {
       if (!ib) {
         cell_spec(txt, color = "gray70", italic = TRUE, bold = sig, format = "html")
       } else {
-        col <- if (!is.na(bi) && bi > 0) "#1a5276" else "#7b241c"
+        col <- if (!is.na(bi) && bi > 0) "#7b241c" else "#1a5276"
         cell_spec(txt, bold = sig, color = col, format = "html")
       }
     }, b, hci, p, in_best, USE.NAMES = FALSE)
@@ -338,7 +336,7 @@ for (sub_info in ash_subsets) {
 
   abiotic_in_best <- rep(TRUE, nrow(results_df))
   its_in_best     <- results_df$best_2aic %in% c("M2", "M3")
-  stand_in_best   <- results_df$best_2aic == "M3"
+  ba_in_best      <- results_df$best_2aic == "M3"
 
   disp <- data.frame(
     Response          = results_df$Response,
@@ -358,23 +356,23 @@ for (sub_info in ash_subsets) {
     beta_vwc          = beta_cell_m3(results_df$beta_vwc,          results_df$beta_vwc_hci,          results_df$m3_vwc_p,          abiotic_in_best),
     beta_its_copies    = beta_cell_m3(results_df$beta_its_copies,    results_df$beta_its_copies_hci,    results_df$m3_its_copies_p,    its_in_best),
     beta_its_richness  = beta_cell_m3(results_df$beta_its_richness,  results_df$beta_its_richness_hci,  results_df$m3_its_richness_p,  its_in_best),
-    beta_sap_pct        = beta_cell_m3(results_df$beta_sap_pct,        results_df$beta_sap_pct_hci,        results_df$m3_sap_pct_p,        its_in_best),
-    beta_oak          = beta_cell_m3(results_df$beta_oak,          results_df$beta_oak_hci,          results_df$m3_oak_p,          stand_in_best),
-    beta_mixed        = beta_cell_m3(results_df$beta_mixed,        results_df$beta_mixed_hci,        results_df$m3_mixed_p,        stand_in_best),
+    beta_sap_pct      = beta_cell_m3(results_df$beta_sap_pct,  results_df$beta_sap_pct_hci,  results_df$m3_sap_pct_p,  its_in_best),
+    beta_am_ba     = beta_cell_m3(results_df$beta_am_ba, results_df$beta_am_ba_hci, results_df$m3_am_ba_p, ba_in_best),
     stringsAsFactors  = FALSE
   )
 
   col_names_html <- c(
     "Response", "n", "Family", "Zeros", "S-W p",
     "Best",
-    "<b>M1</b><br><i>abiotic</i>",
-    "<b>M2</b><br><i>abiotic +<br>fungal</i>",
-    "<b>M3</b><br><i>M2 +<br>stand type</i>",
-    "<b>M1</b><br><i>abiotic</i>",
-    "<b>M2</b><br><i>abiotic +<br>fungal</i>",
-    "<b>M3</b><br><i>M2 +<br>stand type</i>",
-    "pH", "C:N", "VWC", "ITS<br>copies", "ITS<br>richness", "Saprotroph<br>%",
-    "oak<br>vs pine", "mix<br>vs pine"
+    "<b>M1:</b><br><br><i style='font-weight:normal'>abiotic</i>",
+    "<b>M2:</b><br><i style='font-weight:normal'>abiotic +<br>fungal</i>",
+    "<b>M3:</b><br><i style='font-weight:normal'>M2 +<br>AM BA</i>",
+    "<b>M1:</b><br><br><i style='font-weight:normal'>abiotic</i>",
+    "<b>M2:</b><br><i style='font-weight:normal'>abiotic +<br>fungal</i>",
+    "<b>M3:</b><br><i style='font-weight:normal'>M2 +<br>AM BA</i>",
+    "pH", "C:N", "VWC<br><i style='font-weight:normal'>June<br>2026</i>",
+    "ITS<br>copies", "ITS<br>richness", "Saprotroph<br><i style='font-weight:normal'>rel. abund.</i>",
+    "AM basal area<br><i style='font-weight:normal'>(m² m⁻²)</i>"
   )
 
   sec_rows <- list(
@@ -389,7 +387,7 @@ for (sub_info in ash_subsets) {
                             "c",
                             "c", "c", "c",
                             "c", "c", "c",
-                            "c", "c", "c", "c", "c", "c", "c", "c")) %>%
+                            "c", "c", "c", "c", "c", "c", "c")) %>%
     kable_paper(c("hover", "striped"), full_width = TRUE, font_size = 11) %>%
     add_header_above(
       c(" " = 3,
@@ -397,7 +395,7 @@ for (sub_info in ash_subsets) {
         "Model" = 1,
         "R²" = 3,
         "AIC" = 3,
-        "M3 Std. β ± 95% CI" = 8),
+        "M3 Std. β ± 95% CI" = 7),
       escape = FALSE, bold = TRUE,
       background = c("white", "#f9e4b7", "#d4e6f1", "#d5f5e3", "#d5f5e3", "#e8daef")
     ) %>%
@@ -415,12 +413,14 @@ for (sub_info in ash_subsets) {
       general = paste0(
         "<i>All betas from M3 (full model; Wald tests). <i>",
         "<i>Grey italic β = predictor not in best AIC model; bold β = p < 0.05 (M3 Wald). <i>",
-        "<i>Green AIC = best model (2-ΔAIC rule). <i>",
-        "<i>Gaussian β: sd(x)/sd(y) | Tw-GLM β: sd(x)×coef [log(μ) per SD of x]. <i>",
-        "<i>R²: r² or cor(fitted,obs)². Gaussian* = Tweedie fallback. <i>"
+        "<i>Green AIC = best model (ΔAIC &lt; 2 rule). <i>",
+        "<i>Gaussian β: sd(x)/sd(y)  <i>",
+        "<i>R²: r² or cor(fitted,obs)². <i>"
       ),
       escape = FALSE, footnote_as_chunk = TRUE
     )
+
+# | Tw-GLM β: sd(x)×coef [log(μ) per SD of x].
 
   # Build self-contained HTML (no pandoc): inline the bundled lightable CSS
   lightable_css <- paste(readLines(

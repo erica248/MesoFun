@@ -4,10 +4,12 @@
 "Abiotic","Soil pH",0.275,0.0035,29,0.241,0.0069,29
 "Plant","Total Basal Area (cm2 per m2)",0.002,0.8357,29,0.002,0.8396,29
 "Plant","EM Trees (% Basal Area)",0.061,0.1951,29,0.002,0.8072,29
+"Plant","AM Basal Area (cm2 per m2)",0.014,0.5344,29,0.011,0.5803,29
 "Plant","Tree Diversity by Basal Area",0.004,0.7335,29,0,0.923,29
 "Plant","Total Stems (per m2)",0.069,0.1687,29,0.014,0.5443,29
 "Plant","Tree Diversity by Stem Density",0.002,0.8006,29,0.007,0.669,29
 "Plant","EM Stems (% of Total)",0.017,0.5046,29,0.013,0.5518,29
+"Plant","AM Stems (per m2)",0.093,0.1068,29,0.029,0.3768,29
 "Plant","Herbaceous Richness",0.032,0.3729,27,0,0.9346,27
 "Fungal","ITS Total Reads",0.021,0.4567,29,0.011,0.5957,29
 "Fungal","ITS OTU Richness",0.027,0.394,29,0.023,0.435,29

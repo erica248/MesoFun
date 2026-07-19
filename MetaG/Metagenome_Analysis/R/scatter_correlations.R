@@ -46,9 +46,39 @@ STAND_ORDER <- c("pine", "oak", "mixed", "ash")
 # Stake 04-12 has protein_richness ~2x and CAZyme ~3x the next oak sample
 OAK_OUTLIER_STAKE <- "04-12"
 
+# ── Augment df: 2024 VWC average, ITS copies, guild relative abundances ───────
+vwc_2024_cols   <- grep("^vwc_2024-", names(df), value = TRUE)
+df$vwc_2024_avg <- rowMeans(df[, vwc_2024_cols, drop = FALSE], na.rm = TRUE)
+df$vwc_2024_avg[!is.finite(df$vwc_2024_avg)] <- NA_real_
+
+its_qpcr_raw <- read.csv(PATH_ITS_QPCR, check.names = FALSE) |>
+  transform(stake      = sprintf("%02d-%02d", Column, Row),
+            its_copies = as.numeric(gsub("[, ]", "", ITS_Copies))) |>
+  subset(select = c(stake, its_copies))
+df <- merge(df, its_qpcr_raw, by = "stake", all.x = TRUE)
+
+its_clean_raw <- read.csv(PATH_ITS_CLEAN, check.names = FALSE)
+guild_pct <- its_clean_raw |>
+  (\(d) {
+    d$is_sap      <- grepl("saprotroph",       d$primary_lifestyle, ignore.case = TRUE) & !is.na(d$primary_lifestyle)
+    d$is_ecto     <- !is.na(d$primary_lifestyle) & d$primary_lifestyle == "ectomycorrhizal"
+    d$is_pathogen <- !is.na(d$primary_lifestyle) & d$primary_lifestyle == "plant_pathogen"
+    aggregate(cbind(total = read_count,
+                    sap   = read_count * is_sap,
+                    ecto  = read_count * is_ecto,
+                    path  = read_count * is_pathogen) ~ stake,
+              data = d, FUN = sum, na.rm = TRUE)
+  })() |>
+  transform(sap_pct      = sap  / total,
+            ecto_pct     = ecto / total,
+            pathogen_pct = path / total) |>
+  subset(select = c(stake, sap_pct, ecto_pct, pathogen_pct))
+df <- merge(df, guild_pct, by = "stake", all.x = TRUE)
+
 # ── Predictor lists ───────────────────────────────────────────────────────────
 env_vars <- list(
-  list(var = "vwc_2026-06-15",  lab = "Volumetric Water Content (2026-06-15)"),
+  list(var = "vwc_2024_avg",    lab = "VWC (2024 average)"),
+  list(var = "vwc_2026-06-15",  lab = "VWC (2026-06-15)"),
   list(var = "CN_ratio",        lab = "Carbon:Nitrogen Ratio"),
   list(var = "pH",              lab = "Soil pH")
 )
@@ -56,18 +86,23 @@ env_vars <- list(
 plant_vars <- list(
   list(var = "total_basal_area_cm2_per_m2",   lab = "Total Basal Area (cm2 per m2)"),
   list(var = "EM_percent_basal_area",          lab = "EM Trees (% Basal Area)"),
+  list(var = "basal_area_cm2_per_m2_AM",       lab = "AM Basal Area (cm2 per m2)"),
   list(var = "tree_diversity_by_basal_area",   lab = "Tree Diversity by Basal Area"),
   list(var = "total_stems_per_m2",             lab = "Total Stems (per m2)"),
   list(var = "tree_diversity_by_stem_density", lab = "Tree Diversity by Stem Density"),
   list(var = "EM_percent_stems_per_m2",        lab = "EM Stems (% of Total)"),
+  list(var = "stems_per_m2_AM",                lab = "AM Stems (per m2)"),
   list(var = "herb_richness",                  lab = "Herbaceous Richness")
 )
 
 fungal_vars <- list(
-  list(var = "ITS_total_reads",        lab = "ITS Total Reads"),
+  list(var = "its_copies",             lab = "ITS Copies (qPCR)"),
   list(var = "ITS_OTU_richness",       lab = "ITS OTU Richness"),
   list(var = "EMF_OTU_richness",       lab = "EMF OTU Richness"),
-  list(var = "saprotroph_OTU_richness",lab = "Saprotroph OTU Richness")
+  list(var = "saprotroph_OTU_richness",lab = "Saprotroph OTU Richness"),
+  list(var = "sap_pct",                lab = "Saprotroph Relative Abundance"),
+  list(var = "ecto_pct",               lab = "Ectomycorrhizal Relative Abundance"),
+  list(var = "pathogen_pct",           lab = "Plant Pathogen Relative Abundance")
 )
 
 response_vars <- list(
@@ -398,10 +433,10 @@ Predictors fit by OLS; 95%% CI shown on scatter plots.<br>
 # tick marks.  A single legend occupies panel 4 (after the 3 Abiotic plots).
 # Y-axis range is shared globally across all panels.
 #
-# layout matrix (15 numbered panels + blank cells = 0):
-#   Row 1  [1  2  3  4  0  0  0]  ← Abiotic + legend
-#   Row 2  [5  6  7  8  9 10 11]  ← Plant
-#   Row 3  [12 13 14 15  0  0  0] ← Fungal
+# layout matrix (21 numbered panels + blank cells = 0):
+#   Row 1  [1  2  3  4  5  0  0  0  0]  ← Abiotic (4) + legend + 4 blank
+#   Row 2  [6  7  8  9 10 11 12 13 14]  ← Plant (9)
+#   Row 3  [15 16 17 18 19 20 21  0  0] ← Fungal (7) + 2 blank
 
 write_master_figure <- function(resp_var, resp_lab, data, colors, sub_name, out_dir) {
   y_all <- data[[resp_var]][is.finite(data[[resp_var]])]
@@ -410,14 +445,14 @@ write_master_figure <- function(resp_var, resp_lab, data, colors, sub_name, out_
   global_ylim <- range(y_all) + c(-ypad, ypad)
 
   mat <- rbind(
-    c( 1,  2,  3,  4,  0,  0,  0),
-    c( 5,  6,  7,  8,  9, 10, 11),
-    c(12, 13, 14, 15,  0,  0,  0)
+    c( 1,  2,  3,  4,  5,  0,  0,  0,  0),
+    c( 6,  7,  8,  9, 10, 11, 12, 13, 14),
+    c(15, 16, 17, 18, 19, 20, 21,  0,  0)
   )
 
   out_pdf <- file.path(out_dir, paste0(resp_var, "_master_figure.pdf"))
-  pdf(out_pdf, width = 14, height = 9)
-  layout(mat, widths = rep(1, 7), heights = rep(1, 3))
+  pdf(out_pdf, width = 18, height = 9)
+  layout(mat, widths = c(1.4, rep(1, 8)), heights = rep(1, 3))
 
   draw_panel <- function(pred, is_leftmost, row_label = NULL) {
     xv  <- data[[pred$var]]
@@ -479,7 +514,7 @@ write_master_figure <- function(resp_var, resp_lab, data, colors, sub_name, out_
                row_label   = if (i == 1L) "Abiotic" else NULL)
   }
 
-  # ── Legend panel (panel 4) ────────────────────────────────────────────────
+  # ── Legend panel (panel 5, after 4 abiotic plots) ────────────────────────
   par(mar = c(3.2, 0.5, 2.5, 0.5))
   plot.new()
   present <- STAND_ORDER[STAND_ORDER %in%

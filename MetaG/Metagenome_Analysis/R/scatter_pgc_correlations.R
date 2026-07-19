@@ -51,10 +51,36 @@ df <- pgc_df %>%
 cat("Samples:", nrow(df), "\n")
 cat("Stand types:", paste(sort(unique(df$stand_type)), collapse = ", "), "\n")
 
+# ── Augment df: 2024 VWC average, ITS copies, guild relative abundances ───────
+vwc_2024_cols   <- grep("^vwc_2024-", names(df), value = TRUE)
+df$vwc_2024_avg <- rowMeans(df[, vwc_2024_cols, drop = FALSE], na.rm = TRUE)
+df$vwc_2024_avg[!is.finite(df$vwc_2024_avg)] <- NA_real_
+
+its_qpcr_raw <- read.csv(PATH_ITS_QPCR, check.names = FALSE) %>%
+  mutate(stake      = sprintf("%02d-%02d", Column, Row),
+         its_copies = as.numeric(gsub("[, ]", "", ITS_Copies))) %>%
+  select(stake, its_copies)
+df <- df %>% left_join(its_qpcr_raw, by = "stake")
+
+its_clean_raw <- read.csv(PATH_ITS_CLEAN, check.names = FALSE)
+guild_pct <- its_clean_raw %>%
+  mutate(is_sap      = grepl("saprotroph", primary_lifestyle, ignore.case = TRUE) & !is.na(primary_lifestyle),
+         is_ecto     = !is.na(primary_lifestyle) & primary_lifestyle == "ectomycorrhizal",
+         is_pathogen = !is.na(primary_lifestyle) & primary_lifestyle == "plant_pathogen") %>%
+  group_by(stake) %>%
+  summarise(total        = sum(read_count, na.rm = TRUE),
+            sap_pct      = sum(read_count * is_sap,      na.rm = TRUE) / total,
+            ecto_pct     = sum(read_count * is_ecto,     na.rm = TRUE) / total,
+            pathogen_pct = sum(read_count * is_pathogen, na.rm = TRUE) / total,
+            .groups = "drop") %>%
+  select(stake, sap_pct, ecto_pct, pathogen_pct)
+df <- df %>% left_join(guild_pct, by = "stake")
+
 # ── Predictor lists (mirrors scatter_correlations.R) ──────────────────────────
 
 env_vars <- list(
-  list(var = "vwc_2026-06-15",  lab = "Volumetric Water Content"),
+  list(var = "vwc_2024_avg",    lab = "VWC (2024 average)"),
+  list(var = "vwc_2026-06-15",  lab = "VWC (2026-06-15)"),
   list(var = "CN_ratio",        lab = "C:N Ratio"),
   list(var = "pH",              lab = "Soil pH")
 )
@@ -62,18 +88,23 @@ env_vars <- list(
 plant_vars <- list(
   list(var = "total_basal_area_cm2_per_m2",   lab = "Total Basal Area (cm²/m²)"),
   list(var = "EM_percent_basal_area",          lab = "EM Trees (% Basal Area)"),
+  list(var = "basal_area_cm2_per_m2_AM",       lab = "AM Basal Area (cm²/m²)"),
   list(var = "tree_diversity_by_basal_area",   lab = "Tree Diversity (BA)"),
   list(var = "total_stems_per_m2",             lab = "Total Stems (per m²)"),
   list(var = "tree_diversity_by_stem_density", lab = "Tree Diversity (Stems)"),
   list(var = "EM_percent_stems_per_m2",        lab = "EM Stems (%)"),
+  list(var = "stems_per_m2_AM",                lab = "AM Stems (per m²)"),
   list(var = "herb_richness",                  lab = "Herb Richness")
 )
 
 fungal_vars <- list(
-  list(var = "ITS_total_reads",        lab = "ITS Total Reads"),
+  list(var = "its_copies",             lab = "ITS Copies (qPCR)"),
   list(var = "ITS_OTU_richness",       lab = "ITS OTU Richness"),
   list(var = "EMF_OTU_richness",       lab = "EMF OTU Richness"),
-  list(var = "saprotroph_OTU_richness",lab = "Saprotroph OTU Richness")
+  list(var = "saprotroph_OTU_richness",lab = "Saprotroph OTU Richness"),
+  list(var = "sap_pct",                lab = "Saprotroph Relative Abundance"),
+  list(var = "ecto_pct",               lab = "Ectomycorrhizal Relative Abundance"),
+  list(var = "pathogen_pct",           lab = "Plant Pathogen Relative Abundance")
 )
 
 response_vars <- list(
@@ -174,14 +205,14 @@ write_master_figure <- function(resp_var, resp_lab, data, sub_name, out_dir) {
   global_ylim <- range(y_all) + c(-ypad, ypad)
 
   mat <- rbind(
-    c( 1,  2,  3,  4,  0,  0,  0),
-    c( 5,  6,  7,  8,  9, 10, 11),
-    c(12, 13, 14, 15,  0,  0,  0)
+    c( 1,  2,  3,  4,  5,  0,  0,  0,  0),
+    c( 6,  7,  8,  9, 10, 11, 12, 13, 14),
+    c(15, 16, 17, 18, 19, 20, 21,  0,  0)
   )
 
   out_pdf <- file.path(out_dir, paste0(resp_var, "_master_figure.pdf"))
-  pdf(out_pdf, width = 14, height = 9)
-  layout(mat, widths = rep(1, 7), heights = rep(1, 3))
+  pdf(out_pdf, width = 18, height = 9)
+  layout(mat, widths = c(1.25, rep(1, 8)), heights = rep(1, 3))
 
   draw_panel <- function(pred, is_leftmost, row_label = NULL) {
     xv <- data[[pred$var]]; yv <- data[[resp_var]]

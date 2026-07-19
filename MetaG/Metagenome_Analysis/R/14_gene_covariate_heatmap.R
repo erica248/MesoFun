@@ -1,9 +1,11 @@
 # Figure 14: Spearman correlation heatmap of CAZy gene family pseudo-genome
-# counts vs. environmental, fungal ITS, and tree stand structure predictors.
-# Rows: CAZy families ordered by origin → substrate (same as Figure 11).
-# Columns: 7 predictors in 3 groups (Abiotic / Fungal ITS / Tree Basal Area).
+# counts vs. environmental, fungal ITS, and mesophication predictors.
+# Rows: predictors in 3 groups (Abiotic / Fungal ITS / Mesophication indicators).
+# Columns: CAZy families ordered by origin → substrate (same as Figure 11).
 # Color: Spearman ρ on a diverging scale (blue→white→red).
-# Asterisks: BH-FDR corrected significance (* q<0.05, ** q<0.01, *** q<0.001).
+# Asterisks: uncorrected significance (+ p<0.10, * p<0.05, ** p<0.01, *** p<0.001).
+# Bottom annotation: origin / substrate / class color bars per gene family.
+# Right annotation: Spearman ρ of each predictor with total CAZy pgc and richness.
 # Outputs to figures/14/with_ash/ and figures/14/without_ash/
 
 suppressMessages({
@@ -18,34 +20,49 @@ source("R/utils_base_plots.R")
 # ── Shared data loaded once ────────────────────────────────────────────────────
 
 mat_raw    <- read.delim(PATH_CAZY_MATRIX, check.names = FALSE)
-stakes_raw <- read.csv(PATH_STAKES) %>% filter(metagenomics == "yes") %>% select(stake, stand_type) %>%
+stakes_raw <- read.csv(PATH_STAKES) %>% filter(metagenomics == "yes") %>%
+  select(stake, stand_type) %>%
   mutate(stand_type = ifelse(stand_type == "ash or elm", "ash", stand_type))
 lookup_raw <- read.csv(PATH_LOOKUP_CSV_V2, check.names = FALSE)
-orthodb    <- read.delim(PATH_ORTHODB_GEQ, check.names = FALSE) %>% select(sample, orthodb_geo_mean)
+orthodb    <- read.delim(PATH_ORTHODB_GEQ, check.names = FALSE) %>%
+  select(sample, orthodb_geo_mean)
 sum_stats  <- read.delim(file.path("data", "summary_stats.tsv"), check.names = FALSE)
 
-stake_raw  <- read.csv(PATH_STAKE_DATA, check.names = FALSE) %>% filter(metagenomics == "yes")
-pine_cols  <- intersect(c("PIST", "PIRE", "PIGL"),         names(stake_raw))
-oak_cols   <- intersect(c("QUXX", "QUMA", "QURU"),         names(stake_raw))
-maple_cols <- intersect(c("ACSA", "ACRU", "ACSP", "ACXX"), names(stake_raw))
-stake_raw$pine_ba  <- rowSums(stake_raw[, pine_cols,  drop = FALSE], na.rm = TRUE)
-stake_raw$oak_ba   <- rowSums(stake_raw[, oak_cols,   drop = FALSE], na.rm = TRUE)
-stake_raw$maple_ba <- rowSums(stake_raw[, maple_cols, drop = FALSE], na.rm = TRUE)
-cat("Pine BA species included: ", paste(pine_cols,  collapse = ", "), "\n")
-cat("Oak BA species included:  ", paste(oak_cols,   collapse = ", "), "\n")
-cat("Maple BA species included:", paste(maple_cols, collapse = ", "), "\n")
+stake_raw <- read.csv(PATH_STAKE_DATA, check.names = FALSE) %>%
+  filter(metagenomics == "yes")
 
+# 2024 VWC average
 vwc_2024_cols      <- intersect(c("vwc_2024-05-17", "vwc_2024-06-05", "vwc_2024-06-14",
                                    "vwc_2024-07-07", "vwc_2024-10-16"), names(stake_raw))
 stake_raw$vwc_2024_avg <- rowMeans(stake_raw[, vwc_2024_cols, drop = FALSE], na.rm = TRUE)
 cat("2024 VWC average from:", paste(vwc_2024_cols, collapse = ", "), "\n")
 
+# ITS qPCR copies
 its_qpcr <- read.csv(PATH_ITS_QPCR, check.names = FALSE) %>%
   mutate(stake      = sprintf("%02d-%02d", Column, Row),
          its_copies = as.numeric(gsub("[, ]", "", ITS_Copies))) %>%
   select(stake, its_copies)
 stake_raw <- stake_raw %>% left_join(its_qpcr, by = "stake")
 cat("ITS qPCR copies joined:", sum(!is.na(stake_raw$its_copies)), "of", nrow(stake_raw), "stakes\n")
+
+# Saprotroph relative abundance from ITS clean
+its_clean <- read.csv(PATH_ITS_CLEAN, check.names = FALSE)
+sap_pct_df <- its_clean %>%
+  group_by(stake) %>%
+  summarise(
+    total_reads = sum(read_count, na.rm = TRUE),
+    sap_reads   = sum(read_count[grepl("saprotroph", primary_lifestyle, ignore.case = TRUE)],
+                      na.rm = TRUE),
+    sap_pct     = sap_reads / total_reads,
+    .groups = "drop"
+  ) %>%
+  select(stake, sap_pct)
+stake_raw <- stake_raw %>% left_join(sap_pct_df, by = "stake")
+cat("Saprotroph pct joined:", sum(!is.na(stake_raw$sap_pct)), "of", nrow(stake_raw), "stakes\n")
+
+# AM basal area and stem count
+stake_raw$am_ba   <- stake_raw$basal_area_cm2_per_m2_AM
+stake_raw$stems_am <- stake_raw$stems_per_m2_AM
 
 lookup_primary <- lookup_raw %>%
   transmute(family_base = str_remove(family, "_[0-9]+$"),
@@ -54,8 +71,8 @@ lookup_primary <- lookup_raw %>%
   distinct(family_base, .keep_all = TRUE)
 
 PRED_COLS <- c("pH", "CN_ratio", "vwc_2024_avg", "vwc_2026-06-15",
-               "its_copies", "ITS_OTU_richness",
-               "pine_ba", "oak_ba", "maple_ba")
+               "its_copies", "ITS_OTU_richness", "sap_pct",
+               "am_ba", "stems_am")
 
 PRED_GROUPS <- c(
   "pH"               = "Abiotic",
@@ -64,9 +81,9 @@ PRED_GROUPS <- c(
   "vwc_2026-06-15"   = "Abiotic",
   "its_copies"       = "Fungal ITS",
   "ITS_OTU_richness" = "Fungal ITS",
-  "pine_ba"          = "Tree Basal Area (BA)",
-  "oak_ba"           = "Tree Basal Area (BA)",
-  "maple_ba"         = "Tree Basal Area (BA)"
+  "sap_pct"          = "Fungal ITS",
+  "am_ba"            = "Mesophication\n'indicators'",
+  "stems_am"         = "Mesophication\n'indicators'"
 )
 
 PRED_LABELS <- c(
@@ -76,9 +93,9 @@ PRED_LABELS <- c(
   "vwc_2026-06-15"   = "VWC (June 2026)",
   "its_copies"       = "ITS copies",
   "ITS_OTU_richness" = "ITS richness",
-  "pine_ba"          = "Pine BA",
-  "oak_ba"           = "Oak BA",
-  "maple_ba"         = "Maple BA"
+  "sap_pct"          = "Saprotroph %",
+  "am_ba"            = "AM basal area",
+  "stems_am"         = "AM stem count"
 )
 
 class_keys <- c("GH", "AA", "CE", "CBM", "PL", "GT")
@@ -102,17 +119,16 @@ class_color_ext <- c(
   "Other" = "gray70"
 )
 
-col_group_factor <- factor(PRED_GROUPS[PRED_COLS],
-                           levels = c("Abiotic", "Fungal ITS", "Tree Basal Area (BA)"))
-rho_col <- colorRamp2(c(-1, 0, 1), c("steelblue", "white", "firebrick"))
-
+row_group_factor <- factor(PRED_GROUPS[PRED_COLS],
+                           levels = unique(PRED_GROUPS[PRED_COLS]))
+rho_col   <- colorRamp2(c(-1, 0, 1), c("steelblue", "white", "firebrick"))
 col_labels <- PRED_LABELS[PRED_COLS]
 
 # ── Ash subset loop ────────────────────────────────────────────────────────────
 
 ash_subsets <- list(
-  list(name = "with_ash",    stands = c("pine", "oak", "mixed", "ash"), width_px = 1600),
-  list(name = "without_ash", stands = STAND_ORDER_V2,                          width_px = 1600)
+  list(name = "with_ash",    stands = c("pine", "oak", "mixed", "ash")),
+  list(name = "without_ash", stands = STAND_ORDER_V2)
 )
 
 for (sub_info in ash_subsets) {
@@ -141,7 +157,7 @@ for (sub_info in ash_subsets) {
                    orthodb$orthodb_geo_mean[match(keep_samples, orthodb$sample)],
                    FUN = "/")
 
-  # ── 2. row_meta ─────────────────────────────────────────────────────────────
+  # ── 2. row_meta (gene family metadata, will become column metadata) ──────────
 
   row_meta <- tibble(family = rownames(pgc_mat)) %>%
     mutate(family_base = str_remove(family, "_[0-9]+$")) %>%
@@ -182,7 +198,8 @@ for (sub_info in ash_subsets) {
   cat("\nMissing values per predictor:\n")
   print(colSums(is.na(pred_mat)))
 
-  # ── 4. Spearman correlations ─────────────────────────────────────────────────
+  # ── 4. Spearman correlations (families × predictors, then transposed) ────────
+  # rho_mat: n_families × n_preds — will be transposed for the heatmap
 
   rho_mat  <- matrix(NA_real_, nrow = nrow(pgc_mat), ncol = length(PRED_COLS),
                      dimnames = list(row_meta$family, col_labels))
@@ -211,25 +228,18 @@ for (sub_info in ash_subsets) {
   cat("\nSignificant gene x predictor pairs (p < 0.05, uncorrected):", n_sig,
       "of", sum(!is.na(pval_mat)), "tested\n")
 
-  if (n_sig > 0) {
-    top_idx <- which(pval_mat < 0.05 & !is.na(pval_mat), arr.ind = TRUE)
-    top_df  <- data.frame(
-      family    = rownames(pval_mat)[top_idx[, 1]],
-      predictor = colnames(pval_mat)[top_idx[, 2]],
-      rho       = round(rho_mat[top_idx], 3),
-      p         = round(pval_mat[top_idx], 4)
-    )
-    print(top_df[order(top_df$p), ])
-  }
+  # Transpose for heatmap: rows = predictors, cols = families
+  rho_mat_t  <- t(rho_mat)
+  sig_mat_t  <- t(sig_mat)
 
-  # ── 4b. Bottom annotation correlations ───────────────────────────────────────
+  # ── 4b. Right annotation: predictor correlations with total CAZy pgc / richness ─
 
   total_pgc_vec   <- colSums(pgc_mat)
   cazyme_rich_vec <- setNames(sum_stats$genes_with_CAZy, sum_stats$sample)[keep_samples]
 
-  rho_bottom  <- matrix(NA_real_, nrow = 2, ncol = length(PRED_COLS),
-                        dimnames = list(c("CAZy pseudo-genome count", "CAZy richness"), col_labels))
-  pval_bottom <- rho_bottom
+  rho_right  <- matrix(NA_real_, nrow = length(PRED_COLS), ncol = 2,
+                       dimnames = list(col_labels, c("CAZyme pseudo-genome counts", "CAZyme richness")))
+  pval_right <- rho_right
 
   for (i in seq_along(PRED_COLS)) {
     pred_vals <- pred_mat[, PRED_COLS[i]]
@@ -237,28 +247,30 @@ for (sub_info in ash_subsets) {
     ok <- is.finite(total_pgc_vec) & is.finite(pred_vals)
     if (sum(ok) >= 4) {
       ct <- suppressWarnings(cor.test(total_pgc_vec[ok], pred_vals[ok], method = "spearman"))
-      rho_bottom["CAZy pseudo-genome count",  col_labels[i]] <- ct$estimate
-      pval_bottom["CAZy pseudo-genome count", col_labels[i]] <- ct$p.value
+      rho_right[col_labels[i], "CAZyme pseudo-genome counts"]   <- ct$estimate
+      pval_right[col_labels[i], "CAZyme pseudo-genome counts"]  <- ct$p.value
     }
 
     ok2 <- is.finite(cazyme_rich_vec) & is.finite(pred_vals)
     if (sum(ok2) >= 4) {
       ct2 <- suppressWarnings(cor.test(cazyme_rich_vec[ok2], pred_vals[ok2], method = "spearman"))
-      rho_bottom["CAZy richness",  col_labels[i]] <- ct2$estimate
-      pval_bottom["CAZy richness", col_labels[i]] <- ct2$p.value
+      rho_right[col_labels[i], "CAZyme richness"]  <- ct2$estimate
+      pval_right[col_labels[i], "CAZyme richness"] <- ct2$p.value
     }
   }
 
-  sig_bottom <- matrix("", nrow = 2, ncol = length(PRED_COLS), dimnames = dimnames(rho_bottom))
-  sig_bottom[!is.na(pval_bottom) & pval_bottom < 0.001] <- "***"
-  sig_bottom[!is.na(pval_bottom) & pval_bottom < 0.01  & sig_bottom == ""] <- "**"
-  sig_bottom[!is.na(pval_bottom) & pval_bottom < 0.05  & sig_bottom == ""] <- "*"
-  sig_bottom[!is.na(pval_bottom) & pval_bottom < 0.10  & sig_bottom == ""] <- "+"
-  cat("Bottom annotation significant pairs:\n"); print(sig_bottom)
+  sig_right <- matrix("", nrow = length(PRED_COLS), ncol = 2, dimnames = dimnames(rho_right))
+  sig_right[!is.na(pval_right) & pval_right < 0.001] <- "***"
+  sig_right[!is.na(pval_right) & pval_right < 0.01  & sig_right == ""] <- "**"
+  sig_right[!is.na(pval_right) & pval_right < 0.05  & sig_right == ""] <- "*"
+  sig_right[!is.na(pval_right) & pval_right < 0.10  & sig_right == ""] <- "+"
+  cat("Right annotation significant pairs:\n"); print(sig_right)
 
   # ── 5. ComplexHeatmap ────────────────────────────────────────────────────────
 
-  row_anno <- rowAnnotation(
+  # Top annotation: origin / substrate / class per gene family (column)
+  # Listed Origin first → topmost; Class last → closest to heatmap body
+  top_anno <- HeatmapAnnotation(
     Origin    = row_meta$origin,
     Substrate = row_meta$substrate,
     Class     = row_meta$cazy_class,
@@ -267,145 +279,199 @@ for (sub_info in ash_subsets) {
       Substrate = SUBSTRATE_COLORS_V2,
       Class     = class_color_ext
     ),
-    annotation_name_gp = gpar(fontsize = 8),
+    annotation_name_gp   = gpar(fontsize = 10),
+    annotation_name_side = "left",
     show_legend = c(Origin = FALSE, Substrate = FALSE, Class = FALSE)
   )
 
+  # Cell function: asterisks from transposed sig_mat
   cell_fn <- function(j, i, x, y, width, height, fill) {
-    lbl <- sig_mat[i, j]
-    if (nzchar(lbl))
-      grid.text(lbl, x, y, gp = gpar(fontsize = 11, col = "gray10"))
+    lbl <- sig_mat_t[i, j]
+    if (nzchar(lbl)) {
+      vj <- if (grepl("\\*", lbl)) 0.8 else 0.5
+      grid.text(lbl, x, y, rot = 90, hjust = 0.5, vjust = vj,
+                gp = gpar(fontsize = 10, col = "gray10"))
+    }
   }
 
-  make_bottom_row <- function(row_name) {
-    rho_row <- unname(rho_bottom[row_name, ])
-    pch_row <- ifelse(sig_bottom[row_name, ] == "", NA, sig_bottom[row_name, ])
+  # Right annotation: predictor × (total pgc, richness) correlations
+  make_right_col <- function(metric_name) {
+    rho_vals <- unname(rho_right[, metric_name])
+    pch_vals <- ifelse(sig_right[, metric_name] == "", NA, sig_right[, metric_name])
     anno_simple(
-      rho_row,
-      col    = rho_col,
-      height = unit(8, "mm"),
-      pch    = unname(pch_row),
-      pt_gp  = gpar(fontsize = 9, col = "gray10")
+      rho_vals,
+      col   = rho_col,
+      width = unit(8, "mm"),
+      pch   = pch_vals,
+      pt_gp = gpar(fontsize = 10, col = "gray10")
     )
   }
 
-  bottom_anno <- HeatmapAnnotation(
-    `CAZy pseudo-genome count` = make_bottom_row("CAZy pseudo-genome count"),
-    `CAZy richness`            = make_bottom_row("CAZy richness"),
-    annotation_name_gp   = gpar(fontsize = 8),
-    annotation_name_side = "right",
+  right_anno <- rowAnnotation(
+    pgc      = make_right_col("CAZyme pseudo-genome counts"),
+    richness = make_right_col("CAZyme richness"),
+    show_annotation_name = FALSE,
     show_legend          = FALSE
   )
 
+  # Legends
   lgd_rho <- Legend(
     col_fun   = rho_col,
     title     = "Spearman ρ",
-    title_gp  = gpar(fontsize = 8, fontface = "bold"),
-    labels_gp = gpar(fontsize = 8),
+    title_gp  = gpar(fontsize = 10, fontface = "bold"),
+    labels_gp = gpar(fontsize = 9),
     at        = c(-1, -0.5, 0, 0.5, 1)
   )
   lgd_origin <- Legend(
     labels    = origin_levels,
     title     = "Origin",
-    title_gp  = gpar(fontsize = 8, fontface = "bold"),
-    labels_gp = gpar(fontsize = 8),
+    title_gp  = gpar(fontsize = 10, fontface = "bold"),
+    labels_gp = gpar(fontsize = 9),
     legend_gp = gpar(fill = ORIGIN_COLORS_V2[origin_levels])
   )
   lgd_substrate <- Legend(
     labels    = substrate_levels,
     title     = "Substrate",
-    title_gp  = gpar(fontsize = 8, fontface = "bold"),
-    labels_gp = gpar(fontsize = 8),
+    title_gp  = gpar(fontsize = 10, fontface = "bold"),
+    labels_gp = gpar(fontsize = 9),
     legend_gp = gpar(fill = SUBSTRATE_COLORS_V2[substrate_levels])
   )
   present_classes <- names(class_color_ext)[names(class_color_ext) %in% unique(row_meta$cazy_class)]
   lgd_class <- Legend(
     labels    = present_classes,
     title     = "Class",
-    title_gp  = gpar(fontsize = 8, fontface = "bold"),
-    labels_gp = gpar(fontsize = 8),
+    title_gp  = gpar(fontsize = 10, fontface = "bold"),
+    labels_gp = gpar(fontsize = 9),
     legend_gp = gpar(fill = class_color_ext[present_classes])
   )
   lgd_sig <- Legend(
     labels    = c("+   p < 0.10", "*   p < 0.05", "**  p < 0.01", "*** p < 0.001"),
     title     = "Significance",
-    title_gp  = gpar(fontsize = 8, fontface = "bold"),
-    labels_gp = gpar(fontsize = 8),
+    title_gp  = gpar(fontsize = 10, fontface = "bold"),
+    labels_gp = gpar(fontsize = 9),
     type      = "points",
     pch       = 8,
     legend_gp = gpar(col = "gray10")
   )
-  lgd_packed <- packLegend(lgd_rho, lgd_origin, lgd_substrate, lgd_class, lgd_sig,
-                            direction = "vertical", gap = unit(3, "mm"))
-
+  # Vertical substrate boundary lines (within each origin column slice)
   substrate_boundaries <- row_meta %>%
     group_by(origin) %>%
     group_modify(~ {
       counts <- .x %>% dplyr::count(substrate, .drop = FALSE) %>% filter(n > 0)
       cum    <- cumsum(counts$n)
-      tibble(boundary_y_npc = 1 - cum[-length(cum)] / nrow(.x))
+      tibble(boundary_x_npc = cum[-length(cum)] / nrow(.x))
     }) %>%
     ungroup()
 
-  n_rows       <- nrow(rho_mat)
-  n_col_slices <- nlevels(col_group_factor)
+  n_families   <- nrow(rho_mat)
+  n_preds      <- length(PRED_COLS)
+  n_row_slices <- nlevels(row_group_factor)
+  n_col_slices <- length(origin_levels)
+
+  # open_png(width_px) converts as: inches = width_px / 150, then png() at 600dpi → ×4 pixels.
+  # So pass mm / 25.4 * 150 = mm * 5.906 to get the desired physical size on disk.
+  # Width: 3mm per family + 100mm for row labels/titles/right-annotation/padding.
+  # Height: 8mm per predictor + 140mm for col labels/top-anno/col-titles/row-gaps/bottom-legend.
+  mm2lpx    <- 150 / 25.4
+  width_px  <- ceiling((n_families * 3 + 100) * mm2lpx)
+  height_px <- ceiling((n_preds   * 8 + 126) * mm2lpx)
 
   open_png(file.path(out_dir, "14_gene_covariate_heatmap.png"),
-           width_px  = sub_info$width_px,
-           height_px = max(1200, n_rows * 22 + 500),
+           width_px  = width_px,
+           height_px = height_px,
            res       = plot_resolution)
 
   ht <- Heatmap(
-    rho_mat,
+    rho_mat_t,
     name                = "Spearman ρ",
     show_heatmap_legend = FALSE,
-    col               = rho_col,
-    na_col            = "gray90",
-    row_split         = row_meta$origin,
-    row_title         = sub(" Biomass", "", origin_levels),
-    column_split      = col_group_factor,
+    col                 = rho_col,
+    na_col              = "gray90",
+    row_split           = row_group_factor,
+    row_title_gp        = gpar(fontsize = 11, fontface = "bold"),
+    row_title_rot       = 0,
+    column_split        = factor(row_meta$origin, levels = origin_levels),
+    column_title        = sub(" Biomass", "", origin_levels),
+    column_title_gp     = gpar(fontsize = 12, fontface = "bold"),
     cluster_rows           = FALSE,
     cluster_columns        = FALSE,
     cluster_row_slices     = FALSE,
     cluster_column_slices  = FALSE,
-    left_annotation   = row_anno,
-    bottom_annotation = bottom_anno,
-    cell_fun          = cell_fn,
-    border            = TRUE,
-    row_names_gp      = gpar(fontsize = 7),
-    column_names_gp   = gpar(fontsize = 9),
-    row_title_gp      = gpar(fontsize = 10, fontface = "bold"),
-    row_title_rot     = 0,
-    column_names_rot  = 45,
-    column_title_gp   = gpar(fontsize = 9, fontface = "bold"),
-    width             = unit(14 * length(PRED_COLS), "mm")
+    right_annotation    = right_anno,
+    top_annotation      = top_anno,
+    cell_fun            = cell_fn,
+    border              = TRUE,
+    row_names_gp        = gpar(fontsize = 11),
+    column_names_gp     = gpar(fontsize = 7),
+    column_names_rot    = 90,
+    width               = unit(n_families * 3, "mm"),
+    height              = unit(8 * n_preds, "mm")
   )
 
-  draw(ht)
-  draw(lgd_packed,
-       x    = unit(0.98, "npc"),
-       y    = unit(0.87, "npc"),
-       just = c("right", "top"))
+  # 46mm bottom pad reserves space for the horizontal legend below the heatmap
+  draw(ht, padding = unit(c(46, 5, 7, 5), "mm"))
 
-  for (cs in seq_len(n_col_slices)) {
-    for (ann_nm in c("CAZy pseudo-genome count", "CAZy richness")) {
-      decorate_annotation(ann_nm, slice = cs, {
+  for (rs in seq_len(n_row_slices)) {
+    for (ann_nm in c("pgc", "richness")) {
+      decorate_annotation(ann_nm, slice = rs, {
         grid.rect(gp = gpar(col = "gray40", fill = NA, lwd = 0.8))
       })
     }
   }
 
+  # Column labels drawn once at the top of the annotation strip (slice 1 = topmost / Abiotic).
+  # pushViewport(clip=FALSE) lets text extend above the annotation body boundary.
+  # Each annotation column is 8mm wide; "Total" is centred between the two columns at
+  # x = right-edge-of-pgc + 4mm (≈ midpoint of the combined 16mm strip).
+  # "Total" header: horizontal, above both annotation columns — drawn in topmost slice
+  decorate_annotation("pgc", slice = 1, {
+    pushViewport(viewport(clip = FALSE))
+    grid.text("Total",
+              x = unit(1, "npc"),
+              y = unit(1, "npc") + unit(2, "mm"),
+              rot = 0, just = c("centre", "bottom"),
+              gp = gpar(fontsize = 13, fontface = "bold"))
+    popViewport()
+  })
+  # Per-column vertical labels: below the annotation strip — drawn in bottommost slice.
+  # just = c("right", "centre"): "right" (hjust=1) places the top end of the rotated
+  # text at the anchor, so the label hangs downward from the bottom edge of the strip.
+  decorate_annotation("pgc", slice = n_row_slices, {
+    pushViewport(viewport(clip = FALSE))
+    grid.text("pseudo-genome counts",
+              x = unit(0.5, "npc"), y = unit(0, "npc") - unit(2, "mm"),
+              rot = 90, just = c("right", "centre"),
+              gp = gpar(fontsize = 11))
+    popViewport()
+  })
+  decorate_annotation("richness", slice = n_row_slices, {
+    pushViewport(viewport(clip = FALSE))
+    grid.text("richness",
+              x = unit(0.5, "npc"), y = unit(0, "npc") - unit(2, "mm"),
+              rot = 90, just = c("right", "centre"),
+              gp = gpar(fontsize = 11))
+    popViewport()
+  })
+
   for (r in seq_along(origin_levels)) {
-    ys <- substrate_boundaries$boundary_y_npc[substrate_boundaries$origin == origin_levels[r]]
-    if (length(ys) == 0) next
-    for (cs in seq_len(n_col_slices)) {
-      decorate_heatmap_body("Spearman ρ", row_slice = r, column_slice = cs, {
-        for (y in ys)
-          grid::grid.lines(x = c(0, 1), y = c(y, y), default.units = "npc",
+    xs <- substrate_boundaries$boundary_x_npc[substrate_boundaries$origin == origin_levels[r]]
+    if (length(xs) == 0) next
+    for (rs in seq_len(n_row_slices)) {
+      decorate_heatmap_body("Spearman ρ", row_slice = rs, column_slice = r, {
+        for (x in xs)
+          grid::grid.lines(x = c(x, x), y = c(0, 1), default.units = "npc",
                            gp = grid::gpar(lty = 3, col = "gray30", lwd = 1))
       })
     }
   }
+
+  # Horizontal legend centered in the 55mm bottom padding strip
+  lgd_horiz <- packLegend(lgd_rho, lgd_origin, lgd_substrate, lgd_class, lgd_sig,
+                           direction = "horizontal", gap = unit(6, "mm"))
+  draw(lgd_horiz,
+       x    = unit(0.5, "npc"),
+       y    = unit(43, "mm"),
+       just = c("center", "top"))
 
   dev.off()
 

@@ -1,0 +1,31 @@
+"origin","substrate","model_type","converged","omnibus_stat","omnibus_value","omnibus_df1","omnibus_df2","omnibus_p","stand_type","n","mean_pgc","sd_pgc","se_pgc","cld_letter","p_pine.oak","p_pine.mixed","p_oak.mixed"
+"Plant Biomass","All Plant Biomass","gaussian",TRUE,"F",1.386,2,27,0.2673,"pine",10,6930.4915,1143.5624,361.6262,"a",0.7223,0.651,0.2374
+"Plant Biomass","All Plant Biomass","gaussian",TRUE,"F",1.386,2,27,0.2673,"oak",10,7319.3271,1146.7466,362.6331,"a",0.7223,0.651,0.2374
+"Plant Biomass","All Plant Biomass","gaussian",TRUE,"F",1.386,2,27,0.2673,"mixed",10,6482.9126,1081.4828,341.9949,"a",0.7223,0.651,0.2374
+"Plant Biomass","Cellulose","gaussian",TRUE,"F",1.614,2,27,0.2177,"pine",10,1334.6328,237.3923,75.07,"a",0.8151,0.4882,0.1991
+"Plant Biomass","Cellulose","gaussian",TRUE,"F",1.614,2,27,0.2177,"oak",10,1394.579,214.6543,67.8797,"a",0.8151,0.4882,0.1991
+"Plant Biomass","Cellulose","gaussian",TRUE,"F",1.614,2,27,0.2177,"mixed",10,1221.1674,204.3329,64.6157,"a",0.8151,0.4882,0.1991
+"Plant Biomass","Hemicellulose","gaussian",TRUE,"F",1.278,2,27,0.2949,"pine",10,2062.6883,403.4727,127.5893,"a",0.7767,0.6371,0.2658
+"Plant Biomass","Hemicellulose","gaussian",TRUE,"F",1.278,2,27,0.2949,"oak",10,2172.5591,345.4752,109.2488,"a",0.7767,0.6371,0.2658
+"Plant Biomass","Hemicellulose","gaussian",TRUE,"F",1.278,2,27,0.2949,"mixed",10,1915.3316,330.0141,104.3596,"a",0.7767,0.6371,0.2658
+"Plant Biomass","Lignin","gaussian",TRUE,"F",1.146,2,27,0.333,"pine",10,2896.32,391.2935,123.7379,"a",0.7765,0.6877,0.3016
+"Plant Biomass","Lignin","gaussian",TRUE,"F",1.146,2,27,0.333,"oak",10,3030.0907,435.3108,137.6574,"a",0.7765,0.6877,0.3016
+"Plant Biomass","Lignin","gaussian",TRUE,"F",1.146,2,27,0.333,"mixed",10,2733.1607,486.2707,153.7723,"a",0.7765,0.6877,0.3016
+"Plant Biomass","Other","gaussian",TRUE,"F",1.715,2,27,0.1989,"pine",10,2642.2908,462.7665,146.3396,"a",0.6373,0.6203,0.1722
+"Plant Biomass","Other","gaussian",TRUE,"F",1.715,2,27,0.1989,"oak",10,2827.6211,506.4963,160.1682,"a",0.6373,0.6203,0.1722
+"Plant Biomass","Other","gaussian",TRUE,"F",1.715,2,27,0.1989,"mixed",10,2451.3703,385.0832,121.774,"a",0.6373,0.6203,0.1722
+"Fungal Biomass","All Fungal Biomass","gaussian",TRUE,"F",0.724,2,27,0.494,"pine",10,838.6494,134.3394,42.4819,"a",0.9778,0.6286,0.5054
+"Fungal Biomass","All Fungal Biomass","gaussian",TRUE,"F",0.724,2,27,0.494,"oak",10,851.6509,150.0625,47.4539,"a",0.9778,0.6286,0.5054
+"Fungal Biomass","All Fungal Biomass","gaussian",TRUE,"F",0.724,2,27,0.494,"mixed",10,778.9581,147.2969,46.5794,"a",0.9778,0.6286,0.5054
+"Fungal Biomass","Chitin","gaussian",TRUE,"F",0.504,2,27,0.6097,"pine",10,487.5295,82.8506,26.1997,"a",0.926,0.8106,0.587
+"Fungal Biomass","Chitin","gaussian",TRUE,"F",0.504,2,27,0.6097,"oak",10,503.3453,108.8821,34.4315,"a",0.926,0.8106,0.587
+"Fungal Biomass","Chitin","gaussian",TRUE,"F",0.504,2,27,0.6097,"mixed",10,461.3187,90.0033,28.4615,"a",0.926,0.8106,0.587
+"Fungal Biomass","Glucans","gaussian",TRUE,"F",1.216,2,27,0.312,"pine",10,351.1199,56.065,17.7293,"a",0.9923,0.352,0.4141
+"Fungal Biomass","Glucans","gaussian",TRUE,"F",1.216,2,27,0.312,"oak",10,348.3056,43.4094,13.7273,"a",0.9923,0.352,0.4141
+"Fungal Biomass","Glucans","gaussian",TRUE,"F",1.216,2,27,0.312,"mixed",10,317.6395,58.9752,18.6496,"a",0.9923,0.352,0.4141
+"Bacterial Biomass","All Bacterial Biomass","gaussian",TRUE,"F",0.348,2,27,0.7095,"pine",10,5.206,1.0474,0.3312,"a",0.774,0.9974,0.7338
+"Bacterial Biomass","All Bacterial Biomass","gaussian",TRUE,"F",0.348,2,27,0.7095,"oak",10,4.5606,2,0.6324,"a",0.774,0.9974,0.7338
+"Bacterial Biomass","All Bacterial Biomass","gaussian",TRUE,"F",0.348,2,27,0.7095,"mixed",10,5.2708,2.8649,0.906,"a",0.774,0.9974,0.7338
+"Bacterial Biomass","Peptidoglycan","gaussian",TRUE,"F",0.348,2,27,0.7095,"pine",10,5.206,1.0474,0.3312,"a",0.774,0.9974,0.7338
+"Bacterial Biomass","Peptidoglycan","gaussian",TRUE,"F",0.348,2,27,0.7095,"oak",10,4.5606,2,0.6324,"a",0.774,0.9974,0.7338
+"Bacterial Biomass","Peptidoglycan","gaussian",TRUE,"F",0.348,2,27,0.7095,"mixed",10,5.2708,2.8649,0.906,"a",0.774,0.9974,0.7338

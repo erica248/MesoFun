@@ -15,9 +15,10 @@ source("R/utils_base_plots.R")
 
 cazy_mat_raw <- read.delim(PATH_CAZY_MATRIX, check.names = FALSE)
 stake_data   <- read.csv(PATH_STAKE_DATA, check.names = FALSE) %>% filter(metagenomics == "yes")
+stake_data$am_ba <- stake_data$basal_area_cm2_per_m2_AM
 orthodb      <- read.delim(PATH_ORTHODB_GEQ, check.names = FALSE) %>% select(sample, orthodb_geo_mean)
 cazy_long_v2_raw <- readRDS(PATH_CAZY_LONG_V2_RDS)
-cov_cols <- c("pH", "CN_ratio", "vwc_2026-06-15", "EM_percent_basal_area", "total_basal_area_cm2_per_m2")
+cov_cols <- c("pH", "CN_ratio", "vwc_2026-06-15", "am_ba", "total_basal_area_cm2_per_m2")
 
 its_qpcr <- read.csv(PATH_ITS_QPCR, check.names = FALSE) %>%
   mutate(stake      = sprintf("%02d-%02d", Column, Row),
@@ -85,7 +86,7 @@ for (sub_info in ash_subsets) {
 
   set.seed(42)
   env_fit        <- envfit(nmds_fit, sub_env_mat, permutations = 999)
-  sig_substrates <- names(which(env_fit$vectors$pvals < 0.05))
+  sig_substrates <- names(which(env_fit$vectors$pvals < 0.05 & env_fit$vectors$r >= 0.10))
   cat("envfit: significant substrates (p<0.05):", paste(sig_substrates, collapse = ", "), "\n")
 
   # PERMANOVA
@@ -102,7 +103,7 @@ for (sub_info in ash_subsets) {
 
   perm_result <- adonis2(
     pgc_ordi[complete_rows, ] ~ stand_type + pH + CN_ratio + `vwc_2026-06-15` +
-      EM_percent_basal_area + total_basal_area_cm2_per_m2 +
+      am_ba + total_basal_area_cm2_per_m2 +
       its_copies + its_richness + sap_pct,
     data         = perm_meta[complete_rows, ],
     method       = "bray",
@@ -185,7 +186,7 @@ for (sub_info in ash_subsets) {
   if (length(sig_substrates) > 0) {
     arr_mul <- ordiArrowMul(env_fit)
     for (sub in sig_substrates) {
-      arr <- env_fit$vectors$arrows[sub, ] * arr_mul
+      arr <- env_fit$vectors$arrows[sub, ] * arr_mul * env_fit$vectors$r[sub]
       col <- SUBSTRATE_COLORS_V2[sub]
       if (is.na(col)) col <- "gray50"
       arrows(0, 0, arr[1], arr[2],
@@ -207,7 +208,7 @@ for (sub_info in ash_subsets) {
   sig_mask <- !is.na(perm_df[["Pr(>F)"]]) & perm_df[["Pr(>F)"]] < 0.10
   sig_terms <- perm_df[sig_mask, , drop = FALSE]
   if (nrow(sig_terms) > 0) {
-    name_map <- c("stand_type" = "stand type", "vwc_2026-06-15" = "VWC")
+    name_map <- c("stand_type" = "stand type", "vwc_2026-06-15" = "VWC", "am_ba" = "AM BA")
     perm_lines <- sapply(rownames(sig_terms), function(nm) {
       r2      <- round(sig_terms[nm, "R2"], 3)
       pv      <- sig_terms[nm, "Pr(>F)"]
@@ -261,7 +262,8 @@ for (sub_info in ash_subsets) {
     NMDS2_arrow = round(env_fit$vectors$arrows[, 2], 4),
     r2          = round(env_fit$vectors$r,    4),
     p_value     = env_fit$vectors$pvals,
-    significant = env_fit$vectors$pvals < 0.05
+    significant   = env_fit$vectors$pvals < 0.05,
+    passes_filter = env_fit$vectors$pvals < 0.05 & env_fit$vectors$r >= 0.10
   )
   write.csv(ef_csv, file.path(out_dir, "12_envfit.csv"), row.names = FALSE)
 
