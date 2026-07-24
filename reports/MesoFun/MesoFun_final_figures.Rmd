@@ -34,7 +34,7 @@ freq_by_dbh <- ggplot(woody_by_dbh_x_genus) +
   theme(text = element_text(size = 7),
         axis.title = element_text(size = 9),
         legend.title = element_text(size = 8),
-        legend.text = element_text(size = 8),
+        legend.text = element_text(size = 8, face = 'italic'),
         panel.grid = element_blank(),
         # adjust x-axis values left to show bin breaks
         axis.text.x = element_text(hjust = 5)) +
@@ -71,7 +71,7 @@ ggplot() +
              aes(x = x, y = y, color = genus, size = dbh), alpha = 0.4) +
   # set min and max dbh point sizes
   scale_size(range = c(0.1, 2)) +
-  geom_point(data = stakes[which(stakes$stand_type %in% c('pine', 'oak', 'mixed')),], aes(x, y, fill = stand_type), 
+  geom_point(data = stakes[which(stakes$stand_type %in% c('pine', 'oak', 'maple_oak')),], aes(x, y, fill = stand_type), 
              shape = 21, color = 'black', size = 4) +
   scale_color_viridis_d(option = 'H') +
   scale_fill_manual(values = stand_type_palette) +
@@ -100,7 +100,7 @@ ggplot() +
              aes(x = x, y = y, color = forest_type, size = dbh), alpha = 0.4) +
   # set min and max dbh point sizes
   scale_size(range = c(0.1, 2)) +
-  geom_point(data = stakes[which(stakes$stand_type %in% c('pine', 'oak', 'mixed')),], aes(x, y, fill = stand_type), 
+  geom_point(data = stakes[which(stakes$stand_type %in% c('pine', 'oak', 'maple_oak')),], aes(x, y, fill = stand_type), 
              shape = 21, color = 'black', size = 4) +
   scale_color_manual(values = viridis_simplified) +
   scale_fill_manual(values = stand_type_palette) +
@@ -129,7 +129,7 @@ ggplot() +
              aes(x = x, y = y, color = genus, size = dbh), alpha = 0.4) +
   # set min and max dbh point sizes
   scale_size(range = c(0.1, 2)) +
-  geom_point(data = stakes[which(stakes$stand_type %in% c('pine', 'oak', 'mixed')),], aes(x, y, fill = stand_type), 
+  geom_point(data = stakes[which(stakes$stand_type %in% c('pine', 'oak', 'maple_oak')),], aes(x, y, fill = stand_type), 
              shape = 21, color = 'black', size = 4) +
   scale_color_manual(values = my_Tol) +
   scale_fill_manual(values = stand_type_Tol) +
@@ -144,12 +144,12 @@ ggplot() +
         legend.margin = margin(1, 1, 1, 1)
         ) +
   guides(color = guide_legend(override.aes = list(size = 5))) +
-  labs(x = "x (m)", y = "y (m)", color = "Canopy-forming genera", size = 'Diameter at breast height (cm)', fill = 'Soil sample stand type')
+  labs(x = "x (m)", y = "y (m)", color = "Canopy-forming genera", size = 'DBH (cm)', fill = 'Soil sample stand type')
 map
 ```
 ```{r}
 stand_type_Tol <- c('#DDCC77', '#AA4499', '#332288')
-Tol_simplified <- c('#88CCEE', '#44AA99', '#332288', '#AA4499', '#DDCC77')
+Tol_simplified <- c('#332288', '#88CCEE', '#DDCC77', '#44AA99', '#AA4499')
 
 map <- # canopy forming species with sequenced stakes
 ggplot() +
@@ -157,13 +157,14 @@ ggplot() +
              aes(x = x, y = y, color = forest_type, size = dbh), alpha = 0.4) +
   # set min and max dbh point sizes
   scale_size(range = c(0.1, 2)) +
-  geom_point(data = stakes[which(stakes$stand_type %in% c('pine', 'oak', 'mixed') & stakes$HTS == 'yes'),], aes(x, y, fill = stand_type), 
+  geom_point(data = stakes[which(stakes$stand_type %in% c('pine', 'oak', 'maple_oak') & stakes$metagenomics == 'yes'),], aes(x, y, fill = stand_type), 
              color = 'black', size = 3, shape = 21) +
   scale_color_manual(values = Tol_simplified) +
-  scale_fill_manual(values = stand_type_Tol) +
+  scale_fill_manual(values = stand_type_Tol, labels = c('maple_oak' = 'maple-oak')) +
   theme_minimal() +
   theme(text = element_text(size = 7),
-        axis.title = element_text(size = 9),
+        axis.title = element_blank(),
+        axis.text = element_blank(),
         panel.grid = element_blank(),
         legend.key.size = unit(0.5, "cm"),
         legend.text = element_text(size = 7),
@@ -171,10 +172,13 @@ ggplot() +
         legend.spacing.y = unit(0.01, "cm"),
         legend.margin = margin(1, 1, 1, 1)
         ) +
-  guides(color = guide_legend(override.aes = list(size = 5))) +
-  labs(x = "x (m)", y = "y (m)", color = "Canopy-forming genera", size = 'Diameter at breast height (cm)', fill = 'Soil sample stand type')
+  guides(color = guide_legend(
+    override.aes = list(size = 5), 
+    label.theme = element_text(face = "italic")
+    ),) +
+  labs(x = "x (m)", y = "y (m)", color = "Canopy-forming genera", size = 'DBH (cm)', fill = 'Soil sample stand type')
 map
-ggsave('./figs/MesoFun potential figures/stem_map_by_genus_with_soil_sample_locations.png', height = 4, width = 6, dpi = 300)
+ggsave('./figs/MesoFun potential figures/stem_map_by_genus_with_soil_sample_locations.png', height = 4, width = 5.4, dpi = 300)
 ```
 ## caption
 ```{r}
@@ -223,11 +227,12 @@ qPCR_raw <- read_csv('./data/MesoFun_ITS_qPCR.csv')
 qPCR <- qPCR_raw %>%
   rename(stand_type = StandType) %>%
   filter(!(stand_type == 'Ash_Elm')) %>%
+  filter(metagenomics == 'yes') %>%
   mutate(stand_type = recode(stand_type,
                         "Oak" = "oak",
-                        'Maple_Mixed' = 'mixed',
+                        'Maple_Mixed' = 'maple_oak',
                         'Pine' = 'pine')) %>%
-  mutate(stand_type = factor(stand_type, levels = c('pine', 'oak', 'mixed')))
+  mutate(stand_type = factor(stand_type, levels = c('pine', 'oak', 'maple_oak')))
 ```
 
 ```{r}

@@ -38,22 +38,32 @@ library(vegan)
 ```{r}
 # read in data ----
 
-AMF_raw <- read_delim('./data/soil_sequences/ASV_and_OTU_tables/18S_AMF/VSEARCH_mumu/ForestGEO_18SAMF__OTUs_with_taxonomy_MaarjAM.txt')
+AMF_raw <- read_delim('./data/soil_sequences/ASV_and_OTU_tables/18S_AMF/VSEARCH_mumu/ForestGEO_18SAMF__OTUs_with_taxonomy_MaarjAM.txt', show_col_types = F)
 # load OTU table from VSEARCH and mumu clustering steps
-ITS_raw <- read_delim('./data/soil_sequences/ASV_and_OTU_tables/ITS2/VSEARCH_mumu/ForestGEO_ITS__OTUs_with_taxonomy_UNITE.txt')
-#bac_16S_raw <- read_delim('./data/soil_sequences/ASV_and_OTU_tables/16S/VSEARCH_mumu/forestGEO_OTU_with_taxonomy_16S-V4_SILVA.txt')
+ITS_raw <- read_delim('./data/soil_sequences/ASV_and_OTU_tables/ITS2/VSEARCH_mumu/ForestGEO_ITS__OTUs_with_taxonomy_UNITE.txt', show_col_types = F)
+#bac_16S_raw <- read_delim('./data/soil_sequences/ASV_and_OTU_tables/16S/VSEARCH_mumu/forestGEO_OTU_with_taxonomy_16S-V4_SILVA.txt', show_col_types = F)
 ```
+
+```{r}
+# read in plot level metadata
+stakes <- readRDS('./data/stake_data.RData')
+```
+
+```{r}
+# Metagenomics stakes excluding ash
+stake_list <- stakes[which(stakes$metagenomics == 'no' | stakes$stand_type == 'ash'),]$stake
+stake_list <- gsub('-', '', stake_list)
+stake_list <- paste0('Geo-', stake_list)
+# extract sample names associated with metaG stakes
+# define a pattern of stakes with the 'or' function
+pattern <- paste(stake_list, collapse = '|')
+# extract sample names matching any metaG stake
+metaG_ITS_samples_to_remove <- grep(pattern, names(ITS_raw), value = T)
+metaG_18S_samples_to_remove <- grep(pattern, names(AMF_raw), value = T)
+```
+
 # Clean data and remove ash samples and ash-specific OTUs
 ```{r}
-ash_18S_samples <- c("Geo-0006-All-AMF_S931",  "Geo-0007-All-AMF_S935",  
-                 "Geo-0008-All-AMF_S939",  "Geo-0106-All-AMF_S943", 
-                 "Geo-0107-All-AMF_S947", "Geo-1101-All-AMF_S991",
-                 "Geo-1102-All-AMF_S995",  "Geo-1202-All-AMF_S1007",
-                 "Geo-1203-All-AMF_S1011", "Geo-1204-All-AMF_S1015",
-                 "Geo-1211-All-AMF_S1023", "Geo-1212-All-AMF_S1027",
-                 "Geo-1213-All-AMF_S1031", "Geo-1311-All-AMF_S1047",
-                 "Geo-1312-All-AMF_S1051")
-
 # clean formatting of VSEARCH + mumu 97% OTUs and remove ash stakes ----
 AMF_wide <- AMF_raw %>%
   dplyr::rename(OTU_sequence = Sequence,
@@ -81,21 +91,11 @@ AMF_wide <- AMF_raw %>%
     Genus_bootstrap = ifelse(is.na(Genus), NA, Genus_bootstrap),
     Species_bootstrap = ifelse(is.na(Species), NA, Species_bootstrap)
   ) %>%
-  select(!all_of(ash_18S_samples)) %>%
+  select(!all_of(metaG_18S_samples_to_remove)) %>%
   # remove OTU_sequences (rows) that now have all zeros
   rowwise() %>%
   filter(!all(c_across(c(synmock1:`Geo-1918-all-AMF_S56`)) == 0))
 
-
-
-ash_ITS2_samples <- c("Geo-0006-All-ITS2_S932", "Geo-0007-All-ITS2_S936",
-                      "Geo-0008-All-ITS2_S940", "Geo-0106-All-ITS2_S944",
-                      "Geo-0107-All-ITS2_S948", "Geo-1101-All-ITS2_S992",
-                      "Geo-1102-All-ITS2_S996", "Geo-1202-All-ITS2_S1008",
-                      "Geo-1203-All-ITS2_S1012", "Geo-1204-All-ITS2_S1016",
-                      "Geo-1211-All-ITS2_S1024", "Geo-1212-All-ITS2_S1028",
-                      "Geo-1213-All-ITS2_S1032", "Geo-1311-All-ITS2_S1048",
-                      "Geo-1312-All-ITS2_S1052" )
 ITS_wide <- ITS_raw %>%
   rename(OTU_sequence = Sequence,
          negative = `Geo-Neg-All-ITS2_S1096`,
@@ -119,7 +119,7 @@ ITS_wide <- ITS_raw %>%
     Genus_bootstrap = ifelse(is.na(Genus), NA, Genus_bootstrap),
     Species_bootstrap = ifelse(is.na(Species), NA, Species_bootstrap)
   ) %>%
-  select(!all_of(ash_ITS2_samples)) %>%
+  select(!all_of(metaG_ITS_samples_to_remove)) %>%
   # remove OTU_sequences (rows) that now have all zeros
   rowwise() %>%
   filter(!all(c_across(c(`Geo-0212-all-ITS2_S61`:zymock)) == 0))
@@ -388,8 +388,7 @@ We lose 30% of samples here, meaning we are also likely losing some rare OTUs.
 ```{r}
 # filter for fungi only
 ITS_filtered <- ITS_index_bleed %>%
-  filter(Kingdom == 'Fungi') %>%
-  filter(Kingdom_bootstrap >= 80)
+  filter(Kingdom == 'Fungi')
 
 # initial number of OTUs
 dim(ITS_index_bleed)[1]
@@ -402,7 +401,7 @@ dim(ITS_index_bleed)[1] - dim(ITS_filtered)[1]
 
 
 # total reads after filtering
-sum(colSums(ITS_filtered[,3:38]))
+sum(colSums(ITS_filtered[,3:32]))
 ```
 
 
@@ -419,7 +418,7 @@ dim(AMF_index_bleed)[1] - dim(AMF_filtered)[1]
 (dim(AMF_index_bleed)[1] - dim(AMF_filtered)[1])/dim(AMF_index_bleed)[1] * 100
 
 # total reads after filtering
-sum(colSums(AMF_filtered[,3:38]))
+sum(colSums(AMF_filtered[,3:32]))
 ```
 
 # Functional assignment
@@ -453,7 +452,7 @@ ITS_filtered$primary_lifestyle <- mapply(primary_lifestyle, ITS_filtered$Genus, 
 ```{r}
 # Transpose community data (excluding functions) except the first column, 
 # then use the first column values to name the new headers
-ITS_t <- as.data.frame(t(ITS_filtered[,3:38]))
+ITS_t <- as.data.frame(t(ITS_filtered[,3:32]))
 colnames(ITS_t) <- ITS_filtered$OTU_ID
 ```
 
@@ -475,7 +474,7 @@ Looks like we have sufficient sequencing depth for all samples.
 ```{r}
 # Transpose community data (excluding functions) except the first column, 
 # then use the first column values to name the new headers
-AMF_t <- as.data.frame(t(AMF_filtered[,3:38]))
+AMF_t <- as.data.frame(t(AMF_filtered[,3:32]))
 colnames(AMF_t) <- AMF_filtered$OTU_ID
 ```
 
@@ -550,7 +549,7 @@ Looks like we have not quite captured the AMF fungal diversity (based on 18S AMF
 AMF <- AMF_filtered %>% 
   # pivot the table to have sample ID as a column
   pivot_longer(
-    cols = 3:38, 
+    cols = 3:32, 
     names_to = 'sample_ID',
     values_to = 'read_count'
   ) %>%
@@ -559,7 +558,7 @@ AMF <- AMF_filtered %>%
 
 ITS <- ITS_filtered %>% 
   pivot_longer(
-    cols = 3:38, 
+    cols = 3:32, 
     names_to = 'sample_ID',
     values_to = 'read_count'
   ) %>%
@@ -638,6 +637,24 @@ primary_lifestyle_to_guild <- function(primary_lifestyle) {
 }
 
 ITS$guild <- sapply(ITS$primary_lifestyle, primary_lifestyle_to_guild)
+```
+
+Percent OTUs assigned guild
+
+```{r}
+# percent OTUs assigned guild
+total_OTUs = length(unique(ITS[which(ITS$stake %in% stake_list),]$OTU_ID))
+
+guild_OTUs = length(unique(ITS[which(ITS$stake %in% stake_list & ITS$guild %in% c('Saprotroph', 'Plant pathogen', 'Ectomycorrhizal')),]$OTU_ID))
+
+no_guild_OTUs = length(unique(ITS[which(ITS$stake %in% stake_list & ITS$guild %in% c('Unknown/missing')),]$OTU_ID))
+
+# percent without assigned guild
+no_guild_OTUs / total_OTUs * 100
+
+# percent excluded from further analyses
+(total_OTUs - guild_OTUs) / total_OTUs * 100
+
 ```
 
 
