@@ -524,7 +524,7 @@ stakes <- left_join(stakes, qPCR %>% dplyr::select(stake, ITS_Copies))
 
 # export all stake-level data ----
 saveRDS(stakes, file = './data/stake_data.RData')
-
+view(stakes)
 # generate stand types summary table ----
 # run one way ANOVA on list of predictors
 # extract stand means and 95% confidence intervals
@@ -747,28 +747,19 @@ summary(aov(EMF_OTU_richness ~ stand_type, data = my_stakes))
 # AMF OTU richness
 summary(aov(AMF_OTU_richness ~ stand_type, data = my_stakes))
 
+# Export minimal stakes metadata for publishing
+stakes_for_pub <- stakes[which(
+  stakes$metagenomics == 'yes' & 
+    stakes$stand_type != 'ash'),] %>%
+  dplyr::select(col, row, x, y, stand_type, 
+                VWC, CN_ratio, N_percent, C_percent, pH,
+                AM_basal_area_cm2_per_m2, EM_basal_area_cm2_per_m2,
+                AM_stems_per_m2, EM_stems_per_m2, 
+                woody_richness, total_herb_cover, herb_richness, 
+                ITS_Copies, ITS_OTU_richness,
+                saprotroph_relative_abundance, saprotroph_OTU_richness,
+                plant_pathogen_relative_abundance, plant_pathogen_OTU_richness,
+                EMF_relative_abundance, EMF_OTU_richness,
+                AMF_OTU_richness)
+write_csv(stakes_for_pub, './data/published data/MesoFun/stake_data.csv')
 
-stakes %>% 
-  arrange(desc(ACRU)) %>%
-  dplyr::select(stake, ACRU, ACSA, QURU, QUMA, PIRE, PIST)
-
-stakes %>% 
-  arrange(desc(ACSA)) %>%
-  dplyr::select(stake, ACRU, ACSA, QURU, QUMA, PIRE, PIST)
-
-test <- stakes %>% 
-  mutate(AC = ACRU + ACSA,
-         AC_percent = AC / total_basal_area_cm2_per_m2 * 100) %>%
-  arrange(desc(AC)) %>%
-  dplyr::select(stake, x, y, metagenomics, AC, AC_percent, ACRU, ACSA, QURU, QUMA, PIRE, PIST)
-
-ggplot(test) + 
-  geom_point(data = test, aes(x, y, color = AC), size = 8) + 
-  geom_point(data = test[which(!is.na(test$metagenomics)),], aes(x, y, fill = metagenomics), size = 8, shape = 21) +
-  theme_minimal()
-
-ggplot(test) + 
-  geom_point(aes(x, y, color = AC_percent), size = 8) + 
-  theme_minimal()
-
-view(stakes[which(!is.na(stakes$VWC) & stakes$metagenomics == 'yes'),])

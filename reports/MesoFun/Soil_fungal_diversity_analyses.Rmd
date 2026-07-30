@@ -259,7 +259,7 @@ test2 <- data.frame(maple_oak = test$maple_oak[[1]][1:10],
 # Fungal diversity by stand type
 
 ```{r}
-x_vars <- c('stake', 'stand_type', 'woody_richness', 'EM_basal_area_cm2_per_m2', 'EM_stems_per_m2', 'AM_basal_area_cm2_per_m2', 'AM_stems_per_m2', 'pH', 'CN_ratio', 'N_mg', 'C_mg', 'VWC', 'vwc_2026-06-15', 'vwc_2024-05-17', 'vwc_2024-10-16', 'herb_richness', 'total_herb_cover')
+x_vars <- c('stake', 'stand_type', 'woody_richness', 'EM_basal_area_cm2_per_m2', 'EM_stems_per_m2', 'AM_basal_area_cm2_per_m2', 'AM_stems_per_m2', 'pH', 'CN_ratio', 'N_mg', 'C_mg', 'VWC', 'herb_richness', 'total_herb_cover')
 guild_richness <- c('EMF_OTU_richness', 'plant_pathogen_OTU_richness', 'saprotroph_OTU_richness', 'AMF_OTU_richness')
 stakes_by_guild_level_richness <- stakes %>%
   dplyr::select(all_of(c(x_vars, guild_richness))) %>%
@@ -649,7 +649,7 @@ ggsave('./figs/MesoFun potential figures/barplot_top_10_AMF_virtual_taxa_by_stan
 # save R2 and p-vals in a table
 
 predictors = x_vars[!(x_vars %in% c('stake', 'stand_type'))]
-guilds <- unique(stakes_by_guild_level_richness$guild)
+guilds <- as.character(unique(stakes_by_guild_level_richness$guild))
 
 # initialize table to save results
 linear_predictors <- data.frame(
@@ -662,8 +662,8 @@ linear_predictors <- data.frame(
   p_val = numeric()
 )
 
-for (predictor in predictors) {
-  for (guild in guilds) {
+for (guild in guilds) {
+  for (predictor in predictors) {
     data = stakes_by_guild_level_richness[which(
       stakes_by_guild_level_richness$guild == guild &
         stakes_by_guild_level_richness$stake %in% stake_list
@@ -671,16 +671,59 @@ for (predictor in predictors) {
       drop_na()
     lm = lm(data$OTU_richness ~ data %>% pull(predictor))
     beta = summary(lm)$coefficients[2,1]
-    beta_se = summary(lm)$coefficients[, "Std. Error"]
+    beta_se = summary(lm)$coefficients[, "Std. Error"][2]
     R2 = summary(lm)$r.squared
     sigma = sigma(lm)
     p_val = summary(lm)$coefficients[2,4]
-    row = data.frame(guild = guild, predictor = predictor, estimate = estimate, R2 = R2, p_val = p_val)
-    #print(str(row))
+    row = data.frame(
+      guild = guild, 
+      predictor = predictor,
+      beta = beta, 
+      beta_se = beta_se, 
+      R2 = R2, 
+      sigma = sigma, 
+      p_val = p_val
+      )
     linear_predictors <- bind_rows(linear_predictors, row)
   }
 }
+rownames(linear_predictors) <- NULL
+write_csv(linear_predictors, './output/Supplemental tables/OTU_richness_single_linear_predictors.csv')
+```
 
+### Kable table
+
+
+```{r}
+# kable table
+fungal_richness_model_summary_table <- linear_predictors %>%
+  arrange(guild) %>%
+  mutate(
+    p_val = round(p_val, 3),
+    R2 = round(R2, 3),
+    beta = round(beta, 3)
+  ) %>%
+  # bold significant p values
+  mutate(
+    p_val = cell_spec(
+      p_val, 
+      format = "html",
+      bold = ifelse(p_val <= 0.05, TRUE, FALSE)
+    )
+  ) %>%
+  kbl(
+    escape = F,
+    caption = "Table X: Linear predictors of effective fungal OTU number by guild, ash excluded.",
+  ) %>%
+  collapse_rows(columns = 1, valign = 'middle') %>%
+  kable_paper('hover', full_width = F, position = 'center')
+fungal_richness_model_summary_table
+save_kable(fungal_richness_model_summary_table, file = './figs/MesoFun potential figures/fungal_richness_model_summary_table.png', zoom =  3)
+```
+
+### Scatterplots
+
+```{r}
 # fn. significant: takes guild and predictor, and returns whether a single linear model was significant or not
 significant <- function(guild, predictor) {
   p_val = linear_predictors[which(linear_predictors$guild == guild & linear_predictors$predictor == predictor), 'p_val']
@@ -702,38 +745,6 @@ fungal_richness$significant <- mapply(
   fungal_richness$predictor
   )
 ```
-
-### Kable table
-
-
-```{r}
-# kable table
-fungal_richness_model_summary_table <- linear_predictors %>%
-  arrange(guild) %>%
-  mutate(
-    p_val = round(p_val, 3),
-    R2 = round(R2, 3),
-    estimate = round(estimate, 3)
-  ) %>%
-  # bold significant p values
-  mutate(
-    p_val = cell_spec(
-      p_val, 
-      format = "html",
-      bold = ifelse(p_val <= 0.05, TRUE, FALSE)
-    )
-  ) %>%
-  kbl(
-    escape = F,
-    caption = "Table X: Linear predictors of effective fungal OTU number by guild, ash excluded.",
-  ) %>%
-  collapse_rows(columns = 1, valign = 'middle') %>%
-  kable_paper('hover', full_width = F, position = 'center')
-fungal_richness_model_summary_table
-save_kable(fungal_richness_model_summary_table, file = './figs/MesoFun potential figures/fungal_richness_model_summary_table.png', zoom =  3)
-```
-
-### Scatterplots
 
 ```{r, warning = F}
 # define x axis labels for each predictor

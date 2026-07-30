@@ -497,7 +497,8 @@ community_data$genus <- sapply(community_data$species_code, genus)
 ```
 
 ```{r}
-# percent maple, oak, and pine in each stand type
+species_codes_of_interest <- c('ACSA', 'ACRU', 'QURU', 'QUMA', 'QUXX', 'PIST', 'PIRE', 'PIXX', 'TIAM', 'POGR', 'POTR', 'BEPA', 'FRPE', 'FRNI', 'FRXX')
+# percent maple, oak, and pine in each stand type, reported in MesoFun manuscript
 dominant_genera <- community_data[which(community_data$species_code %in% species_codes_of_interest),] %>%
   group_by(stand_type, genus) %>%
   summarise(basal_area = sum(basal_area, na.rm = T)) %>%
@@ -514,11 +515,10 @@ dominant_genera <- community_data[which(community_data$species_code %in% species
     percent_Pinus = round(Pinus / total_basal_area * 100, 0)
 
   )
-view(dominant_genera)
+#view(dominant_genera)
 ```
 
 ```{r}
-species_codes_of_interest <- c('ACSA', 'ACRU', 'QURU', 'QUMA', 'QUXX', 'PIST', 'PIRE', 'PIXX', 'TIAM', 'POGR', 'POTR', 'BEPA', 'FRPE', 'FRNI', 'FRXX')
 ggplot(community_data[which(community_data$species_code %in% species_codes_of_interest),]) + 
   geom_bar(aes(stand_type, basal_area, fill = species_code), stat = 'identity', position = 'fill') +
   scale_fill_viridis_d(option = 'H') +

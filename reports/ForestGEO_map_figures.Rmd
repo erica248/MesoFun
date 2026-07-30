@@ -19,12 +19,14 @@ library(gifski)
 library(viridis)
 library(ggh4x) # for custom facet plots
 ```
+
 ```{r}
 # load data ----
 soil_moisture <- read_csv('./data/soil_moisture/soil_moisture_clean.csv', show_col_types = F)
 census <- read_csv('./data/tree_census/first_census.csv', show_col_types = F)
-stakes <- read_csv('./data/stake_data.csv', show_col_types = F)
+stakes <- readRDS('./data/stake_data.RData')
 ```
+
 ```{r}
 # custom color palettes ----
 red_and_black <- c(
@@ -51,21 +53,6 @@ cb_palette_2_plus <- c('#88CCEE', 'black', '#117733', '#CC6677', '#882255')
 
 
 cb_pair <- c('#332288', '#DDCC77')
-```
-
-## Census statistics
-```{r}
-# number of stems mapped
-dim(census)[1] - 1
-
-# percent maple, oak, and pine stems
-dim(census[which(census$genus == 'Acer'),])[1]/dim(census)[1] * 100
-dim(census[which(census$genus == 'Quercus'),])[1]/dim(census)[1] * 100
-dim(census[which(census$genus == 'Pinus'),])[1]/dim(census)[1] * 100
-
-dim(census[which(census$genus == 'Corylus'),])[1]/dim(census)[1] * 100
-dim(census[which(census$genus == 'Fraxinus'),])[1]/dim(census)[1] * 100
-dim(census[which(census$genus == 'Ostrya'),])[1]/dim(census)[1] * 100
 ```
 
 # census maps
