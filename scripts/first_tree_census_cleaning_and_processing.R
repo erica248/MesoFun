@@ -39,25 +39,29 @@ library(purrr)
 
 # read in data ----
 census_raw <- read_csv("./data/tree_census/summer24_fin.csv")
-myco_type <- read_csv('./data/speciesList2023_ed.csv')
+woody_species_data <- read_csv('./data/woody_species_data.csv')
 
 # clean data ----
 
 # add species names from comments
+species_list <- unique(woody_species_data$species_code)
+species_list <- species_list[!is.na(species_list)]
+species_list <- species_list[species_list != 'UNKN']
 census_raw <- census_raw %>%
   mutate(
     # If the Comment is a valid species name, overwrite species_code
-    Species.Name = if_else(Comment %in% unique(myco_type$species_code), Comment, Species.Name)
+    Species.Name = if_else(Comment %in% species_list, Comment, Species.Name)
   ) %>%
   # correct other species codes
   mutate(
     Species.Name = case_when(
       Species.Name == "ASCA" ~ "ACSA",  # Fix ASCA to ACSA
       Species.Name == "SACA" ~ "ACSA",  # Fix SACA to ACSA
+      Species.Name == 'VIAM' ~ 'VIOP', # Viburnum opulis var. americanum is virtually undistinguishable from V. opulis var. opulus
       TRUE ~ Species.Name  # keep everything else unchanged
     ),
     # Excel read in stakes as dates, so we remake with row and col values
-    Stake = paste(row, '-', col, sep = ' ')
+    Stake = paste(col, '-', row, sep = '')
   )
 
 # more species codes fixes
@@ -84,7 +88,8 @@ census <- census_raw %>%
     stake_raw = Stake,
     y = ynew,
     x = xnew,
-    distance_raw = Distance..cm.
+    distance_raw = Distance..cm.,
+    note = Comment
   ) %>%
   # remove duplicated rows
   distinct() %>%
@@ -118,8 +123,8 @@ census <- census %>%
 # input: species code
 # output: latin name
 species_code_to_latin_name <- function(species_code) {
-    ifelse(species_code %in% myco_type$species_code, 
-        myco_type[which(myco_type$species_code == species_code),]$latin_name,
+    ifelse(species_code %in% woody_species_data$species_code, 
+        woody_species_data[which(woody_species_data$species_code == species_code),]$latin_name,
         'unknown'
     )
 }
@@ -134,13 +139,30 @@ census$latin_name <- unlist(
 # using the word function from stringr package to extract the first word
 census$genus <- unlist(lapply(census$latin_name, word))
 
+# add col for family ----
+# fn. family
+# input: species code
+# output: family
+family <- function(species_code) {
+  ifelse(species_code %in% woody_species_data$species_code, 
+         woody_species_data[which(woody_species_data$species_code == species_code),]$family,
+         'unknown'
+  )
+}
+# apply the function to the species_code column of census
+census$family <- unlist(
+  unname(
+    sapply(census$species_code, family)
+  )
+)
+
 # add a column to census for mycorrhizal_type:
 # create a function that takes
 # input: species_code
 # output: mycorrhizal_type
 species_code_to_mycorrhizal_type <- function(species_code) {
-    ifelse(species_code %in% myco_type$species_code, 
-        myco_type[which(myco_type$species_code == species_code),]$mycorrhizal_type,
+    ifelse(species_code %in% woody_species_data$species_code, 
+        woody_species_data[which(woody_species_data$species_code == species_code),]$mycorrhizal_type,
         'unknown'
     )
 }
@@ -166,11 +188,11 @@ census$basal_area <- unlist(lapply(census$dbh, DBH_to_basal_area))
 forest_type <- function(species_code) {
   # define the forest types
   mapping_list <- list(
-    `pine` = c("PIRE", "PIST"),
-    `oak` = c("QURU", "QUMA", "QUXX"),
-    `maple or basswood` = c("ACRU", "ACSA", "ACXX", "TIAM"),
-    `ash or elm` = c("ULAM", "FRXX", "FRNI", "FRPE"),
-    `aspen or birch` = c("POXX", "POGR", "POTR", "BEPA", "BEAL"),
+    `Pinus` = c("PIRE", "PIST"),
+    `Quercus` = c("QURU", "QUMA", "QUXX"),
+    `Acer or Tilia` = c("ACRU", "ACSA", "ACXX", "TIAM"),
+    `Fraxinus or Ulmus` = c("ULAM", "FRXX", "FRNI", "FRPE"),
+    `Populus or Betula` = c("POXX", "POGR", "POTR", "BEPA", "BEAL"),
     `shrubs and small trees` = c("ACSP", "ALIN", "CORU", "CRCH", 
                                  "CRXX", "PRSE", "PRVI", "VIAM",
                                  "VIRA", "CACA", "COAL", "COCO", "OSVI")

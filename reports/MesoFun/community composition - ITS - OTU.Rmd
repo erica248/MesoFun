@@ -1,0 +1,2763 @@
+---
+title: "community composition - ITS - OTU"
+author: "Erica Houser"
+date: "2026-07-15"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+# Increase text line width
+options(width = 120)
+```
+
+# Summary
+
+Cleaned version with no ash stands.
+
+# Load libraries and data
+```{r}
+#| warning: false
+#| message: false
+
+# call libraries 
+library(tidyverse) # for data restructuring
+library(vegan) # for NMDS and stressplots
+library(indicspecies) # for indicator species analysis
+library(RVAideMemoire) # for pairwise permanova
+library(ggrepel) # getting NMDS species scores to not overlap
+library(viridis) # color-blind color palettes
+library(pairwiseAdonis) # pairwise permutation
+library(multcompView) # for Tukey letters
+library(ecodist) # for mantel tests to determine spatial autocorrelation
+library(zetadiv)
+source('./functions/geom_rotated_se.R')
+library(qvalue) # for multiple hypothesis testing
+```
+
+Read in community data and plot/sample-level metadata. Load color palette and define vector of stakes to analyze.
+
+```{r}
+# read in data from soil_sequences_QC.Rmd
+load('./data/soil_sequences/ASV_and_OTU_tables/18S_AMF/18S_AMF_and_ITS_clean.RData')
+community_long <- ITS
+
+# read in plot level metadata
+stakes <- readRDS('./data/stake_data.RData')
+
+# load palette
+stand_type_Tol <- c('#DDCC77', '#AA4499', '#332288')
+
+# Metagenomics stakes excluding ash
+stake_list <- stakes[which(stakes$metagenomics == 'yes' & stakes$stand_type != 'ash'),]$stake
+```
+
+Data to save
+
+```{r}
+# of species or genera
+number_species_or_genera <- list()
+# Mantel test - F, R, p
+Mantel_tests <- list()
+# stress
+stress <- list()
+# betadisper results
+betadisper_results <- list()
+# PERMANOVA/ANOSIM results
+PERMANOVA_ANOSIM_results <- list()
+# envfits table
+envfit_tables <- list()
+# indicator species table
+indicator_species_tables <- list()
+```
+
+```{r}
+# variables for all guilds
+
+# dimensions for final figures
+x_dim = 4
+y_dim = 4
+
+# env_vars for environmental fits
+env_vars <- c("vwc_2024-05-17",  "vwc_2024-06-05", "vwc_2024-06-14", 
+              "vwc_2024-07-07", "vwc_2024-10-16", "vwc_2026-06-15", 
+              "vwc_2026-06-02", "CN_ratio", "N_percent", "C_percent", 
+              "pH", 'EM_basal_area_cm2_per_m2', 'EM_stems_per_m2', 
+              'AM_basal_area_cm2_per_m2', 'AM_stems_per_m2', 'herb_richness')
+
+env_vars <- c('VWC', "CN_ratio", "N_percent", "C_percent", 
+              "pH", 'EM_basal_area_cm2_per_m2', 'EM_stems_per_m2', 
+              'AM_basal_area_cm2_per_m2', 'AM_stems_per_m2', 
+              'herb_richness', 'total_herb_cover')
+```
+
+# All guilds
+
+```{r}
+guild = 'all'
+```
+
+## Prepare data
+
+### Woody community data for Mantel tests
+
+```{r}
+# calculate Euclidean distance matrix
+stake_matrix <- as.matrix(stakes %>% filter(stake %in% stake_list) %>% dplyr::select(x, y))
+rownames(stake_matrix) <- stakes[which((stakes$stake %in% stake_list)),]$stake
+
+stake_distance_matrix <- dist(stake_matrix, method = 'euclidean')
+```
+
+The Mantel test indicates there is not significant spatial autocorrelation of fungal community composition.
+
+#### basal area
+
+Read in community data and plot/sample-level metadata.
+
+```{r}
+# read in  woody data
+woody_community_long <- read_csv('./data/tree_census/first_census_stake_trees.csv', show_col_types = FALSE)
+woody_community_data <- woody_community_long %>%
+  # filter for only HTS stakes
+  filter(stake %in% stake_list) %>%
+  # sum basal areas of each species by stake
+  group_by(stake, species_code) %>%
+  summarise(
+    basal_area = sum(basal_area, na.rm = T)
+  ) %>%
+  drop_na(species_code, basal_area) %>%
+  pivot_wider(names_from = species_code, 
+              values_from = basal_area,
+              values_fill = 0)
+# Convert to matrix and calculate relative abundances
+woody_community_data_m <- as.matrix(woody_community_data[-1])
+woody_community_data_m_rel <- decostand(woody_community_data_m, method = 'total', na.rm = TRUE)
+# Set rownames
+rownames(woody_community_data_m_rel) <- pull(woody_community_data, stake)
+# calculate distance matrix, which contains pairwise dissimilarity values for all stakes/samples
+woody_distance_matrix <- vegdist(woody_community_data_m_rel, 
+                           method = 'bray', 
+                           binary = F,
+                           na.rm = TRUE)
+```
+
+#### stem density
+
+```{r}
+woody_stem_community_long <- read_csv('./data/woody_tallies/stem_counts_by_stake_x_species_census_and_tallies.csv')
+```
+
+```{r}
+woody_stem_community_data <- woody_stem_community_long %>%
+  # filter for only HTS stakes
+  filter(stake %in% stake_list) %>%
+  pivot_wider(names_from = species_code, 
+              values_from = stems_per_m2,
+              values_fill = 0)
+# Convert to matrix and calculate relative abundances
+woody_stem_community_data_m <- as.matrix(woody_stem_community_data[-1])
+woody_stem_community_data_m_rel <- decostand(woody_stem_community_data_m, method = 'total', na.rm = TRUE)
+
+# Set rownames
+rownames(woody_stem_community_data_m_rel) <- pull(woody_stem_community_data, stake)
+
+# choose a distance metric
+distance_metric = 'bray'
+# calculate distance matrix, which contains pairwise dissimilarity values for all stakes/samples
+woody_stem_distance_matrix <- vegdist(woody_stem_community_data_m_rel, 
+                           method = distance_metric, 
+                           binary = F,
+                           na.rm = TRUE)
+```
+
+
+# Ectomycorrhizal
+
+```{r}
+guild = 'Ectomycorrhizal'
+```
+
+### Fungal community data
+
+Pivot the long-formatted data into a wide format with each row representing the community composition of a unique plot.
+
+At this stage, we need a sample point (stake), species (OTU_ID), and abundance metric (read_count).
+
+```{r}
+community_data <- community_long %>%
+  ungroup %>%
+  filter(stake %in% stake_list) %>%
+  filter(guild == 'Ectomycorrhizal') %>%
+  dplyr::select(stake, OTU_ID, read_count) %>%
+  # lump together known species with different OTUs
+  group_by(stake, OTU_ID) %>%
+  summarise(
+    read_count = sum(read_count, na.rm = T)
+  ) %>%
+  drop_na(OTU_ID, read_count) %>%
+  pivot_wider(names_from = OTU_ID, 
+              values_from = read_count,
+              values_fill = 0)
+```
+
+```{r}
+# number of unique latin names considered in the NMDS
+number_species_or_genera[guild] <- dim(community_data)[2]
+```
+Next, relativize all the abundances to a proportion of the total community.
+
+```{r}
+# Convert to matrix and calculate relative abundances
+community_data_m <- as.matrix(community_data[-1])
+community_data_m_rel <- decostand(community_data_m, method = 'hellinger', na.rm = TRUE)
+
+# Set rownames
+rownames(community_data_m_rel) <- pull(community_data, stake)
+```
+
+Generate a distance/dissimilarity matrix, where rows and columns are stakes/samples, and each entry is the calculated pairwise dissimilarity of the given stakes. Dissimilarity ranges from [0,1], with 0 meaning the communities are the same, and 1 meaning they have no overlap. Values along the diagonal are all zero, since each community has a dissimilarity of 0 with itself. The matrix is symmetric about this diagonal.
+
+```{r}
+# choose a distance metric
+distance_metric = 'bray'
+# calculate distance matrix, which contains pairwise dissimilarity values for all stakes/samples
+distance_matrix <- vegdist(community_data_m_rel, 
+                           method = distance_metric, 
+                           binary = F,
+                           na.rm = TRUE)
+```
+
+## Mantel tests
+
+### Spatial autocorrelation
+ 
+Mantel tests will be performed on Euclidean distance matrix of stake x and y, and on Bray-Curtis of community composition to determine whether we observe spatial autocorrelation. The test consists of calculating the correlation of the entries in the matrices, then permuting the matrices and calculating the same test statistic under each permutation and comparing the original test statistic to the distribution of test statistics from the permutations to generate a p-value. The number of permutations defines the precision with which the p-value can be calculated.
+
+```{r}
+auto_mantel <- ecodist::mantel(distance_matrix ~ stake_distance_matrix)
+# pval1 is the one tailed pval null hypothesis r<= 0 
+# pval 3 is the two tailed p value (the one we want)
+auto_mantel_result <- paste(
+  'r = ', round(auto_mantel[['mantelr']], 2), 
+  ' [', round(auto_mantel[['llim.2.5%']], 2), ', ', round(auto_mantel[['ulim.97.5%']], 2), ']', 
+  ', p = ', auto_mantel[['pval3']],
+  sep = '')
+```
+
+### Correlation with woody basal area
+
+```{r}
+woody_basal_mantel <- ecodist::mantel(distance_matrix ~ woody_distance_matrix + stake_distance_matrix)
+
+woody_basal_mantel_result <- paste(
+  'r = ', round(woody_basal_mantel[['mantelr']], 2), 
+  ' [', round(woody_basal_mantel[['llim.2.5%']], 2), ', ', round(woody_basal_mantel[['ulim.97.5%']], 2), ']', 
+  ', p = ', woody_basal_mantel[['pval3']],
+  sep = '')
+```
+
+The Mantel test of Bray-Curtis dissimilarities between the woody and fungal community composition indicates that differences in woody composition between stakes do NOT significantly predict differences in fungal composition after the linear effects of geographic distance are removed (r = , p = ).
+
+```{r}
+df <- data.frame(
+  woody_dissimilarity = woody_distance_matrix,
+  fungal_dissimilarity = distance_matrix
+)
+ggplot(df, aes(woody_dissimilarity, fungal_dissimilarity)) +
+  geom_point(alpha = 0.25) +
+  geom_smooth(method = 'lm', color = 'black') +
+  theme_bw() +
+  theme(panel.grid = element_blank()) +
+  labs(x = 'Woody Bray-Curtis dissimilarity (basal area)', y = 'EMF Bray-Curtis dissimilarity')
+ggsave(
+  './figs/MesoFun potential figures/scatterplot_EMF_dissimilarity_by_woody_ba_dissimilarity.png',
+  height = 4, width = 4, dpi = 300
+  )
+```
+
+### Correlation with woody stem density
+
+```{r}
+woody_stem_density_mantel <- ecodist::mantel(distance_matrix ~ woody_stem_distance_matrix + stake_distance_matrix)
+
+woody_stem_density_mantel_result <- paste(
+  'r = ', round(woody_stem_density_mantel[['mantelr']], 2), 
+  ' [', round(woody_stem_density_mantel[['llim.2.5%']], 2), ', ', round(woody_stem_density_mantel[['ulim.97.5%']], 2), ']', 
+  ', p = ', woody_stem_density_mantel[['pval3']],
+  sep = '')
+```
+The Mantel test of Bray-Curtis dissimilarities between the woody and fungal community composition indicates that differences in woody composition between stakes do NOT significantly predict differences in fungal composition after the linear effects of geographic distance are removed (r = , p = ).
+
+```{r}
+df <- data.frame(
+  woody_stem_dissimilarity = woody_stem_distance_matrix,
+  fungal_dissimilarity = distance_matrix
+)
+ggplot(df, aes(woody_stem_dissimilarity, fungal_dissimilarity)) +
+  geom_point(alpha = 0.25) +
+  geom_smooth(method = 'lm', color = 'black') +
+  theme_bw() +
+  theme(panel.grid = element_blank()) +
+  labs(x = 'Woody Bray-Curtis dissimilarity (stem density)', y = 'EMF Bray-Curtis dissimilarity')
+ggsave(
+  './figs/MesoFun potential figures/scatterplot_EMF_dissimilarity_by_woody_stem_dissimilarity.png',
+  height = 4, width = 4, dpi = 300
+  )
+```
+
+```{r}
+Mantel_tests[[guild]] <- data.frame(
+  predictors = c('geographic distance', 'woody Bray-Curtis dissimilarity (basal area) and geographic distance', 'woody Bray-Curtis dissimilarity (stem density) and geographic distance'),
+  result = c(auto_mantel_result, woody_basal_mantel_result, woody_stem_density_mantel_result)
+)
+```
+
+## Run NMDS
+
+Define parameters for the metaMDS algorithm, trymax and k. trymax is the number of iterations the algorithm will attempt before stopping. k is the number of dimensions in the final ordination, in this case 2.
+
+Run the metaMDS algorithm with these parameters.
+
+```{r}
+# set NMDS parameters
+trymax = 100
+k = 2
+# run NMDS
+set.seed(42)
+NMDS_object <- metaMDS(distance_matrix,
+                       distance = distance_metric,
+                       k = k,
+                       maxit = 999, 
+                       trymax = trymax,
+                       wascores = T,
+                       autotransform = F,
+                       trace = F)
+```
+
+Stress can be interpreted as the dissimilarity between communities that is not captured in the ordination.
+
+In this ordination, the stress is
+
+```{r}
+NMDS_object$stress
+```
+
+Stress is calculated as the standardized residual sum of squares between the ordination distances ($d$) and the monotonic fitted distances ($\hat{d}$):
+
+$$Stress = \sqrt{\frac{\sum (d - \hat{d})^2}{\sum d^2}}$$
+```{r}
+# if stress is higher than 0.2, run NMDS with k = 3
+if (NMDS_object$stress > 0.2) {
+  k = 3
+  set.seed(42)
+  NMDS_object <- metaMDS(distance_matrix,
+                       distance = distance_metric,
+                       k = k,
+                       maxit = 999, 
+                       trymax = trymax,
+                       wascores = T,
+                       autotransform = F,
+                       trace = F)
+}
+
+stress[guild] <- paste('k = ', k, ', stress = ', round(NMDS_object$stress, 2), sep = '')
+```
+ 
+### Stressplot/Shepards diagram
+
+The Shepards diagram plots the bray-curtis distances (observed dissimilarity) against the NMDS distances. Ideally, this should produce a linear fit.
+
+```{r}
+stressplot(NMDS_object)
+```
+
+## Attach metadata
+
+Save the plot/sample MDS values in a dataframe and attach our plot/sample-level metadata to the results of NMDS for downstream analysis and plotting.
+
+```{r}
+# Create NMDS dataframe with all dimensions
+NMDS_df <- as.data.frame(NMDS_object$points)
+colnames(NMDS_df) <- paste0("MDS", 1:k)
+NMDS_df[['stake']] <- rownames(NMDS_object$points)
+
+# join with supplied plot-level metadata, 
+# left join excludes stakes not included in NMDS_df to ensure they are the same length
+metadata <- left_join(NMDS_df, stakes, by = 'stake')
+# choose metadata variables that are of interest
+metadata <- metadata %>%
+  dplyr::select(!c('col', 'row', 'x', 'y', 'HTS', 'order_sequenced', 'metagenomics', 'oak_percent_basal_area', 'ITS_total_reads', 'ITS_OTU_richness', 'ITS_OTU_diversity', 'AMF_total_reads', 'AMF_OTU_richness', 'AMF_OTU_diversity', 'vegetation_surveyed_2026'))
+```
+
+## Betadisper and PERMANOVA
+
+Betadisper and PERMANOVA can be run on categorical variables for your stakes/samples.
+
+For example, if you have treatments, betadisper tells you whether the communities are significantly more dispersed (dissimilar to each other) in one treatment than another.
+
+PERMANOVA tells you whether the centroids for each treatment are significantly different, i.e. that community composition is shifting in response to the treatment.
+
+One assumption of PERMANOVA is that the results of betadisper are not significant.
+
+```{r}
+# first test homogeneity of group dispersion with betadisper
+disp_test <- betadisper(
+  d = distance_matrix,
+  group = metadata$stand_type,
+  type = "centroid",
+  bias.adjust = FALSE
+)
+
+# Permutation test for homogenity of variance assumption
+# Pr(>F) < 0.05 indicates significant differences in dispersion between groups
+# This violates the assumptions of the following PERMANOVA
+beta <- permutest(disp_test, 
+          permutations = 999, 
+          pairwise = FALSE)
+
+betadisper_results[guild] = paste('F = ', round(beta$tab$`F`[1], 2), ', p = ', beta$tab$`Pr(>F)`[1], sep = '')
+```
+
+If Pr(\>F) \< 0.05, this indicates significant differences in dispersion between groups. Significant dispersion violates the assumptions of the following PERMANOVA test - another test may need to be run instead. Significant differences in dispersion can be interesting in of themselves.
+
+We can also identify which groups are significantly different.
+
+```{r}
+# post-hoc pairwise comparisons
+# Tukey's HSD test
+tukey = as.data.frame(TukeyHSD(disp_test)$group)
+tukey$pair = rownames(TukeyHSD(disp_test)$group)
+# list the pairs that are significantly different in dispersion
+tukey[which(tukey$`p adj` <= 0.05), 'pair']
+```
+
+We can also visualize PERMANOVA assumptions. Assumptions include homogeneity of variance between groups (i.e. distances to centroids is the same for each group) and normality of residuals.
+
+Homogeneity of variance between groups is what is tested by betadisper, but we can also visualize it with a boxplot of distances to group centroids.
+
+```{r}
+# Boxplot of distances to centroid
+plot(disp_test, 
+     main = "Distances to Group Centroids",
+     col = "lightblue",
+     las = 1)
+```
+
+Normality of residuals can be assessed with a QQ plot (where residuals should fall along the line) and a histogram of residuals.
+
+```{r}
+# view diagnostic plots
+par(mfrow = c(1, 2))
+# QQ plot for normality check
+qqnorm(disp_test$distances)
+qqline(disp_test$distances)
+
+# Histogram of distances to centroid
+# should look normally distributed
+hist(disp_test$distances, 
+     main = "Histogram of Distances",
+     xlab = "Distance to centroid",
+     col = "lightgray")
+```
+
+Given the betadisper results are insignificant, we can safely run a PERMANOVA to test whether centroid positions are significantly different between groups. Otherwise, we should run ANOSIM.
+
+```{r}
+if (beta$tab$`Pr(>F)`[1] > 0.05) {
+  permanova <- adonis2(distance_matrix ~ stand_type, data = metadata)
+  PERMANOVA_ANOSIM_results[guild] <- paste(
+    'PERMANOVA: F = ', round(permanova$`F`[1], 2), 
+    ', R2 = ', round(permanova$R2[1], 2),
+    ', p = ', permanova$`Pr(>F)`[1], sep = '')
+  
+  # Permutation-based pairwise test
+  permanova_results <- pairwise.adonis(
+    distance_matrix,
+    factors = metadata %>% pull(stand_type), 
+    sim.method = "bray",
+    p.adjust.m = "bonferroni"
+  )
+  # Extract p-values
+  p_values <- permanova_results$p.adjusted
+  names(p_values) <- str_replace(permanova_results$pairs, ' vs ', '-')
+}
+if (beta$tab$`Pr(>F)`[1] <= 0.05) {
+  # Run ANOSIM
+  anosim <- anosim(
+    distance_matrix,
+    metadata %>% pull(stand_type)
+  )
+  # save ANOSIM results
+  PERMANOVA_ANOSIM_results[guild] <- paste(
+    'ANOSIM: F = ', round(anosim$statistic, 2),
+    ', p = ', anosim$signif)
+  
+  # Permuation based pairwise test
+  anosim_results <- pairwise_anosim(
+    distance_matrix,
+    groups = metadata %>% pull(stand_type), 
+    p.adjust.method = "bonferroni", 
+    perm = 999
+  )
+  # Extract p-values
+  p_values <- anosim_results$p.adj
+  names(p_values) <- str_replace(anosim_results$pairs, ' vs ', '-')
+}
+```
+
+We can also calculate centroid positions for each group, and assign letters indicating groups that are significantly different.
+
+```{r}
+# Calculate centroids
+centroids <- aggregate(cbind(MDS1, MDS2) ~ metadata[['stand_type']], 
+                       data = metadata, 
+                       FUN = mean)
+colnames(centroids)[1] <- 'stand_type'
+
+# Convert p-values to letters
+letters <- multcompLetters(p_values)
+letter_df <- tibble(
+  level = names(letters$Letters), 
+  letter = letters$Letters
+)
+colnames(letter_df)[1] <- 'stand_type'
+
+# Merge letters with centroid positions
+final_labels <- left_join(centroids, letter_df, by = 'stand_type')
+```
+
+```{r}
+print(final_labels)
+```
+
+
+## Species scores
+
+Use the envfit function to calculate species vectors and their significance level. These indicate that points falling along these vectors had a higher abundance of these species.
+```{r}
+# species scores ----
+species_envfit <- envfit(NMDS_object, community_data_m_rel, perm = 999)
+species_scores <- data.frame(
+  OTU_ID = names(species_envfit$vectors$pvals),
+  MDS1 = unname(species_envfit$vectors$arrows[,'NMDS1']),
+  MDS2 = unname(species_envfit$vectors$arrows[,'NMDS2']),
+  r = unname(species_envfit$vectors$r),   
+  p_val = unname(species_envfit$vectors$pvals)
+)
+```
+
+```{r}
+# add latin names to indicator OTUs
+
+# fn. OTU_ID_to_latin_name
+OTU_ID_to_latin_name <- function(OTU_ID) {
+  if(length(community_long[which(community_long$OTU_ID == OTU_ID),]$latin_name[1]) == 0) {
+    latin_name = NA
+  }
+  else {
+    latin_name = gsub(' NA', ' sp.', community_long[which(community_long$OTU_ID == OTU_ID),]$latin_name[1])
+  }
+  return(latin_name)
+}
+
+species_scores$species <- sapply(species_scores$OTU_ID, OTU_ID_to_latin_name)
+```
+
+```{r}
+significant_species_vectors <- species_scores[which(species_scores$p_val <= 0.001),] %>%
+  # remove species of unknown genus
+  filter(!str_detect(species, "_gen_Incertae_sedis"))
+
+print(significant_species_vectors %>% dplyr::select(species, r, p_val))
+```
+
+```{r}
+# create a vector of significant species names
+significant_species <- significant_species_vectors %>%
+  pull(species)
+```
+
+
+
+## Indicator species analysis
+
+Indicator species analysis tells you which specific herbaceous and woody species were associated with a given categorical variable (e.g. treatment). This is in contrast to species scores (above), which simply present species relationships to the ordination space. In this case, I will use stand type as the categorical variable.
+
+Indicator species analysis is run with the `multipatt` function from the indicspecies package. The parameter `func` has two options, `'IndVal'` and `'r'`. `'IndVal'` only considers positive associations between species and group membership, ranging from 0 to 1, while `'r'` is based on pearson's correlation coefficient between species and group membership, capturing negative and positive associations and ranging from -1 to 1.
+
+A `'.g'` suffix is added to this parameter to indicate group normalization. You should use `'r.g'` or `'IndVal.g'` when you have groups of unequal sizes.
+
+```{r}
+# run indicator species analysis
+indicator_values <- multipatt(community_data_m_rel, 
+                              as.character(metadata$stand_type), 
+                              func = "IndVal",  # Using correlation index
+                              control = how(nperm = 9999)) 
+```
+
+```{r}
+# Extract the table of statistics
+indicator_values_df <- indicator_values$sign %>% arrange(desc(stat))
+
+indicator_values_df$species <- sapply(rownames(indicator_values_df), OTU_ID_to_latin_name)
+```
+
+```{r}
+# Add a column with the Benjamini-Hochberg adjusted p-values (reduces false discovery rate)
+indicator_values_df$p.value.bh <- p.adjust(indicator_values_df$p.value, method = "BH")
+
+# Storey's q-value or adaptive BH - use the distribution of your p-values to estimate the actual proportion of null hypotheses that are true
+qobj <- qvalue(p = indicator_values_df$p.value, fdr.level = 0.05, pi0.method = 'bootstrap')
+indicator_values_df$qvalue <- qobj$qvalues
+# if pi0 = 1, qvalues equal BH values, indicating that the upper tail of my p-value distribution is uniform (null p-value distribution)
+print(qobj$pi0)
+```
+
+```{r}
+indicator_species_tables[[guild]] <- indicator_values_df[which(indicator_values_df$p.value.bh <= 0.05),]  %>%
+  arrange(p.value.bh)
+```
+
+
+```{r}
+# make a function to assign stand type for indicator species
+OTU_ID_to_indicator_status <- function(OTU_ID) {
+  # pull relevant row
+  row = indicator_values_df[which(rownames(indicator_values_df) == OTU_ID),]
+  # if latin name is not in data
+  if (length(row$p.value.bh) == 0) {
+    result = NA
+  }
+  else if (is.na(row$p.value.bh)) {
+    result = NA
+  }
+  # if species score is not significant
+  else if (row$p.value.bh > 0.05) {
+    result = NA
+  }
+  else if (row$p.value.bh <= 0.05) {
+    if (row$s.oak == 1 & row$s.pine == 0 & row$s.maple_oak == 0) {
+      result = 'oak'
+    }
+    else if (row$s.pine == 1 & row$s.oak == 0 & row$s.maple_oak == 0) {
+      result = 'pine'
+    }
+    else if (row$s.maple_oak == 1 & row$s.oak == 0 & row$s.pine == 0) {
+      result = 'maple_oak'
+    }
+    # if species score is significant for multiple habitats
+    else {
+      result = NA 
+    }
+  }
+  else {
+    result = NA
+  }
+  return(result)
+}
+species_scores$indicator_status <- sapply(species_scores$OTU_ID, OTU_ID_to_indicator_status)
+```
+
+```{r}
+# create a vector of significant species names
+indicator_species <- species_scores[which(!is.na(species_scores$indicator_status)),] %>%
+  # remove species of unknown genus
+  filter(!str_detect(species, "_gen_Incertae_sedis")) %>%
+  pull(OTU_ID)
+```
+
+## Environmental fits
+
+Environmental fits fit continuous plot-level environmental data (e.g. light availability or soil moisture) to your NMDS. The points, representing stakes/samples, have maximum correlation with corresponding environmental vectors. p-values indicate whether fits are significant.
+
+```{r, warning = F}
+# create an empty data frame to store the envfit variable name and MDS scores
+envfits = data.frame(
+  variable = character(),
+  MDS1 = numeric(),
+  MDS2 = numeric()
+)
+for (var in env_vars) {
+  # Create dataset with only this variable (removing NAs for this var only)
+  env_subset <- metadata %>%
+    dplyr::select(all_of(c('stake', var))) %>% # all_of(c()) is used for strings
+    drop_na() %>%
+    filter(stake %in% unique(NMDS_df$stake)) # may need to change your plot name here
+  
+  # Subset NMDS points to match
+  NMDS_points_var <- NMDS_df %>%
+    filter(stake %in% unique(env_subset$stake)) %>% # may need to change your plot name here
+    dplyr::select(starts_with("MDS")) %>%
+    as.matrix()
+  
+  permutations = 100
+  # Run envfit for this variable
+  envfit_result <- envfit(NMDS_points_var, 
+                          env_subset[var], 
+                          permutations = permutations,
+                          na.rm = FALSE)
+  
+  # save the variable name and MDS vectors from the envfit_result
+  envfit_i <- data.frame(
+    variable = dimnames(scores(envfit_result, 'vectors'))[[1]],
+    MDS1 = unname(envfit_result$vectors$arrows[,'MDS1']),
+    MDS2 = unname(envfit_result$vectors$arrows[,'MDS2']),
+    r = unname(envfit_result$vectors$r),     
+    p_val = unname(envfit_result$vectors$pvals)
+  )
+  # rowbind to the dataframe
+  envfits <- bind_rows(envfits, envfit_i)
+}
+```
+
+```{r}
+envfits$Variable <- c('VWC', "C:N", "N (%)", "C (%)", 
+              "pH", 'EM basal area', 'EM stem density', 
+              'AM basal area', 'AM stem density', 
+              'Herb richness', 'Total herb cover (%)')
+```
+
+The resulting table provides environmental vectors for plotting, and p-values indicating whether they are significant.
+
+```{r}
+envfit_tables[[guild]] <- envfits %>%
+  dplyr::select(!variable) %>%
+  relocate(Variable)
+```
+
+```{r}
+ITS_composition <- ggplot() +
+  # Points
+  geom_point(data = metadata, 
+             aes(x = MDS1, y = MDS2, 
+                 color = stand_type, 
+                 fill = stand_type), 
+             size = 4, alpha = 0.25) +
+  # Standard error bars
+  geom_rotated_se(metadata, MDS1, MDS2, stand_type, se_mult = 1, linewidth = 2) +
+  # PERMANOVA letters
+  geom_text(data = final_labels,
+            aes(x = MDS1, y = MDS2 + 0.2, label = letter, color = stand_type),
+            size = 8, fontface = "bold") +
+  # Environmental fits
+  geom_segment(data = envfits[which(envfits$p_val <= 0.05),], 
+               aes(x = 0, xend = MDS1, y = 0, yend = MDS2), 
+               color = "gray") +
+  geom_text_repel(data = envfits[which(envfits$p_val <= 0.05),], 
+                  aes(x = MDS1, y = MDS2, label = Variable), 
+                  color = "black", alpha = 0.8, size = 4, max.overlaps = 50) + 
+  # Color scale
+  # scale_color_manual(name = 'Stand type', values = palette) +
+  scale_color_manual(name = 'Stand type', values = stand_type_Tol) +
+  scale_fill_manual(name = 'Stand type', values = stand_type_Tol) +
+  theme_bw() +
+  theme(
+    legend.position = 'none',
+    #plot.title = element_text(hjust = 0.5, size = 22),
+    axis.title = element_text(size = 16),
+    axis.text = element_text(size = 16),
+    legend.text = element_text(size = 16),
+    legend.title = element_text(size = 16, face = "bold"),
+    panel.grid = element_blank()
+  ) +
+  #xlim(-0.9, 0.9) + ylim(-0.9, 0.9) +
+  labs(x = 'MDS1', y = 'MDS2')
+ITS_composition
+ggsave('./figs/MesoFun potential figures/NMDS_EMF_envfits.png', width = x_dim, height = y_dim, dpi = 300)
+```
+
+
+```{r}
+ITS_composition <- ggplot() +
+  # Points
+  geom_point(data = metadata, 
+             aes(x = MDS1, y = MDS2, 
+                 color = stand_type, 
+                 fill = stand_type), 
+             size = 4, alpha = 0.25) +
+  # Standard error bars
+  geom_rotated_se(metadata, MDS1, MDS2, stand_type, se_mult = 1, linewidth = 2) +
+  # PERMANOVA letters
+  geom_text(data = final_labels,
+            aes(x = MDS1, y = MDS2 + 0.2, label = letter, color = stand_type),
+            size = 8, fontface = "bold") +
+  # Indicator species scores
+  geom_segment(data = species_scores[which(species_scores$OTU_ID %in% indicator_species),], 
+               aes(x = 0, xend = MDS1, y = 0, yend = MDS2, color = indicator_status), 
+               alpha = 0.7) +
+  geom_text_repel(data = species_scores[which(species_scores$OTU_ID %in% indicator_species),], 
+                  aes(x = MDS1, y = MDS2, label = species, color = indicator_status), 
+                  size = 4, alpha = 1, fontface = 'italic') +
+  # Color scale
+  # scale_color_manual(name = 'Stand type', values = palette) +
+  scale_color_manual(name = 'Stand type', values = stand_type_Tol) +
+  scale_fill_manual(name = 'Stand type', values = stand_type_Tol) +
+  theme_bw() +
+  theme(
+    legend.position = 'none',
+    #plot.title = element_text(hjust = 0.5, size = 22),
+    axis.title = element_text(size = 16),
+    axis.text = element_text(size = 16),
+    legend.text = element_text(size = 16),
+    legend.title = element_text(size = 16, face = "bold"),
+    panel.grid = element_blank()
+  ) +
+  #xlim(-0.9, 0.9) + ylim(-0.9, 0.9) +
+  labs(x = 'MDS1', y = 'MDS2')
+ITS_composition
+ggsave('./figs/MesoFun potential figures/NMDS_EMF_ind_sp.png', width = x_dim, height = y_dim, dpi = 300)
+```
+# Plant pathogen
+
+```{r}
+guild = 'Plant pathogen'
+```
+
+### Fungal community data
+
+Pivot the long-formatted data into a wide format with each row representing the community composition of a unique plot.
+
+At this stage, we need a sample point (stake), species (OTU_ID), and abundance metric (read_count).
+
+```{r}
+community_data <- community_long %>%
+  ungroup %>%
+  filter(stake %in% stake_list) %>%
+  filter(guild == 'Plant pathogen') %>%
+  dplyr::select(stake, OTU_ID, read_count) %>%
+  # lump together known species with different OTUs
+  group_by(stake, OTU_ID) %>%
+  summarise(
+    read_count = sum(read_count, na.rm = T)
+  ) %>%
+  drop_na(OTU_ID, read_count) %>%
+  pivot_wider(names_from = OTU_ID, 
+              values_from = read_count,
+              values_fill = 0)
+```
+
+```{r}
+# number of unique latin names considered in the NMDS
+number_species_or_genera[guild] <- dim(community_data)[2]
+```
+Next, relativize all the abundances to a proportion of the total community.
+
+```{r}
+# Convert to matrix and calculate relative abundances
+community_data_m <- as.matrix(community_data[-1])
+community_data_m_rel <- decostand(community_data_m, method = 'hellinger', na.rm = TRUE)
+
+# Set rownames
+rownames(community_data_m_rel) <- pull(community_data, stake)
+```
+
+Generate a distance/dissimilarity matrix, where rows and columns are stakes/samples, and each entry is the calculated pairwise dissimilarity of the given stakes. Dissimilarity ranges from [0,1], with 0 meaning the communities are the same, and 1 meaning they have no overlap. Values along the diagonal are all zero, since each community has a dissimilarity of 0 with itself. The matrix is symmetric about this diagonal.
+
+```{r}
+# choose a distance metric
+distance_metric = 'bray'
+# calculate distance matrix, which contains pairwise dissimilarity values for all stakes/samples
+distance_matrix <- vegdist(community_data_m_rel, 
+                           method = distance_metric, 
+                           binary = F,
+                           na.rm = TRUE)
+```
+
+## Mantel tests
+
+### Spatial autocorrelation
+ 
+Mantel tests will be performed on Euclidean distance matrix of stake x and y, and on Bray-Curtis of community composition to determine whether we observe spatial autocorrelation. The test consists of calculating the correlation of the entries in the matrices, then permuting the matrices and calculating the same test statistic under each permutation and comparing the original test statistic to the distribution of test statistics from the permutations to generate a p-value. The number of permutations defines the precision with which the p-value can be calculated.
+
+```{r}
+auto_mantel <- ecodist::mantel(distance_matrix ~ stake_distance_matrix)
+# pval1 is the one tailed pval null hypothesis r<= 0 
+# pval 3 is the two tailed p value (the one we want)
+auto_mantel_result <- paste(
+  'r = ', round(auto_mantel[['mantelr']], 2), 
+  ' [', round(auto_mantel[['llim.2.5%']], 2), ', ', round(auto_mantel[['ulim.97.5%']], 2), ']', 
+  ', p = ', auto_mantel[['pval3']],
+  sep = '')
+```
+
+### Correlation with woody basal area
+
+```{r}
+woody_basal_mantel <- ecodist::mantel(distance_matrix ~ woody_distance_matrix + stake_distance_matrix)
+
+woody_basal_mantel_result <- paste(
+  'r = ', round(woody_basal_mantel[['mantelr']], 2), 
+  ' [', round(woody_basal_mantel[['llim.2.5%']], 2), ', ', round(woody_basal_mantel[['ulim.97.5%']], 2), ']', 
+  ', p = ', woody_basal_mantel[['pval3']],
+  sep = '')
+```
+
+The Mantel test of Bray-Curtis dissimilarities between the woody and fungal community composition indicates that differences in woody composition between stakes do NOT significantly predict differences in fungal composition after the linear effects of geographic distance are removed (r = , p = ).
+
+```{r}
+df <- data.frame(
+  woody_dissimilarity = woody_distance_matrix,
+  fungal_dissimilarity = distance_matrix
+)
+ggplot(df, aes(woody_dissimilarity, fungal_dissimilarity)) +
+  geom_point(alpha = 0.25) +
+  geom_smooth(method = 'lm', color = 'black') +
+  theme_bw() +
+  theme(panel.grid = element_blank()) +
+  labs(x = 'Woody Bray-Curtis dissimilarity (basal area)', y = 'Plant pathogen Bray-Curtis dissimilarity')
+ggsave(
+  './figs/MesoFun potential figures/scatterplot_pathogen_dissimilarity_by_woody_ba_dissimilarity.png',
+  height = 4, width = 4, dpi = 300
+  )
+```
+
+### Correlation with woody stem density
+
+```{r}
+woody_stem_density_mantel <- ecodist::mantel(distance_matrix ~ woody_stem_distance_matrix + stake_distance_matrix)
+
+woody_stem_density_mantel_result <- paste(
+  'r = ', round(woody_stem_density_mantel[['mantelr']], 2), 
+  ' [', round(woody_stem_density_mantel[['llim.2.5%']], 2), ', ', round(woody_stem_density_mantel[['ulim.97.5%']], 2), ']', 
+  ', p = ', woody_stem_density_mantel[['pval3']],
+  sep = '')
+```
+The Mantel test of Bray-Curtis dissimilarities between the woody and fungal community composition indicates that differences in woody composition between stakes do NOT significantly predict differences in fungal composition after the linear effects of geographic distance are removed (r = , p = ).
+
+```{r}
+df <- data.frame(
+  woody_stem_dissimilarity = woody_stem_distance_matrix,
+  fungal_dissimilarity = distance_matrix
+)
+ggplot(df, aes(woody_stem_dissimilarity, fungal_dissimilarity)) +
+  geom_point(alpha = 0.25) +
+  geom_smooth(method = 'lm', color = 'black') +
+  theme_bw() +
+  theme(panel.grid = element_blank()) +
+  labs(x = 'Woody Bray-Curtis dissimilarity (stem density)', y = 'Plant pathogen Bray-Curtis dissimilarity')
+ggsave(
+  './figs/MesoFun potential figures/scatterplot_pathogen_dissimilarity_by_woody_stem_dissimilarity.png',
+  height = 4, width = 4, dpi = 300
+  )
+```
+
+```{r}
+Mantel_tests[[guild]] <- data.frame(
+  predictors = c('geographic distance', 'woody Bray-Curtis dissimilarity (basal area) and geographic distance', 'woody Bray-Curtis dissimilarity (stem density) and geographic distance'),
+  result = c(auto_mantel_result, woody_basal_mantel_result, woody_stem_density_mantel_result)
+)
+```
+
+## Run NMDS
+
+Define parameters for the metaMDS algorithm, trymax and k. trymax is the number of iterations the algorithm will attempt before stopping. k is the number of dimensions in the final ordination, in this case 2.
+
+Run the metaMDS algorithm with these parameters.
+
+```{r}
+# set NMDS parameters
+trymax = 100
+k = 2
+# run NMDS
+set.seed(42)
+NMDS_object <- metaMDS(distance_matrix,
+                       distance = distance_metric,
+                       k = k,
+                       maxit = 999, 
+                       trymax = trymax,
+                       wascores = T,
+                       autotransform = F,
+                       trace = F)
+```
+
+Stress can be interpreted as the dissimilarity between communities that is not captured in the ordination.
+
+In this ordination, the stress is
+
+```{r}
+NMDS_object$stress
+```
+
+Stress is calculated as the standardized residual sum of squares between the ordination distances ($d$) and the monotonic fitted distances ($\hat{d}$):
+
+$$Stress = \sqrt{\frac{\sum (d - \hat{d})^2}{\sum d^2}}$$
+```{r}
+# if stress is higher than 0.2, run NMDS with k = 3
+if (NMDS_object$stress > 0.2) {
+  k = 3
+  set.seed(42)
+  NMDS_object <- metaMDS(distance_matrix,
+                       distance = distance_metric,
+                       k = k,
+                       maxit = 999, 
+                       trymax = trymax,
+                       wascores = T,
+                       autotransform = F,
+                       trace = F)
+}
+
+stress[guild] <- paste('k = ', k, ', stress = ', round(NMDS_object$stress, 2), sep = '')
+```
+ 
+### Stressplot/Shepards diagram
+
+The Shepards diagram plots the bray-curtis distances (observed dissimilarity) against the NMDS distances. Ideally, this should produce a linear fit.
+
+```{r}
+stressplot(NMDS_object)
+```
+
+## Attach metadata
+
+Save the plot/sample MDS values in a dataframe and attach our plot/sample-level metadata to the results of NMDS for downstream analysis and plotting.
+
+```{r}
+# Create NMDS dataframe with all dimensions
+NMDS_df <- as.data.frame(NMDS_object$points)
+colnames(NMDS_df) <- paste0("MDS", 1:k)
+NMDS_df[['stake']] <- rownames(NMDS_object$points)
+
+# join with supplied plot-level metadata, 
+# left join excludes stakes not included in NMDS_df to ensure they are the same length
+metadata <- left_join(NMDS_df, stakes, by = 'stake')
+# choose metadata variables that are of interest
+metadata <- metadata %>%
+  dplyr::select(!c('col', 'row', 'x', 'y', 'HTS', 'order_sequenced', 'metagenomics', 'oak_percent_basal_area', 'ITS_total_reads', 'ITS_OTU_richness', 'ITS_OTU_diversity', 'AMF_total_reads', 'AMF_OTU_richness', 'AMF_OTU_diversity', 'vegetation_surveyed_2026'))
+```
+
+## Betadisper and PERMANOVA
+
+Betadisper and PERMANOVA can be run on categorical variables for your stakes/samples.
+
+For example, if you have treatments, betadisper tells you whether the communities are significantly more dispersed (dissimilar to each other) in one treatment than another.
+
+PERMANOVA tells you whether the centroids for each treatment are significantly different, i.e. that community composition is shifting in response to the treatment.
+
+One assumption of PERMANOVA is that the results of betadisper are not significant.
+
+```{r}
+# first test homogeneity of group dispersion with betadisper
+disp_test <- betadisper(
+  d = distance_matrix,
+  group = metadata$stand_type,
+  type = "centroid",
+  bias.adjust = FALSE
+)
+
+# Permutation test for homogenity of variance assumption
+# Pr(>F) < 0.05 indicates significant differences in dispersion between groups
+# This violates the assumptions of the following PERMANOVA
+beta <- permutest(disp_test, 
+          permutations = 999, 
+          pairwise = FALSE)
+
+betadisper_results[guild] = paste('F = ', round(beta$tab$`F`[1], 2), ', p = ', beta$tab$`Pr(>F)`[1], sep = '')
+```
+
+If Pr(\>F) \< 0.05, this indicates significant differences in dispersion between groups. Significant dispersion violates the assumptions of the following PERMANOVA test - another test may need to be run instead. Significant differences in dispersion can be interesting in of themselves.
+
+We can also identify which groups are significantly different.
+
+```{r}
+# post-hoc pairwise comparisons
+# Tukey's HSD test
+tukey = as.data.frame(TukeyHSD(disp_test)$group)
+tukey$pair = rownames(TukeyHSD(disp_test)$group)
+# list the pairs that are significantly different in dispersion
+tukey[which(tukey$`p adj` <= 0.05), 'pair']
+```
+
+We can also visualize PERMANOVA assumptions. Assumptions include homogeneity of variance between groups (i.e. distances to centroids is the same for each group) and normality of residuals.
+
+Homogeneity of variance between groups is what is tested by betadisper, but we can also visualize it with a boxplot of distances to group centroids.
+
+```{r}
+# Boxplot of distances to centroid
+plot(disp_test, 
+     main = "Distances to Group Centroids",
+     col = "lightblue",
+     las = 1)
+```
+
+Normality of residuals can be assessed with a QQ plot (where residuals should fall along the line) and a histogram of residuals.
+
+```{r}
+# view diagnostic plots
+par(mfrow = c(1, 2))
+# QQ plot for normality check
+qqnorm(disp_test$distances)
+qqline(disp_test$distances)
+
+# Histogram of distances to centroid
+# should look normally distributed
+hist(disp_test$distances, 
+     main = "Histogram of Distances",
+     xlab = "Distance to centroid",
+     col = "lightgray")
+```
+
+Given the betadisper results are insignificant, we can safely run a PERMANOVA to test whether centroid positions are significantly different between groups. Otherwise, we should run ANOSIM.
+
+```{r}
+if (beta$tab$`Pr(>F)`[1] > 0.05) {
+  permanova <- adonis2(distance_matrix ~ stand_type, data = metadata)
+  PERMANOVA_ANOSIM_results[guild] <- paste(
+    'PERMANOVA: F = ', round(permanova$`F`[1], 2), 
+    ', R2 = ', round(permanova$R2[1], 2),
+    ', p = ', permanova$`Pr(>F)`[1], sep = '')
+  
+  # Permutation-based pairwise test
+  permanova_results <- pairwise.adonis(
+    distance_matrix,
+    factors = metadata %>% pull(stand_type), 
+    sim.method = "bray",
+    p.adjust.m = "bonferroni"
+  )
+  # Extract p-values
+  p_values <- permanova_results$p.adjusted
+  names(p_values) <- str_replace(permanova_results$pairs, ' vs ', '-')
+}
+if (beta$tab$`Pr(>F)`[1] <= 0.05) {
+  # Run ANOSIM
+  anosim <- anosim(
+    distance_matrix,
+    metadata %>% pull(stand_type)
+  )
+  # save ANOSIM results
+  PERMANOVA_ANOSIM_results[guild] <- paste(
+    'ANOSIM: F = ', round(anosim$statistic, 2),
+    ', p = ', anosim$signif)
+  
+  # Permuation based pairwise test
+  anosim_results <- pairwise_anosim(
+    distance_matrix,
+    groups = metadata %>% pull(stand_type), 
+    p.adjust.method = "bonferroni", 
+    perm = 999
+  )
+  # Extract p-values
+  p_values <- anosim_results$p.adj
+  names(p_values) <- str_replace(anosim_results$pairs, ' vs ', '-')
+}
+```
+
+We can also calculate centroid positions for each group, and assign letters indicating groups that are significantly different.
+
+```{r}
+# Calculate centroids
+centroids <- aggregate(cbind(MDS1, MDS2) ~ metadata[['stand_type']], 
+                       data = metadata, 
+                       FUN = mean)
+colnames(centroids)[1] <- 'stand_type'
+
+# Convert p-values to letters
+letters <- multcompLetters(p_values)
+letter_df <- tibble(
+  level = names(letters$Letters), 
+  letter = letters$Letters
+)
+colnames(letter_df)[1] <- 'stand_type'
+
+# Merge letters with centroid positions
+final_labels <- left_join(centroids, letter_df, by = 'stand_type')
+```
+
+```{r}
+print(final_labels)
+```
+
+## Species scores
+
+Use the envfit function to calculate species vectors and their significance level. These indicate that points falling along these vectors had a higher abundance of these species.
+```{r}
+# species scores ----
+species_envfit <- envfit(NMDS_object, community_data_m_rel, perm = 999)
+species_scores <- data.frame(
+  OTU_ID = names(species_envfit$vectors$pvals),
+  MDS1 = unname(species_envfit$vectors$arrows[,'NMDS1']),
+  MDS2 = unname(species_envfit$vectors$arrows[,'NMDS2']),
+  r = unname(species_envfit$vectors$r),   
+  p_val = unname(species_envfit$vectors$pvals)
+)
+```
+
+```{r}
+# add latin names to indicator OTUs
+
+# fn. OTU_ID_to_latin_name
+OTU_ID_to_latin_name <- function(OTU_ID) {
+  if(length(community_long[which(community_long$OTU_ID == OTU_ID),]$latin_name[1]) == 0) {
+    latin_name = NA
+  }
+  else {
+    latin_name = gsub(' NA', ' sp.', community_long[which(community_long$OTU_ID == OTU_ID),]$latin_name[1])
+  }
+  return(latin_name)
+}
+
+species_scores$species <- sapply(species_scores$OTU_ID, OTU_ID_to_latin_name)
+```
+
+```{r}
+significant_species_vectors <- species_scores[which(species_scores$p_val <= 0.001),] %>%
+  # remove species of unknown genus
+  filter(!str_detect(species, "_gen_Incertae_sedis"))
+
+print(significant_species_vectors %>% dplyr::select(species, r, p_val))
+```
+
+```{r}
+# create a vector of significant species names
+significant_species <- significant_species_vectors %>%
+  pull(species)
+```
+
+
+
+## Indicator species analysis
+
+Indicator species analysis tells you which specific herbaceous and woody species were associated with a given categorical variable (e.g. treatment). This is in contrast to species scores (above), which simply present species relationships to the ordination space. In this case, I will use stand type as the categorical variable.
+
+Indicator species analysis is run with the `multipatt` function from the indicspecies package. The parameter `func` has two options, `'IndVal'` and `'r'`. `'IndVal'` only considers positive associations between species and group membership, ranging from 0 to 1, while `'r'` is based on pearson's correlation coefficient between species and group membership, capturing negative and positive associations and ranging from -1 to 1.
+
+A `'.g'` suffix is added to this parameter to indicate group normalization. You should use `'r.g'` or `'IndVal.g'` when you have groups of unequal sizes.
+
+```{r}
+# run indicator species analysis
+indicator_values <- multipatt(community_data_m_rel, 
+                              as.character(metadata$stand_type), 
+                              func = "IndVal",  # Using correlation index
+                              control = how(nperm = 9999)) 
+```
+
+```{r}
+# Extract the table of statistics
+indicator_values_df <- indicator_values$sign %>% arrange(desc(stat))
+
+indicator_values_df$species <- sapply(rownames(indicator_values_df), OTU_ID_to_latin_name)
+```
+
+```{r}
+# Add a column with the Benjamini-Hochberg adjusted p-values (reduces false discovery rate)
+indicator_values_df$p.value.bh <- p.adjust(indicator_values_df$p.value, method = "BH")
+
+# Storey's q-value or adaptive BH - use the distribution of your p-values to estimate the actual proportion of null hypotheses that are true
+qobj <- qvalue(p = indicator_values_df$p.value, fdr.level = 0.05, pi0.method = 'bootstrap')
+indicator_values_df$qvalue <- qobj$qvalues
+# if pi0 = 1, qvalues equal BH values, indicating that the upper tail of my p-value distribution is uniform (null p-value distribution)
+print(qobj$pi0)
+```
+
+```{r}
+indicator_species_tables[[guild]] <- indicator_values_df[which(indicator_values_df$p.value.bh <= 0.05),]  %>%
+  arrange(p.value.bh)
+```
+
+
+```{r}
+# make a function to assign stand type for indicator species
+OTU_ID_to_indicator_status <- function(OTU_ID) {
+  # pull relevant row
+  row = indicator_values_df[which(rownames(indicator_values_df) == OTU_ID),]
+  # if latin name is not in data
+  if (length(row$p.value.bh) == 0) {
+    result = NA
+  }
+  else if (is.na(row$p.value.bh)) {
+    result = NA
+  }
+  # if species score is not significant
+  else if (row$p.value.bh > 0.05) {
+    result = NA
+  }
+  else if (row$p.value.bh <= 0.05) {
+    if (row$s.oak == 1 & row$s.pine == 0 & row$s.maple_oak == 0) {
+      result = 'oak'
+    }
+    else if (row$s.pine == 1 & row$s.oak == 0 & row$s.maple_oak == 0) {
+      result = 'pine'
+    }
+    else if (row$s.maple_oak == 1 & row$s.oak == 0 & row$s.pine == 0) {
+      result = 'maple_oak'
+    }
+    # if species score is significant for multiple habitats
+    else {
+      result = NA 
+    }
+  }
+  else {
+    result = NA
+  }
+  return(result)
+}
+species_scores$indicator_status <- sapply(species_scores$OTU_ID, OTU_ID_to_indicator_status)
+```
+
+```{r}
+# create a vector of significant species names
+indicator_species <- species_scores[which(!is.na(species_scores$indicator_status)),] %>%
+  # remove species of unknown genus
+  filter(!str_detect(species, "_gen_Incertae_sedis")) %>%
+  pull(OTU_ID)
+```
+
+## Environmental fits
+
+Environmental fits fit continuous plot-level environmental data (e.g. light availability or soil moisture) to your NMDS. The points, representing stakes/samples, have maximum correlation with corresponding environmental vectors. p-values indicate whether fits are significant.
+
+```{r, warning = F}
+# create an empty data frame to store the envfit variable name and MDS scores
+envfits = data.frame(
+  variable = character(),
+  MDS1 = numeric(),
+  MDS2 = numeric()
+)
+for (var in env_vars) {
+  # Create dataset with only this variable (removing NAs for this var only)
+  env_subset <- metadata %>%
+    dplyr::select(all_of(c('stake', var))) %>% # all_of(c()) is used for strings
+    drop_na() %>%
+    filter(stake %in% unique(NMDS_df$stake)) # may need to change your plot name here
+  
+  # Subset NMDS points to match
+  NMDS_points_var <- NMDS_df %>%
+    filter(stake %in% unique(env_subset$stake)) %>% # may need to change your plot name here
+    dplyr::select(starts_with("MDS")) %>%
+    as.matrix()
+  
+  permutations = 100
+  # Run envfit for this variable
+  envfit_result <- envfit(NMDS_points_var, 
+                          env_subset[var], 
+                          permutations = permutations,
+                          na.rm = FALSE)
+  
+  # save the variable name and MDS vectors from the envfit_result
+  envfit_i <- data.frame(
+    variable = dimnames(scores(envfit_result, 'vectors'))[[1]],
+    MDS1 = unname(envfit_result$vectors$arrows[,'MDS1']),
+    MDS2 = unname(envfit_result$vectors$arrows[,'MDS2']),
+    r = unname(envfit_result$vectors$r),     
+    p_val = unname(envfit_result$vectors$pvals)
+  )
+  # rowbind to the dataframe
+  envfits <- bind_rows(envfits, envfit_i)
+}
+```
+
+```{r}
+envfits$Variable <- c('VWC', "C:N", "N (%)", "C (%)", 
+              "pH", 'EM basal area', 'EM stem density', 
+              'AM basal area', 'AM stem density', 
+              'Herb richness', 'Total herb cover (%)')
+```
+
+The resulting table provides environmental vectors for plotting, and p-values indicating whether they are significant.
+
+```{r}
+envfit_tables[[guild]] <- envfits %>%
+  dplyr::select(!variable) %>%
+  relocate(Variable)
+```
+
+```{r}
+ITS_composition <- ggplot() +
+  # Points
+  geom_point(data = metadata, 
+             aes(x = MDS1, y = MDS2, 
+                 color = stand_type, 
+                 fill = stand_type), 
+             size = 4, alpha = 0.25) +
+  # Standard error bars
+  geom_rotated_se(metadata, MDS1, MDS2, stand_type, se_mult = 1, linewidth = 2) +
+  # PERMANOVA letters
+  geom_text(data = final_labels,
+            aes(x = MDS1, y = MDS2 + 0.2, label = letter, color = stand_type),
+            size = 8, fontface = "bold") +
+  # Environmental fits
+  geom_segment(data = envfits[which(envfits$p_val <= 0.05),], 
+               aes(x = 0, xend = MDS1, y = 0, yend = MDS2), 
+               color = "gray") +
+  geom_text_repel(data = envfits[which(envfits$p_val <= 0.05),], 
+                  aes(x = MDS1, y = MDS2, label = Variable), 
+                  color = "black", alpha = 0.8, size = 4) + 
+  # Color scale
+  # scale_color_manual(name = 'Stand type', values = palette) +
+  scale_color_manual(name = 'Stand type', values = stand_type_Tol) +
+  scale_fill_manual(name = 'Stand type', values = stand_type_Tol) +
+  theme_bw() +
+  theme(
+    legend.position = 'none',
+    #plot.title = element_text(hjust = 0.5, size = 22),
+    axis.title = element_text(size = 16),
+    axis.text = element_text(size = 16),
+    legend.text = element_text(size = 16),
+    legend.title = element_text(size = 16, face = "bold"),
+    panel.grid = element_blank()
+  ) +
+  xlim(-1,1) + ylim(-1,1) +
+  labs(x = 'MDS1', y = 'MDS2')
+ITS_composition
+ggsave('./figs/MesoFun potential figures/NMDS_pathogen_envfits.png', width = x_dim, height = y_dim, dpi = 300)
+```
+
+
+```{r}
+ITS_composition <- ggplot() +
+  # Points
+  geom_point(data = metadata, 
+             aes(x = MDS1, y = MDS2, 
+                 color = stand_type, 
+                 fill = stand_type), 
+             size = 4, alpha = 0.25) +
+  # Standard error bars
+  geom_rotated_se(metadata, MDS1, MDS2, stand_type, se_mult = 1, linewidth = 2) +
+  # PERMANOVA letters
+  geom_text(data = final_labels,
+            aes(x = MDS1, y = MDS2 + 0.2, label = letter, color = stand_type),
+            size = 8, fontface = "bold") +
+  # Indicator species scores
+  geom_segment(data = species_scores[which(species_scores$OTU_ID %in% indicator_species),], 
+               aes(x = 0, xend = MDS1, y = 0, yend = MDS2, color = indicator_status), 
+               alpha = 0.7) +
+  geom_text_repel(data = species_scores[which(species_scores$OTU_ID %in% indicator_species),], 
+                  aes(x = MDS1, y = MDS2, label = species, color = indicator_status), 
+                  size = 4, alpha = 1, fontface = 'italic') +
+  # Color scale
+  # scale_color_manual(name = 'Stand type', values = palette) +
+  scale_color_manual(name = 'Stand type', values = stand_type_Tol) +
+  scale_fill_manual(name = 'Stand type', values = stand_type_Tol) +
+  theme_bw() +
+  theme(
+    legend.position = 'none',
+    #plot.title = element_text(hjust = 0.5, size = 22),
+    axis.title = element_text(size = 16),
+    axis.text = element_text(size = 16),
+    legend.text = element_text(size = 16),
+    legend.title = element_text(size = 16, face = "bold"),
+    panel.grid = element_blank()
+  ) +
+  xlim(-1,1) + ylim(-1,1) +
+  labs(x = 'MDS1', y = 'MDS2')
+ITS_composition
+ggsave('./figs/MesoFun potential figures/NMDS_pathogen_ind_sp.png', width = x_dim, height = y_dim, dpi = 300)
+```
+# Saprotroph
+
+```{r}
+guild = 'Saprotroph'
+```
+
+### Fungal community data
+
+Pivot the long-formatted data into a wide format with each row representing the community composition of a unique plot.
+
+At this stage, we need a sample point (stake), species (OTU_ID), and abundance metric (read_count).
+
+```{r}
+community_data <- community_long %>%
+  ungroup %>%
+  filter(stake %in% stake_list) %>%
+  filter(guild == 'Saprotroph') %>%
+  dplyr::select(stake, OTU_ID, read_count) %>%
+  # lump together known species with different OTUs
+  group_by(stake, OTU_ID) %>%
+  summarise(
+    read_count = sum(read_count, na.rm = T)
+  ) %>%
+  drop_na(OTU_ID, read_count) %>%
+  pivot_wider(names_from = OTU_ID, 
+              values_from = read_count,
+              values_fill = 0)
+```
+
+```{r}
+# number of unique latin names considered in the NMDS
+number_species_or_genera[guild] <- dim(community_data)[2]
+```
+Next, relativize all the abundances to a proportion of the total community.
+
+```{r}
+# Convert to matrix and calculate relative abundances
+community_data_m <- as.matrix(community_data[-1])
+community_data_m_rel <- decostand(community_data_m, method = 'hellinger', na.rm = TRUE)
+
+# Set rownames
+rownames(community_data_m_rel) <- pull(community_data, stake)
+```
+
+Generate a distance/dissimilarity matrix, where rows and columns are stakes/samples, and each entry is the calculated pairwise dissimilarity of the given stakes. Dissimilarity ranges from [0,1], with 0 meaning the communities are the same, and 1 meaning they have no overlap. Values along the diagonal are all zero, since each community has a dissimilarity of 0 with itself. The matrix is symmetric about this diagonal.
+
+```{r}
+# choose a distance metric
+distance_metric = 'bray'
+# calculate distance matrix, which contains pairwise dissimilarity values for all stakes/samples
+distance_matrix <- vegdist(community_data_m_rel, 
+                           method = distance_metric, 
+                           binary = F,
+                           na.rm = TRUE)
+```
+
+## Mantel tests
+
+### Spatial autocorrelation
+ 
+Mantel tests will be performed on Euclidean distance matrix of stake x and y, and on Bray-Curtis of community composition to determine whether we observe spatial autocorrelation. The test consists of calculating the correlation of the entries in the matrices, then permuting the matrices and calculating the same test statistic under each permutation and comparing the original test statistic to the distribution of test statistics from the permutations to generate a p-value. The number of permutations defines the precision with which the p-value can be calculated.
+
+```{r}
+auto_mantel <- ecodist::mantel(distance_matrix ~ stake_distance_matrix)
+# pval1 is the one tailed pval null hypothesis r<= 0 
+# pval 3 is the two tailed p value (the one we want)
+auto_mantel_result <- paste(
+  'r = ', round(auto_mantel[['mantelr']], 2), 
+  ' [', round(auto_mantel[['llim.2.5%']], 2), ', ', round(auto_mantel[['ulim.97.5%']], 2), ']', 
+  ', p = ', auto_mantel[['pval3']],
+  sep = '')
+```
+
+### Correlation with woody basal area
+
+```{r}
+woody_basal_mantel <- ecodist::mantel(distance_matrix ~ woody_distance_matrix + stake_distance_matrix)
+
+woody_basal_mantel_result <- paste(
+  'r = ', round(woody_basal_mantel[['mantelr']], 2), 
+  ' [', round(woody_basal_mantel[['llim.2.5%']], 2), ', ', round(woody_basal_mantel[['ulim.97.5%']], 2), ']', 
+  ', p = ', woody_basal_mantel[['pval3']],
+  sep = '')
+```
+
+The Mantel test of Bray-Curtis dissimilarities between the woody and fungal community composition indicates that differences in woody composition between stakes do NOT significantly predict differences in fungal composition after the linear effects of geographic distance are removed (r = , p = ).
+
+```{r}
+df <- data.frame(
+  woody_dissimilarity = woody_distance_matrix,
+  fungal_dissimilarity = distance_matrix
+)
+ggplot(df, aes(woody_dissimilarity, fungal_dissimilarity)) +
+  geom_point(alpha = 0.25) +
+  geom_smooth(method = 'lm', color = 'black') +
+  theme_bw() +
+  theme(panel.grid = element_blank()) +
+  labs(x = 'Woody Bray-Curtis dissimilarity (basal area)', y = 'Saprotroph Bray-Curtis dissimilarity')
+ggsave(
+  './figs/MesoFun potential figures/scatterplot_saprotroph_dissimilarity_by_woody_ba_dissimilarity.png',
+  height = 4, width = 4, dpi = 300
+  )
+```
+
+### Correlation with woody stem density
+
+```{r}
+woody_stem_density_mantel <- ecodist::mantel(distance_matrix ~ woody_stem_distance_matrix + stake_distance_matrix)
+
+woody_stem_density_mantel_result <- paste(
+  'r = ', round(woody_stem_density_mantel[['mantelr']], 2), 
+  ' [', round(woody_stem_density_mantel[['llim.2.5%']], 2), ', ', round(woody_stem_density_mantel[['ulim.97.5%']], 2), ']', 
+  ', p = ', woody_stem_density_mantel[['pval3']],
+  sep = '')
+```
+The Mantel test of Bray-Curtis dissimilarities between the woody and fungal community composition indicates that differences in woody composition between stakes do NOT significantly predict differences in fungal composition after the linear effects of geographic distance are removed (r = , p = ).
+
+```{r}
+df <- data.frame(
+  woody_stem_dissimilarity = woody_stem_distance_matrix,
+  fungal_dissimilarity = distance_matrix
+)
+ggplot(df, aes(woody_stem_dissimilarity, fungal_dissimilarity)) +
+  geom_point(alpha = 0.25) +
+  geom_smooth(method = 'lm', color = 'black') +
+  theme_bw() +
+  theme(panel.grid = element_blank()) +
+  labs(x = 'Woody Bray-Curtis dissimilarity (stem density)', y = 'Saprotroph Bray-Curtis dissimilarity')
+ggsave(
+  './figs/MesoFun potential figures/scatterplot_saprotroph_dissimilarity_by_woody_stem_dissimilarity.png',
+  height = 4, width = 4, dpi = 300
+  )
+```
+
+```{r}
+Mantel_tests[[guild]] <- data.frame(
+  predictors = c('geographic distance', 'woody Bray-Curtis dissimilarity (basal area) and geographic distance', 'woody Bray-Curtis dissimilarity (stem density) and geographic distance'),
+  result = c(auto_mantel_result, woody_basal_mantel_result, woody_stem_density_mantel_result)
+)
+```
+
+## Run NMDS
+
+Define parameters for the metaMDS algorithm, trymax and k. trymax is the number of iterations the algorithm will attempt before stopping. k is the number of dimensions in the final ordination, in this case 2.
+
+Run the metaMDS algorithm with these parameters.
+
+```{r}
+# set NMDS parameters
+trymax = 100
+k = 2
+# run NMDS
+set.seed(42)
+NMDS_object <- metaMDS(distance_matrix,
+                       distance = distance_metric,
+                       k = k,
+                       maxit = 999, 
+                       trymax = trymax,
+                       wascores = T,
+                       autotransform = F,
+                       trace = F)
+```
+
+Stress can be interpreted as the dissimilarity between communities that is not captured in the ordination.
+
+In this ordination, the stress is
+
+```{r}
+NMDS_object$stress
+```
+
+Stress is calculated as the standardized residual sum of squares between the ordination distances ($d$) and the monotonic fitted distances ($\hat{d}$):
+
+$$Stress = \sqrt{\frac{\sum (d - \hat{d})^2}{\sum d^2}}$$
+```{r}
+# if stress is higher than 0.2, run NMDS with k = 3
+if (NMDS_object$stress > 0.2) {
+  k = 3
+  set.seed(42)
+  NMDS_object <- metaMDS(distance_matrix,
+                       distance = distance_metric,
+                       k = k,
+                       maxit = 999, 
+                       trymax = trymax,
+                       wascores = T,
+                       autotransform = F,
+                       trace = F)
+}
+
+stress[guild] <- paste('k = ', k, ', stress = ', round(NMDS_object$stress, 2), sep = '')
+```
+ 
+### Stressplot/Shepards diagram
+
+The Shepards diagram plots the bray-curtis distances (observed dissimilarity) against the NMDS distances. Ideally, this should produce a linear fit.
+
+```{r}
+stressplot(NMDS_object)
+```
+
+## Attach metadata
+
+Save the plot/sample MDS values in a dataframe and attach our plot/sample-level metadata to the results of NMDS for downstream analysis and plotting.
+
+```{r}
+# Create NMDS dataframe with all dimensions
+NMDS_df <- as.data.frame(NMDS_object$points)
+colnames(NMDS_df) <- paste0("MDS", 1:k)
+NMDS_df[['stake']] <- rownames(NMDS_object$points)
+
+# join with supplied plot-level metadata, 
+# left join excludes stakes not included in NMDS_df to ensure they are the same length
+metadata <- left_join(NMDS_df, stakes, by = 'stake')
+# choose metadata variables that are of interest
+metadata <- metadata %>%
+  dplyr::select(!c('col', 'row', 'x', 'y', 'HTS', 'order_sequenced', 'metagenomics', 'oak_percent_basal_area', 'ITS_total_reads', 'ITS_OTU_richness', 'ITS_OTU_diversity', 'AMF_total_reads', 'AMF_OTU_richness', 'AMF_OTU_diversity', 'vegetation_surveyed_2026'))
+```
+
+## Betadisper and PERMANOVA
+
+Betadisper and PERMANOVA can be run on categorical variables for your stakes/samples.
+
+For example, if you have treatments, betadisper tells you whether the communities are significantly more dispersed (dissimilar to each other) in one treatment than another.
+
+PERMANOVA tells you whether the centroids for each treatment are significantly different, i.e. that community composition is shifting in response to the treatment.
+
+One assumption of PERMANOVA is that the results of betadisper are not significant.
+
+```{r}
+# first test homogeneity of group dispersion with betadisper
+disp_test <- betadisper(
+  d = distance_matrix,
+  group = metadata$stand_type,
+  type = "centroid",
+  bias.adjust = FALSE
+)
+
+# Permutation test for homogenity of variance assumption
+# Pr(>F) < 0.05 indicates significant differences in dispersion between groups
+# This violates the assumptions of the following PERMANOVA
+beta <- permutest(disp_test, 
+          permutations = 999, 
+          pairwise = FALSE)
+
+betadisper_results[guild] = paste('F = ', round(beta$tab$`F`[1], 2), ', p = ', beta$tab$`Pr(>F)`[1], sep = '')
+```
+
+If Pr(\>F) \< 0.05, this indicates significant differences in dispersion between groups. Significant dispersion violates the assumptions of the following PERMANOVA test - another test may need to be run instead. Significant differences in dispersion can be interesting in of themselves.
+
+We can also identify which groups are significantly different.
+
+```{r}
+# post-hoc pairwise comparisons
+# Tukey's HSD test
+tukey = as.data.frame(TukeyHSD(disp_test)$group)
+tukey$pair = rownames(TukeyHSD(disp_test)$group)
+# list the pairs that are significantly different in dispersion
+tukey[which(tukey$`p adj` <= 0.05), 'pair']
+```
+
+We can also visualize PERMANOVA assumptions. Assumptions include homogeneity of variance between groups (i.e. distances to centroids is the same for each group) and normality of residuals.
+
+Homogeneity of variance between groups is what is tested by betadisper, but we can also visualize it with a boxplot of distances to group centroids.
+
+```{r}
+# Boxplot of distances to centroid
+plot(disp_test, 
+     main = "Distances to Group Centroids",
+     col = "lightblue",
+     las = 1)
+```
+
+Normality of residuals can be assessed with a QQ plot (where residuals should fall along the line) and a histogram of residuals.
+
+```{r}
+# view diagnostic plots
+par(mfrow = c(1, 2))
+# QQ plot for normality check
+qqnorm(disp_test$distances)
+qqline(disp_test$distances)
+
+# Histogram of distances to centroid
+# should look normally distributed
+hist(disp_test$distances, 
+     main = "Histogram of Distances",
+     xlab = "Distance to centroid",
+     col = "lightgray")
+```
+
+Given the betadisper results are insignificant, we can safely run a PERMANOVA to test whether centroid positions are significantly different between groups. Otherwise, we should run ANOSIM.
+
+```{r}
+if (beta$tab$`Pr(>F)`[1] > 0.05) {
+  permanova <- adonis2(distance_matrix ~ stand_type, data = metadata)
+  PERMANOVA_ANOSIM_results[guild] <- paste(
+    'PERMANOVA: F = ', round(permanova$`F`[1], 2), 
+    ', R2 = ', round(permanova$R2[1], 2),
+    ', p = ', permanova$`Pr(>F)`[1], sep = '')
+  
+  # Permutation-based pairwise test
+  permanova_results <- pairwise.adonis(
+    distance_matrix,
+    factors = metadata %>% pull(stand_type), 
+    sim.method = "bray",
+    p.adjust.m = "bonferroni"
+  )
+  # Extract p-values
+  p_values <- permanova_results$p.adjusted
+  names(p_values) <- str_replace(permanova_results$pairs, ' vs ', '-')
+}
+if (beta$tab$`Pr(>F)`[1] <= 0.05) {
+  # Run ANOSIM
+  anosim <- anosim(
+    distance_matrix,
+    metadata %>% pull(stand_type)
+  )
+  # save ANOSIM results
+  PERMANOVA_ANOSIM_results[guild] <- paste(
+    'ANOSIM: F = ', round(anosim$statistic, 2),
+    ', p = ', anosim$signif)
+  
+  # Permuation based pairwise test
+  anosim_results <- pairwise_anosim(
+    distance_matrix,
+    groups = metadata %>% pull(stand_type), 
+    p.adjust.method = "bonferroni", 
+    perm = 999
+  )
+  # Extract p-values
+  p_values <- anosim_results$p.adj
+  names(p_values) <- str_replace(anosim_results$pairs, ' vs ', '-')
+}
+```
+
+We can also calculate centroid positions for each group, and assign letters indicating groups that are significantly different.
+
+```{r}
+# Calculate centroids
+centroids <- aggregate(cbind(MDS1, MDS2) ~ metadata[['stand_type']], 
+                       data = metadata, 
+                       FUN = mean)
+colnames(centroids)[1] <- 'stand_type'
+
+# Convert p-values to letters
+letters <- multcompLetters(p_values)
+letter_df <- tibble(
+  level = names(letters$Letters), 
+  letter = letters$Letters
+)
+colnames(letter_df)[1] <- 'stand_type'
+
+# Merge letters with centroid positions
+final_labels <- left_join(centroids, letter_df, by = 'stand_type')
+```
+
+```{r}
+print(final_labels)
+```
+
+## Species scores
+
+Use the envfit function to calculate species vectors and their significance level. These indicate that points falling along these vectors had a higher abundance of these species.
+```{r}
+# species scores ----
+species_envfit <- envfit(NMDS_object, community_data_m_rel, perm = 999)
+species_scores <- data.frame(
+  OTU_ID = names(species_envfit$vectors$pvals),
+  MDS1 = unname(species_envfit$vectors$arrows[,'NMDS1']),
+  MDS2 = unname(species_envfit$vectors$arrows[,'NMDS2']),
+  r = unname(species_envfit$vectors$r),   
+  p_val = unname(species_envfit$vectors$pvals)
+)
+```
+
+```{r}
+# add latin names to indicator OTUs
+
+# fn. OTU_ID_to_latin_name
+OTU_ID_to_latin_name <- function(OTU_ID) {
+  if(length(community_long[which(community_long$OTU_ID == OTU_ID),]$latin_name[1]) == 0) {
+    latin_name = NA
+  }
+  else {
+    latin_name = gsub(' NA', ' sp.', community_long[which(community_long$OTU_ID == OTU_ID),]$latin_name[1])
+  }
+  return(latin_name)
+}
+
+species_scores$species <- sapply(species_scores$OTU_ID, OTU_ID_to_latin_name)
+```
+
+```{r}
+significant_species_vectors <- species_scores[which(species_scores$p_val <= 0.001),] %>%
+  # remove species of unknown genus
+  filter(!str_detect(species, "_gen_Incertae_sedis"))
+
+print(significant_species_vectors %>% dplyr::select(species, r, p_val))
+```
+
+```{r}
+# create a vector of significant species names
+significant_species <- significant_species_vectors %>%
+  pull(species)
+```
+
+
+
+## Indicator species analysis
+
+Indicator species analysis tells you which specific herbaceous and woody species were associated with a given categorical variable (e.g. treatment). This is in contrast to species scores (above), which simply present species relationships to the ordination space. In this case, I will use stand type as the categorical variable.
+
+Indicator species analysis is run with the `multipatt` function from the indicspecies package. The parameter `func` has two options, `'IndVal'` and `'r'`. `'IndVal'` only considers positive associations between species and group membership, ranging from 0 to 1, while `'r'` is based on pearson's correlation coefficient between species and group membership, capturing negative and positive associations and ranging from -1 to 1.
+
+A `'.g'` suffix is added to this parameter to indicate group normalization. You should use `'r.g'` or `'IndVal.g'` when you have groups of unequal sizes.
+
+```{r}
+# run indicator species analysis
+indicator_values <- multipatt(community_data_m_rel, 
+                              as.character(metadata$stand_type), 
+                              func = "IndVal",  # Using correlation index
+                              control = how(nperm = 9999)) 
+```
+
+```{r}
+# Extract the table of statistics
+indicator_values_df <- indicator_values$sign %>% arrange(desc(stat))
+
+indicator_values_df$species <- sapply(rownames(indicator_values_df), OTU_ID_to_latin_name)
+```
+
+```{r}
+# Add a column with the Benjamini-Hochberg adjusted p-values (reduces false discovery rate)
+indicator_values_df$p.value.bh <- p.adjust(indicator_values_df$p.value, method = "BH")
+
+# Storey's q-value or adaptive BH - use the distribution of your p-values to estimate the actual proportion of null hypotheses that are true
+qobj <- qvalue(p = indicator_values_df$p.value, fdr.level = 0.05, pi0.method = 'bootstrap')
+indicator_values_df$qvalue <- qobj$qvalues
+# if pi0 = 1, qvalues equal BH values, indicating that the upper tail of my p-value distribution is uniform (null p-value distribution)
+print(qobj$pi0)
+```
+
+```{r}
+indicator_species_tables[[guild]] <- indicator_values_df[which(indicator_values_df$p.value.bh <= 0.05),]  %>%
+  arrange(p.value.bh)
+```
+
+
+```{r}
+# make a function to assign stand type for indicator species
+OTU_ID_to_indicator_status <- function(OTU_ID) {
+  # pull relevant row
+  row = indicator_values_df[which(rownames(indicator_values_df) == OTU_ID),]
+  # if latin name is not in data
+  if (length(row$p.value.bh) == 0) {
+    result = NA
+  }
+  else if (is.na(row$p.value.bh)) {
+    result = NA
+  }
+  # if species score is not significant
+  else if (row$p.value.bh > 0.05) {
+    result = NA
+  }
+  else if (row$p.value.bh <= 0.05) {
+    if (row$s.oak == 1 & row$s.pine == 0 & row$s.maple_oak == 0) {
+      result = 'oak'
+    }
+    else if (row$s.pine == 1 & row$s.oak == 0 & row$s.maple_oak == 0) {
+      result = 'pine'
+    }
+    else if (row$s.maple_oak == 1 & row$s.oak == 0 & row$s.pine == 0) {
+      result = 'maple_oak'
+    }
+    # if species score is significant for multiple habitats
+    else {
+      result = NA 
+    }
+  }
+  else {
+    result = NA
+  }
+  return(result)
+}
+species_scores$indicator_status <- sapply(species_scores$OTU_ID, OTU_ID_to_indicator_status)
+```
+
+```{r}
+# create a vector of significant species names
+indicator_species <- species_scores[which(!is.na(species_scores$indicator_status)),] %>%
+  # remove species of unknown genus
+  filter(!str_detect(species, "_gen_Incertae_sedis")) %>%
+  pull(OTU_ID)
+```
+
+## Environmental fits
+
+Environmental fits fit continuous plot-level environmental data (e.g. light availability or soil moisture) to your NMDS. The points, representing stakes/samples, have maximum correlation with corresponding environmental vectors. p-values indicate whether fits are significant.
+
+```{r, warning = F}
+# create an empty data frame to store the envfit variable name and MDS scores
+envfits = data.frame(
+  variable = character(),
+  MDS1 = numeric(),
+  MDS2 = numeric()
+)
+for (var in env_vars) {
+  # Create dataset with only this variable (removing NAs for this var only)
+  env_subset <- metadata %>%
+    dplyr::select(all_of(c('stake', var))) %>% # all_of(c()) is used for strings
+    drop_na() %>%
+    filter(stake %in% unique(NMDS_df$stake)) # may need to change your plot name here
+  
+  # Subset NMDS points to match
+  NMDS_points_var <- NMDS_df %>%
+    filter(stake %in% unique(env_subset$stake)) %>% # may need to change your plot name here
+    dplyr::select(starts_with("MDS")) %>%
+    as.matrix()
+  
+  permutations = 100
+  # Run envfit for this variable
+  envfit_result <- envfit(NMDS_points_var, 
+                          env_subset[var], 
+                          permutations = permutations,
+                          na.rm = FALSE)
+  
+  # save the variable name and MDS vectors from the envfit_result
+  envfit_i <- data.frame(
+    variable = dimnames(scores(envfit_result, 'vectors'))[[1]],
+    MDS1 = unname(envfit_result$vectors$arrows[,'MDS1']),
+    MDS2 = unname(envfit_result$vectors$arrows[,'MDS2']),
+    r = unname(envfit_result$vectors$r),     
+    p_val = unname(envfit_result$vectors$pvals)
+  )
+  # rowbind to the dataframe
+  envfits <- bind_rows(envfits, envfit_i)
+}
+```
+
+```{r}
+envfits$Variable <- c('VWC', "C:N", "N (%)", "C (%)", 
+              "pH", 'EM basal area', 'EM stem density', 
+              'AM basal area', 'AM stem density', 
+              'Herb richness', 'Total herb cover (%)')
+```
+
+The resulting table provides environmental vectors for plotting, and p-values indicating whether they are significant.
+
+```{r}
+envfit_tables[[guild]] <- envfits %>%
+  dplyr::select(!variable) %>%
+  relocate(Variable)
+```
+
+```{r}
+ITS_composition <- ggplot() +
+  # Points
+  geom_point(data = metadata, 
+             aes(x = MDS1, y = MDS2, 
+                 color = stand_type, 
+                 fill = stand_type), 
+             size = 4, alpha = 0.25) +
+  # Standard error bars
+  geom_rotated_se(metadata, MDS1, MDS2, stand_type, se_mult = 1, linewidth = 2) +
+  # PERMANOVA letters
+  geom_text(data = final_labels,
+            aes(x = MDS1, y = MDS2 + 0.2, label = letter, color = stand_type),
+            size = 8, fontface = "bold") +
+  # Environmental fits
+  geom_segment(data = envfits[which(envfits$p_val <= 0.05),], 
+               aes(x = 0, xend = MDS1, y = 0, yend = MDS2), 
+               color = "gray") +
+  geom_text_repel(data = envfits[which(envfits$p_val <= 0.05),], 
+                  aes(x = MDS1, y = MDS2, label = Variable), 
+                  color = "black", alpha = 0.8, size = 4, max.overlaps = 50) + 
+  # Color scale
+  # scale_color_manual(name = 'Stand type', values = palette) +
+  scale_color_manual(name = 'Stand type', values = stand_type_Tol) +
+  scale_fill_manual(name = 'Stand type', values = stand_type_Tol) +
+  theme_bw() +
+  theme(
+    legend.position = 'none',
+    #plot.title = element_text(hjust = 0.5, size = 22),
+    axis.title = element_text(size = 16),
+    axis.text = element_text(size = 16),
+    legend.text = element_text(size = 16),
+    legend.title = element_text(size = 16, face = "bold"),
+    panel.grid = element_blank()
+  ) +
+  xlim(-1,1) + ylim(-1,1) +
+  labs(x = 'MDS1', y = 'MDS2')
+ITS_composition
+ggsave('./figs/MesoFun potential figures/NMDS_saprotroph_envfits.png', width = x_dim, height = y_dim, dpi = 300)
+```
+
+
+```{r}
+ITS_composition <- ggplot() +
+  # Points
+  geom_point(data = metadata, 
+             aes(x = MDS1, y = MDS2, 
+                 color = stand_type, 
+                 fill = stand_type), 
+             size = 4, alpha = 0.25) +
+  # Standard error bars
+  geom_rotated_se(metadata, MDS1, MDS2, stand_type, se_mult = 1, linewidth = 2) +
+  # PERMANOVA letters
+  geom_text(data = final_labels,
+            aes(x = MDS1, y = MDS2 + 0.2, label = letter, color = stand_type),
+            size = 8, fontface = "bold") +
+  # Indicator species scores
+  geom_segment(data = species_scores[which(species_scores$OTU_ID %in% indicator_species),], 
+               aes(x = 0, xend = MDS1, y = 0, yend = MDS2, color = indicator_status), 
+               alpha = 0.7) +
+  geom_text_repel(data = species_scores[which(species_scores$OTU_ID %in% indicator_species),], 
+                  aes(x = MDS1, y = MDS2, label = species, color = indicator_status), 
+                  size = 4, alpha = 1, fontface = 'italic') +
+  # Color scale
+  # scale_color_manual(name = 'Stand type', values = palette) +
+  scale_color_manual(name = 'Stand type', values = stand_type_Tol) +
+  scale_fill_manual(name = 'Stand type', values = stand_type_Tol) +
+  theme_bw() +
+  theme(
+    legend.position = 'none',
+    #plot.title = element_text(hjust = 0.5, size = 22),
+    axis.title = element_text(size = 16),
+    axis.text = element_text(size = 16),
+    legend.text = element_text(size = 16),
+    legend.title = element_text(size = 16, face = "bold"),
+    panel.grid = element_blank()
+  ) +
+  xlim(-1,1) + ylim(-1,1) +
+  labs(x = 'MDS1', y = 'MDS2')
+ITS_composition
+ggsave('./figs/MesoFun potential figures/NMDS_saprotroph_ind_sp.png', width = x_dim, height = y_dim, dpi = 300)
+```
+
+# ITS
+
+### Fungal community data
+
+Pivot the long-formatted data into a wide format with each row representing the community composition of a unique plot.
+
+At this stage, we need a sample point (stake), species (OTU_ID), and abundance metric (read_count).
+
+```{r}
+community_data <- community_long %>%
+  ungroup %>%
+  filter(stake %in% stake_list) %>%
+  dplyr::select(stake, OTU_ID, read_count) %>%
+  # lump together known species with different OTUs
+  group_by(stake, OTU_ID) %>%
+  summarise(
+    read_count = sum(read_count, na.rm = T)
+  ) %>%
+  drop_na(OTU_ID, read_count) %>%
+  pivot_wider(names_from = OTU_ID, 
+              values_from = read_count,
+              values_fill = 0)
+```
+
+```{r}
+# number of unique latin names considered in the NMDS
+number_species_or_genera[guild] <- dim(community_data)[2]
+```
+Next, relativize all the abundances to a proportion of the total community.
+
+```{r}
+# Convert to matrix and calculate relative abundances
+community_data_m <- as.matrix(community_data[-1])
+community_data_m_rel <- decostand(community_data_m, method = 'hellinger', na.rm = TRUE)
+
+# Set rownames
+rownames(community_data_m_rel) <- pull(community_data, stake)
+```
+
+Generate a distance/dissimilarity matrix, where rows and columns are stakes/samples, and each entry is the calculated pairwise dissimilarity of the given stakes. Dissimilarity ranges from [0,1], with 0 meaning the communities are the same, and 1 meaning they have no overlap. Values along the diagonal are all zero, since each community has a dissimilarity of 0 with itself. The matrix is symmetric about this diagonal.
+
+```{r}
+# choose a distance metric
+distance_metric = 'bray'
+# calculate distance matrix, which contains pairwise dissimilarity values for all stakes/samples
+distance_matrix <- vegdist(community_data_m_rel, 
+                           method = distance_metric, 
+                           binary = F,
+                           na.rm = TRUE)
+```
+
+## Mantel tests
+
+### Spatial autocorrelation
+ 
+Mantel tests will be performed on Euclidean distance matrix of stake x and y, and on Bray-Curtis of community composition to determine whether we observe spatial autocorrelation. The test consists of calculating the correlation of the entries in the matrices, then permuting the matrices and calculating the same test statistic under each permutation and comparing the original test statistic to the distribution of test statistics from the permutations to generate a p-value. The number of permutations defines the precision with which the p-value can be calculated.
+
+```{r}
+auto_mantel <- ecodist::mantel(distance_matrix ~ stake_distance_matrix)
+# pval1 is the one tailed pval null hypothesis r<= 0 
+# pval 3 is the two tailed p value (the one we want)
+auto_mantel_result <- paste(
+  'r = ', round(auto_mantel[['mantelr']], 2), 
+  ' [', round(auto_mantel[['llim.2.5%']], 2), ', ', round(auto_mantel[['ulim.97.5%']], 2), ']', 
+  ', p = ', auto_mantel[['pval3']],
+  sep = '')
+```
+
+### Correlation with woody basal area
+
+```{r}
+woody_basal_mantel <- ecodist::mantel(distance_matrix ~ woody_distance_matrix + stake_distance_matrix)
+
+woody_basal_mantel_result <- paste(
+  'r = ', round(woody_basal_mantel[['mantelr']], 2), 
+  ' [', round(woody_basal_mantel[['llim.2.5%']], 2), ', ', round(woody_basal_mantel[['ulim.97.5%']], 2), ']', 
+  ', p = ', woody_basal_mantel[['pval3']],
+  sep = '')
+```
+
+The Mantel test of Bray-Curtis dissimilarities between the woody and fungal community composition indicates that differences in woody composition between stakes do NOT significantly predict differences in fungal composition after the linear effects of geographic distance are removed (r = , p = ).
+
+```{r}
+df <- data.frame(
+  woody_dissimilarity = woody_distance_matrix,
+  fungal_dissimilarity = distance_matrix
+)
+ggplot(df, aes(woody_dissimilarity, fungal_dissimilarity)) +
+  geom_point(alpha = 0.25) +
+  geom_smooth(method = 'lm', color = 'black') +
+  theme_bw() +
+  theme(panel.grid = element_blank()) +
+  labs(x = 'Woody Bray-Curtis dissimilarity (basal area)', y = 'ITS fungal Bray-Curtis dissimilarity')
+ggsave(
+  './figs/MesoFun potential figures/scatterplot_fungal_ITS_dissimilarity_by_woody_ba_dissimilarity.png',
+  height = 4, width = 4, dpi = 300
+  )
+```
+
+### Correlation with woody stem density
+
+```{r}
+woody_stem_density_mantel <- ecodist::mantel(distance_matrix ~ woody_stem_distance_matrix + stake_distance_matrix)
+
+woody_stem_density_mantel_result <- paste(
+  'r = ', round(woody_stem_density_mantel[['mantelr']], 2), 
+  ' [', round(woody_stem_density_mantel[['llim.2.5%']], 2), ', ', round(woody_stem_density_mantel[['ulim.97.5%']], 2), ']', 
+  ', p = ', woody_stem_density_mantel[['pval3']],
+  sep = '')
+```
+The Mantel test of Bray-Curtis dissimilarities between the woody and fungal community composition indicates that differences in woody composition between stakes do NOT significantly predict differences in fungal composition after the linear effects of geographic distance are removed (r = , p = ).
+
+```{r}
+df <- data.frame(
+  woody_stem_dissimilarity = woody_stem_distance_matrix,
+  fungal_dissimilarity = distance_matrix
+)
+ggplot(df, aes(woody_stem_dissimilarity, fungal_dissimilarity)) +
+  geom_point(alpha = 0.25) +
+  geom_smooth(method = 'lm', color = 'black') +
+  theme_bw() +
+  theme(panel.grid = element_blank()) +
+  labs(x = 'Woody Bray-Curtis dissimilarity (stem density)', y = 'ITS fungal Bray-Curtis dissimilarity')
+ggsave(
+  './figs/MesoFun potential figures/scatterplot_fungal_ITS_dissimilarity_by_woody_stem_dissimilarity.png',
+  height = 4, width = 4, dpi = 300
+  )
+```
+
+```{r}
+Mantel_tests[[guild]] <- data.frame(
+  predictors = c('geographic distance', 'woody Bray-Curtis dissimilarity (basal area) and geographic distance', 'woody Bray-Curtis dissimilarity (stem density) and geographic distance'),
+  result = c(auto_mantel_result, woody_basal_mantel_result, woody_stem_density_mantel_result)
+)
+```
+
+## Run NMDS
+
+Define parameters for the metaMDS algorithm, trymax and k. trymax is the number of iterations the algorithm will attempt before stopping. k is the number of dimensions in the final ordination, in this case 2.
+
+Run the metaMDS algorithm with these parameters.
+
+```{r}
+# set NMDS parameters
+trymax = 100
+k = 2
+# run NMDS
+set.seed(42)
+NMDS_object <- metaMDS(distance_matrix,
+                       distance = distance_metric, # included for clarity, we pre-calculated bray-curtis
+                       k = k,
+                       maxit = 999, 
+                       trymax = trymax,
+                       wascores = T,
+                       autotransform = F, # prevent Wisconsin transformation
+                       trace = F)
+```
+
+Stress can be interpreted as the dissimilarity between communities that is not captured in the ordination.
+
+In this ordination, the stress is
+
+```{r}
+NMDS_object$stress
+```
+
+Stress is calculated as the standardized residual sum of squares between the ordination distances ($d$) and the monotonic fitted distances ($\hat{d}$):
+
+$$Stress = \sqrt{\frac{\sum (d - \hat{d})^2}{\sum d^2}}$$
+```{r}
+# if stress is higher than 0.2, run NMDS with k = 3
+if (NMDS_object$stress > 0.2) {
+  k = 3
+  set.seed(42)
+  NMDS_object <- metaMDS(distance_matrix,
+                       distance = distance_metric,
+                       k = k,
+                       maxit = 999, 
+                       trymax = trymax,
+                       wascores = T,
+                       autotransform = F,
+                       trace = F)
+}
+
+stress[guild] <- paste('k = ', k, ', stress = ', round(NMDS_object$stress, 2), sep = '')
+```
+ 
+### Stressplot/Shepards diagram
+
+The Shepards diagram plots the bray-curtis distances (observed dissimilarity) against the NMDS distances. Ideally, this should produce a linear fit.
+
+```{r}
+stressplot(NMDS_object)
+```
+
+## Attach metadata
+
+Save the plot/sample MDS values in a dataframe and attach our plot/sample-level metadata to the results of NMDS for downstream analysis and plotting.
+
+```{r}
+# Create NMDS dataframe with all dimensions
+NMDS_df <- as.data.frame(NMDS_object$points)
+colnames(NMDS_df) <- paste0("MDS", 1:k)
+NMDS_df[['stake']] <- rownames(NMDS_object$points)
+
+# join with supplied plot-level metadata, 
+# left join excludes stakes not included in NMDS_df to ensure they are the same length
+metadata <- left_join(NMDS_df, stakes, by = 'stake')
+# choose metadata variables that are of interest
+metadata <- metadata %>%
+  dplyr::select(!c('col', 'row', 'x', 'y', 'HTS', 'order_sequenced', 'metagenomics', 'oak_percent_basal_area', 'ITS_total_reads', 'ITS_OTU_richness', 'ITS_OTU_diversity', 'AMF_total_reads', 'AMF_OTU_richness', 'AMF_OTU_diversity', 'vegetation_surveyed_2026'))
+```
+
+## Betadisper and PERMANOVA
+
+Betadisper and PERMANOVA can be run on categorical variables for your stakes/samples.
+
+For example, if you have treatments, betadisper tells you whether the communities are significantly more dispersed (dissimilar to each other) in one treatment than another.
+
+PERMANOVA tells you whether the centroids for each treatment are significantly different, i.e. that community composition is shifting in response to the treatment.
+
+One assumption of PERMANOVA is that the results of betadisper are not significant.
+
+```{r}
+# first test homogeneity of group dispersion with betadisper
+disp_test <- betadisper(
+  d = distance_matrix,
+  group = metadata$stand_type,
+  type = "centroid",
+  bias.adjust = FALSE
+)
+
+# Permutation test for homogenity of variance assumption
+# Pr(>F) < 0.05 indicates significant differences in dispersion between groups
+# This violates the assumptions of the following PERMANOVA
+beta <- permutest(disp_test, 
+          permutations = 999, 
+          pairwise = FALSE)
+
+betadisper_results[guild] = paste('F = ', round(beta$tab$`F`[1], 2), ', p = ', beta$tab$`Pr(>F)`[1], sep = '')
+```
+
+If Pr(\>F) \< 0.05, this indicates significant differences in dispersion between groups. Significant dispersion violates the assumptions of the following PERMANOVA test - another test may need to be run instead. Significant differences in dispersion can be interesting in of themselves.
+
+We can also identify which groups are significantly different.
+
+```{r}
+# post-hoc pairwise comparisons
+# Tukey's HSD test
+tukey = as.data.frame(TukeyHSD(disp_test)$group)
+tukey$pair = rownames(TukeyHSD(disp_test)$group)
+# list the pairs that are significantly different in dispersion
+tukey[which(tukey$`p adj` <= 0.05), 'pair']
+```
+
+We can also visualize PERMANOVA assumptions. Assumptions include homogeneity of variance between groups (i.e. distances to centroids is the same for each group) and normality of residuals.
+
+Homogeneity of variance between groups is what is tested by betadisper, but we can also visualize it with a boxplot of distances to group centroids.
+
+```{r}
+# Boxplot of distances to centroid
+plot(disp_test, 
+     main = "Distances to Group Centroids",
+     col = "lightblue",
+     las = 1)
+```
+
+Normality of residuals can be assessed with a QQ plot (where residuals should fall along the line) and a histogram of residuals.
+
+```{r}
+# view diagnostic plots
+par(mfrow = c(1, 2))
+# QQ plot for normality check
+qqnorm(disp_test$distances)
+qqline(disp_test$distances)
+
+# Histogram of distances to centroid
+# should look normally distributed
+hist(disp_test$distances, 
+     main = "Histogram of Distances",
+     xlab = "Distance to centroid",
+     col = "lightgray")
+```
+
+Given the betadisper results are insignificant, we can safely run a PERMANOVA to test whether centroid positions are significantly different between groups. Otherwise, we should run ANOSIM.
+
+```{r}
+if (beta$tab$`Pr(>F)`[1] > 0.05) {
+  permanova <- adonis2(distance_matrix ~ stand_type, data = metadata)
+  PERMANOVA_ANOSIM_results[guild] <- paste(
+    'PERMANOVA: F = ', round(permanova$`F`[1], 2), 
+    ', R2 = ', round(permanova$R2[1], 2),
+    ', p = ', permanova$`Pr(>F)`[1], sep = '')
+  
+  # Permutation-based pairwise test
+  permanova_results <- pairwise.adonis(
+    distance_matrix,
+    factors = metadata %>% pull(stand_type), 
+    sim.method = "bray",
+    p.adjust.m = "bonferroni"
+  )
+  # Extract p-values
+  p_values <- permanova_results$p.adjusted
+  names(p_values) <- str_replace(permanova_results$pairs, ' vs ', '-')
+}
+if (beta$tab$`Pr(>F)`[1] <= 0.05) {
+  # Run ANOSIM
+  anosim <- anosim(
+    distance_matrix,
+    metadata %>% pull(stand_type)
+  )
+  # save ANOSIM results
+  PERMANOVA_ANOSIM_results[guild] <- paste(
+    'ANOSIM: F = ', round(anosim$statistic, 2),
+    ', p = ', anosim$signif)
+  
+  # Permuation based pairwise test
+  anosim_results <- pairwise_anosim(
+    distance_matrix,
+    groups = metadata %>% pull(stand_type), 
+    p.adjust.method = "bonferroni", 
+    perm = 999
+  )
+  # Extract p-values
+  p_values <- anosim_results$p.adj
+  names(p_values) <- str_replace(anosim_results$pairs, ' vs ', '-')
+}
+```
+
+We can also calculate centroid positions for each group, and assign letters indicating groups that are significantly different.
+
+```{r}
+# Calculate centroids
+centroids <- aggregate(cbind(MDS1, MDS2) ~ metadata[['stand_type']], 
+                       data = metadata, 
+                       FUN = mean)
+colnames(centroids)[1] <- 'stand_type'
+
+# Convert p-values to letters
+letters <- multcompLetters(p_values)
+letter_df <- tibble(
+  level = names(letters$Letters), 
+  letter = letters$Letters
+)
+colnames(letter_df)[1] <- 'stand_type'
+
+# Merge letters with centroid positions
+final_labels <- left_join(centroids, letter_df, by = 'stand_type')
+```
+
+```{r}
+print(final_labels)
+```
+
+## Species scores
+
+Use the envfit function to calculate species vectors and their significance level. These indicate that points falling along these vectors had a higher abundance of these species.
+```{r}
+# species scores ----
+species_envfit <- envfit(NMDS_object, community_data_m_rel, perm = 999)
+species_scores <- data.frame(
+  OTU_ID = names(species_envfit$vectors$pvals),
+  MDS1 = unname(species_envfit$vectors$arrows[,'NMDS1']),
+  MDS2 = unname(species_envfit$vectors$arrows[,'NMDS2']),
+  r = unname(species_envfit$vectors$r),   
+  p_val = unname(species_envfit$vectors$pvals)
+)
+```
+
+```{r}
+# add latin names to indicator OTUs
+
+# fn. OTU_ID_to_latin_name
+OTU_ID_to_latin_name <- function(OTU_ID) {
+  if(length(community_long[which(community_long$OTU_ID == OTU_ID),]$latin_name[1]) == 0) {
+    latin_name = NA
+  }
+  else {
+    latin_name = gsub(' NA', ' sp.', community_long[which(community_long$OTU_ID == OTU_ID),]$latin_name[1])
+  }
+  return(latin_name)
+}
+
+species_scores$species <- sapply(species_scores$OTU_ID, OTU_ID_to_latin_name)
+```
+
+```{r}
+significant_species_vectors <- species_scores[which(species_scores$p_val <= 0.001),] %>%
+  # remove species of unknown genus
+  filter(!str_detect(species, "_gen_Incertae_sedis"))
+
+print(significant_species_vectors %>% dplyr::select(species, r, p_val))
+```
+
+```{r}
+# create a vector of significant species names
+significant_species <- significant_species_vectors %>%
+  pull(species)
+```
+
+
+
+## Indicator species analysis
+
+Indicator species analysis tells you which specific herbaceous and woody species were associated with a given categorical variable (e.g. treatment). This is in contrast to species scores (above), which simply present species relationships to the ordination space. In this case, I will use stand type as the categorical variable.
+
+Indicator species analysis is run with the `multipatt` function from the indicspecies package. The parameter `func` has two options, `'IndVal'` and `'r'`. `'IndVal'` only considers positive associations between species and group membership, ranging from 0 to 1, while `'r'` is based on pearson's correlation coefficient between species and group membership, capturing negative and positive associations and ranging from -1 to 1.
+
+A `'.g'` suffix is added to this parameter to indicate group normalization. You should use `'r.g'` or `'IndVal.g'` when you have groups of unequal sizes.
+
+```{r}
+# run indicator species analysis
+indicator_values <- multipatt(community_data_m_rel, 
+                              as.character(metadata$stand_type), 
+                              func = "IndVal", 
+                              control = how(nperm = 9999)) 
+```
+
+```{r}
+# Extract the table of statistics
+indicator_values_df <- indicator_values$sign %>% arrange(desc(stat))
+
+indicator_values_df$species <- sapply(rownames(indicator_values_df), OTU_ID_to_latin_name)
+```
+
+```{r}
+# Add a column with the Benjamini-Hochberg adjusted p-values (reduces false discovery rate)
+indicator_values_df$p.value.bh <- p.adjust(indicator_values_df$p.value, method = "BH")
+
+# Storey's q-value or adaptive BH - use the distribution of your p-values to estimate the actual proportion of null hypotheses that are true
+qobj <- qvalue(p = indicator_values_df$p.value, fdr.level = 0.05, pi0.method = 'bootstrap')
+indicator_values_df$qvalue <- qobj$qvalues
+# if pi0 = 1, qvalues equal BH values, indicating that the upper tail of my p-value distribution is uniform (null p-value distribution)
+print(qobj$pi0)
+```
+
+```{r}
+indicator_species_tables[[guild]] <- indicator_values_df[which(indicator_values_df$p.value.bh <= 0.05),]  %>%
+  arrange(p.value.bh)
+```
+
+
+```{r}
+# make a function to assign stand type for indicator species
+OTU_ID_to_indicator_status <- function(OTU_ID) {
+  # pull relevant row
+  row = indicator_values_df[which(rownames(indicator_values_df) == OTU_ID),]
+  # if latin name is not in data
+  if (length(row$p.value.bh) == 0) {
+    result = NA
+  }
+  else if (is.na(row$p.value.bh)) {
+    result = NA
+  }
+  # if species score is not significant
+  else if (row$p.value.bh > 0.05) {
+    result = NA
+  }
+  else if (row$p.value.bh <= 0.05) {
+    if (row$s.oak == 1 & row$s.pine == 0 & row$s.maple_oak == 0) {
+      result = 'oak'
+    }
+    else if (row$s.pine == 1 & row$s.oak == 0 & row$s.maple_oak == 0) {
+      result = 'pine'
+    }
+    else if (row$s.maple_oak == 1 & row$s.oak == 0 & row$s.pine == 0) {
+      result = 'maple_oak'
+    }
+    # if species score is significant for multiple habitats
+    else {
+      result = NA 
+    }
+  }
+  else {
+    result = NA
+  }
+  return(result)
+}
+species_scores$indicator_status <- sapply(species_scores$OTU_ID, OTU_ID_to_indicator_status)
+```
+
+```{r}
+# create a vector of significant species names
+indicator_species <- species_scores[which(!is.na(species_scores$indicator_status)),] %>%
+  # remove species of unknown genus
+  filter(!str_detect(species, "_gen_Incertae_sedis")) %>%
+  pull(OTU_ID)
+```
+
+## Environmental fits
+
+Environmental fits fit continuous plot-level environmental data (e.g. light availability or soil moisture) to your NMDS. The points, representing stakes/samples, have maximum correlation with corresponding environmental vectors. p-values indicate whether fits are significant.
+
+```{r, warning = F}
+# create an empty data frame to store the envfit variable name and MDS scores
+envfits = data.frame(
+  variable = character(),
+  env_MDS1 = numeric(),
+  env_MDS2 = numeric()
+)
+for (var in env_vars) {
+  # Create dataset with only this variable (removing NAs for this var only)
+  env_subset <- metadata %>%
+    dplyr::select(all_of(c('stake', var))) %>% # all_of(c()) is used for strings
+    drop_na() %>%
+    filter(stake %in% unique(NMDS_df$stake)) # may need to change your plot name here
+  
+  # Subset NMDS points to match
+  NMDS_points_var <- NMDS_df %>%
+    filter(stake %in% unique(env_subset$stake)) %>% # may need to change your plot name here
+    dplyr::select(starts_with("MDS")) %>%
+    as.matrix()
+  
+  permutations = 100
+  # Run envfit for this variable
+  envfit_result <- envfit(NMDS_points_var, 
+                          env_subset[var], 
+                          permutations = permutations,
+                          na.rm = FALSE)
+  
+  # save the variable name and MDS vectors from the envfit_result
+  envfit_i <- data.frame(
+    variable = dimnames(scores(envfit_result, 'vectors'))[[1]],
+    env_MDS1 = unname(envfit_result$vectors$arrows[,'MDS1']),
+    env_MDS2 = unname(envfit_result$vectors$arrows[,'MDS2']),
+    r = unname(envfit_result$vectors$r),     
+    p_val = unname(envfit_result$vectors$pvals)
+  )
+  # rowbind to the dataframe
+  envfits <- bind_rows(envfits, envfit_i)
+}
+```
+
+```{r}
+ITS_composition <- ggplot() +
+  # Points
+  geom_point(data = metadata, 
+             aes(x = MDS1, y = MDS2, 
+                 color = stand_type, 
+                 fill = stand_type), 
+             size = 4, alpha = 0.25) +
+  # Standard error bars
+  geom_rotated_se(metadata, MDS1, MDS2, stand_type, se_mult = 1, linewidth = 2) +
+  # PERMANOVA letters
+  geom_text(data = final_labels,
+            aes(x = MDS1, y = MDS2 + 0.2, label = letter, color = stand_type),
+            size = 8, fontface = "bold") +
+  # Environmental fits
+  geom_segment(data = envfits[which(envfits$p_val <= 0.05),], 
+               aes(x = 0, xend = env_MDS1, y = 0, yend = env_MDS2), 
+               color = "gray") +
+  geom_text_repel(data = envfits[which(envfits$p_val <= 0.05),], 
+                  aes(x = env_MDS1, y = env_MDS2, label = variable), 
+                  color = "black", alpha = 0.8, size = 4, max.overlaps = 50) + 
+  # Color scale
+  # scale_color_manual(name = 'Stand type', values = palette) +
+  scale_color_manual(name = 'Stand type', values = stand_type_Tol) +
+  scale_fill_manual(name = 'Stand type', values = stand_type_Tol) +
+  theme_bw() +
+  theme(
+    legend.position = 'none',
+    plot.title = element_text(hjust = 0.5, size = 22),
+    axis.title = element_text(size = 16),
+    axis.text = element_text(size = 16),
+    legend.text = element_text(size = 16),
+    legend.title = element_text(size = 16, face = "bold"),
+    panel.grid = element_blank()
+  ) +
+  #xlim(-1.5, 1.5) +
+  labs(x = 'MDS1', y = 'MDS2', title = 'Fungal community (ITS2)')
+ITS_composition
+ggsave('./figs/MesoFun potential figures/NMDS_ITS_envfits.png', width = x_dim, height = y_dim, dpi = 300)
+```
+
+
+```{r}
+ITS_composition <- ggplot() +
+  # Points
+  geom_point(data = metadata, 
+             aes(x = MDS1, y = MDS2, 
+                 color = stand_type, 
+                 fill = stand_type), 
+             size = 4, alpha = 0.25) +
+  # Standard error bars
+  geom_rotated_se(metadata, MDS1, MDS2, stand_type, se_mult = 1, linewidth = 2) +
+  # PERMANOVA letters
+  geom_text(data = final_labels,
+            aes(x = MDS1, y = MDS2 + 0.2, label = letter, color = stand_type),
+            size = 8, fontface = "bold") +
+  # Indicator species scores
+  geom_segment(data = species_scores[which(species_scores$OTU_ID %in% indicator_species),], 
+               aes(x = 0, xend = MDS1, y = 0, yend = MDS2, color = indicator_status), 
+               alpha = 0.7) +
+  geom_text_repel(data = species_scores[which(species_scores$OTU_ID %in% indicator_species),], 
+                  aes(x = MDS1, y = MDS2, label = species, color = indicator_status), 
+                  size = 4, alpha = 1, fontface = 'italic') +
+  # Color scale
+  # scale_color_manual(name = 'Stand type', values = palette) +
+  scale_color_manual(name = 'Stand type', values = stand_type_Tol) +
+  scale_fill_manual(name = 'Stand type', values = stand_type_Tol) +
+  theme_bw() +
+  theme(
+    legend.position = 'none',
+    plot.title = element_text(hjust = 0.5, size = 22),
+    axis.title = element_text(size = 16),
+    axis.text = element_text(size = 16),
+    legend.text = element_text(size = 16),
+    legend.title = element_text(size = 16, face = "bold"),
+    panel.grid = element_blank()
+  ) +
+  #xlim(-1.5, 1.5) +
+  labs(x = 'MDS1', y = 'MDS2', title = 'Fungal community (ITS2)')
+ITS_composition
+ggsave('./figs/MesoFun potential figures/NMDS_ITS_ind_sp.png', width = x_dim, height = y_dim, dpi = 300)
+```
+
+# Summary statistics
+
+## number of OTUs
+
+```{r}
+print(number_species_or_genera)
+```
+
+## Stress
+
+```{r}
+print(stress)
+```
+
+## Beta dispersion tests
+
+```{r}
+print(betadisper_results)
+```
+
+## PERMANOVA/ANOSIM
+
+```{r}
+print(PERMANOVA_ANOSIM_results)
+```
+
+## Indicator species tables
+
+```{r}
+print(indicator_species_tables)
+```
+**Oak**
+
+*Mucor ramosissimus*: leaf litter saprotroph and opportunistic pathogen, known to cause feather loss in birds and mucoromycosis in humans.
+
+*Ganoderma applanatum*: Artist's conk, wood saprotroph and pathogen; primary_lifestyle is missing, surprisingly; a common cause of decay and death of beech and poplar, and less often on alder, apple, elm, buckeye and horse chestnut, maple, oak, live oak, walnut, willow, western hemlock, Douglas fir, old or sick olive tree, and spruce; cosmopolitan distribution; uses in TCM
+
+*Cytospora*: Ascomycete fungi causing cankers on a variety of trees and woody shrubs, including apple, ash, aspen, birch, cottonwood, elm, maple, peach, spruce, willow; Cytospora is the anamorph and Leucostoma is the teleomorph
+
+*Lasionectriella_arenuloides*: 'acremonium-like' is the morphology of small asco saprotrophs with septate hyphae and simple thin conidiophores clustered on stalks; not much is known about this fungus; this genus may also contain opportunistic pathogens
+
+*Scleroderma areolatum*: Widely distributed puffball species; mycorrhizal with hardwoods, especially oaks and beech
+
+*Kurtzmanomyces*: basidiomycete yeasts; non-fermentive aerobic respiration
+
+
+**Pine**
+
+*Cryptosporiopsis*: isolated from Ericaceous roots (Zigler et al., 2005); one species (C. tarraconensis) found to cause leaf lesions in European hazel (Patejuk et al., 2024); may see if it is associated with hazel abundance
+
+*Penicillium_aquadulcis*: First described in Nguyen et al., 2021 in Korea; 83% species bootstrap; isolated from freshwater
+
+Chalara
+
+## envfit tables
+
+```{r}
+envfit_table <- bind_rows(envfit_tables, .id = 'Guild')
+print(envfit_table)
+write_csv(envfit_table, './output/Supplemental tables/fungal_composition_envfits.csv')
+```
+
+## Mantel tests
+
+```{r}
+print(Mantel_tests)
+```
