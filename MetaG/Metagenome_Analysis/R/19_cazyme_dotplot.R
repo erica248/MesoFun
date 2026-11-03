@@ -19,6 +19,20 @@ cazy_long2 <- readRDS(PATH_CAZY_LONG_V2_RDS)
 
 WR_DOT_COLOR <- "steelblue3"
 
+# Display labels for substrate (compound), same treatment as STAND_LABELS above:
+# COMPOUND_COLORS' lowercase keys are the join/matching values used elsewhere,
+# so we recode to capitalized text only for what gets drawn (annotation + legend).
+SUBSTRATE_LABELS <- c(
+  "cellulose"          = "Cellulose",
+  "hemicellulose"      = "Hemicellulose",
+  "lignin"             = "Lignin",
+  "chitin"             = "Chitin",
+  "glucans"            = "Glucans",
+  "peptidoglycan"      = "Peptidoglycan",
+  "Unclassified/other" = "Unclassified/other"
+)
+COMPOUND_COLORS_DISPLAY <- setNames(COMPOUND_COLORS, unname(SUBSTRATE_LABELS[names(COMPOUND_COLORS)]))
+
 # One row per family_base from v1 for origin + compound
 fam_anno_v1 <- cazy_long %>%
   distinct(family_base, origin, compound) %>%
@@ -27,7 +41,8 @@ fam_anno_v1 <- cazy_long %>%
     origin   = ifelse(is.na(origin)   | !origin   %in% names(ORIGIN_COLORS),
                       "Unclassified/other", origin),
     compound = ifelse(is.na(compound) | !compound %in% names(COMPOUND_COLORS),
-                      "Unclassified/other", compound)
+                      "Unclassified/other", compound),
+    compound = unname(SUBSTRATE_LABELS[compound])
   )
 
 # One row per family_base from v2 for decay type
@@ -100,7 +115,8 @@ for (sub_info in ash_subsets) {
 
   # ---- Tier ordering and final sort ----
   shared_tiers <- if (n_tot >= 3) sprintf("Shared (%d stands)", (n_tot - 1):2) else character(0)
-  tier_order   <- c("Core", shared_tiers, stand_order)
+  tier_order         <- c("Core", shared_tiers, stand_order)
+  tier_order_display <- c("Core", shared_tiers, unname(STAND_LABELS[stand_order]))
 
   all_meta <- pgc_means %>%
     left_join(fam_det,    by = "family_base") %>%
@@ -110,7 +126,7 @@ for (sub_info in ash_subsets) {
     mutate(
       decay        = ifelse(is.na(decay), "Other", decay),
       overall_mean = rowMeans(across(all_of(stand_order)), na.rm = TRUE),
-      tier         = factor(tier, levels = tier_order)
+      tier         = factor(tier, levels = tier_order, labels = tier_order_display)
     ) %>%
     filter(!is.na(tier)) %>%
     slice_max(overall_mean, n = 30) %>%
@@ -161,7 +177,7 @@ for (sub_info in ash_subsets) {
     col = list(
       "Class"     = CLASS_COLORS,
       "Origin"    = ORIGIN_COLORS,
-      "Substrate" = COMPOUND_COLORS
+      "Substrate" = COMPOUND_COLORS_DISPLAY
     ),
     annotation_name_gp   = gpar(fontsize = 8, fontface = "bold"),
     annotation_name_side = "top",
@@ -178,7 +194,7 @@ for (sub_info in ash_subsets) {
     annotation_name_side   = "bottom",
     annotation_name_gp     = gpar(fontsize = 9),
     annotation_name_offset = unit(8, "mm"),
-    "Mean pgc" = local({
+    "Mean pseudo-genome counts" = local({
       mm <- pgc_mat; lm <- lo_mat; hm <- hi_mat
       cols <- set_col; xmx <- x_max; at <- at_vals
       AnnotationFunction(
@@ -232,11 +248,11 @@ for (sub_info in ash_subsets) {
 
   # ---- Stand color legend ----
   lgd_stands <- Legend(
-    labels    = stand_order,
+    labels    = unname(STAND_LABELS[stand_order]),
     legend_gp = gpar(fill = set_col),
     title     = "Stand type",
-    title_gp  = gpar(fontsize = 9, fontface = "bold"),
-    labels_gp = gpar(fontsize = 8)
+    title_gp  = gpar(fontsize = 10, fontface = "bold"),
+    labels_gp = gpar(fontsize = 10)
   )
 
   # ---- Heatmap (zero-width body to manage row_split + labels) ----
@@ -278,7 +294,7 @@ for (sub_info in ash_subsets) {
 
   # Draw border box around each row-group slice in the dot plot only
   for (sl in seq_len(n_slices)) {
-    decorate_annotation("Mean pgc", slice = sl, {
+    decorate_annotation("Mean pseudo-genome counts", slice = sl, {
       grid.rect(gp = gpar(fill = NA, col = "gray40", lwd = 1))
     })
   }

@@ -5,7 +5,7 @@
 # Family chosen per response: Gaussian if residuals are normal and <5% zeros,
 # else Tweedie GLM via glmmTMB (log link; power p estimated by ML internally).
 # Best model selected by 2-AIC rule.
-# Outputs to figures/17/with_ash/ and figures/17/without_ash/
+# Outputs to figures/17/with_ash/ and figures/17/without_ash/ as 17_model_comparison_table_speciesBA.*
 
 suppressMessages({
   library(dplyr)
@@ -33,6 +33,10 @@ RESPONSE_DEFS <- list(
 )
 
 agg_pgc <- function(data, filter_origin = NULL, filter_substrate = NULL) {
+  # Total CAZy counts every family, whatever the CAZyme substrate scope in 00_config.R.
+  if (is.null(filter_origin) && is.null(filter_substrate)) {
+    return(data %>% distinct(sample, stand_type) %>% left_join(read_total_cazy_pgc(), by = "sample"))
+  }
   d <- data
   if (!is.null(filter_origin))    d <- d[d$origin    == filter_origin,    ]
   if (!is.null(filter_substrate)) d <- d[d$substrate == filter_substrate, ]
@@ -311,8 +315,8 @@ for (sub_info in ash_subsets) {
   results_df <- do.call(rbind, Filter(Negate(is.null), results_list))
 
   write.csv(results_df[, !names(results_df) %in% "section"],
-            file.path(out_dir, "17_model_comparison_table.csv"), row.names = FALSE)
-  cat("CSV saved to", file.path(out_dir, "17_model_comparison_table.csv"), "\n")
+            file.path(out_dir, "17_model_comparison_table_speciesBA.csv"), row.names = FALSE)
+  cat("CSV saved to", file.path(out_dir, "17_model_comparison_table_speciesBA.csv"), "\n")
 
   # === kable visualization ===
 
@@ -452,11 +456,11 @@ for (sub_info in ash_subsets) {
     '</body></html>'
   )
 
-  html_path <- file.path(out_dir, "17_model_comparison_table.html")
+  html_path <- file.path(out_dir, "17_model_comparison_table_speciesBA.html")
   writeLines(html_str, html_path, useBytes = TRUE)
   cat("HTML saved to", html_path, "\n")
 
-  png_path <- file.path(out_dir, "17_model_comparison_table.png")
+  png_path <- file.path(out_dir, "17_model_comparison_table_speciesBA.png")
   tryCatch(
     webshot2::webshot(
       url      = paste0("file://", normalizePath(html_path, mustWork = TRUE)),

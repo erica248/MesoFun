@@ -1,0 +1,11 @@
+"feature"	"metadata"	"value"	"name"	"coef"	"null_hypothesis"	"stderr"	"pval_individual"	"qval_individual"	"pval_joint"	"qval_joint"	"error"	"model"	"N"	"N_not_zero"
+"GH2_5"	"stand_type"	"ash"	"stand_typeash"	2.81650486105557	-0.293503313987064	0.496924908202312	4.21076175927126e-07	0.000208011630908	4.21076175927126e-07	0.00014653450922264	NA	"abundance"	40	39
+"GH128"	"stand_type"	"ash"	"stand_typeash"	0.732898676558106	-0.293503313987064	0.177212073870766	4.2905750161637e-06	0.00105977202899243	4.2905750161637e-06	0.000746560052812484	NA	"abundance"	40	40
+"GH16_4"	"stand_type"	"ash"	"stand_typeash"	0.980577717349761	-0.293503313987064	0.241005956100466	1.11005109042495e-05	0.00182788412889974	1.11005109042495e-05	0.00128765926489294	NA	"abundance"	40	40
+"GH43_29"	"stand_type"	"ash"	"stand_typeash"	0.842925116608202	-0.293503313987064	0.261635886084936	0.000170115172105967	0.0210092237550869	0.000170115172105967	0.0148000199732191	NA	"abundance"	40	40
+"AA6"	"stand_type"	"ash"	"stand_typeash"	-1.08587569219987	-0.293503313987064	0.203942130468444	0.000720990939916843	0.0712339048637841	0.000720990939916843	0.0501809694182123	NA	"abundance"	40	40
+"GH2_5"	"stand_type"	"ash"	"stand_typeash"	1.56592419462517e-15	0	2.35076520646812	1	1	4.21076175927126e-07	0.00014653450922264	"Prevalence association possibly induced by stronger abundance association"	"prevalence"	40	39
+"AA6"	"stand_type"	"ash"	"stand_typeash"	NA	0	NA	NA	NA	0.000720990939916843	0.0501809694182123	"All logistic values are the same"	"prevalence"	40	40
+"GH128"	"stand_type"	"ash"	"stand_typeash"	NA	0	NA	NA	NA	4.2905750161637e-06	0.000746560052812484	"All logistic values are the same"	"prevalence"	40	40
+"GH16_4"	"stand_type"	"ash"	"stand_typeash"	NA	0	NA	NA	NA	1.11005109042495e-05	0.00128765926489294	"All logistic values are the same"	"prevalence"	40	40
+"GH43_29"	"stand_type"	"ash"	"stand_typeash"	NA	0	NA	NA	NA	0.000170115172105967	0.0148000199732191	"All logistic values are the same"	"prevalence"	40	40

@@ -1,0 +1,499 @@
+2026-11-03 11:43:36.092475 INFO::Writing function arguments to log file
+2026-11-03 11:43:36.093158 DEBUG::Function arguments
+2026-11-03 11:43:36.09338 DEBUG::Output folder: data/maaslin3_output/without_ash/ref_pine
+2026-11-03 11:43:36.093543 DEBUG::Formula:
+2026-11-03 11:43:36.093697 DEBUG::Fixed effects: stand_type
+2026-11-03 11:43:36.093847 DEBUG::Reference:
+2026-11-03 11:43:36.093992 DEBUG::Random effects:
+2026-11-03 11:43:36.094149 DEBUG::Group effects:
+2026-11-03 11:43:36.094293 DEBUG::Ordered effects:
+2026-11-03 11:43:36.094432 DEBUG::Strata effects:
+2026-11-03 11:43:36.094568 DEBUG::Min Abundance: 0.000000
+2026-11-03 11:43:36.094705 DEBUG::Min Prevalence: 0.000000
+2026-11-03 11:43:36.09486 DEBUG::Max Prevalence: 1.010000
+2026-11-03 11:43:36.095008 DEBUG::Zero Threshold: 0.000000
+2026-11-03 11:43:36.09515 DEBUG::Min variance: 0.000000
+2026-11-03 11:43:36.095374 DEBUG::Max significance: 0.100000
+2026-11-03 11:43:36.095633 DEBUG::Normalization: NONE
+2026-11-03 11:43:36.095815 DEBUG::Transform: LOG
+2026-11-03 11:43:36.095973 DEBUG::Correction method: BH
+2026-11-03 11:43:36.096128 DEBUG::Standardize: TRUE
+2026-11-03 11:43:36.096275 DEBUG::Abundance median comparison: TRUE
+2026-11-03 11:43:36.096417 DEBUG::Prevalence median comparison: FALSE
+2026-11-03 11:43:36.096572 DEBUG::Abundance median comparison threshold: 0
+2026-11-03 11:43:36.096719 DEBUG::Prevalence median comparison threshold: 0
+2026-11-03 11:43:36.096863 DEBUG::Subtract median: FALSE
+2026-11-03 11:43:36.097 DEBUG::Warn prevalence: TRUE
+2026-11-03 11:43:36.097137 DEBUG::Small random effects: FALSE
+2026-11-03 11:43:36.09727 DEBUG::Augment: TRUE
+2026-11-03 11:43:36.097403 DEBUG::Evaluate only:
+2026-11-03 11:43:36.097537 DEBUG::Cores: 1
+2026-11-03 11:43:36.097672 DEBUG::Balanced Summary plot: FALSE
+2026-11-03 11:43:36.097822 INFO::Verifying options selected are valid
+2026-11-03 11:43:36.098553 INFO::Determining format of input files
+2026-11-03 11:43:36.099005 INFO::Input format is data samples as rows and metadata samples as rows
+2026-11-03 11:43:36.099368 DEBUG::A total of 30 samples were found in both the data and metadata
+2026-11-03 11:43:36.09955 DEBUG::Reordering data/metadata to use same sample ordering
+2026-11-03 11:43:36.100177 INFO::Formula for fixed effects: expr ~  stand_type
+2026-11-03 11:43:36.100594 INFO::Running selected normalization method: NONE
+2026-11-03 11:43:36.102209 INFO::Writing normalized data to file data/maaslin3_output/without_ash/ref_pine/features/data_norm.tsv
+2026-11-03 11:43:36.105637 INFO::Filter data based on min abundance, min prevalence, and max prevalence
+2026-11-03 11:43:36.106039 INFO::Total samples in data: 30
+2026-11-03 11:43:36.106366 INFO::Min samples required with min abundance for a feature not to be filtered: 0.000000
+2026-11-03 11:43:36.106673 INFO::Max samples allowed with min abundance for a feature not to be filtered: 30.300000
+2026-11-03 11:43:36.111794 INFO::Total filtered features: 0
+2026-11-03 11:43:36.112336 INFO::Filtered feature names from abundance, min prevalence, and max prevalence filtering:
+2026-11-03 11:43:36.113575 INFO::Total features filtered by non-zero variance filtering: 0
+2026-11-03 11:43:36.114049 INFO::Filtered feature names from variance filtering:
+2026-11-03 11:43:36.114386 INFO::Writing filtered data to file data/maaslin3_output/without_ash/ref_pine/features/filtered_data.tsv
+2026-11-03 11:43:36.117332 INFO::Running selected transform method: LOG
+2026-11-03 11:43:36.118319 INFO::Writing normalized, filtered, transformed data to file data/maaslin3_output/without_ash/ref_pine/features/data_transformed.tsv
+2026-11-03 11:43:36.121175 INFO::Factor detected for categorial metadata 'stand_type'. Using as-is.
+2026-11-03 11:43:36.121593 INFO::Applying z-score to standardize continuous metadata
+2026-11-03 11:43:36.122875 INFO::Running the linear model component
+2026-11-03 11:43:36.124161 DEBUG::Object: augment, Size: 56
+2026-11-03 11:43:36.124328 DEBUG::Object: cluster, Size: 0
+2026-11-03 11:43:36.124478 DEBUG::Object: cores, Size: 56
+2026-11-03 11:43:36.124625 DEBUG::Object: correction, Size: 112
+2026-11-03 11:43:36.124768 DEBUG::Object: extract_out, Size: 1136
+2026-11-03 11:43:36.124986 DEBUG::Object: feature_specific_covariate, Size: 0
+2026-11-03 11:43:36.125132 DEBUG::Object: feature_specific_covariate_name, Size: 0
+2026-11-03 11:43:36.125269 DEBUG::Object: feature_specific_covariate_record, Size: 0
+2026-11-03 11:43:36.125415 DEBUG::Object: features, Size: 44384
+2026-11-03 11:43:36.12555 DEBUG::Object: formula, Size: 728
+2026-11-03 11:43:36.125702 DEBUG::Object: fun_list, Size: 58768
+2026-11-03 11:43:36.125903 DEBUG::Object: func_to_run, Size: 435336
+2026-11-03 11:43:36.126042 DEBUG::Object: groups, Size: 48
+2026-11-03 11:43:36.126178 DEBUG::Object: median_comparison, Size: 56
+2026-11-03 11:43:36.126317 DEBUG::Object: median_comparison_threshold, Size: 56
+2026-11-03 11:43:36.126456 DEBUG::Object: metadata, Size: 3824
+2026-11-03 11:43:36.126596 DEBUG::Object: model, Size: 112
+2026-11-03 11:43:36.126738 DEBUG::Object: model_function, Size: 8864
+2026-11-03 11:43:36.126877 DEBUG::Object: ordereds, Size: 48
+2026-11-03 11:43:36.127009 DEBUG::Object: random_effects_formula, Size: 0
+2026-11-03 11:43:36.127137 DEBUG::Object: ranef_function, Size: 0
+2026-11-03 11:43:36.12726 DEBUG::Object: save_models, Size: 56
+2026-11-03 11:43:36.127387 DEBUG::Object: small_random_effects, Size: 56
+2026-11-03 11:43:36.127517 DEBUG::Object: strata, Size: 48
+2026-11-03 11:43:36.127646 DEBUG::Object: subtract_median, Size: 56
+2026-11-03 11:43:36.127782 DEBUG::Object: summary_function, Size: 49424
+2026-11-03 11:43:36.127962 DEBUG::Object: func_to_run, Size: 435336
+2026-11-03 11:43:36.12819 INFO::Fitting model to feature number 1, AA12
+2026-11-03 11:43:36.129824 INFO::Fitting model to feature number 2, AA8
+2026-11-03 11:43:36.131262 INFO::Fitting model to feature number 3, AA9
+2026-11-03 11:43:36.132776 INFO::Fitting model to feature number 4, CBM1
+2026-11-03 11:43:36.13441 INFO::Fitting model to feature number 5, GH1
+2026-11-03 11:43:36.138519 INFO::Fitting model to feature number 6, GH12
+2026-11-03 11:43:36.141477 INFO::Fitting model to feature number 7, GH3
+2026-11-03 11:43:36.144054 INFO::Fitting model to feature number 8, GH45_1
+2026-11-03 11:43:36.146877 INFO::Fitting model to feature number 9, GH5
+2026-11-03 11:43:36.149966 INFO::Fitting model to feature number 10, GH5_12
+2026-11-03 11:43:36.153044 INFO::Fitting model to feature number 11, GH5_15
+2026-11-03 11:43:36.155928 INFO::Fitting model to feature number 12, GH5_22
+2026-11-03 11:43:36.158224 INFO::Fitting model to feature number 13, GH5_24
+2026-11-03 11:43:36.160576 INFO::Fitting model to feature number 14, GH5_30
+2026-11-03 11:43:36.162801 INFO::Fitting model to feature number 15, GH5_4
+2026-11-03 11:43:36.16453 INFO::Fitting model to feature number 16, GH5_5
+2026-11-03 11:43:36.166425 INFO::Fitting model to feature number 17, GH5_50
+2026-11-03 11:43:36.168084 INFO::Fitting model to feature number 18, GH5_7
+2026-11-03 11:43:36.169575 INFO::Fitting model to feature number 19, GH5_9
+2026-11-03 11:43:36.171097 INFO::Fitting model to feature number 20, GH6
+2026-11-03 11:43:36.172744 INFO::Fitting model to feature number 21, GH7
+2026-11-03 11:43:36.174757 INFO::Fitting model to feature number 22, GH8
+2026-11-03 11:43:36.176713 INFO::Fitting model to feature number 23, GH9
+2026-11-03 11:43:36.1787 INFO::Fitting model to feature number 24, CE1
+2026-11-03 11:43:36.180841 INFO::Fitting model to feature number 25, CE12
+2026-11-03 11:43:36.18282 INFO::Fitting model to feature number 26, CE15
+2026-11-03 11:43:36.184692 INFO::Fitting model to feature number 27, CE16
+2026-11-03 11:43:36.186413 INFO::Fitting model to feature number 28, CE4
+2026-11-03 11:43:36.188243 INFO::Fitting model to feature number 29, GH10
+2026-11-03 11:43:36.190339 INFO::Fitting model to feature number 30, GH11
+2026-11-03 11:43:36.192244 INFO::Fitting model to feature number 31, GH115
+2026-11-03 11:43:36.193766 INFO::Fitting model to feature number 32, GH131
+2026-11-03 11:43:36.195197 INFO::Fitting model to feature number 33, GH16
+2026-11-03 11:43:36.19665 INFO::Fitting model to feature number 34, GH16_1
+2026-11-03 11:43:36.198293 INFO::Fitting model to feature number 35, GH16_18
+2026-11-03 11:43:36.199817 INFO::Fitting model to feature number 36, GH16_19
+2026-11-03 11:43:36.201203 INFO::Fitting model to feature number 37, GH16_2
+2026-11-03 11:43:36.202571 INFO::Fitting model to feature number 38, GH16_22
+2026-11-03 11:43:36.204308 INFO::Fitting model to feature number 39, GH16_23
+2026-11-03 11:43:36.205857 INFO::Fitting model to feature number 40, GH16_3
+2026-11-03 11:43:36.207269 INFO::Fitting model to feature number 41, GH16_4
+2026-11-03 11:43:36.208658 INFO::Fitting model to feature number 42, GH26
+2026-11-03 11:43:36.210064 INFO::Fitting model to feature number 43, GH27
+2026-11-03 11:43:36.211428 INFO::Fitting model to feature number 44, GH29
+2026-11-03 11:43:36.212944 INFO::Fitting model to feature number 45, GH2_1
+2026-11-03 11:43:36.214835 INFO::Fitting model to feature number 46, GH2_10
+2026-11-03 11:43:36.216328 INFO::Fitting model to feature number 47, GH2_13
+2026-11-03 11:43:36.217718 INFO::Fitting model to feature number 48, GH2_16
+2026-11-03 11:43:36.21907 INFO::Fitting model to feature number 49, GH2_18
+2026-11-03 11:43:36.220457 INFO::Fitting model to feature number 50, GH2_19
+2026-11-03 11:43:36.221843 INFO::Fitting model to feature number 51, GH2_2
+2026-11-03 11:43:36.223215 INFO::Fitting model to feature number 52, GH2_3
+2026-11-03 11:43:36.224583 INFO::Fitting model to feature number 53, GH2_5
+2026-11-03 11:43:36.225934 INFO::Fitting model to feature number 54, GH30_3
+2026-11-03 11:43:36.227279 INFO::Fitting model to feature number 55, GH30_5
+2026-11-03 11:43:36.228659 INFO::Fitting model to feature number 56, GH30_7
+2026-11-03 11:43:36.230148 INFO::Fitting model to feature number 57, GH35
+2026-11-03 11:43:36.231524 INFO::Fitting model to feature number 58, GH36
+2026-11-03 11:43:36.232868 INFO::Fitting model to feature number 59, GH39
+2026-11-03 11:43:36.234236 INFO::Fitting model to feature number 60, GH43_1
+2026-11-03 11:43:36.235593 INFO::Fitting model to feature number 61, GH43_11
+2026-11-03 11:43:36.236981 INFO::Fitting model to feature number 62, GH43_13
+2026-11-03 11:43:36.238361 INFO::Fitting model to feature number 63, GH43_14
+2026-11-03 11:43:36.239703 INFO::Fitting model to feature number 64, GH43_21
+2026-11-03 11:43:36.241031 INFO::Fitting model to feature number 65, GH43_24
+2026-11-03 11:43:36.242388 INFO::Fitting model to feature number 66, GH43_25
+2026-11-03 11:43:36.243731 INFO::Fitting model to feature number 67, GH43_26
+2026-11-03 11:43:36.245069 INFO::Fitting model to feature number 68, GH43_29
+2026-11-03 11:43:36.24639 INFO::Fitting model to feature number 69, GH43_30
+2026-11-03 11:43:36.24929 INFO::Fitting model to feature number 70, GH43_34
+2026-11-03 11:43:36.250733 INFO::Fitting model to feature number 71, GH43_5
+2026-11-03 11:43:36.252145 INFO::Fitting model to feature number 72, GH43_6
+2026-11-03 11:43:36.25359 INFO::Fitting model to feature number 73, GH51
+2026-11-03 11:43:36.254997 INFO::Fitting model to feature number 74, GH51_1
+2026-11-03 11:43:36.256356 INFO::Fitting model to feature number 75, GH51_2
+2026-11-03 11:43:36.257723 INFO::Fitting model to feature number 76, GH53
+2026-11-03 11:43:36.259181 INFO::Fitting model to feature number 77, GH54
+2026-11-03 11:43:36.26055 INFO::Fitting model to feature number 78, GH62
+2026-11-03 11:43:36.261918 INFO::Fitting model to feature number 79, GH63
+2026-11-03 11:43:36.263324 INFO::Fitting model to feature number 80, GH67
+2026-11-03 11:43:36.264712 INFO::Fitting model to feature number 81, GH74
+2026-11-03 11:43:36.266152 INFO::Fitting model to feature number 82, GH78
+2026-11-03 11:43:36.267544 INFO::Fitting model to feature number 83, GH95
+2026-11-03 11:43:36.270284 INFO::Fitting model to feature number 84, AA1
+2026-11-03 11:43:36.271722 INFO::Fitting model to feature number 85, AA1_1
+2026-11-03 11:43:36.273093 INFO::Fitting model to feature number 86, AA1_2
+2026-11-03 11:43:36.274461 INFO::Fitting model to feature number 87, AA1_3
+2026-11-03 11:43:36.275845 INFO::Fitting model to feature number 88, AA2
+2026-11-03 11:43:36.277199 INFO::Fitting model to feature number 89, AA3
+2026-11-03 11:43:36.278607 INFO::Fitting model to feature number 90, AA3_1
+2026-11-03 11:43:36.280013 INFO::Fitting model to feature number 91, AA3_2
+2026-11-03 11:43:36.281373 INFO::Fitting model to feature number 92, AA3_3
+2026-11-03 11:43:36.282773 INFO::Fitting model to feature number 93, AA3_4
+2026-11-03 11:43:36.284167 INFO::Fitting model to feature number 94, AA4
+2026-11-03 11:43:36.285528 INFO::Fitting model to feature number 95, AA5
+2026-11-03 11:43:36.295243 INFO::Fitting model to feature number 96, AA5_1
+2026-11-03 11:43:36.297526 INFO::Fitting model to feature number 97, AA5_2
+2026-11-03 11:43:36.29958 INFO::Fitting model to feature number 98, AA6
+2026-11-03 11:43:36.301009 INFO::Fitting model to feature number 99, CE5
+2026-11-03 11:43:36.302344 INFO::Fitting model to feature number 100, CE8
+2026-11-03 11:43:36.303736 INFO::Fitting model to feature number 101, GH105
+2026-11-03 11:43:36.305116 INFO::Fitting model to feature number 102, GH28
+2026-11-03 11:43:36.306499 INFO::Fitting model to feature number 103, GH93
+2026-11-03 11:43:36.307897 INFO::Fitting model to feature number 104, AA11
+2026-11-03 11:43:36.309261 INFO::Fitting model to feature number 105, GH18
+2026-11-03 11:43:36.310652 INFO::Fitting model to feature number 106, GH20
+2026-11-03 11:43:36.312048 INFO::Fitting model to feature number 107, GH128
+2026-11-03 11:43:36.313425 INFO::Fitting model to feature number 108, GH17
+2026-11-03 11:43:36.314756 INFO::Fitting model to feature number 109, GH55_1
+2026-11-03 11:43:36.316173 INFO::Fitting model to feature number 110, GH55_2
+2026-11-03 11:43:36.31751 INFO::Fitting model to feature number 111, GH64
+2026-11-03 11:43:36.318867 INFO::Fitting model to feature number 112, GH81
+2026-11-03 11:43:36.320364 INFO::Fitting model to feature number 113, GH23
+2026-11-03 11:43:36.32198 INFO::Fitting model to feature number 114, GH24
+2026-11-03 11:43:36.323542 INFO::Fitting model to feature number 115, GH25
+2026-11-03 11:43:36.328834 INFO::Performing tests against medians
+2026-11-03 11:43:36.85974 INFO::Counting total values for each feature
+2026-11-03 11:43:36.862486 INFO::Running the logistic model component
+2026-11-03 11:43:36.86374 DEBUG::Object: augment, Size: 56
+2026-11-03 11:43:36.863924 DEBUG::Object: cluster, Size: 0
+2026-11-03 11:43:36.864089 DEBUG::Object: cores, Size: 56
+2026-11-03 11:43:36.864244 DEBUG::Object: correction, Size: 112
+2026-11-03 11:43:36.864395 DEBUG::Object: extract_out, Size: 1136
+2026-11-03 11:43:36.864541 DEBUG::Object: feature_specific_covariate, Size: 0
+2026-11-03 11:43:36.864687 DEBUG::Object: feature_specific_covariate_name, Size: 0
+2026-11-03 11:43:36.864833 DEBUG::Object: feature_specific_covariate_record, Size: 0
+2026-11-03 11:43:36.864983 DEBUG::Object: features, Size: 37832
+2026-11-03 11:43:36.865127 DEBUG::Object: formula, Size: 728
+2026-11-03 11:43:36.865285 DEBUG::Object: fun_list, Size: 70920
+2026-11-03 11:43:36.865481 DEBUG::Object: func_to_run, Size: 435336
+2026-11-03 11:43:36.865624 DEBUG::Object: groups, Size: 48
+2026-11-03 11:43:36.865766 DEBUG::Object: median_comparison, Size: 56
+2026-11-03 11:43:36.865907 DEBUG::Object: median_comparison_threshold, Size: 56
+2026-11-03 11:43:36.866048 DEBUG::Object: metadata, Size: 3824
+2026-11-03 11:43:36.866187 DEBUG::Object: model, Size: 120
+2026-11-03 11:43:36.866328 DEBUG::Object: model_function, Size: 21016
+2026-11-03 11:43:36.866463 DEBUG::Object: ordereds, Size: 48
+2026-11-03 11:43:36.866598 DEBUG::Object: random_effects_formula, Size: 0
+2026-11-03 11:43:36.866735 DEBUG::Object: ranef_function, Size: 0
+2026-11-03 11:43:36.866873 DEBUG::Object: save_models, Size: 56
+2026-11-03 11:43:36.867009 DEBUG::Object: small_random_effects, Size: 56
+2026-11-03 11:43:36.867148 DEBUG::Object: strata, Size: 48
+2026-11-03 11:43:36.867284 DEBUG::Object: subtract_median, Size: 56
+2026-11-03 11:43:36.867426 DEBUG::Object: summary_function, Size: 49424
+2026-11-03 11:43:36.86761 DEBUG::Object: func_to_run, Size: 435336
+2026-11-03 11:43:36.867772 INFO::Fitting model to feature number 1, AA12
+2026-11-03 11:43:36.868541 INFO::Fitting model to feature number 2, AA8
+2026-11-03 11:43:36.870788 INFO::Fitting model to feature number 3, AA9
+2026-11-03 11:43:36.871428 INFO::Fitting model to feature number 4, CBM1
+2026-11-03 11:43:36.872041 INFO::Fitting model to feature number 5, GH1
+2026-11-03 11:43:36.872641 INFO::Fitting model to feature number 6, GH12
+2026-11-03 11:43:36.874693 INFO::Fitting model to feature number 7, GH3
+2026-11-03 11:43:36.87534 INFO::Fitting model to feature number 8, GH45_1
+2026-11-03 11:43:36.877718 INFO::Fitting model to feature number 9, GH5
+2026-11-03 11:43:36.878406 INFO::Fitting model to feature number 10, GH5_12
+2026-11-03 11:43:36.879027 INFO::Fitting model to feature number 11, GH5_15
+2026-11-03 11:43:36.879624 INFO::Fitting model to feature number 12, GH5_22
+2026-11-03 11:43:36.881743 INFO::Fitting model to feature number 13, GH5_24
+2026-11-03 11:43:36.883765 INFO::Fitting model to feature number 14, GH5_30
+2026-11-03 11:43:36.885789 INFO::Fitting model to feature number 15, GH5_4
+2026-11-03 11:43:36.887769 INFO::Fitting model to feature number 16, GH5_5
+2026-11-03 11:43:36.888403 INFO::Fitting model to feature number 17, GH5_50
+2026-11-03 11:43:36.897435 INFO::Fitting model to feature number 18, GH5_7
+2026-11-03 11:43:36.900679 INFO::Fitting model to feature number 19, GH5_9
+2026-11-03 11:43:36.901473 INFO::Fitting model to feature number 20, GH6
+2026-11-03 11:43:36.902086 INFO::Fitting model to feature number 21, GH7
+2026-11-03 11:43:36.902688 INFO::Fitting model to feature number 22, GH8
+2026-11-03 11:43:36.904801 INFO::Fitting model to feature number 23, GH9
+2026-11-03 11:43:36.906849 INFO::Fitting model to feature number 24, CE1
+2026-11-03 11:43:36.907493 INFO::Fitting model to feature number 25, CE12
+2026-11-03 11:43:36.909621 INFO::Fitting model to feature number 26, CE15
+2026-11-03 11:43:36.910278 INFO::Fitting model to feature number 27, CE16
+2026-11-03 11:43:36.910881 INFO::Fitting model to feature number 28, CE4
+2026-11-03 11:43:36.911481 INFO::Fitting model to feature number 29, GH10
+2026-11-03 11:43:36.912072 INFO::Fitting model to feature number 30, GH11
+2026-11-03 11:43:36.912668 INFO::Fitting model to feature number 31, GH115
+2026-11-03 11:43:36.913253 INFO::Fitting model to feature number 32, GH131
+2026-11-03 11:43:36.915428 INFO::Fitting model to feature number 33, GH16
+2026-11-03 11:43:36.916085 INFO::Fitting model to feature number 34, GH16_1
+2026-11-03 11:43:36.917231 INFO::Fitting model to feature number 35, GH16_18
+2026-11-03 11:43:36.91791 INFO::Fitting model to feature number 36, GH16_19
+2026-11-03 11:43:36.918606 INFO::Fitting model to feature number 37, GH16_2
+2026-11-03 11:43:36.919233 INFO::Fitting model to feature number 38, GH16_22
+2026-11-03 11:43:36.919827 INFO::Fitting model to feature number 39, GH16_23
+2026-11-03 11:43:36.922022 INFO::Fitting model to feature number 40, GH16_3
+2026-11-03 11:43:36.924073 INFO::Fitting model to feature number 41, GH16_4
+2026-11-03 11:43:36.924718 INFO::Fitting model to feature number 42, GH26
+2026-11-03 11:43:36.92677 INFO::Fitting model to feature number 43, GH27
+2026-11-03 11:43:36.927423 INFO::Fitting model to feature number 44, GH29
+2026-11-03 11:43:36.929447 INFO::Fitting model to feature number 45, GH2_1
+2026-11-03 11:43:36.930078 INFO::Fitting model to feature number 46, GH2_10
+2026-11-03 11:43:36.93069 INFO::Fitting model to feature number 47, GH2_13
+2026-11-03 11:43:36.931294 INFO::Fitting model to feature number 48, GH2_16
+2026-11-03 11:43:36.931909 INFO::Fitting model to feature number 49, GH2_18
+2026-11-03 11:43:36.933956 INFO::Fitting model to feature number 50, GH2_19
+2026-11-03 11:43:36.936053 INFO::Fitting model to feature number 51, GH2_2
+2026-11-03 11:43:36.938141 INFO::Fitting model to feature number 52, GH2_3
+2026-11-03 11:43:36.940227 INFO::Fitting model to feature number 53, GH2_5
+2026-11-03 11:43:36.942344 INFO::Fitting model to feature number 54, GH30_3
+2026-11-03 11:43:36.943017 INFO::Fitting model to feature number 55, GH30_5
+2026-11-03 11:43:36.945038 INFO::Fitting model to feature number 56, GH30_7
+2026-11-03 11:43:36.947093 INFO::Fitting model to feature number 57, GH35
+2026-11-03 11:43:36.947779 INFO::Fitting model to feature number 58, GH36
+2026-11-03 11:43:36.948391 INFO::Fitting model to feature number 59, GH39
+2026-11-03 11:43:36.950361 INFO::Fitting model to feature number 60, GH43_1
+2026-11-03 11:43:36.952409 INFO::Fitting model to feature number 61, GH43_11
+2026-11-03 11:43:36.954381 INFO::Fitting model to feature number 62, GH43_13
+2026-11-03 11:43:36.955029 INFO::Fitting model to feature number 63, GH43_14
+2026-11-03 11:43:36.955648 INFO::Fitting model to feature number 64, GH43_21
+2026-11-03 11:43:36.956244 INFO::Fitting model to feature number 65, GH43_24
+2026-11-03 11:43:36.956827 INFO::Fitting model to feature number 66, GH43_25
+2026-11-03 11:43:36.95894 INFO::Fitting model to feature number 67, GH43_26
+2026-11-03 11:43:36.95958 INFO::Fitting model to feature number 68, GH43_29
+2026-11-03 11:43:36.960179 INFO::Fitting model to feature number 69, GH43_30
+2026-11-03 11:43:36.960773 INFO::Fitting model to feature number 70, GH43_34
+2026-11-03 11:43:36.962763 INFO::Fitting model to feature number 71, GH43_5
+2026-11-03 11:43:36.963391 INFO::Fitting model to feature number 72, GH43_6
+2026-11-03 11:43:36.965343 INFO::Fitting model to feature number 73, GH51
+2026-11-03 11:43:36.967406 INFO::Fitting model to feature number 74, GH51_1
+2026-11-03 11:43:36.968063 INFO::Fitting model to feature number 75, GH51_2
+2026-11-03 11:43:36.968666 INFO::Fitting model to feature number 76, GH53
+2026-11-03 11:43:36.969259 INFO::Fitting model to feature number 77, GH54
+2026-11-03 11:43:36.96985 INFO::Fitting model to feature number 78, GH62
+2026-11-03 11:43:36.970434 INFO::Fitting model to feature number 79, GH63
+2026-11-03 11:43:36.972463 INFO::Fitting model to feature number 80, GH67
+2026-11-03 11:43:36.973102 INFO::Fitting model to feature number 81, GH74
+2026-11-03 11:43:36.97513 INFO::Fitting model to feature number 82, GH78
+2026-11-03 11:43:36.975765 INFO::Fitting model to feature number 83, GH95
+2026-11-03 11:43:36.977712 INFO::Fitting model to feature number 84, AA1
+2026-11-03 11:43:36.978345 INFO::Fitting model to feature number 85, AA1_1
+2026-11-03 11:43:36.978948 INFO::Fitting model to feature number 86, AA1_2
+2026-11-03 11:43:36.979547 INFO::Fitting model to feature number 87, AA1_3
+2026-11-03 11:43:36.980149 INFO::Fitting model to feature number 88, AA2
+2026-11-03 11:43:36.980733 INFO::Fitting model to feature number 89, AA3
+2026-11-03 11:43:36.981307 INFO::Fitting model to feature number 90, AA3_1
+2026-11-03 11:43:36.981895 INFO::Fitting model to feature number 91, AA3_2
+2026-11-03 11:43:36.982474 INFO::Fitting model to feature number 92, AA3_3
+2026-11-03 11:43:36.984601 INFO::Fitting model to feature number 93, AA3_4
+2026-11-03 11:43:36.98664 INFO::Fitting model to feature number 94, AA4
+2026-11-03 11:43:36.98728 INFO::Fitting model to feature number 95, AA5
+2026-11-03 11:43:36.987888 INFO::Fitting model to feature number 96, AA5_1
+2026-11-03 11:43:36.988483 INFO::Fitting model to feature number 97, AA5_2
+2026-11-03 11:43:36.98907 INFO::Fitting model to feature number 98, AA6
+2026-11-03 11:43:36.989662 INFO::Fitting model to feature number 99, CE5
+2026-11-03 11:43:36.990252 INFO::Fitting model to feature number 100, CE8
+2026-11-03 11:43:36.990854 INFO::Fitting model to feature number 101, GH105
+2026-11-03 11:43:36.991434 INFO::Fitting model to feature number 102, GH28
+2026-11-03 11:43:36.992006 INFO::Fitting model to feature number 103, GH93
+2026-11-03 11:43:36.992588 INFO::Fitting model to feature number 104, AA11
+2026-11-03 11:43:36.994708 INFO::Fitting model to feature number 105, GH18
+2026-11-03 11:43:36.995345 INFO::Fitting model to feature number 106, GH20
+2026-11-03 11:43:36.995937 INFO::Fitting model to feature number 107, GH128
+2026-11-03 11:43:36.996526 INFO::Fitting model to feature number 108, GH17
+2026-11-03 11:43:36.997103 INFO::Fitting model to feature number 109, GH55_1
+2026-11-03 11:43:36.999072 INFO::Fitting model to feature number 110, GH55_2
+2026-11-03 11:43:36.999696 INFO::Fitting model to feature number 111, GH64
+2026-11-03 11:43:37.001679 INFO::Fitting model to feature number 112, GH81
+2026-11-03 11:43:37.002345 INFO::Fitting model to feature number 113, GH23
+2026-11-03 11:43:37.004374 INFO::Fitting model to feature number 114, GH24
+2026-11-03 11:43:37.006378 INFO::Fitting model to feature number 115, GH25
+2026-11-03 11:43:37.01683 INFO::Counting total values for each feature
+2026-11-03 11:43:37.019357 INFO::Re-running abundances for warn_prevalence
+2026-11-03 11:43:37.019738 INFO::Running selected normalization method: TSS
+2026-11-03 11:43:37.021514 INFO::Running selected transform method: LOG
+2026-11-03 11:43:37.023223 DEBUG::Object: augment, Size: 56
+2026-11-03 11:43:37.0234 DEBUG::Object: cluster, Size: 0
+2026-11-03 11:43:37.023567 DEBUG::Object: cores, Size: 56
+2026-11-03 11:43:37.023724 DEBUG::Object: correction, Size: 112
+2026-11-03 11:43:37.023873 DEBUG::Object: extract_out, Size: 1136
+2026-11-03 11:43:37.024017 DEBUG::Object: feature_specific_covariate, Size: 0
+2026-11-03 11:43:37.024163 DEBUG::Object: feature_specific_covariate_name, Size: 0
+2026-11-03 11:43:37.024304 DEBUG::Object: feature_specific_covariate_record, Size: 0
+2026-11-03 11:43:37.024451 DEBUG::Object: features, Size: 44384
+2026-11-03 11:43:37.024595 DEBUG::Object: formula, Size: 728
+2026-11-03 11:43:37.024745 DEBUG::Object: fun_list, Size: 58768
+2026-11-03 11:43:37.024938 DEBUG::Object: func_to_run, Size: 435336
+2026-11-03 11:43:37.025081 DEBUG::Object: groups, Size: 48
+2026-11-03 11:43:37.025218 DEBUG::Object: median_comparison, Size: 56
+2026-11-03 11:43:37.025356 DEBUG::Object: median_comparison_threshold, Size: 56
+2026-11-03 11:43:37.025495 DEBUG::Object: metadata, Size: 3824
+2026-11-03 11:43:37.025635 DEBUG::Object: model, Size: 112
+2026-11-03 11:43:37.025776 DEBUG::Object: model_function, Size: 8864
+2026-11-03 11:43:37.025913 DEBUG::Object: ordereds, Size: 48
+2026-11-03 11:43:37.02605 DEBUG::Object: random_effects_formula, Size: 0
+2026-11-03 11:43:37.026184 DEBUG::Object: ranef_function, Size: 0
+2026-11-03 11:43:37.026325 DEBUG::Object: save_models, Size: 56
+2026-11-03 11:43:37.026459 DEBUG::Object: small_random_effects, Size: 56
+2026-11-03 11:43:37.026596 DEBUG::Object: strata, Size: 48
+2026-11-03 11:43:37.02673 DEBUG::Object: subtract_median, Size: 56
+2026-11-03 11:43:37.026874 DEBUG::Object: summary_function, Size: 49424
+2026-11-03 11:43:37.027055 DEBUG::Object: func_to_run, Size: 435336
+2026-11-03 11:43:37.027226 INFO::Fitting model to feature number 1, AA12
+2026-11-03 11:43:37.028783 INFO::Fitting model to feature number 2, AA8
+2026-11-03 11:43:37.030223 INFO::Fitting model to feature number 3, AA9
+2026-11-03 11:43:37.031587 INFO::Fitting model to feature number 4, CBM1
+2026-11-03 11:43:37.032936 INFO::Fitting model to feature number 5, GH1
+2026-11-03 11:43:37.034251 INFO::Fitting model to feature number 6, GH12
+2026-11-03 11:43:37.035603 INFO::Fitting model to feature number 7, GH3
+2026-11-03 11:43:37.03695 INFO::Fitting model to feature number 8, GH45_1
+2026-11-03 11:43:37.038321 INFO::Fitting model to feature number 9, GH5
+2026-11-03 11:43:37.039653 INFO::Fitting model to feature number 10, GH5_12
+2026-11-03 11:43:37.041026 INFO::Fitting model to feature number 11, GH5_15
+2026-11-03 11:43:37.042406 INFO::Fitting model to feature number 12, GH5_22
+2026-11-03 11:43:37.043792 INFO::Fitting model to feature number 13, GH5_24
+2026-11-03 11:43:37.045202 INFO::Fitting model to feature number 14, GH5_30
+2026-11-03 11:43:37.04661 INFO::Fitting model to feature number 15, GH5_4
+2026-11-03 11:43:37.047981 INFO::Fitting model to feature number 16, GH5_5
+2026-11-03 11:43:37.049337 INFO::Fitting model to feature number 17, GH5_50
+2026-11-03 11:43:37.050723 INFO::Fitting model to feature number 18, GH5_7
+2026-11-03 11:43:37.052115 INFO::Fitting model to feature number 19, GH5_9
+2026-11-03 11:43:37.053484 INFO::Fitting model to feature number 20, GH6
+2026-11-03 11:43:37.054832 INFO::Fitting model to feature number 21, GH7
+2026-11-03 11:43:37.056173 INFO::Fitting model to feature number 22, GH8
+2026-11-03 11:43:37.057548 INFO::Fitting model to feature number 23, GH9
+2026-11-03 11:43:37.058967 INFO::Fitting model to feature number 24, CE1
+2026-11-03 11:43:37.06037 INFO::Fitting model to feature number 25, CE12
+2026-11-03 11:43:37.06176 INFO::Fitting model to feature number 26, CE15
+2026-11-03 11:43:37.063135 INFO::Fitting model to feature number 27, CE16
+2026-11-03 11:43:37.064475 INFO::Fitting model to feature number 28, CE4
+2026-11-03 11:43:37.065824 INFO::Fitting model to feature number 29, GH10
+2026-11-03 11:43:37.067176 INFO::Fitting model to feature number 30, GH11
+2026-11-03 11:43:37.068527 INFO::Fitting model to feature number 31, GH115
+2026-11-03 11:43:37.069889 INFO::Fitting model to feature number 32, GH131
+2026-11-03 11:43:37.071274 INFO::Fitting model to feature number 33, GH16
+2026-11-03 11:43:37.072623 INFO::Fitting model to feature number 34, GH16_1
+2026-11-03 11:43:37.073995 INFO::Fitting model to feature number 35, GH16_18
+2026-11-03 11:43:37.075407 INFO::Fitting model to feature number 36, GH16_19
+2026-11-03 11:43:37.076764 INFO::Fitting model to feature number 37, GH16_2
+2026-11-03 11:43:37.078102 INFO::Fitting model to feature number 38, GH16_22
+2026-11-03 11:43:37.079448 INFO::Fitting model to feature number 39, GH16_23
+2026-11-03 11:43:37.080826 INFO::Fitting model to feature number 40, GH16_3
+2026-11-03 11:43:37.082221 INFO::Fitting model to feature number 41, GH16_4
+2026-11-03 11:43:37.083587 INFO::Fitting model to feature number 42, GH26
+2026-11-03 11:43:37.084979 INFO::Fitting model to feature number 43, GH27
+2026-11-03 11:43:37.086326 INFO::Fitting model to feature number 44, GH29
+2026-11-03 11:43:37.087729 INFO::Fitting model to feature number 45, GH2_1
+2026-11-03 11:43:37.089075 INFO::Fitting model to feature number 46, GH2_10
+2026-11-03 11:43:37.090419 INFO::Fitting model to feature number 47, GH2_13
+2026-11-03 11:43:37.091761 INFO::Fitting model to feature number 48, GH2_16
+2026-11-03 11:43:37.093114 INFO::Fitting model to feature number 49, GH2_18
+2026-11-03 11:43:37.094478 INFO::Fitting model to feature number 50, GH2_19
+2026-11-03 11:43:37.095846 INFO::Fitting model to feature number 51, GH2_2
+2026-11-03 11:43:37.097203 INFO::Fitting model to feature number 52, GH2_3
+2026-11-03 11:43:37.098586 INFO::Fitting model to feature number 53, GH2_5
+2026-11-03 11:43:37.099977 INFO::Fitting model to feature number 54, GH30_3
+2026-11-03 11:43:37.101344 INFO::Fitting model to feature number 55, GH30_5
+2026-11-03 11:43:37.102721 INFO::Fitting model to feature number 56, GH30_7
+2026-11-03 11:43:37.104245 INFO::Fitting model to feature number 57, GH35
+2026-11-03 11:43:37.105651 INFO::Fitting model to feature number 58, GH36
+2026-11-03 11:43:37.107068 INFO::Fitting model to feature number 59, GH39
+2026-11-03 11:43:37.10844 INFO::Fitting model to feature number 60, GH43_1
+2026-11-03 11:43:37.109827 INFO::Fitting model to feature number 61, GH43_11
+2026-11-03 11:43:37.11129 INFO::Fitting model to feature number 62, GH43_13
+2026-11-03 11:43:37.112643 INFO::Fitting model to feature number 63, GH43_14
+2026-11-03 11:43:37.114014 INFO::Fitting model to feature number 64, GH43_21
+2026-11-03 11:43:37.11535 INFO::Fitting model to feature number 65, GH43_24
+2026-11-03 11:43:37.116726 INFO::Fitting model to feature number 66, GH43_25
+2026-11-03 11:43:37.118081 INFO::Fitting model to feature number 67, GH43_26
+2026-11-03 11:43:37.119424 INFO::Fitting model to feature number 68, GH43_29
+2026-11-03 11:43:37.120753 INFO::Fitting model to feature number 69, GH43_30
+2026-11-03 11:43:37.122139 INFO::Fitting model to feature number 70, GH43_34
+2026-11-03 11:43:37.123528 INFO::Fitting model to feature number 71, GH43_5
+2026-11-03 11:43:37.124907 INFO::Fitting model to feature number 72, GH43_6
+2026-11-03 11:43:37.126282 INFO::Fitting model to feature number 73, GH51
+2026-11-03 11:43:37.12766 INFO::Fitting model to feature number 74, GH51_1
+2026-11-03 11:43:37.129012 INFO::Fitting model to feature number 75, GH51_2
+2026-11-03 11:43:37.130358 INFO::Fitting model to feature number 76, GH53
+2026-11-03 11:43:37.131695 INFO::Fitting model to feature number 77, GH54
+2026-11-03 11:43:37.133039 INFO::Fitting model to feature number 78, GH62
+2026-11-03 11:43:37.134444 INFO::Fitting model to feature number 79, GH63
+2026-11-03 11:43:37.135822 INFO::Fitting model to feature number 80, GH67
+2026-11-03 11:43:37.137147 INFO::Fitting model to feature number 81, GH74
+2026-11-03 11:43:37.138513 INFO::Fitting model to feature number 82, GH78
+2026-11-03 11:43:37.139899 INFO::Fitting model to feature number 83, GH95
+2026-11-03 11:43:37.141275 INFO::Fitting model to feature number 84, AA1
+2026-11-03 11:43:37.142609 INFO::Fitting model to feature number 85, AA1_1
+2026-11-03 11:43:37.143954 INFO::Fitting model to feature number 86, AA1_2
+2026-11-03 11:43:37.145319 INFO::Fitting model to feature number 87, AA1_3
+2026-11-03 11:43:37.146681 INFO::Fitting model to feature number 88, AA2
+2026-11-03 11:43:37.148003 INFO::Fitting model to feature number 89, AA3
+2026-11-03 11:43:37.149328 INFO::Fitting model to feature number 90, AA3_1
+2026-11-03 11:43:37.150642 INFO::Fitting model to feature number 91, AA3_2
+2026-11-03 11:43:37.151963 INFO::Fitting model to feature number 92, AA3_3
+2026-11-03 11:43:37.153314 INFO::Fitting model to feature number 93, AA3_4
+2026-11-03 11:43:37.154673 INFO::Fitting model to feature number 94, AA4
+2026-11-03 11:43:37.156005 INFO::Fitting model to feature number 95, AA5
+2026-11-03 11:43:37.157356 INFO::Fitting model to feature number 96, AA5_1
+2026-11-03 11:43:37.158675 INFO::Fitting model to feature number 97, AA5_2
+2026-11-03 11:43:37.159997 INFO::Fitting model to feature number 98, AA6
+2026-11-03 11:43:37.161339 INFO::Fitting model to feature number 99, CE5
+2026-11-03 11:43:37.162671 INFO::Fitting model to feature number 100, CE8
+2026-11-03 11:43:37.163987 INFO::Fitting model to feature number 101, GH105
+2026-11-03 11:43:37.165307 INFO::Fitting model to feature number 102, GH28
+2026-11-03 11:43:37.166615 INFO::Fitting model to feature number 103, GH93
+2026-11-03 11:43:37.167937 INFO::Fitting model to feature number 104, AA11
+2026-11-03 11:43:37.169307 INFO::Fitting model to feature number 105, GH18
+2026-11-03 11:43:37.170631 INFO::Fitting model to feature number 106, GH20
+2026-11-03 11:43:37.171956 INFO::Fitting model to feature number 107, GH128
+2026-11-03 11:43:37.17329 INFO::Fitting model to feature number 108, GH17
+2026-11-03 11:43:37.17461 INFO::Fitting model to feature number 109, GH55_1
+2026-11-03 11:43:37.175969 INFO::Fitting model to feature number 110, GH55_2
+2026-11-03 11:43:37.1773 INFO::Fitting model to feature number 111, GH64
+2026-11-03 11:43:37.178646 INFO::Fitting model to feature number 112, GH81
+2026-11-03 11:43:37.179963 INFO::Fitting model to feature number 113, GH23
+2026-11-03 11:43:37.181349 INFO::Fitting model to feature number 114, GH24
+2026-11-03 11:43:37.182701 INFO::Fitting model to feature number 115, GH25
+2026-11-03 11:43:37.202528 WARNING::Deleting existing residuals file: data/maaslin3_output/without_ash/ref_pine/fits/residuals_linear.rds
+2026-11-03 11:43:37.203436 INFO::Writing residuals to file data/maaslin3_output/without_ash/ref_pine/fits/residuals_linear.rds
+2026-11-03 11:43:37.204559 WARNING::Deleting existing fitted file: data/maaslin3_output/without_ash/ref_pine/fits/fitted_linear.rds
+2026-11-03 11:43:37.205061 INFO::Writing fitted values to file data/maaslin3_output/without_ash/ref_pine/fits/fitted_linear.rds
+2026-11-03 11:43:37.205872 WARNING::Deleting existing residuals file: data/maaslin3_output/without_ash/ref_pine/fits/residuals_logistic.rds
+2026-11-03 11:43:37.206448 INFO::Writing residuals to file data/maaslin3_output/without_ash/ref_pine/fits/residuals_logistic.rds
+2026-11-03 11:43:37.207684 WARNING::Deleting existing fitted file: data/maaslin3_output/without_ash/ref_pine/fits/fitted_logistic.rds
+2026-11-03 11:43:37.208288 INFO::Writing fitted values to file data/maaslin3_output/without_ash/ref_pine/fits/fitted_logistic.rds
+2026-11-03 11:43:37.209946 INFO::Writing all the results to file (ordered 
+            by increasing individual q-values): data/maaslin3_output/without_ash/ref_pine/all_results.tsv
+2026-11-03 11:43:37.212737 INFO::Writing the significant results without errors (those which have joint q-values less than or equal to the threshold of 0.100000 ) to file (ordered by increasing individual q-values): data/maaslin3_output/without_ash/ref_pine/significant_results.tsv
+2026-11-03 11:43:37.213687 INFO::Writing summary plot of significant
+                        results to file: data/maaslin3_output/without_ash/ref_pine/figures/summary_plot.pdf

@@ -1,7 +1,7 @@
 "pair","R2","F","p_raw","p_adj","cld_A","cld_B","sig_adj"
-"pine-oak",0.0306,0.569,0.537,1,"a","a",FALSE
-"pine-mixed",0.0349,0.652,0.505,1,"a","ab",FALSE
-"pine-ash",0.3004,7.728,0.005,0.03,"a","b",TRUE
-"oak-mixed",0.0922,1.828,0.152,0.912,"a","ab",FALSE
-"oak-ash",0.3742,10.765,0.001,0.006,"a","b",TRUE
-"mixed-ash",0.1991,4.474,0.017,0.102,"ab","b",FALSE
+"pine-oak",0.025,0.461,0.533,1,"a","a",FALSE
+"pine-mixed",0.0403,0.755,0.44,1,"a","a",FALSE
+"pine-ash",0.1968,4.41,0.032,0.192,"a","a",FALSE
+"oak-mixed",0.0936,1.859,0.161,0.966,"a","a",FALSE
+"oak-ash",0.2688,6.617,0.011,0.066,"a","a",FALSE
+"mixed-ash",0.0629,1.209,0.331,1,"a","a",FALSE

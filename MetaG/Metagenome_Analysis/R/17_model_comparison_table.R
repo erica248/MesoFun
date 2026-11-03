@@ -1,7 +1,7 @@
 # Table 17: Model comparison across 10 CAZy response variables.
-# M1: abiotic (pH + C:N + VWC)
+# M1: abiotic (pH + C:N)
 # M2: abiotic + ITS fungi (ITS_copies + ITS_OTU_richness + saprotrophic relative abundance)
-# M3: abiotic + ITS fungi + am_ba (AM basal area, m² m⁻²)
+# M3: abiotic + ITS fungi + am_ba (AM basal area, cm² m⁻²)
 # Family chosen per response: Gaussian if residuals are normal and <5% zeros,
 # else Tweedie GLM via glmmTMB (log link; power p estimated by ML internally).
 # Best model selected by ΔAIC < 2 rule (simpler model wins only if ΔAIC strictly < 2).
@@ -33,6 +33,10 @@ RESPONSE_DEFS <- list(
 )
 
 agg_pgc <- function(data, filter_origin = NULL, filter_substrate = NULL) {
+  # Total CAZy counts every family, whatever the CAZyme substrate scope in 00_config.R.
+  if (is.null(filter_origin) && is.null(filter_substrate)) {
+    return(data %>% distinct(sample, stand_type) %>% left_join(read_total_cazy_pgc(), by = "sample"))
+  }
   d <- data
   if (!is.null(filter_origin))    d <- d[d$origin    == filter_origin,    ]
   if (!is.null(filter_substrate)) d <- d[d$substrate == filter_substrate, ]
@@ -132,7 +136,7 @@ fit_models <- function(pgc_df, env_df, stand_order) {
     mutate(stake = str_extract(sample, "\\d{2}-\\d{2}")) %>%
     left_join(env_df, by = "stake")
   ok <- is.finite(d$pgc) & is.finite(d$pH) & is.finite(d$CN_ratio) &
-        is.finite(d$vwc) & is.finite(d$its_copies) & is.finite(d$its_richness) &
+        is.finite(d$its_copies) & is.finite(d$its_richness) &
         is.finite(d$sap_pct) & is.finite(d$am_ba)
   d  <- d[ok, ]
   if (nrow(d) < 10) return(NULL)
@@ -145,16 +149,16 @@ fit_models <- function(pgc_df, env_df, stand_order) {
 
   # --- Diagnostics ---
   zero_pct <- mean(d$pgc == 0)
-  m0_ols   <- lm(pgc ~ pH + CN_ratio + vwc, data = d)
+  m0_ols   <- lm(pgc ~ pH + CN_ratio, data = d)
   sw_p     <- tryCatch(shapiro.test(residuals(m0_ols))$p.value, error = function(e) 1)
   use_tweedie <- zero_pct > 0.15 || sw_p < 0.05
 
   if (use_tweedie) {
     tw_ok <- tryCatch({
       suppressWarnings({
-        m1 <- glmmTMB(pgc ~ pH + CN_ratio + vwc,                                                                    family = tweedie(link = "log"), data = d)
-        m2 <- glmmTMB(pgc ~ pH + CN_ratio + vwc + its_copies + its_richness + sap_pct,                             family = tweedie(link = "log"), data = d)
-        m3 <- glmmTMB(pgc ~ pH + CN_ratio + vwc + its_copies + its_richness + sap_pct + am_ba, family = tweedie(link = "log"), data = d)
+        m1 <- glmmTMB(pgc ~ pH + CN_ratio,                                                                    family = tweedie(link = "log"), data = d)
+        m2 <- glmmTMB(pgc ~ pH + CN_ratio + its_copies + its_richness + sap_pct,                             family = tweedie(link = "log"), data = d)
+        m3 <- glmmTMB(pgc ~ pH + CN_ratio + its_copies + its_richness + sap_pct + am_ba, family = tweedie(link = "log"), data = d)
       })
       all(is.finite(c(AIC(m1), AIC(m2), AIC(m3))))
     }, error = function(e) FALSE)
@@ -169,9 +173,9 @@ fit_models <- function(pgc_df, env_df, stand_order) {
   }
 
   if (!use_tweedie) {
-    m1 <- lm(pgc ~ pH + CN_ratio + vwc,                                                                    data = d)
-    m2 <- lm(pgc ~ pH + CN_ratio + vwc + its_copies + its_richness + sap_pct,                             data = d)
-    m3 <- lm(pgc ~ pH + CN_ratio + vwc + its_copies + its_richness + sap_pct + am_ba, data = d)
+    m1 <- lm(pgc ~ pH + CN_ratio,                                                                    data = d)
+    m2 <- lm(pgc ~ pH + CN_ratio + its_copies + its_richness + sap_pct,                             data = d)
+    m3 <- lm(pgc ~ pH + CN_ratio + its_copies + its_richness + sap_pct + am_ba, data = d)
     family_label <- if (exists("family_label") && family_label == "Gaussian*") "Gaussian*" else "Gaussian"
   }
 
@@ -182,7 +186,6 @@ fit_models <- function(pgc_df, env_df, stand_order) {
   bc              <- std_betas_ci(m3)
   b_pH            <- .get_b(bc, "pH")
   b_CN            <- .get_b(bc, "CN_ratio")
-  b_vwc           <- .get_b(bc, "vwc")
   b_its_copies    <- .get_b(bc, "its_copies")
   b_its_richness  <- .get_b(bc, "its_richness")
   b_sap_pct        <- .get_b(bc, "sap_pct")
@@ -201,14 +204,12 @@ fit_models <- function(pgc_df, env_df, stand_order) {
     M3_R2              = r2_val(m3),
     m3_pH_p            = get_coef_p(m3, "pH"),
     m3_CN_p            = get_coef_p(m3, "CN_ratio"),
-    m3_vwc_p           = get_coef_p(m3, "vwc"),
     m3_its_copies_p    = get_coef_p(m3, "its_copies"),
     m3_its_richness_p  = get_coef_p(m3, "its_richness"),
     m3_sap_pct_p       = get_coef_p(m3, "sap_pct"),
     m3_am_ba_p      = get_coef_p(m3, "am_ba"),
     beta_pH            = b_pH["est"],           beta_pH_hci           = hci(b_pH),
     beta_CN            = b_CN["est"],           beta_CN_hci           = hci(b_CN),
-    beta_vwc           = b_vwc["est"],          beta_vwc_hci          = hci(b_vwc),
     beta_its_copies    = b_its_copies["est"],   beta_its_copies_hci   = hci(b_its_copies),
     beta_its_richness  = b_its_richness["est"], beta_its_richness_hci = hci(b_its_richness),
     beta_sap_pct       = b_sap_pct["est"],      beta_sap_pct_hci      = hci(b_sap_pct),
@@ -258,7 +259,7 @@ for (sub_info in ash_subsets) {
     filter(metagenomics == "yes")
   stake_raw_env$am_ba <- stake_raw_env$basal_area_cm2_per_m2_AM
   stake_env <- stake_raw_env %>%
-    select(stake, pH, CN_ratio, vwc = `vwc_2026-06-15`, its_richness = ITS_OTU_richness,
+    select(stake, pH, CN_ratio, its_richness = ITS_OTU_richness,
            am_ba) %>%
     left_join(its_qpcr,   by = "stake") %>%
     left_join(sap_pct_df, by = "stake")
@@ -281,13 +282,12 @@ for (sub_info in ash_subsets) {
       best_2aic         = res$best_2aic,
       AIC_M1            = res$AIC_M1,            AIC_M2             = res$AIC_M2,             AIC_M3            = res$AIC_M3,
       M1_R2             = res$M1_R2,             M2_R2              = res$M2_R2,              M3_R2             = res$M3_R2,
-      m3_pH_p           = res$m3_pH_p,           m3_CN_p            = res$m3_CN_p,            m3_vwc_p          = res$m3_vwc_p,
+      m3_pH_p           = res$m3_pH_p,           m3_CN_p            = res$m3_CN_p,
       m3_its_copies_p    = res$m3_its_copies_p,    m3_its_richness_p  = res$m3_its_richness_p,
       m3_sap_pct_p      = res$m3_sap_pct_p,
       m3_am_ba_p     = res$m3_am_ba_p,
       beta_pH           = res$beta_pH,           beta_pH_hci           = res$beta_pH_hci,
       beta_CN           = res$beta_CN,           beta_CN_hci           = res$beta_CN_hci,
-      beta_vwc          = res$beta_vwc,          beta_vwc_hci          = res$beta_vwc_hci,
       beta_its_copies   = res$beta_its_copies,   beta_its_copies_hci   = res$beta_its_copies_hci,
       beta_its_richness = res$beta_its_richness, beta_its_richness_hci = res$beta_its_richness_hci,
       beta_sap_pct      = res$beta_sap_pct,      beta_sap_pct_hci      = res$beta_sap_pct_hci,
@@ -303,18 +303,14 @@ for (sub_info in ash_subsets) {
 
   # === kable visualization ===
 
-  p_cell <- function(p) {
-    txt <- ifelse(is.na(p), "—",
-                  ifelse(p < 0.001, "<0.001", sprintf("%.4f", p)))
-    ifelse(!is.na(p) & p < 0.05,
-           cell_spec(txt, bold = TRUE, color = "firebrick", format = "html"),
-           txt)
-  }
+  # Arial has a single bold weight, so a same-colored text outline adds the extra heaviness.
+  heavy_css <- "-webkit-text-stroke: 0.45px currentColor;"
 
   aic_cell <- function(a, best, which_m) {
     txt <- ifelse(is.na(a), "—", sprintf("%.1f", a))
     ifelse(!is.na(best) & best == which_m,
-           cell_spec(txt, bold = TRUE, background = "#c8f5d8", color = "seagreen", format = "html"),
+           cell_spec(txt, bold = TRUE, background = "#c8f5d8", color = "seagreen", format = "html",
+                     extra_css = heavy_css),
            txt)
   }
 
@@ -325,11 +321,12 @@ for (sub_info in ash_subsets) {
       if (is.na(bi) || is.na(hi)) return("—")
       txt <- sprintf("%+.2f±%.2f", bi, hi)
       sig <- !is.na(pi) && pi < 0.05
+      css <- if (sig) heavy_css else NULL
       if (!ib) {
-        cell_spec(txt, color = "gray70", italic = TRUE, bold = sig, format = "html")
+        cell_spec(txt, color = "gray70", italic = TRUE, bold = sig, format = "html", extra_css = css)
       } else {
         col <- if (!is.na(bi) && bi > 0) "#7b241c" else "#1a5276"
-        cell_spec(txt, bold = sig, color = col, format = "html")
+        cell_spec(txt, bold = sig, color = col, format = "html", extra_css = css)
       }
     }, b, hci, p, in_best, USE.NAMES = FALSE)
   }
@@ -340,10 +337,6 @@ for (sub_info in ash_subsets) {
 
   disp <- data.frame(
     Response          = results_df$Response,
-    n                 = as.character(results_df$n),
-    Family            = results_df$family,
-    Zeros             = sprintf("%.0f%%", results_df$zero_pct * 100),
-    SW_p              = p_cell(results_df$sw_p),
     Best              = results_df$best_2aic,
     M1_R2             = ifelse(is.na(results_df$M1_R2), "—", sprintf("%.3f", results_df$M1_R2)),
     M2_R2             = ifelse(is.na(results_df$M2_R2), "—", sprintf("%.3f", results_df$M2_R2)),
@@ -353,7 +346,6 @@ for (sub_info in ash_subsets) {
     AIC_M3            = aic_cell(results_df$AIC_M3, results_df$best_2aic, "M3"),
     beta_pH           = beta_cell_m3(results_df$beta_pH,           results_df$beta_pH_hci,           results_df$m3_pH_p,           abiotic_in_best),
     beta_CN           = beta_cell_m3(results_df$beta_CN,           results_df$beta_CN_hci,           results_df$m3_CN_p,           abiotic_in_best),
-    beta_vwc          = beta_cell_m3(results_df$beta_vwc,          results_df$beta_vwc_hci,          results_df$m3_vwc_p,          abiotic_in_best),
     beta_its_copies    = beta_cell_m3(results_df$beta_its_copies,    results_df$beta_its_copies_hci,    results_df$m3_its_copies_p,    its_in_best),
     beta_its_richness  = beta_cell_m3(results_df$beta_its_richness,  results_df$beta_its_richness_hci,  results_df$m3_its_richness_p,  its_in_best),
     beta_sap_pct      = beta_cell_m3(results_df$beta_sap_pct,  results_df$beta_sap_pct_hci,  results_df$m3_sap_pct_p,  its_in_best),
@@ -362,7 +354,7 @@ for (sub_info in ash_subsets) {
   )
 
   col_names_html <- c(
-    "Response", "n", "Family", "Zeros", "S-W p",
+    "Response",
     "Best",
     "<b>M1:</b><br><br><i style='font-weight:normal'>abiotic</i>",
     "<b>M2:</b><br><i style='font-weight:normal'>abiotic +<br>fungal</i>",
@@ -370,9 +362,9 @@ for (sub_info in ash_subsets) {
     "<b>M1:</b><br><br><i style='font-weight:normal'>abiotic</i>",
     "<b>M2:</b><br><i style='font-weight:normal'>abiotic +<br>fungal</i>",
     "<b>M3:</b><br><i style='font-weight:normal'>M2 +<br>AM BA</i>",
-    "pH", "C:N", "VWC<br><i style='font-weight:normal'>June<br>2026</i>",
+    "pH", "C:N",
     "ITS<br>copies", "ITS<br>richness", "Saprotroph<br><i style='font-weight:normal'>rel. abund.</i>",
-    "AM basal area<br><i style='font-weight:normal'>(m² m⁻²)</i>"
+    "AM basal area<br><i style='font-weight:normal'>(cm² m⁻²)</i>"
   )
 
   sec_rows <- list(
@@ -383,44 +375,30 @@ for (sub_info in ash_subsets) {
 
   kt <- kable(disp, format = "html", escape = FALSE,
               col.names = col_names_html,
-              align     = c("l", "c", "c", "c", "c",
+              align     = c("l",
                             "c",
                             "c", "c", "c",
                             "c", "c", "c",
-                            "c", "c", "c", "c", "c", "c", "c")) %>%
-    kable_paper(c("hover", "striped"), full_width = TRUE, font_size = 11) %>%
+                            "c", "c", "c", "c", "c", "c")) %>%
+    kable_paper(c("hover", "striped"), full_width = TRUE, font_size = 11,
+                html_font = "Arial") %>%
     add_header_above(
-      c(" " = 3,
-        "Diagnostics" = 2,
+      c(" " = 1,
         "Model" = 1,
         "R²" = 3,
         "AIC" = 3,
-        "M3 Std. β ± 95% CI" = 7),
+        "Standardized β ± 95% CI (M3)" = 6),
       escape = FALSE, bold = TRUE,
-      background = c("white", "#f9e4b7", "#d4e6f1", "#d5f5e3", "#d5f5e3", "#e8daef")
+      background = c("white", "#d4e6f1", "#d5f5e3", "#d5f5e3", "#e8daef")
     ) %>%
     pack_rows("Total",     sec_rows$Total[1],     sec_rows$Total[2],     bold = TRUE) %>%
     pack_rows("Origin",    sec_rows$Origin[1],    sec_rows$Origin[2],    bold = TRUE) %>%
     pack_rows("Substrate", sec_rows$Substrate[1], sec_rows$Substrate[2], bold = TRUE) %>%
     column_spec(1, bold = TRUE, width = "9em") %>%
-    column_spec(2:3, width = "4em") %>%
-    column_spec(4,  border_left = "2px solid #777") %>%   # Diagnostics
-    column_spec(6,  border_left = "2px solid #777") %>%   # Model (Best)
-    column_spec(7,  border_left = "2px solid #777") %>%   # R²
-    column_spec(10, border_left = "2px solid #777") %>%   # AIC
-    column_spec(13, border_left = "2px solid #777") %>%   # M3 betas
-    footnote(
-      general = paste0(
-        "<i>All betas from M3 (full model; Wald tests). <i>",
-        "<i>Grey italic β = predictor not in best AIC model; bold β = p < 0.05 (M3 Wald). <i>",
-        "<i>Green AIC = best model (ΔAIC &lt; 2 rule). <i>",
-        "<i>Gaussian β: sd(x)/sd(y)  <i>",
-        "<i>R²: r² or cor(fitted,obs)². <i>"
-      ),
-      escape = FALSE, footnote_as_chunk = TRUE
-    )
-
-# | Tw-GLM β: sd(x)×coef [log(μ) per SD of x].
+    column_spec(2, border_left = "2px solid #777") %>%   # Model (Best)
+    column_spec(3, border_left = "2px solid #777") %>%   # R²
+    column_spec(6, border_left = "2px solid #777") %>%   # AIC
+    column_spec(9, border_left = "2px solid #777")       # M3 betas
 
   # Build self-contained HTML (no pandoc): inline the bundled lightable CSS
   lightable_css <- paste(readLines(
@@ -431,7 +409,7 @@ for (sub_info in ash_subsets) {
     '<!DOCTYPE html><html><head><meta charset="UTF-8">',
     '<style>', lightable_css, '</style>',
     '<style>',
-    'body { display: inline-block; padding: 20px; background: white; font-family: Arial, Helvetica, sans-serif; }',
+    'body { display: inline-block; padding: 20px; background: white; }',
     'table { border-collapse: collapse; }',
     'th, td { white-space: nowrap; }',
     '</style>',

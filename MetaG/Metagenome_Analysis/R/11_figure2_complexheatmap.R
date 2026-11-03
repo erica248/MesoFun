@@ -17,15 +17,15 @@ source("R/00_config.R")
 source("R/utils_base_plots.R")
 
 # Load shared data once
-mat_raw    <- read.delim(PATH_CAZY_MATRIX, check.names = FALSE)
+mat_raw    <- read_cazy_matrix(PATH_CAZY_MATRIX)
 stakes_raw <- read.csv(PATH_STAKES) %>% filter(metagenomics == "yes") %>% select(stake, stand_type) %>%
   mutate(stand_type = ifelse(stand_type == "ash or elm", "ash", stand_type))
-lookup_raw <- read.csv(PATH_LOOKUP_CSV_V2, check.names = FALSE)
+lookup_raw <- read_cazy_lookup()
 orthodb    <- read.delim(PATH_ORTHODB_GEQ, check.names = FALSE) %>% select(sample, orthodb_geo_mean)
 stake_abiotic_raw <- read.csv(PATH_STAKE_DATA, check.names = FALSE) %>%
   filter(metagenomics == "yes") %>%
   select(stake, pH, CN_ratio, vwc = `vwc_2026-06-15`)
-norm_raw   <- read.delim(PATH_CAZY_MATRIX_NORM, check.names = FALSE)
+norm_raw   <- read_cazy_matrix(PATH_CAZY_MATRIX_NORM)
 
 lookup_primary <- lookup_raw %>%
   transmute(family_base = str_remove(family, "_[0-9]+$"), origin = origin, substrate = compound) %>%

@@ -70,6 +70,15 @@ for (sub_info in ash_subsets) {
         is.finite(d$vwc) & is.finite(d$its_copies) &
         is.finite(d$its_richness) & is.finite(d$sap_pct)
   d  <- d[ok, ]
+
+  # A stand can lose every sample to missing predictors (e.g. ash has no sap_pct);
+  # keep only fitted levels, since predict() fails on levels the model never saw.
+  dropped_stands <- setdiff(stand_order, as.character(d$stand_type))
+  if (length(dropped_stands) > 0) {
+    cat(sprintf("%s: no complete samples for %s; dropped from model and plots\n",
+                sub_info$name, paste(dropped_stands, collapse = ", ")))
+  }
+  stand_order  <- setdiff(stand_order, dropped_stands)
   d$stand_type <- factor(d$stand_type, levels = stand_order)
 
   # Scale ITS predictors (same as fit_models in script 17)

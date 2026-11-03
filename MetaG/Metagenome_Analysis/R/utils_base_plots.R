@@ -48,7 +48,8 @@ box_panel <- function(values, groups, col_lookup, stand_order, ylab = "", main =
 # bar_height defaults to 2.5% of the data range; set explicitly to override.
 mean_crossbar_panel <- function(values, groups, col_lookup, stand_order, ylab = "", main = "",
                                  main_col = "black", yaxis_col = "black",
-                                 letters = NULL, bar_width = 0.7, bar_height = NULL) {
+                                 letters = NULL, bar_width = 0.7, bar_height = NULL,
+                                 stand_labels = stand_order) {
   groups <- factor(groups, levels = stand_order)
   means  <- sapply(stand_order, function(g) mean(values[groups == g], na.rm = TRUE))
   x_pos  <- seq_along(stand_order)
@@ -64,7 +65,7 @@ mean_crossbar_panel <- function(values, groups, col_lookup, stand_order, ylab = 
        col.main = main_col)
   axis(2, cex.axis = 0.7, col = yaxis_col, col.axis = yaxis_col, col.ticks = yaxis_col)
   title(ylab = ylab, col.lab = yaxis_col)
-  axis(1, at = x_pos, labels = stand_order,
+  axis(1, at = x_pos, labels = stand_labels, gap.axis = 0,
        lwd = 1, lwd.ticks = 0.8, cex.axis = 0.68, mgp = c(3, 0.45, 0))
   box(bty="o")
   for (i in seq_along(x_pos)) {
@@ -86,7 +87,7 @@ mean_crossbar_panel <- function(values, groups, col_lookup, stand_order, ylab = 
 # Same signature as mean_crossbar_panel so it can be used as a drop-in replacement.
 boxplot_panel <- function(values, groups, col_lookup, stand_order, ylab = "", main = "",
                            main_col = "black", yaxis_col = "black",
-                           letters = NULL) {
+                           letters = NULL, stand_labels = stand_order) {
   groups <- factor(groups, levels = stand_order)
   x_pos  <- seq_along(stand_order)
 
@@ -107,7 +108,7 @@ boxplot_panel <- function(values, groups, col_lookup, stand_order, ylab = "", ma
 
   axis(2, cex.axis = 0.7, col = yaxis_col, col.axis = yaxis_col, col.ticks = yaxis_col)
   title(ylab = ylab, col.lab = yaxis_col)
-  axis(1, at = x_pos, labels = stand_order,
+  axis(1, at = x_pos, labels = stand_labels, gap.axis = 0,
        lwd = 1, lwd.ticks = 0.8, cex.axis = 0.68, mgp = c(3, 0.45, 0))
   box(bty = "o")
 

@@ -29,6 +29,10 @@ RESPONSE_DEFS <- list(
 )
 
 agg_pgc <- function(data, filter_origin = NULL, filter_substrate = NULL) {
+  # Total CAZy counts every family, whatever the CAZyme substrate scope in 00_config.R.
+  if (is.null(filter_origin) && is.null(filter_substrate)) {
+    return(data %>% distinct(sample, stand_type) %>% left_join(read_total_cazy_pgc(), by = "sample"))
+  }
   d <- data
   if (!is.null(filter_origin))    d <- d[d$origin    == filter_origin,    ]
   if (!is.null(filter_substrate)) d <- d[d$substrate == filter_substrate, ]

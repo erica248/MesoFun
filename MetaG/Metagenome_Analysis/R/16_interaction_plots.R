@@ -35,10 +35,8 @@ for (sub_info in ash_subsets) {
     summarise(pgc = sum(count) / first(orthodb_geo_mean), .groups = "drop")
 
   total_pgc <- cazy_long_v2 %>%
-    filter(origin %in% ORIGINS) %>%
-    distinct(sample, family, stand_type, count, orthodb_geo_mean) %>%
-    group_by(sample, stand_type) %>%
-    summarise(pgc = sum(count) / first(orthodb_geo_mean), .groups = "drop") %>%
+    distinct(sample, stand_type) %>%
+    left_join(read_total_cazy_pgc(), by = "sample") %>%
     mutate(origin = "Total CAZy")
 
   all_pgc <- bind_rows(

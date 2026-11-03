@@ -5,7 +5,7 @@
 library(tidyverse)
 source("R/00_config.R")
 
-mat <- read_tsv(PATH_CAZY_MATRIX, show_col_types = FALSE)
+mat <- read_cazy_matrix(PATH_CAZY_MATRIX)
 
 cazy_long <- mat %>%
   pivot_longer(-family, names_to = "sample", values_to = "count")
@@ -29,7 +29,7 @@ if (n_unmatched > 0) {
 # --- attach origin/compound category using the shared fungal CAZy lookup table ---
 # Values are normalised to match the v1 color maps (lowercase compound; "X biomass" origin style).
 # One row per base family (subfamilies like AA3_2 stripped to AA3 before dedup).
-category_lut <- read_csv(PATH_LOOKUP_CSV_V2, show_col_types = FALSE) %>%
+category_lut <- read_cazy_lookup() %>%
   transmute(
     family = str_remove(family, "_\\d+$"),
     origin = case_when(
@@ -61,7 +61,7 @@ cazy_long <- cazy_long %>%
   left_join(summary_stats, by = "sample") %>%
   mutate(pct_of_total_reads = 100 * count / total_read_count)
 
-norm_mat <- read_tsv(PATH_CAZY_MATRIX_NORM, show_col_types = FALSE) %>%
+norm_mat <- read_cazy_matrix(PATH_CAZY_MATRIX_NORM) %>%
   pivot_longer(-family, names_to = "sample", values_to = "log_genome_equiv_count")
 
 orthodb_v1 <- read_tsv(PATH_ORTHODB_GEQ, show_col_types = FALSE) %>%

@@ -30,6 +30,7 @@ run_script <- function(name) {
 # ── 1. Data-prep (must run before figure scripts; writes .rds caches to data/) ──
 run_script("01_load_data.R")
 run_script("09_load_data_v2.R")
+source(file.path("R", "build_cazy_ratios.R"), local = FALSE)   # lives in this pipeline's R/
 
 # ── 2. Figure scripts ────────────────────────────────────────────────────────
 run_script("02_composition.R")
@@ -44,10 +45,16 @@ run_script("14_gene_covariate_heatmap.R")
 run_script("15_tree_ba_scatter.R")
 run_script("16_interaction_plots.R")
 run_script("17_model_comparison_table.R")
+run_script("17_model_comparison_table_species_ba.R")
 run_script("17b_lignin_prediction_plot.R")
+run_script("17c_prediction_plots.R")
+run_script("composite_ab_17_14.R")   # must run after scripts 14 and 17
 run_script("18_upset_top_families.R")
 run_script("19_cazyme_dotplot.R")
+run_script("19b_cazyme_dotplot_annotated.R")
 run_script("scatter_correlations.R")
 run_script("scatter_pgc_correlations.R")
+run_script("scatter_fb_ratio_am.R")
+run_script("scatter_fb_ratio_crossbar.R")
 
 message("\n── Done. Figures written to: ", normalizePath("figures"), " ──")

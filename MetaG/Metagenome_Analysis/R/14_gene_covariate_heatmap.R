@@ -19,11 +19,11 @@ source("R/utils_base_plots.R")
 
 # ── Shared data loaded once ────────────────────────────────────────────────────
 
-mat_raw    <- read.delim(PATH_CAZY_MATRIX, check.names = FALSE)
+mat_raw    <- read_cazy_matrix(PATH_CAZY_MATRIX)
 stakes_raw <- read.csv(PATH_STAKES) %>% filter(metagenomics == "yes") %>%
   select(stake, stand_type) %>%
   mutate(stand_type = ifelse(stand_type == "ash or elm", "ash", stand_type))
-lookup_raw <- read.csv(PATH_LOOKUP_CSV_V2, check.names = FALSE)
+lookup_raw <- read_cazy_lookup()
 orthodb    <- read.delim(PATH_ORTHODB_GEQ, check.names = FALSE) %>%
   select(sample, orthodb_geo_mean)
 sum_stats  <- read.delim(file.path("data", "summary_stats.tsv"), check.names = FALSE)
@@ -70,7 +70,7 @@ lookup_primary <- lookup_raw %>%
   arrange(family_base, origin, substrate) %>%
   distinct(family_base, .keep_all = TRUE)
 
-PRED_COLS <- c("pH", "CN_ratio", "vwc_2024_avg", "vwc_2026-06-15",
+PRED_COLS <- c("pH", "CN_ratio", "vwc_2024_avg",
                "its_copies", "ITS_OTU_richness", "sap_pct",
                "am_ba", "stems_am")
 
@@ -78,19 +78,17 @@ PRED_GROUPS <- c(
   "pH"               = "Abiotic",
   "CN_ratio"         = "Abiotic",
   "vwc_2024_avg"     = "Abiotic",
-  "vwc_2026-06-15"   = "Abiotic",
   "its_copies"       = "Fungal ITS",
   "ITS_OTU_richness" = "Fungal ITS",
   "sap_pct"          = "Fungal ITS",
-  "am_ba"            = "Mesophication\n'indicators'",
-  "stems_am"         = "Mesophication\n'indicators'"
+  "am_ba"            = "Mesophication\nindicators",
+  "stems_am"         = "Mesophication\nindicators"
 )
 
 PRED_LABELS <- c(
   "pH"               = "pH",
   "CN_ratio"         = "C:N",
-  "vwc_2024_avg"     = "VWC (2024 avg)",
-  "vwc_2026-06-15"   = "VWC (June 2026)",
+  "vwc_2024_avg"     = "VWC",
   "its_copies"       = "ITS copies",
   "ITS_OTU_richness" = "ITS richness",
   "sap_pct"          = "Saprotroph %",
@@ -103,7 +101,7 @@ class_label_map <- c(
   "GH"    = "Glycoside Hydrolases (Hydrolysis)",
   "AA"    = "Auxiliary Activities (Oxidation)",
   "CE"    = "Carbohydrate Esterases (Acetylation)",
-  "CBM"   = "CBM",
+  "CBM"   = "CBM (Carbohydrate-binding)",
   "PL"    = "PL",
   "GT"    = "GT",
   "Other" = "Other"
@@ -113,7 +111,7 @@ class_color_ext <- c(
   "Glycoside Hydrolases (Hydrolysis)"    = unname(CLASS_COLORS["GH"]),
   "Auxiliary Activities (Oxidation)"     = unname(CLASS_COLORS["AA"]),
   "Carbohydrate Esterases (Acetylation)" = unname(CLASS_COLORS["CE"]),
-  "CBM"   = unname(CLASS_COLORS["CBM"]),
+  "CBM (Carbohydrate-binding)"   = unname(CLASS_COLORS["CBM"]),
   "PL"    = unname(CLASS_COLORS["PL"]),
   "GT"    = unname(CLASS_COLORS["GT"]),
   "Other" = "gray70"
@@ -123,6 +121,50 @@ row_group_factor <- factor(PRED_GROUPS[PRED_COLS],
                            levels = unique(PRED_GROUPS[PRED_COLS]))
 rho_col   <- colorRamp2(c(-1, 0, 1), c("steelblue", "white", "firebrick"))
 col_labels <- PRED_LABELS[PRED_COLS]
+
+# Significance legend as a hand-built two-column grob (symbol | p-value text).
+# ComplexHeatmap's Legend(type="points") lays out one column per swatch, so the
+# description text would only align to the widest *symbol* column (fine for
+# swatches, but the +/*/**/*** column widths differ, leaving "p < ..." ragged).
+# Building the grob directly gives each column a single shared x, and the
+# `cl = "legend_body"` class + explicit width/height attributes let it plug into
+# Legend()/packLegend() exactly like a built-in legend (ComplexHeatmap dispatches
+# grobWidth/grobHeight for that class from those attributes).
+build_sig_legend_grob <- function() {
+  title_gp <- gpar(fontsize = 10, fontface = "bold", col = "black")
+  row_gp   <- gpar(fontsize = 9, col = "gray10")
+  symbols  <- c("+", "*", "**", "***")
+  descs    <- c("p < 0.10", "p < 0.05", "p < 0.01", "p < 0.001")
+
+  title_h <- convertHeight(grobHeight(textGrob("Significance", gp = title_gp)), "mm", valueOnly = TRUE)
+  row_h   <- convertHeight(grobHeight(textGrob(descs[1], gp = row_gp)), "mm", valueOnly = TRUE)
+  row_pad   <- 1.4
+  title_pad <- 1.8
+
+  sym_w  <- convertWidth(max(do.call(unit.c, lapply(symbols, function(s) grobWidth(textGrob(s, gp = row_gp))))), "mm", valueOnly = TRUE)
+  desc_w <- convertWidth(max(do.call(unit.c, lapply(descs,   function(s) grobWidth(textGrob(s, gp = row_gp))))), "mm", valueOnly = TRUE)
+  title_w <- convertWidth(grobWidth(textGrob("Significance", gp = title_gp)), "mm", valueOnly = TRUE)
+  col_gap <- 2
+
+  n       <- length(symbols)
+  y_rows  <- title_h + title_pad + (seq_len(n) - 1) * (row_h + row_pad)
+  total_h <- y_rows[n] + row_h
+  total_w <- max(title_w, sym_w + col_gap + desc_w)
+
+  gl <- list(
+    textGrob("Significance", x = unit(0, "mm"), y = unit(total_h, "mm"),
+             just = c("left", "top"), gp = title_gp),
+    textGrob(symbols, x = unit(0, "mm"), y = unit(total_h - y_rows, "mm"),
+             just = c("left", "top"), gp = row_gp),
+    textGrob(descs, x = unit(sym_w + col_gap, "mm"), y = unit(total_h - y_rows, "mm"),
+             just = c("left", "top"), gp = row_gp)
+  )
+  class(gl) <- "gList"
+  gt <- gTree(children = gl, cl = "legend_body")
+  attr(gt, "width")  <- unit(total_w, "mm")
+  attr(gt, "height") <- unit(total_h, "mm")
+  gt
+}
 
 # ── Ash subset loop ────────────────────────────────────────────────────────────
 
@@ -234,7 +276,8 @@ for (sub_info in ash_subsets) {
 
   # ── 4b. Right annotation: predictor correlations with total CAZy pgc / richness ─
 
-  total_pgc_vec   <- colSums(pgc_mat)
+  total_pgc_df    <- read_total_cazy_pgc()
+  total_pgc_vec   <- setNames(total_pgc_df$pgc, total_pgc_df$sample)[keep_samples]
   cazyme_rich_vec <- setNames(sum_stats$genes_with_CAZy, sum_stats$sample)[keep_samples]
 
   rho_right  <- matrix(NA_real_, nrow = length(PRED_COLS), ncol = 2,
@@ -344,15 +387,7 @@ for (sub_info in ash_subsets) {
     labels_gp = gpar(fontsize = 9),
     legend_gp = gpar(fill = class_color_ext[present_classes])
   )
-  lgd_sig <- Legend(
-    labels    = c("+   p < 0.10", "*   p < 0.05", "**  p < 0.01", "*** p < 0.001"),
-    title     = "Significance",
-    title_gp  = gpar(fontsize = 10, fontface = "bold"),
-    labels_gp = gpar(fontsize = 9),
-    type      = "points",
-    pch       = 8,
-    legend_gp = gpar(col = "gray10")
-  )
+  lgd_sig <- Legend(grob = build_sig_legend_grob(), title = "")
   # Vertical substrate boundary lines (within each origin column slice)
   substrate_boundaries <- row_meta %>%
     group_by(origin) %>%

@@ -1,8 +1,8 @@
 #!/usr/bin/env Rscript
 # scatter_fb_ratio_am.R
 # Scatter plots of fungal:bacterial CAZyme log-ratio vs AM tree predictors.
-# Responses: overall F:B ratio, ratio by origin (4 categories), ratio by
-# substrate (12 categories).  Points coloured by stand type; OLS fit + 95% CI.
+# Responses: overall F:B ratio, ratio by origin (3 categories), ratio by
+# substrate (9 categories).  Points coloured by stand type; OLS fit + 95% CI.
 #
 # Ratio files from: CAZy_readMapping_data/data/cazy_ratios/
 # Output:           figures/scatter_fb_ratio/
@@ -121,6 +121,12 @@ draw_scatter <- function(x_var, y_var, xlab, ylab, data, colors,
   invisible(TRUE)
 }
 
+# Y-limits shared by all panels in one row (one substrate or origin).
+row_ylim <- function(y) {
+  yl <- range(y[is.finite(y)])
+  yl + c(-1, 1) * diff(yl) * 0.10
+}
+
 # ── Stand-type legend (blank panel) ───────────────────────────────────────────
 draw_legend <- function(data, colors) {
   par(mar = c(1, 0.5, 1, 0.5))
@@ -167,9 +173,6 @@ write_origin_fig <- function(data, sub_name, sub_dir) {
   n_pred  <- length(am_preds)
   yv      <- "log_ratio"
   ylab    <- "log(F:B CAZyme ratio)"
-  yl      <- range(data[[yv]][is.finite(data[[yv]])]);
-  ypad    <- diff(yl) * 0.10
-  gylim   <- yl + c(-ypad, ypad)
 
   # layout: n_orig rows × (n_pred cols + 1 legend col on last row)
   # Build matrix: n_orig rows × (n_pred + 1) cols; legend goes bottom-right
@@ -194,7 +197,7 @@ write_origin_fig <- function(data, sub_name, sub_dir) {
     for (i in seq_along(am_preds)) {
       pred <- am_preds[[i]]
       draw_scatter(pred$var, yv, pred$lab, ylab, sub, STAND_COLORS,
-                   global_ylim = gylim,
+                   global_ylim = row_ylim(sub[[yv]]),
                    yaxt        = if (i == 1) "s" else "n",
                    is_leftmost = (i == 1),
                    title       = if (i == 1) orig else NULL)
@@ -212,9 +215,6 @@ write_substrate_fig <- function(data, sub_name, sub_dir) {
   n_pred     <- length(am_preds)
   yv         <- "log_ratio"
   ylab       <- "log(F:B CAZyme ratio)"
-  yl         <- range(data[[yv]][is.finite(data[[yv]])]);
-  ypad       <- diff(yl) * 0.10
-  gylim      <- yl + c(-ypad, ypad)
 
   n_cols <- n_pred + 1
   mat    <- matrix(0L, nrow = n_sub, ncol = n_cols)
@@ -236,7 +236,7 @@ write_substrate_fig <- function(data, sub_name, sub_dir) {
     for (i in seq_along(am_preds)) {
       pred <- am_preds[[i]]
       draw_scatter(pred$var, yv, pred$lab, ylab, sub, STAND_COLORS,
-                   global_ylim = gylim,
+                   global_ylim = row_ylim(sub[[yv]]),
                    yaxt        = if (i == 1) "s" else "n",
                    is_leftmost = (i == 1),
                    title       = if (i == 1) sub_nm else NULL)

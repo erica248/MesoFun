@@ -23,10 +23,9 @@ cazy_long_v2 <- readRDS(PATH_CAZY_LONG_V2_RDS)
 ORIGINS <- c("Plant Biomass", "Fungal Biomass", "Bacterial Biomass")
 
 total_pgc <- cazy_long_v2 %>%
-  filter(origin %in% ORIGINS) %>%
-  distinct(sample, family, stand_type, count, orthodb_geo_mean) %>%
-  group_by(sample, stand_type) %>%
-  summarise(total_pgc = sum(count) / first(orthodb_geo_mean), .groups = "drop")
+  distinct(sample, stand_type) %>%
+  left_join(read_total_cazy_pgc(), by = "sample") %>%
+  rename(total_pgc = pgc)
 
 origin_pgc <- cazy_long_v2 %>%
   filter(origin %in% ORIGINS) %>%

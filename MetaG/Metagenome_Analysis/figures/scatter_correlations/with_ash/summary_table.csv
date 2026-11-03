@@ -1,5 +1,6 @@
 "Variable_Type","Variable","Protein_R2","Protein_p","Protein_n","CAZyme_R2","CAZyme_p","CAZyme_n"
-"Abiotic","Volumetric Water Content (2026-06-15)",0.309,2e-04,39,0.309,2e-04,39
+"Abiotic","VWC (2024 average)",0.061,0.2561,23,0.087,0.1728,23
+"Abiotic","VWC (2026-06-15)",0.309,2e-04,39,0.309,2e-04,39
 "Abiotic","Carbon:Nitrogen Ratio",0.126,0.0249,40,0.181,0.0062,40
 "Abiotic","Soil pH",0.437,0,40,0.389,0,40
 "Plant","Total Basal Area (cm2 per m2)",0.018,0.4091,40,0.028,0.3024,40
@@ -11,7 +12,10 @@
 "Plant","EM Stems (% of Total)",0.001,0.8729,40,0.001,0.8317,40
 "Plant","AM Stems (per m2)",0.034,0.2524,40,0.023,0.3451,40
 "Plant","Herbaceous Richness",0.008,0.6019,36,0.016,0.4629,36
-"Fungal","ITS Total Reads",0.074,0.089,40,0.116,0.0316,40
+"Fungal","ITS Copies (qPCR)",0,0.9988,40,0.039,0.2197,40
 "Fungal","ITS OTU Richness",0.306,2e-04,40,0.31,2e-04,40
 "Fungal","EMF OTU Richness",0.08,0.0949,36,0.078,0.0998,36
 "Fungal","Saprotroph OTU Richness",0.309,2e-04,40,0.311,2e-04,40
+"Fungal","Saprotroph Relative Abundance",0.018,0.4737,30,0.003,0.79,30
+"Fungal","Ectomycorrhizal Relative Abundance",0.124,0.0568,30,0.109,0.0753,30
+"Fungal","Plant Pathogen Relative Abundance",0.047,0.2524,30,0.023,0.4266,30

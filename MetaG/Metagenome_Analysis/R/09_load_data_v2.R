@@ -15,7 +15,7 @@ source("R/00_config.R")
 NORM_METHOD <- "log_genome_equiv"  # log((count+1)/(orthodb_geo_mean+1))
 
 # --- per-sample family counts, long ---
-mat <- read.delim(PATH_CAZY_MATRIX, check.names = FALSE)
+mat <- read_cazy_matrix(PATH_CAZY_MATRIX)
 cazy_counts <- mat %>%
   pivot_longer(-family, names_to = "sample", values_to = "count") %>%
   mutate(family_base = str_remove(family, "_[0-9]+$"))
@@ -36,7 +36,7 @@ if (n_unmatched > 0) {
 }
 
 # --- new lookup table, deduplicated at (family_base, Origin, Substrate) ---
-lookup_raw <- read.csv(PATH_LOOKUP_CSV_V2, check.names = FALSE)
+lookup_raw <- read_cazy_lookup()
 lookup <- lookup_raw %>%
   transmute(
     family_base       = str_remove(family, "_[0-9]+$"),
@@ -62,7 +62,7 @@ cazy_long_v2 <- cazy_counts %>%
 cat("cazy_counts rows:", nrow(cazy_counts), "-> cazy_long_v2 rows:", nrow(cazy_long_v2),
     "(expansion from multi-mapped families)\n")
 
-norm_mat <- read.delim(PATH_CAZY_MATRIX_NORM, check.names = FALSE) %>%
+norm_mat <- read_cazy_matrix(PATH_CAZY_MATRIX_NORM) %>%
   tidyr::pivot_longer(-family, names_to = "sample", values_to = "log_genome_equiv_count")
 
 orthodb <- read.delim(PATH_ORTHODB_GEQ, check.names = FALSE) %>%

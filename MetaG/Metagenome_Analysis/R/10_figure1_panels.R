@@ -174,7 +174,8 @@ for (sub_info in ash_subsets) {
                             ylab      = if (spec$kind == "all") "Pseudo-genome counts" else "",
                             main      = spec$label,
                             #yaxis_col = ORIGIN_COLORS_V2[spec$origin],
-                            letters   = if (stat$converged) stat$letters else NULL)
+                            letters   = if (stat$converged) stat$letters else NULL,
+                            stand_labels = unname(STAND_LABELS[stand_order]))
     }
   }
 
