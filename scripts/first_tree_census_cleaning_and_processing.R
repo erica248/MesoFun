@@ -60,9 +60,14 @@ census_raw <- census_raw %>%
       Species.Name == 'VIAM' ~ 'VIOP', # Viburnum opulis var. americanum is virtually undistinguishable from V. opulis var. opulus
       TRUE ~ Species.Name  # keep everything else unchanged
     ),
-    # Excel read in stakes as dates, so we remake with row and col values
-    Stake = paste(col, '-', row, sep = '')
+
   )
+# Excel read in stakes as dates, so we remake with row and col values
+census_raw$Stake <- paste(
+  str_pad(census_raw$col, width = 2, side = 'left', pad = '0'), 
+  str_pad(census_raw$row, width = 2, side = 'left', pad = '0'), 
+  sep = '-'
+)
 
 # more species codes fixes
 # Merge CR with CRXX and UNKP with UNKN
@@ -71,7 +76,7 @@ census_raw$Species.Name[census_raw$Species.Name == "UNKP"] <- "UNKN"
 
 # RENAME COLS AND DELETE UNECESSARY COLS
 census <- census_raw %>%
-  select(
+  dplyr::select(
     stand = Stand.,
     day = Day,
     month = Month,
@@ -110,7 +115,7 @@ census %>%
 # check if distance and azimuth are available for the missing coordinate rows
 census_raw %>%
   filter(Tree.Id %in% census$tree_id & (is.na(xnew) | is.na(ynew))) %>%
-  select(Tree.Id, Species.Name, DBH..cm., Stand., Distance..cm., Azimuth)
+  dplyr::select(Tree.Id, Species.Name, DBH..cm., Stand., Distance..cm., Azimuth)
 
 # remove missing values
 census <- census %>%
@@ -227,7 +232,7 @@ census <- census %>%
     stem_sprout = ifelse(multi == "YES" & dbh < max_dbh, TRUE, FALSE)
   ) %>%
   # remove max_dbh column
-  select(-max_dbh)
+  dplyr::select(-max_dbh)
 
 # Count stem sprouts by genus
 #stem_sprout_counts <- census %>%
@@ -266,8 +271,11 @@ row <- function(y) {
 # apply to the data frame
 census$col <- sapply(census$x, col)
 census$row <- sapply(census$y, row)
-census$stake = paste(census$col, '-', census$row, sep = ' ')
-
+census$stake <- paste(
+  str_pad(census$col, width = 2, side = 'left', pad = '0'), 
+  str_pad(census$row, width = 2, side = 'left', pad = '0'), 
+  sep = '-'
+)
 # add distance to nearest stake
 # fn. distance
 distance <- function(col, row, x, y) {

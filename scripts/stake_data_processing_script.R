@@ -156,6 +156,7 @@ tree_census <- tree_census %>%
   filter(state == 'L') %>%
   filter(species_code != 'UNKN')
 
+
 # Setup parameters
 radius <- 10
 circle_area_m2 <- pi * radius^2  # 314.159 m²
@@ -204,7 +205,7 @@ stake_trees <- purrr::list_rbind(stake_trees_list, names_to = 'assigned_stake')
 
 # select only needed variables
 stake_trees <- stake_trees %>% 
-  dplyr::select(species_code, assigned_stake, basal_area, state, mycorrhizal_type) %>%
+  dplyr::select(species_code, assigned_stake, basal_area, dbh, state, mycorrhizal_type) %>%
   rename(stake = assigned_stake)
 
 # export stake trees - note that this data frame only contains trees within a 10m radius of a given stake
@@ -525,10 +526,13 @@ stakes <- left_join(stakes, qPCR %>% dplyr::select(stake, ITS_Copies))
 # export all stake-level data ----
 saveRDS(stakes, file = './data/stake_data.RData')
 view(stakes)
+
 # generate stand types summary table ----
 # run one way ANOVA on list of predictors
-# extract stand means and 95% confidence intervals
-# in table: mean^tukey_letter, 95% CI [lower, upper] 
+# extract stand means and standard deviations
+
+# create stake list
+stake_list <- stakes[which(stakes$metagenomics == 'yes' & stakes$stand_type %in% c('pine', 'oak', 'maple_oak')),]$stake
 
 variable_list <- c('pH', 'CN_ratio', 'N_percent', 'vwc_2026-06-15', 
                    'EM_basal_area_cm2_per_m2', 'EM_stems_per_m2',
@@ -543,9 +547,7 @@ ANOVA_results_df = data.frame(
 )
 
 for (variable in variable_list) {
-  my_stakes <- stakes[which(
-    stakes$stand_type %in% c('pine', 'oak', 'maple_oak') &
-      stakes$metagenomics == 'yes'),]
+  my_stakes <- stakes[which(stakes$stake %in% stake_list),]
   stand_type = my_stakes %>% pull(stand_type)
   model <- aov(my_stakes %>% pull(variable) ~ stand_type - 1)
   model_ref <- aov(my_stakes %>% pull(variable) ~ stand_type)
@@ -553,20 +555,30 @@ for (variable in variable_list) {
   # with linear function on multiple comparison procedures for stand type
   tukey_letters <- cld(glht(model, linfct = mcp(stand_type = 'Tukey')))
   ANOVA_results <- character()
+  # calculate means and standard deviations for each stand type
+  stand_type_mean_and_sd_ag <- aggregate(my_stakes %>% pull(variable) ~ stand_type, 
+                                         FUN = function(x) c(mean = mean(x), sd = sd(x)))
+  # convert aggregate to a dataframe
+  stand_type_mean_and_sd <- as.data.frame(stand_type_mean_and_sd_ag$`my_stakes %>% pull(variable)`)
+  # add back stand type
+  stand_type_mean_and_sd$stand_type <- stand_type_mean_and_sd_ag$stand_type
+  
   for (stand_type_i in c('pine', 'oak', 'maple_oak')) {
-    sti = paste('stand_type', stand_type_i, sep = '')
-    # extract mean
-    mean = round(model$coefficients[sti], 1)
-    # extract lower and upper confidence intervals
-    confint = mean - round(confint(model)[sti, 1], 1)
+    # extract mean and sd
+    mean = round(stand_type_mean_and_sd[
+      which(stand_type_mean_and_sd$stand_type == stand_type_i),
+    ]$mean, 2)
+    sd = round(stand_type_mean_and_sd[
+      which(stand_type_mean_and_sd$stand_type == stand_type_i),
+    ]$sd, 2)
     # extract Tukey letter
     letter = unname(tukey_letters$mcletters$Letters[stand_type_i])
     # concatenate all into a string, bold if significant
     if (summary(model_ref)[[1]]$`Pr(>F)`[1] > 0.05) {
-      result <- paste(mean, '±', confint, '<sup>', letter, '</sup>', sep = '')
+      result <- paste(mean, ' &plusmn; ', sd, '<sup>', letter, '</sup>', sep = '')
     }
     if (summary(model_ref)[[1]]$`Pr(>F)`[1] <= 0.05) {
-      result <- paste('<b>', mean, '±', confint, '<sup>', letter, '</sup></b>', sep = '')
+      result <- paste('<b>', mean, ' &plusmn; ', sd, '<sup>', letter, '</sup></b>', sep = '')
     }
     ANOVA_results[stand_type_i] <- result
   }
@@ -644,9 +656,7 @@ ANOVA_results_df = data.frame(
 )
 
 for (variable in variable_list) {
-  my_stakes <- stakes[which(
-    stakes$stand_type %in% c('pine', 'oak', 'maple_oak') &
-      stakes$metagenomics == 'yes'),]
+  my_stakes <- stakes[which(stakes$stake %in% stake_list),]
   stand_type = my_stakes %>% pull(stand_type)
   model <- aov(my_stakes %>% pull(variable) ~ stand_type - 1)
   model_ref <- aov(my_stakes %>% pull(variable) ~ stand_type)
@@ -654,20 +664,31 @@ for (variable in variable_list) {
   # with linear function on multiple comparison procedures for stand type
   tukey_letters <- cld(glht(model, linfct = mcp(stand_type = 'Tukey')))
   ANOVA_results <- character()
+  # calculate means and standard deviations for each stand type
+  stand_type_mean_and_sd_ag <- aggregate(my_stakes %>% pull(variable) ~ stand_type, 
+                                      FUN = function(x) c(mean = mean(x), sd = sd(x)))
+  # convert aggregate to a dataframe
+  
+  stand_type_mean_and_sd <- as.data.frame(stand_type_mean_and_sd_ag$`my_stakes %>% pull(variable)`)
+  # add back stand type
+  stand_type_mean_and_sd$stand_type <- stand_type_mean_and_sd_ag$stand_type
+  
   for (stand_type_i in c('pine', 'oak', 'maple_oak')) {
-    sti = paste('stand_type', stand_type_i, sep = '')
-    # extract mean
-    mean = round(model$coefficients[sti], 1)
-    # extract lower and upper confidence intervals
-    confint = mean - round(confint(model)[sti, 1], 1)
+    # extract mean and sd
+    mean = round(stand_type_mean_and_sd[
+      which(stand_type_mean_and_sd$stand_type == stand_type_i),
+      ]$mean, 2)
+    sd = round(stand_type_mean_and_sd[
+      which(stand_type_mean_and_sd$stand_type == stand_type_i),
+      ]$sd, 2)
     # extract Tukey letter
     letter = unname(tukey_letters$mcletters$Letters[stand_type_i])
     # concatenate all into a string, bold if significant
     if (summary(model_ref)[[1]]$`Pr(>F)`[1] > 0.05) {
-      result <- paste(mean, '±', confint, '<sup>', letter, '</sup>', sep = '')
+      result <- paste(mean, ' &plusmn; ', sd, '<sup>', letter, '</sup>', sep = '')
     }
     if (summary(model_ref)[[1]]$`Pr(>F)`[1] <= 0.05) {
-      result <- paste('<b>', mean, '±', confint, '<sup>', letter, '</sup></b>', sep = '')
+      result <- paste('<b>', mean, ' &plusmn; ', sd, '<sup>', letter, '</sup></b>', sep = '')
     }
     ANOVA_results[stand_type_i] <- result
   }

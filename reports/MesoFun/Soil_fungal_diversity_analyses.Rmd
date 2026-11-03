@@ -287,7 +287,7 @@ tukey_boxplot_with_2_groups(
   ) +
   theme(axis.title.x = element_blank(),
         legend.position = 'none') +
-  labs(x = 'Stand type', color = 'Stand type', y = 'Effective OTU number') +
+  labs(x = 'Stand type', color = 'Stand type', y = 'OTU richness') +
   scale_color_manual(values = stand_type_Tol)
 ggsave('./figs/MesoFun potential figures/boxplot_OTU_richness_by_guild_and_stand_type.png', height = 4, width = 4, dpi = 300)
 ```
@@ -688,7 +688,7 @@ for (guild in guilds) {
   }
 }
 rownames(linear_predictors) <- NULL
-write_csv(linear_predictors, './output/Supplemental tables/OTU_richness_single_linear_predictors.csv')
+write_csv(linear_predictors, './output/MesoFun supplemental tables/OTU_richness_single_linear_predictors.csv')
 ```
 
 ### Kable table

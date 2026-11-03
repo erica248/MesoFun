@@ -807,6 +807,39 @@ ITS_composition <- ggplot() +
 ITS_composition
 ggsave('./figs/MesoFun potential figures/NMDS_EMF_ind_sp.png', width = x_dim, height = y_dim, dpi = 300)
 ```
+
+```{r}
+ITS_composition <- ggplot() +
+  # Points
+  geom_point(data = metadata, 
+             aes(x = MDS1, y = MDS2, 
+                 color = stand_type, 
+                 fill = stand_type), 
+             size = 4, alpha = 0.25) +
+  # Standard error bars
+  geom_rotated_se(metadata, MDS1, MDS2, stand_type, se_mult = 1, linewidth = 2) +
+  # PERMANOVA letters
+  geom_text(data = final_labels,
+            aes(x = MDS1, y = MDS2 + 0.2, label = letter, color = stand_type),
+            size = 8, fontface = "bold") +
+  # Color scale
+  # scale_color_manual(name = 'Stand type', values = palette) +
+  scale_color_manual(name = 'Stand type', values = stand_type_Tol) +
+  scale_fill_manual(name = 'Stand type', values = stand_type_Tol) +
+  theme_bw() +
+  theme(
+    legend.position = 'none',
+    #plot.title = element_text(hjust = 0.5, size = 22),
+    axis.title = element_text(size = 16),
+    axis.text = element_text(size = 16),
+    legend.text = element_text(size = 16),
+    legend.title = element_text(size = 16, face = "bold"),
+    panel.grid = element_blank()
+  ) +
+  labs(x = 'MDS1', y = 'MDS2')
+ITS_composition
+ggsave('./figs/MesoFun potential figures/NMDS_EMF_PERMANOVA.png', width = x_dim, height = y_dim, dpi = 300)
+```
 # Plant pathogen
 
 ```{r}
@@ -1442,10 +1475,60 @@ ITS_composition <- ggplot() +
 ITS_composition
 ggsave('./figs/MesoFun potential figures/NMDS_pathogen_ind_sp.png', width = x_dim, height = y_dim, dpi = 300)
 ```
+```{r}
+ITS_composition <- ggplot() +
+  # Points
+  geom_point(data = metadata, 
+             aes(x = MDS1, y = MDS2, 
+                 color = stand_type, 
+                 fill = stand_type), 
+             size = 4, alpha = 0.25) +
+  # Standard error bars
+  geom_rotated_se(metadata, MDS1, MDS2, stand_type, se_mult = 1, linewidth = 2) +
+  # PERMANOVA letters
+  geom_text(data = final_labels,
+            aes(x = MDS1, y = MDS2 + 0.2, label = letter, color = stand_type),
+            size = 8, fontface = "bold") +
+  # Color scale
+  # scale_color_manual(name = 'Stand type', values = palette) +
+  scale_color_manual(name = 'Stand type', values = stand_type_Tol) +
+  scale_fill_manual(name = 'Stand type', values = stand_type_Tol) +
+  theme_bw() +
+  theme(
+    legend.position = 'none',
+    #plot.title = element_text(hjust = 0.5, size = 22),
+    axis.title = element_text(size = 16),
+    axis.text = element_text(size = 16),
+    legend.text = element_text(size = 16),
+    legend.title = element_text(size = 16, face = "bold"),
+    panel.grid = element_blank()
+  ) +
+  labs(x = 'MDS1', y = 'MDS2')
+ITS_composition
+ggsave('./figs/MesoFun potential figures/NMDS_pathogen_PERMANOVA.png', width = x_dim, height = y_dim, dpi = 300)
+```
+
 # Saprotroph
 
 ```{r}
 guild = 'Saprotroph'
+```
+
+### Differentiate saprotroph groups
+
+Differentiate based on growth form (yeasts vs filamentous)? How then to classify dimorphic genera (e.g. Tremella)
+
+```{r}
+# Exclude Class Saccharomycetes
+# exclude genera Sterigmatomyces and Pseudobensingtonia Bulleribasidium, Derxomyces, Dioszegia, Hannaella, Nielozyma, and Vishniacozyma Kurtzmanomyces and Boekhoutia Kondoa Dipodascopsis, Lipomyces, Myxozyma, Waltomyces, and Zygozyma Solicoccozyma  Piskurozyma Trichosporon, Cutaneotrichosporon, Apiotrichum, Vanrija, Effuseotrichosporon, and Haglerozyma Diddensiella, Sugiyamaella, Zygoascus, Trichomonascus, Blastobotrys, Wickerhamiella, and Spencermartinsiella
+
+yeast_genera <- c('Sterigmatomyces', 'Pseudobensingtonia', 'Bulleribasidium', 'Derxomyces', 'Dioszegia', 'Hannaella', 'Nielozyma', 'Vishniacozyma', 'Kurtzmanomyces', 'Boekhoutia', 'Kondoa', 'Dipodascopsis', 'Waltomyces', 'Zygozyma', 'Solicoccozyma', 'Piskurozyma', 'Trichosporon', 'Cutaneotrichosporon', 'Apiotrichum', 'Vanrija', 'Effuseotrichosporon', 'Haglerozyma', 'Diddensiella', 'Zygoascus', 'Trichomonascus', 'Wickerhamiella')
+
+yeast_genera_not_in_data <- setdiff(yeast_genera, unique(community_long$Genus))
+
+yeast_genera_to_remove <- setdiff(yeast_genera, yeast_genera_not_in_data)
+
+view(community_long[which(community_long$Genus %in% yeast_genera_to_remove),])
 ```
 
 ### Fungal community data
@@ -1459,6 +1542,7 @@ community_data <- community_long %>%
   ungroup %>%
   filter(stake %in% stake_list) %>%
   filter(guild == 'Saprotroph') %>%
+  filter(Class != 'Saccharomycetes') %>%
   dplyr::select(stake, OTU_ID, read_count) %>%
   # lump together known species with different OTUs
   group_by(stake, OTU_ID) %>%
@@ -2076,6 +2160,40 @@ ITS_composition <- ggplot() +
   labs(x = 'MDS1', y = 'MDS2')
 ITS_composition
 ggsave('./figs/MesoFun potential figures/NMDS_saprotroph_ind_sp.png', width = x_dim, height = y_dim, dpi = 300)
+```
+
+
+```{r}
+ITS_composition <- ggplot() +
+  # Points
+  geom_point(data = metadata, 
+             aes(x = MDS1, y = MDS2, 
+                 color = stand_type, 
+                 fill = stand_type), 
+             size = 4, alpha = 0.25) +
+  # Standard error bars
+  geom_rotated_se(metadata, MDS1, MDS2, stand_type, se_mult = 1, linewidth = 2) +
+  # PERMANOVA letters
+  geom_text(data = final_labels,
+            aes(x = MDS1, y = MDS2 + 0.2, label = letter, color = stand_type),
+            size = 8, fontface = "bold") +
+  # Color scale
+  # scale_color_manual(name = 'Stand type', values = palette) +
+  scale_color_manual(name = 'Stand type', values = stand_type_Tol) +
+  scale_fill_manual(name = 'Stand type', values = stand_type_Tol) +
+  theme_bw() +
+  theme(
+    legend.position = 'none',
+    #plot.title = element_text(hjust = 0.5, size = 22),
+    axis.title = element_text(size = 16),
+    axis.text = element_text(size = 16),
+    legend.text = element_text(size = 16),
+    legend.title = element_text(size = 16, face = "bold"),
+    panel.grid = element_blank()
+  ) +
+  labs(x = 'MDS1', y = 'MDS2')
+ITS_composition
+ggsave('./figs/MesoFun potential figures/NMDS_saprotroph_PERMANOVA.png', width = x_dim, height = y_dim, dpi = 300)
 ```
 
 # ITS
@@ -2753,7 +2871,7 @@ Chalara
 ```{r}
 envfit_table <- bind_rows(envfit_tables, .id = 'Guild')
 print(envfit_table)
-write_csv(envfit_table, './output/Supplemental tables/fungal_composition_envfits.csv')
+write_csv(envfit_table, './output/MesoFun supplemental tables/fungal_composition_envfits.csv')
 ```
 
 ## Mantel tests

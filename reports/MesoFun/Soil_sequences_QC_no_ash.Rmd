@@ -38,7 +38,8 @@ library(vegan)
 ```{r}
 # read in data ----
 
-AMF_raw <- read_delim('./data/soil_sequences/ASV_and_OTU_tables/18S_AMF/VSEARCH_mumu/ForestGEO_18SAMF__OTUs_with_taxonomy_MaarjAM.txt', show_col_types = F)
+AMF_raw <- read_delim('./data/soil_sequences/ASV_and_OTU_tables/18S_AMF/VSEARCH_mumu/ForestGEO__OTUs_with_taxonomy_MaarjAM.txt', show_col_types = F)
+AMF_raw_old <- read_delim('./data/soil_sequences/ASV_and_OTU_tables/18S_AMF/VSEARCH_mumu/ForestGEO_18SAMF__OTUs_with_taxonomy_MaarjAM.txt', show_col_types = F)
 # load OTU table from VSEARCH and mumu clustering steps
 ITS_raw <- read_delim('./data/soil_sequences/ASV_and_OTU_tables/ITS2/VSEARCH_mumu/ForestGEO_ITS__OTUs_with_taxonomy_UNITE.txt', show_col_types = F)
 #bac_16S_raw <- read_delim('./data/soil_sequences/ASV_and_OTU_tables/16S/VSEARCH_mumu/forestGEO_OTU_with_taxonomy_16S-V4_SILVA.txt', show_col_types = F)
@@ -50,13 +51,13 @@ stakes <- readRDS('./data/stake_data.RData')
 ```
 
 ```{r}
-# Metagenomics stakes excluding ash
-stake_list <- stakes[which(stakes$metagenomics == 'no' | stakes$stand_type == 'ash'),]$stake
-stake_list <- gsub('-', '', stake_list)
-stake_list <- paste0('Geo-', stake_list)
+# Metagenomics stakes
+stakes_to_remove <- stakes[which((stakes$stakes_to_remove == 'yes')),]$stake
+stakes_to_remove <- gsub('-', '', stakes_to_remove)
+stakes_to_remove <- paste0('Geo-', stakes_to_remove)
 # extract sample names associated with metaG stakes
 # define a pattern of stakes with the 'or' function
-pattern <- paste(stake_list, collapse = '|')
+pattern <- paste(stakes_to_remove, collapse = '|')
 # extract sample names matching any metaG stake
 metaG_ITS_samples_to_remove <- grep(pattern, names(ITS_raw), value = T)
 metaG_18S_samples_to_remove <- grep(pattern, names(AMF_raw), value = T)
@@ -77,12 +78,6 @@ AMF_wide <- AMF_raw %>%
   ) %>%
   # move the OTU sequence to the front
   relocate(OTU_sequence) %>%
-  # to remove k__ etc. from taxonomic assignments
-  # ^ matches start of string, [a-z] matches lowercase letters
-  mutate(across(all_of(
-    c('Class', 'Order', 'Family', 'Genus', 'Species')), 
-    ~ gsub('^[a-z]__', '', .)
-  )) %>%
   mutate(
     # if taxonomic classification is NA, set bootstrap to NA
     Class_bootstrap = ifelse(is.na(Class), NA, Class_bootstrap),
@@ -91,10 +86,10 @@ AMF_wide <- AMF_raw %>%
     Genus_bootstrap = ifelse(is.na(Genus), NA, Genus_bootstrap),
     Species_bootstrap = ifelse(is.na(Species), NA, Species_bootstrap)
   ) %>%
-  select(!all_of(metaG_18S_samples_to_remove)) %>%
+  dplyr::select(!all_of(metaG_18S_samples_to_remove)) %>%
   # remove OTU_sequences (rows) that now have all zeros
   rowwise() %>%
-  filter(!all(c_across(c(synmock1:`Geo-1918-all-AMF_S56`)) == 0))
+  filter(!all(c_across(c(synmock1:negative)) == 0))
 
 ITS_wide <- ITS_raw %>%
   rename(OTU_sequence = Sequence,
@@ -119,7 +114,7 @@ ITS_wide <- ITS_raw %>%
     Genus_bootstrap = ifelse(is.na(Genus), NA, Genus_bootstrap),
     Species_bootstrap = ifelse(is.na(Species), NA, Species_bootstrap)
   ) %>%
-  select(!all_of(metaG_ITS_samples_to_remove)) %>%
+  dplyr::select(!all_of(metaG_ITS_samples_to_remove)) %>%
   # remove OTU_sequences (rows) that now have all zeros
   rowwise() %>%
   filter(!all(c_across(c(`Geo-0212-all-ITS2_S61`:zymock)) == 0))
@@ -207,19 +202,19 @@ Likely contaminants and possible index bleed. They were present in higher abunda
 AMF_negative <- AMF_wide %>%
   # subtract negative controls
   mutate(across(
-    .cols = synmock1:`Geo-1918-all-AMF_S56`,
+    .cols = synmock1:negative,
     .fns = ~ . - negative * 3
   )) %>%
   # make negative values zero
   mutate(across(
-    .cols = synmock1:`Geo-1918-all-AMF_S56`,
+    .cols = synmock1:negative,
     .fns = ~ ifelse(.<0, 0, .)
   )) %>%
   # remove OTU_sequences (rows) that now have all zeros
   rowwise() %>%
-  filter(!all(c_across(c(synmock1:`Geo-1918-all-AMF_S56`)) == 0)) %>%
+  filter(!all(c_across(c(synmock1:negative)) == 0)) %>%
   # remove the negative control
-  select(!negative)
+  dplyr::select(!negative)
 
 # check how many OTU_sequences were removed
 (dim(AMF_wide)[1] - dim(AMF_negative)[1])
@@ -296,25 +291,25 @@ Not sure what to use for index bleed cutoff honestly, seems very low, maybe 1??
 AMF_index_bleed <- AMF_negative %>%
   # remove OTU/sample combinations with 1 or fewer reads
   mutate(across(
-    .cols = synmock1:`Geo-1918-all-AMF_S56`,
-    .fns = ~ ifelse(.<= 4, 0, .)
+    .cols = synmock1:`Geo-1917-all-AMF_S52`,
+    .fns = ~ ifelse(.<= 1, 0, .)
   )) %>%
   # remove OTU_sequences (rows) that now have all zeros
   rowwise() %>%
-  filter(!all(c_across(c(synmock1:`Geo-1918-all-AMF_S56`)) == 0)) %>%
+  filter(!all(c_across(c(synmock1:`Geo-1917-all-AMF_S52`)) == 0)) %>%
   # remove the synmocks
   dplyr::select(-c(synmock1, synmock2, synmock3, synmock4, synmock5, synmock6))
 
 # check how many OTU_sequences were removed
 dim(AMF_negative)[1] - dim(AMF_index_bleed)[1]
 ```
-Subtract 4 from all counts to account for index bleed. Only 37 sequences were lost at this cutoff.
+Subtract 1 from all counts to account for index bleed. 0 sequences were lost at this cutoff.
 
 ```{r}
 # percent sequences removed
 (dim(AMF_negative)[1] - dim(AMF_index_bleed)[1])/dim(AMF_negative)[1] * 100
 ```
-We lose 16.8% of samples here, meaning we are also likely losing some rare OTUs.
+We lose 0% of samples here, meaning we are also likely losing some rare OTUs.
 
 ```{r}
 ITS_negative_synmock <- arrange(ITS_negative[,c('synmock', 'Genus', 'Species', 'OTU_sequence')], desc(synmock))
@@ -350,6 +345,7 @@ ITS_index_bleed <- ITS_negative %>%
 dim(ITS_negative)[1] - dim(ITS_index_bleed)[1]
 ```
 We lost a crazy amount at that cutoff.
+
 ```{r}
 # percent sequences removed
 (dim(ITS_negative)[1] - dim(ITS_index_bleed)[1])/dim(ITS_negative)[1] * 100
@@ -401,7 +397,7 @@ dim(ITS_index_bleed)[1] - dim(ITS_filtered)[1]
 
 
 # total reads after filtering
-sum(colSums(ITS_filtered[,3:32]))
+sum(colSums(ITS_filtered[,3:26]))
 ```
 
 
@@ -418,7 +414,10 @@ dim(AMF_index_bleed)[1] - dim(AMF_filtered)[1]
 (dim(AMF_index_bleed)[1] - dim(AMF_filtered)[1])/dim(AMF_index_bleed)[1] * 100
 
 # total reads after filtering
-sum(colSums(AMF_filtered[,3:32]))
+sum(colSums(AMF_filtered[,3:26]))
+
+# Do not filter by genus bootstrap - Based on reviewer comments, Puff will blast all OTUs assigned AMF taxonomy
+AMF_filtered <- AMF_index_bleed
 ```
 
 # Functional assignment
@@ -452,7 +451,7 @@ ITS_filtered$primary_lifestyle <- mapply(primary_lifestyle, ITS_filtered$Genus, 
 ```{r}
 # Transpose community data (excluding functions) except the first column, 
 # then use the first column values to name the new headers
-ITS_t <- as.data.frame(t(ITS_filtered[,3:32]))
+ITS_t <- as.data.frame(t(ITS_filtered[,3:26]))
 colnames(ITS_t) <- ITS_filtered$OTU_ID
 ```
 
@@ -474,7 +473,7 @@ Looks like we have sufficient sequencing depth for all samples.
 ```{r}
 # Transpose community data (excluding functions) except the first column, 
 # then use the first column values to name the new headers
-AMF_t <- as.data.frame(t(AMF_filtered[,3:32]))
+AMF_t <- as.data.frame(t(AMF_filtered[,3:26]))
 colnames(AMF_t) <- AMF_filtered$OTU_ID
 ```
 
@@ -549,7 +548,7 @@ Looks like we have not quite captured the AMF fungal diversity (based on 18S AMF
 AMF <- AMF_filtered %>% 
   # pivot the table to have sample ID as a column
   pivot_longer(
-    cols = 3:32, 
+    cols = 3:26, 
     names_to = 'sample_ID',
     values_to = 'read_count'
   ) %>%
@@ -558,7 +557,7 @@ AMF <- AMF_filtered %>%
 
 ITS <- ITS_filtered %>% 
   pivot_longer(
-    cols = 3:32, 
+    cols = 3:26, 
     names_to = 'sample_ID',
     values_to = 'read_count'
   ) %>%
@@ -643,11 +642,11 @@ Percent OTUs assigned guild
 
 ```{r}
 # percent OTUs assigned guild
-total_OTUs = length(unique(ITS[which(ITS$stake %in% stake_list),]$OTU_ID))
+total_OTUs = length(unique(ITS$OTU_ID))
 
-guild_OTUs = length(unique(ITS[which(ITS$stake %in% stake_list & ITS$guild %in% c('Saprotroph', 'Plant pathogen', 'Ectomycorrhizal')),]$OTU_ID))
+guild_OTUs = length(unique(ITS[which(ITS$guild %in% c('Saprotroph', 'Plant pathogen', 'Ectomycorrhizal')),]$OTU_ID))
 
-no_guild_OTUs = length(unique(ITS[which(ITS$stake %in% stake_list & ITS$guild %in% c('Unknown/missing')),]$OTU_ID))
+no_guild_OTUs = length(unique(ITS[which(ITS$guild %in% c('Unknown/missing')),]$OTU_ID))
 
 # percent without assigned guild
 no_guild_OTUs / total_OTUs * 100
@@ -660,7 +659,7 @@ no_guild_OTUs / total_OTUs * 100
 
 ```{r}
 # export data
-write_csv(AMF, './data/soil_sequences/ASV_and_OTU_tables/18S_AMF/18S_AMF_clean.csv')
+write_csv(AMF, './data/soil_sequences/ASV_and_OTU_tables/18S_AMF/18S_AMF_clean_no_dada_bootstrap_filtering.csv')
 write_csv(ITS, './data/soil_sequences/ASV_and_OTU_tables/ITS2/ITS_clean.csv')
 save(AMF, ITS, file = './data/soil_sequences/ASV_and_OTU_tables/18S_AMF/18S_AMF_and_ITS_clean.RData')
 

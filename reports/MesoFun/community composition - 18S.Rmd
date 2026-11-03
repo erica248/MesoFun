@@ -796,6 +796,39 @@ ITS_composition
 ggsave('./figs/MesoFun potential figures/NMDS_AMF_ind_sp.png', width = x_dim, height = y_dim, dpi = 300)
 ```
 
+```{r}
+ITS_composition <- ggplot() +
+  # Points
+  geom_point(data = metadata, 
+             aes(x = MDS1, y = MDS2, 
+                 color = stand_type, 
+                 fill = stand_type), 
+             size = 4, alpha = 0.25) +
+  # Standard error bars
+  geom_rotated_se(metadata, MDS1, MDS2, stand_type, se_mult = 1, linewidth = 2) +
+  # PERMANOVA letters
+  geom_text(data = final_labels,
+            aes(x = MDS1, y = MDS2 + 0.2, label = letter, color = stand_type),
+            size = 8, fontface = "bold") +
+  # Color scale
+  # scale_color_manual(name = 'Stand type', values = palette) +
+  scale_color_manual(name = 'Stand type', values = stand_type_Tol) +
+  scale_fill_manual(name = 'Stand type', values = stand_type_Tol) +
+  theme_bw() +
+  theme(
+    legend.position = 'none',
+    #plot.title = element_text(hjust = 0.5, size = 22),
+    axis.title = element_text(size = 16),
+    axis.text = element_text(size = 16),
+    legend.text = element_text(size = 16),
+    legend.title = element_text(size = 16, face = "bold"),
+    panel.grid = element_blank()
+  ) +
+  labs(x = 'MDS1', y = 'MDS2')
+ITS_composition
+ggsave('./figs/MesoFun potential figures/NMDS_AMF_PERMANOVA.png', width = x_dim, height = y_dim, dpi = 300)
+```
+
 # Summary statistics
 
 ## number of OTUs
