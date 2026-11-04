@@ -46,8 +46,8 @@ tree_census <- read_csv('./data/tree_census/first_census.csv')
 woody_tallies <- read_csv('./data/woody_tallies/woody_tallies.csv')
 herbs <- read_csv('./data/herbs/herbaceous_percent_cover.csv')
 
-AMF <- read_csv('./data/soil_sequences/ASV_and_OTU_tables/18S_AMF/18S_AMF_clean.csv')
-ITS <- read_csv('./data/soil_sequences/ASV_and_OTU_tables/ITS2/ITS_clean.csv')
+load('./data/soil_sequences/ASV_and_OTU_tables/18S_AMF/18S_AMF_and_ITS_clean.RData')
+
 
 qPCR_raw <- read_csv('./data/MesoFun_ITS_qPCR.csv')
 
@@ -546,6 +546,7 @@ ANOVA_results_df = data.frame(
   `Maple-oak` = character()
 )
 
+
 for (variable in variable_list) {
   my_stakes <- stakes[which(stakes$stake %in% stake_list),]
   stand_type = my_stakes %>% pull(stand_type)
@@ -648,6 +649,8 @@ variable_list <- c('ITS_Copies',
   )
 
 
+
+
 ANOVA_results_df = data.frame(
   Variable = character(),
   Pine = character(),
@@ -745,6 +748,13 @@ save_kable(
   fungal_summary_table, 
   file = './figs/MesoFun potential figures/table_fungal_diversity_and_relative_abundance.png',
   zoom = 3)
+
+# Investigate ITS copies
+model = aov(ITS_Copies ~ stand_type, data = stakes[which(stakes$stake %in% stake_list),])
+# Tukey letters
+cld(glht(model, linfct = mcp(stand_type = 'Tukey')))
+# Pairwise comparisons
+summary(glht(model, linfct = mcp(stand_type = 'Tukey')))
 
 # look for good maple stakes
 

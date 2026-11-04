@@ -238,7 +238,7 @@ ITS_negative <- ITS_wide %>%
   rowwise() %>%
   filter(!all(c_across(c(`Geo-0212-all-ITS2_S61`:zymock)) == 0)) %>%
   # remove the negative control
-  select(!negative)
+  dplyr::select(!negative)
 
 # check how many OTU_sequences were removed
 dim(ITS_wide)[1] - dim(ITS_negative)[1]
@@ -285,31 +285,7 @@ print(arrange(AMF_negative[,c('synmock6', 'Genus', 'Species', 'OTU_sequence')], 
 ```
 Syncom1-5 are each only 1 AM species from Egan et al., 2018. We should see Kuklospora PT6/Acaulospora, Ambispora leptoticha, Scutellosporax2, Claroideoglomus lemellosum, and Gigaspora. Note, kuklospora = acaulospora.
 
-Not sure what to use for index bleed cutoff honestly, seems very low, maybe 1??
-
-```{r}
-AMF_index_bleed <- AMF_negative %>%
-  # remove OTU/sample combinations with 1 or fewer reads
-  mutate(across(
-    .cols = synmock1:`Geo-1917-all-AMF_S52`,
-    .fns = ~ ifelse(.<= 1, 0, .)
-  )) %>%
-  # remove OTU_sequences (rows) that now have all zeros
-  rowwise() %>%
-  filter(!all(c_across(c(synmock1:`Geo-1917-all-AMF_S52`)) == 0)) %>%
-  # remove the synmocks
-  dplyr::select(-c(synmock1, synmock2, synmock3, synmock4, synmock5, synmock6))
-
-# check how many OTU_sequences were removed
-dim(AMF_negative)[1] - dim(AMF_index_bleed)[1]
-```
-Subtract 1 from all counts to account for index bleed. 0 sequences were lost at this cutoff.
-
-```{r}
-# percent sequences removed
-(dim(AMF_negative)[1] - dim(AMF_index_bleed)[1])/dim(AMF_negative)[1] * 100
-```
-We lose 0% of samples here, meaning we are also likely losing some rare OTUs.
+No AMF index bleed cutoff with new data table from Puff
 
 ```{r}
 ITS_negative_synmock <- arrange(ITS_negative[,c('synmock', 'Genus', 'Species', 'OTU_sequence')], desc(synmock))
@@ -358,6 +334,7 @@ We lose 30% of samples here, meaning we are also likely losing some rare OTUs.
 # # a few still have primers e.g. GTGCCGCTGCCGCGGTAA
 # print(arrange(bac_16S_QC[,c('synmock', 'zymock', 'Genus')], desc(zymock))[1:sum(bac_16S_QC$zymock != 0),], n = sum(bac_16S_QC$zymock != 0))
 ```
+
 ```{r}
 # bac_16S_QC <- bac_16S %>%
 #   # subtract index bleed
@@ -398,26 +375,6 @@ dim(ITS_index_bleed)[1] - dim(ITS_filtered)[1]
 
 # total reads after filtering
 sum(colSums(ITS_filtered[,3:26]))
-```
-
-
-```{r}
-AMF_filtered <- AMF_index_bleed %>%
-  filter(Genus_bootstrap >= 60)
-# initial number of OTUs 
-dim(AMF_index_bleed)[1] 
-# final number of OTUs
-dim(AMF_filtered)[1]
-# number of OTUs removed
-dim(AMF_index_bleed)[1] - dim(AMF_filtered)[1]
-# percent OTUs removed
-(dim(AMF_index_bleed)[1] - dim(AMF_filtered)[1])/dim(AMF_index_bleed)[1] * 100
-
-# total reads after filtering
-sum(colSums(AMF_filtered[,3:26]))
-
-# Do not filter by genus bootstrap - Based on reviewer comments, Puff will blast all OTUs assigned AMF taxonomy
-AMF_filtered <- AMF_index_bleed
 ```
 
 # Functional assignment
@@ -473,8 +430,8 @@ Looks like we have sufficient sequencing depth for all samples.
 ```{r}
 # Transpose community data (excluding functions) except the first column, 
 # then use the first column values to name the new headers
-AMF_t <- as.data.frame(t(AMF_filtered[,3:26]))
-colnames(AMF_t) <- AMF_filtered$OTU_ID
+AMF_t <- as.data.frame(t(AMF_negative[,9:32]))
+colnames(AMF_t) <- AMF_negative$OTU_ID
 ```
 
 ```{r}
@@ -545,10 +502,10 @@ Looks like we have not quite captured the AMF fungal diversity (based on 18S AMF
 # Long formatting
 
 ```{r}
-AMF <- AMF_filtered %>% 
+AMF <- AMF_negative %>% 
   # pivot the table to have sample ID as a column
   pivot_longer(
-    cols = 3:26, 
+    cols = 9:32, 
     names_to = 'sample_ID',
     values_to = 'read_count'
   ) %>%
@@ -659,7 +616,7 @@ no_guild_OTUs / total_OTUs * 100
 
 ```{r}
 # export data
-write_csv(AMF, './data/soil_sequences/ASV_and_OTU_tables/18S_AMF/18S_AMF_clean_no_dada_bootstrap_filtering.csv')
+write_csv(AMF, './data/soil_sequences/ASV_and_OTU_tables/18S_AMF/18S_AMF_clean.csv')
 write_csv(ITS, './data/soil_sequences/ASV_and_OTU_tables/ITS2/ITS_clean.csv')
 save(AMF, ITS, file = './data/soil_sequences/ASV_and_OTU_tables/18S_AMF/18S_AMF_and_ITS_clean.RData')
 

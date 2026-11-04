@@ -41,7 +41,7 @@ stakes <- readRDS('./data/stake_data.RData')
 load('./data/soil_sequences/ASV_and_OTU_tables/18S_AMF/18S_AMF_and_ITS_clean.RData')
 
 # Metagenomics stakes excluding ash
-stake_list <- stakes[which(stakes$metagenomics == 'yes' & stakes$stand_type != 'ash'),]$stake
+stake_list <- stakes[which(stakes$stand_type %in% c('pine', 'oak', 'maple_oak')),]$stake
 ```
 
 # Basic descriptive stats
@@ -356,7 +356,11 @@ saprotroph_guilds <- c('litter_saprotroph', 'soil_saprotroph', 'wood_saprotroph'
                    'unspecified_saprotroph', 'nectar/tap_saprotroph', 
                    'dung_saprotroph', 'pollen_saprotroph')
 
-ggplot(ITS[which(ITS$primary_lifestyle %in% saprotroph_guilds),]) + 
+ggplot(ITS[which(
+  ITS$primary_lifestyle %in% saprotroph_guilds &
+    # remove Saccharomycetes - response to review
+    ITS$Order != 'Saccharomycetes'
+  ),]) + 
   geom_bar(aes(stand_type, read_count, fill = primary_lifestyle), stat = 'identity', position = 'fill') +
   theme_minimal() +
   scale_fill_viridis_d() +

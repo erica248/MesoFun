@@ -1799,11 +1799,13 @@ to classify dimorphic genera (e.g. Tremella)</p>
 <pre class="r"><code># Exclude Class Saccharomycetes
 # exclude genera Sterigmatomyces and Pseudobensingtonia Bulleribasidium, Derxomyces, Dioszegia, Hannaella, Nielozyma, and Vishniacozyma Kurtzmanomyces and Boekhoutia Kondoa Dipodascopsis, Lipomyces, Myxozyma, Waltomyces, and Zygozyma Solicoccozyma  Piskurozyma Trichosporon, Cutaneotrichosporon, Apiotrichum, Vanrija, Effuseotrichosporon, and Haglerozyma Diddensiella, Sugiyamaella, Zygoascus, Trichomonascus, Blastobotrys, Wickerhamiella, and Spencermartinsiella
 
-yeast_genera &lt;- c(&#39;Sterigmatomyces&#39;, &#39;Pseudobensingtonia&#39;, &#39;Bulleribasidium&#39;, &#39;Derxomyces&#39;, &#39;Dioszegia&#39;, &#39;Hannaella&#39;, &#39;Nielozyma&#39;, &#39;Vishniacozyma&#39;, &#39;Kurtzmanomyces&#39;, &#39;Boekhoutia&#39;, &#39;Kondoa&#39;, &#39;Dipodascopsis&#39;, &#39;Lipomyces&#39;, &#39;Myxozyma&#39;, &#39;Waltomyces&#39;, &#39;Zygozyma&#39;, &#39;Solicoccozyma&#39;, &#39;Piskurozyma&#39;, &#39;Trichosporon&#39;, &#39;Cutaneotrichosporon&#39;, &#39;Apiotrichum&#39;, &#39;Vanrija&#39;, &#39;Effuseotrichosporon&#39;, &#39;Haglerozyma&#39;, &#39;Diddensiella&#39;, &#39;Sugiyamaella&#39;, &#39;Zygoascus&#39;, &#39;Trichomonascus&#39;, &#39;Blastobotrys&#39;, &#39;Wickerhamiella&#39;, &#39;Spencermartinsiella&#39;)
+yeast_genera &lt;- c(&#39;Sterigmatomyces&#39;, &#39;Pseudobensingtonia&#39;, &#39;Bulleribasidium&#39;, &#39;Derxomyces&#39;, &#39;Dioszegia&#39;, &#39;Hannaella&#39;, &#39;Nielozyma&#39;, &#39;Vishniacozyma&#39;, &#39;Kurtzmanomyces&#39;, &#39;Boekhoutia&#39;, &#39;Kondoa&#39;, &#39;Dipodascopsis&#39;, &#39;Waltomyces&#39;, &#39;Zygozyma&#39;, &#39;Solicoccozyma&#39;, &#39;Piskurozyma&#39;, &#39;Trichosporon&#39;, &#39;Cutaneotrichosporon&#39;, &#39;Apiotrichum&#39;, &#39;Vanrija&#39;, &#39;Effuseotrichosporon&#39;, &#39;Haglerozyma&#39;, &#39;Diddensiella&#39;, &#39;Zygoascus&#39;, &#39;Trichomonascus&#39;, &#39;Wickerhamiella&#39;)
 
 yeast_genera_not_in_data &lt;- setdiff(yeast_genera, unique(community_long$Genus))
 
-yeast_genera_to_remove &lt;- setdiff(yeast_genera, yeast_genera_not_in_data)</code></pre>
+yeast_genera_to_remove &lt;- setdiff(yeast_genera, yeast_genera_not_in_data)
+
+view(community_long[which(community_long$Genus %in% yeast_genera_to_remove),])</code></pre>
 </div>
 <div id="fungal-community-data-2" class="section level3">
 <h3>Fungal community data</h3>
@@ -3210,9 +3212,9 @@ print(envfit_table)</code></pre>
 <pre class="r"><code>print(Mantel_tests)</code></pre>
 <pre><code>## $Ectomycorrhizal
 ##                                                               predictors                            result
-## 1                                                    geographic distance r = 0.03 [-0.04, 0.09], p = 0.656
-## 2   woody Bray-Curtis dissimilarity (basal area) and geographic distance  r = 0.38 [0.33, 0.43], p = 0.001
-## 3 woody Bray-Curtis dissimilarity (stem density) and geographic distance  r = 0.25 [0.16, 0.33], p = 0.011
+## 1                                                    geographic distance r = 0.03 [-0.02, 0.09], p = 0.661
+## 2   woody Bray-Curtis dissimilarity (basal area) and geographic distance  r = 0.38 [0.32, 0.43], p = 0.001
+## 3 woody Bray-Curtis dissimilarity (stem density) and geographic distance  r = 0.25 [0.16, 0.33], p = 0.007
 ## 
 ## $`Plant pathogen`
 ##                                                               predictors                           result
