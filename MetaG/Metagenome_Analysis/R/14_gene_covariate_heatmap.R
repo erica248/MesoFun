@@ -6,7 +6,7 @@
 # Asterisks: uncorrected significance (+ p<0.10, * p<0.05, ** p<0.01, *** p<0.001).
 # Bottom annotation: origin / substrate / class color bars per gene family.
 # Right annotation: Spearman ρ of each predictor with total CAZy pgc and richness.
-# Outputs to figures/14/
+# Figure 3b. Outputs to figures/Figure3b_MetagenomeCAZymes_heatmap/
 
 suppressMessages({
   library(dplyr)
@@ -165,7 +165,7 @@ build_sig_legend_grob <- function() {
 }
 
 stand_order <- STAND_ORDER
-out_dir     <- file.path(FIG_DIR, "14")
+out_dir     <- paper_dir("fig3b")
 dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
 
 # ── 1. pgc_mat ──────────────────────────────────────────────────────────────
@@ -401,7 +401,7 @@ mm2lpx    <- 150 / 25.4
 width_px  <- ceiling((n_families * 3 + 100) * mm2lpx)
 height_px <- ceiling((n_preds   * 8 + 126) * mm2lpx)
 
-open_png(file.path(out_dir, "14_gene_covariate_heatmap.png"),
+open_png(file.path(out_dir, "Figure3b_MetagenomeCAZymes_heatmap.png"),
          width_px  = width_px,
          height_px = height_px,
          res       = plot_resolution)
@@ -500,4 +500,4 @@ draw(lgd_horiz,
 
 dev.off()
 
-cat("Figure 14 written to", file.path(out_dir, "14_gene_covariate_heatmap.png"), "\n")
+cat("Figure 14 written to", file.path(out_dir, "Figure3b_MetagenomeCAZymes_heatmap.png"), "\n")

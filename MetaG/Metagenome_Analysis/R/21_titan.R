@@ -28,7 +28,7 @@
 # data/titan_<gradient>.rds and reused until the inputs or settings change.
 # A fresh run takes about 30 minutes (TITAN runs on one core, because its parallel bootstrap
 # ignores the seed). Set TITAN_QUICK=1 for a fast exploratory run with fewer replicates.
-# Outputs to figures/21/<gradient>/
+# Outputs to figures/Other_Analyses/21/<gradient>/
 
 suppressMessages({
   library(dplyr)

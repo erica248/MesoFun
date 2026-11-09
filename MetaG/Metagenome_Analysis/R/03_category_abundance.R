@@ -1,7 +1,7 @@
 # Relative abundance of biomass-degradation CAZyme families/categories by stand type.
 # Base R graphics. Two resolutions (compound-level totals and origin-level totals) +
 # unclassified. The per-family-by-category figure is intentionally omitted.
-# Outputs to figures/03/
+# Outputs to figures/Other_Analyses/03/
 
 library(dplyr)
 library(tidyr)

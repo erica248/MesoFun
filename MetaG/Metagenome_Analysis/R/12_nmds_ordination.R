@@ -2,7 +2,7 @@
 # pseudo-genome counts, all families >=20 hits across included samples).
 # Group means and standard error bars via ordibar(), colored by stand type.
 # Significant substrate envfit vectors overlaid. PERMANOVA results annotated.
-# Outputs to figures/12/
+# Outputs to figures/Other_Analyses/12/
 
 suppressMessages({
   library(dplyr)

@@ -1,7 +1,7 @@
 # Figure 1: paneled crossbar plot of CAZyme pseudo-genome counts by origin x substrate.
 # Layout: "All [Origin]" column leftmost, dotted-line gap, then individual substrates.
 # Y-axis label only on leftmost (All) panel per row.
-# Outputs to figures/10/
+# Supplemental Figure 4 a-g. Outputs to figures/SupplementalFigure4_CAZymeStandType/
 
 suppressMessages({
   library(dplyr)
@@ -21,7 +21,7 @@ MAIN_SUBSTRATES <- list(
 )
 
 stand_order <- STAND_ORDER
-out_dir     <- file.path(FIG_DIR, "10")
+out_dir     <- paper_dir("sfig4")
 dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
 
 cazy_long_v2 <- all_cazy_v2 %>%
@@ -76,7 +76,7 @@ col_widths <- c(1.2, 0.3, rep(1, max_subcols))
 
 csv_rows <- list()
 
-open_png(file.path(out_dir, "10_figure1_panels.png"),
+open_png(file.path(out_dir, "SupplementalFigure4_CAZymeStandType_abcdefg.png"),
          width_px = 230 * ncol_total, height_px = 280 * length(ORIGINS) + 200,
          res = plot_resolution)
 minimal_par(mar = c(5, 4, 2.5, 1))
@@ -175,11 +175,11 @@ for (spec in panel_specs) {
 }
 
 dev.off()
-cat("Figure 1 written to", file.path(out_dir, "10_figure1_panels.png"), "\n")
+cat("Figure 1 written to", file.path(out_dir, "SupplementalFigure4_CAZymeStandType_abcdefg.png"), "\n")
 
 if (length(csv_rows) > 0) {
   csv_df <- do.call(rbind, csv_rows)
-  csv_path <- file.path(out_dir, "10_figure1_summary.csv")
+  csv_path <- file.path(out_dir, "SupplementalFigure4_CAZymeStandType_abcdefg_summary.csv")
   write.csv(csv_df, csv_path, row.names = FALSE)
   cat("Summary table written to", csv_path, "\n")
 }

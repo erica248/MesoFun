@@ -1,0 +1,222 @@
+2026-07-08 11:22:29.031188 INFO::Writing function arguments to log file
+2026-07-08 11:22:29.031856 DEBUG::Function arguments
+2026-07-08 11:22:29.032061 DEBUG::Output folder: data/maaslin3_output/without_ash/ref_pine
+2026-07-08 11:22:29.032216 DEBUG::Formula:
+2026-07-08 11:22:29.032363 DEBUG::Fixed effects: stand_type
+2026-07-08 11:22:29.032502 DEBUG::Reference:
+2026-07-08 11:22:29.032636 DEBUG::Random effects:
+2026-07-08 11:22:29.03277 DEBUG::Group effects:
+2026-07-08 11:22:29.032904 DEBUG::Ordered effects:
+2026-07-08 11:22:29.033036 DEBUG::Strata effects:
+2026-07-08 11:22:29.033171 DEBUG::Min Abundance: 0.000000
+2026-07-08 11:22:29.033298 DEBUG::Min Prevalence: 0.000000
+2026-07-08 11:22:29.033425 DEBUG::Max Prevalence: 1.010000
+2026-07-08 11:22:29.033551 DEBUG::Zero Threshold: 0.000000
+2026-07-08 11:22:29.033676 DEBUG::Min variance: 0.000000
+2026-07-08 11:22:29.033801 DEBUG::Max significance: 0.100000
+2026-07-08 11:22:29.033924 DEBUG::Normalization: NONE
+2026-07-08 11:22:29.034046 DEBUG::Transform: LOG
+2026-07-08 11:22:29.034168 DEBUG::Correction method: BH
+2026-07-08 11:22:29.034293 DEBUG::Standardize: TRUE
+2026-07-08 11:22:29.034421 DEBUG::Abundance median comparison: TRUE
+2026-07-08 11:22:29.034549 DEBUG::Prevalence median comparison: FALSE
+2026-07-08 11:22:29.034675 DEBUG::Abundance median comparison threshold: 0
+2026-07-08 11:22:29.034801 DEBUG::Prevalence median comparison threshold: 0
+2026-07-08 11:22:29.034926 DEBUG::Subtract median: FALSE
+2026-07-08 11:22:29.035051 DEBUG::Warn prevalence: TRUE
+2026-07-08 11:22:29.035177 DEBUG::Small random effects: FALSE
+2026-07-08 11:22:29.035302 DEBUG::Augment: TRUE
+2026-07-08 11:22:29.035434 DEBUG::Evaluate only:
+2026-07-08 11:22:29.035564 DEBUG::Cores: 1
+2026-07-08 11:22:29.035693 DEBUG::Balanced Summary plot: FALSE
+2026-07-08 11:22:29.035836 INFO::Verifying options selected are valid
+2026-07-08 11:22:29.036372 INFO::Determining format of input files
+2026-07-08 11:22:29.036751 INFO::Input format is data samples as rows and metadata samples as rows
+2026-07-08 11:22:29.037112 DEBUG::A total of 30 samples were found in both the data and metadata
+2026-07-08 11:22:29.037288 DEBUG::Reordering data/metadata to use same sample ordering
+2026-07-08 11:22:29.037646 INFO::Formula for fixed effects: expr ~  stand_type
+2026-07-08 11:22:29.038019 INFO::Running selected normalization method: NONE
+2026-07-08 11:22:29.038637 INFO::Writing normalized data to file data/maaslin3_output/without_ash/ref_pine/features/data_norm.tsv
+2026-07-08 11:22:29.039713 INFO::Filter data based on min abundance, min prevalence, and max prevalence
+2026-07-08 11:22:29.040156 INFO::Total samples in data: 30
+2026-07-08 11:22:29.040517 INFO::Min samples required with min abundance for a feature not to be filtered: 0.000000
+2026-07-08 11:22:29.040865 INFO::Max samples allowed with min abundance for a feature not to be filtered: 30.300000
+2026-07-08 11:22:29.043078 INFO::Total filtered features: 0
+2026-07-08 11:22:29.043586 INFO::Filtered feature names from abundance, min prevalence, and max prevalence filtering:
+2026-07-08 11:22:29.044237 INFO::Total features filtered by non-zero variance filtering: 11
+2026-07-08 11:22:29.04462 INFO::Filtered feature names from variance filtering: GH12, CE16, CE6, GH16, GH16_21, GH16_9, GH2_3, GH95, AA1, AA3_4, GH55_3
+2026-07-08 11:22:29.044971 INFO::Writing filtered data to file data/maaslin3_output/without_ash/ref_pine/features/filtered_data.tsv
+2026-07-08 11:22:29.046043 INFO::Running selected transform method: LOG
+2026-07-08 11:22:29.046614 INFO::Writing normalized, filtered, transformed data to file data/maaslin3_output/without_ash/ref_pine/features/data_transformed.tsv
+2026-07-08 11:22:29.047426 INFO::Factor detected for categorial metadata 'stand_type'. Using as-is.
+2026-07-08 11:22:29.047772 INFO::Applying z-score to standardize continuous metadata
+2026-07-08 11:22:29.049339 INFO::Running the linear model component
+2026-07-08 11:22:29.050688 DEBUG::Object: augment, Size: 56
+2026-07-08 11:22:29.0514 DEBUG::Object: cluster, Size: 0
+2026-07-08 11:22:29.051568 DEBUG::Object: cores, Size: 56
+2026-07-08 11:22:29.051784 DEBUG::Object: correction, Size: 112
+2026-07-08 11:22:29.051947 DEBUG::Object: extract_out, Size: 1136
+2026-07-08 11:22:29.052954 DEBUG::Object: feature_specific_covariate, Size: 0
+2026-07-08 11:22:29.053145 DEBUG::Object: feature_specific_covariate_name, Size: 0
+2026-07-08 11:22:29.053302 DEBUG::Object: feature_specific_covariate_record, Size: 0
+2026-07-08 11:22:29.05346 DEBUG::Object: features, Size: 10904
+2026-07-08 11:22:29.053611 DEBUG::Object: formula, Size: 728
+2026-07-08 11:22:29.053785 DEBUG::Object: fun_list, Size: 58768
+2026-07-08 11:22:29.054037 DEBUG::Object: func_to_run, Size: 435336
+2026-07-08 11:22:29.054191 DEBUG::Object: groups, Size: 48
+2026-07-08 11:22:29.054335 DEBUG::Object: median_comparison, Size: 56
+2026-07-08 11:22:29.054487 DEBUG::Object: median_comparison_threshold, Size: 56
+2026-07-08 11:22:29.054763 DEBUG::Object: metadata, Size: 3824
+2026-07-08 11:22:29.054963 DEBUG::Object: model, Size: 112
+2026-07-08 11:22:29.055142 DEBUG::Object: model_function, Size: 8864
+2026-07-08 11:22:29.055305 DEBUG::Object: ordereds, Size: 48
+2026-07-08 11:22:29.055465 DEBUG::Object: random_effects_formula, Size: 0
+2026-07-08 11:22:29.055615 DEBUG::Object: ranef_function, Size: 0
+2026-07-08 11:22:29.055763 DEBUG::Object: save_models, Size: 56
+2026-07-08 11:22:29.055906 DEBUG::Object: small_random_effects, Size: 56
+2026-07-08 11:22:29.056045 DEBUG::Object: strata, Size: 48
+2026-07-08 11:22:29.05619 DEBUG::Object: subtract_median, Size: 56
+2026-07-08 11:22:29.056352 DEBUG::Object: summary_function, Size: 49424
+2026-07-08 11:22:29.056551 DEBUG::Object: func_to_run, Size: 435336
+2026-07-08 11:22:29.056746 INFO::Fitting model to feature number 1, GH1
+2026-07-08 11:22:29.05865 INFO::Fitting model to feature number 2, CE1
+2026-07-08 11:22:29.060608 INFO::Fitting model to feature number 3, CE4
+2026-07-08 11:22:29.062402 INFO::Fitting model to feature number 4, GH10
+2026-07-08 11:22:29.064123 INFO::Fitting model to feature number 5, GH16_7
+2026-07-08 11:22:29.065817 INFO::Fitting model to feature number 6, GH26
+2026-07-08 11:22:29.067507 INFO::Fitting model to feature number 7, GH29
+2026-07-08 11:22:29.069062 INFO::Fitting model to feature number 8, GH43_1
+2026-07-08 11:22:29.070003 WARNING::Fitting problem for feature 8 returning NA
+2026-07-08 11:22:29.070871 INFO::Fitting model to feature number 9, GH43_10
+2026-07-08 11:22:29.071801 INFO::Fitting model to feature number 10, GH43_26
+2026-07-08 11:22:29.073416 INFO::Fitting model to feature number 11, GH51_1
+2026-07-08 11:22:29.075078 INFO::Fitting model to feature number 12, AA3_2
+2026-07-08 11:22:29.076693 INFO::Fitting model to feature number 13, AA5_2
+2026-07-08 11:22:29.078308 INFO::Fitting model to feature number 14, AA6
+2026-07-08 11:22:29.079824 INFO::Fitting model to feature number 15, CE5
+2026-07-08 11:22:29.081417 INFO::Fitting model to feature number 16, GH105
+2026-07-08 11:22:29.083073 INFO::Fitting model to feature number 17, GH3
+2026-07-08 11:22:29.084749 INFO::Fitting model to feature number 18, GH18
+2026-07-08 11:22:29.085801 INFO::Fitting model to feature number 19, GH19_1
+2026-07-08 11:22:29.08737 INFO::Fitting model to feature number 20, GH20
+2026-07-08 11:22:29.088951 INFO::Fitting model to feature number 21, GH24
+2026-07-08 11:22:29.090559 INFO::Fitting model to feature number 22, GH25
+2026-07-08 11:22:29.092938 INFO::Performing tests against medians
+2026-07-08 11:22:29.35617 INFO::Counting total values for each feature
+2026-07-08 11:22:29.357501 INFO::Running the logistic model component
+2026-07-08 11:22:29.358708 DEBUG::Object: augment, Size: 56
+2026-07-08 11:22:29.358886 DEBUG::Object: cluster, Size: 0
+2026-07-08 11:22:29.359044 DEBUG::Object: cores, Size: 56
+2026-07-08 11:22:29.359193 DEBUG::Object: correction, Size: 112
+2026-07-08 11:22:29.359337 DEBUG::Object: extract_out, Size: 1136
+2026-07-08 11:22:29.359481 DEBUG::Object: feature_specific_covariate, Size: 0
+2026-07-08 11:22:29.35962 DEBUG::Object: feature_specific_covariate_name, Size: 0
+2026-07-08 11:22:29.359759 DEBUG::Object: feature_specific_covariate_record, Size: 0
+2026-07-08 11:22:29.359926 DEBUG::Object: features, Size: 9560
+2026-07-08 11:22:29.360069 DEBUG::Object: formula, Size: 728
+2026-07-08 11:22:29.360227 DEBUG::Object: fun_list, Size: 70920
+2026-07-08 11:22:29.360425 DEBUG::Object: func_to_run, Size: 435336
+2026-07-08 11:22:29.360568 DEBUG::Object: groups, Size: 48
+2026-07-08 11:22:29.360709 DEBUG::Object: median_comparison, Size: 56
+2026-07-08 11:22:29.360846 DEBUG::Object: median_comparison_threshold, Size: 56
+2026-07-08 11:22:29.360986 DEBUG::Object: metadata, Size: 3824
+2026-07-08 11:22:29.361122 DEBUG::Object: model, Size: 120
+2026-07-08 11:22:29.361261 DEBUG::Object: model_function, Size: 21016
+2026-07-08 11:22:29.361396 DEBUG::Object: ordereds, Size: 48
+2026-07-08 11:22:29.361531 DEBUG::Object: random_effects_formula, Size: 0
+2026-07-08 11:22:29.361667 DEBUG::Object: ranef_function, Size: 0
+2026-07-08 11:22:29.361802 DEBUG::Object: save_models, Size: 56
+2026-07-08 11:22:29.361939 DEBUG::Object: small_random_effects, Size: 56
+2026-07-08 11:22:29.362074 DEBUG::Object: strata, Size: 48
+2026-07-08 11:22:29.362214 DEBUG::Object: subtract_median, Size: 56
+2026-07-08 11:22:29.36236 DEBUG::Object: summary_function, Size: 49424
+2026-07-08 11:22:29.362562 DEBUG::Object: func_to_run, Size: 435336
+2026-07-08 11:22:29.362736 INFO::Fitting model to feature number 1, GH1
+2026-07-08 11:22:29.365183 INFO::Fitting model to feature number 2, CE1
+2026-07-08 11:22:29.367365 INFO::Fitting model to feature number 3, CE4
+2026-07-08 11:22:29.369491 INFO::Fitting model to feature number 4, GH10
+2026-07-08 11:22:29.371674 INFO::Fitting model to feature number 5, GH16_7
+2026-07-08 11:22:29.373809 INFO::Fitting model to feature number 6, GH26
+2026-07-08 11:22:29.376015 INFO::Fitting model to feature number 7, GH29
+2026-07-08 11:22:29.378187 INFO::Fitting model to feature number 8, GH43_1
+2026-07-08 11:22:29.380408 INFO::Fitting model to feature number 9, GH43_10
+2026-07-08 11:22:29.382591 INFO::Fitting model to feature number 10, GH43_26
+2026-07-08 11:22:29.384801 INFO::Fitting model to feature number 11, GH51_1
+2026-07-08 11:22:29.386979 INFO::Fitting model to feature number 12, AA3_2
+2026-07-08 11:22:29.389123 INFO::Fitting model to feature number 13, AA5_2
+2026-07-08 11:22:29.391309 INFO::Fitting model to feature number 14, AA6
+2026-07-08 11:22:29.393537 INFO::Fitting model to feature number 15, CE5
+2026-07-08 11:22:29.396344 INFO::Fitting model to feature number 16, GH105
+2026-07-08 11:22:29.398641 INFO::Fitting model to feature number 17, GH3
+2026-07-08 11:22:29.400835 INFO::Fitting model to feature number 18, GH18
+2026-07-08 11:22:29.403058 INFO::Fitting model to feature number 19, GH19_1
+2026-07-08 11:22:29.40531 INFO::Fitting model to feature number 20, GH20
+2026-07-08 11:22:29.408048 INFO::Fitting model to feature number 21, GH24
+2026-07-08 11:22:29.410411 INFO::Fitting model to feature number 22, GH25
+2026-07-08 11:22:29.414805 INFO::Counting total values for each feature
+2026-07-08 11:22:29.415996 INFO::Re-running abundances for warn_prevalence
+2026-07-08 11:22:29.416392 INFO::Running selected normalization method: TSS
+2026-07-08 11:22:29.417294 INFO::Running selected transform method: LOG
+2026-07-08 11:22:29.418591 DEBUG::Object: augment, Size: 56
+2026-07-08 11:22:29.418771 DEBUG::Object: cluster, Size: 0
+2026-07-08 11:22:29.418939 DEBUG::Object: cores, Size: 56
+2026-07-08 11:22:29.419095 DEBUG::Object: correction, Size: 112
+2026-07-08 11:22:29.41925 DEBUG::Object: extract_out, Size: 1136
+2026-07-08 11:22:29.419402 DEBUG::Object: feature_specific_covariate, Size: 0
+2026-07-08 11:22:29.419552 DEBUG::Object: feature_specific_covariate_name, Size: 0
+2026-07-08 11:22:29.419695 DEBUG::Object: feature_specific_covariate_record, Size: 0
+2026-07-08 11:22:29.419845 DEBUG::Object: features, Size: 10904
+2026-07-08 11:22:29.419991 DEBUG::Object: formula, Size: 728
+2026-07-08 11:22:29.420154 DEBUG::Object: fun_list, Size: 58768
+2026-07-08 11:22:29.420357 DEBUG::Object: func_to_run, Size: 435336
+2026-07-08 11:22:29.420497 DEBUG::Object: groups, Size: 48
+2026-07-08 11:22:29.420639 DEBUG::Object: median_comparison, Size: 56
+2026-07-08 11:22:29.420818 DEBUG::Object: median_comparison_threshold, Size: 56
+2026-07-08 11:22:29.42097 DEBUG::Object: metadata, Size: 3824
+2026-07-08 11:22:29.421126 DEBUG::Object: model, Size: 112
+2026-07-08 11:22:29.421272 DEBUG::Object: model_function, Size: 8864
+2026-07-08 11:22:29.421422 DEBUG::Object: ordereds, Size: 48
+2026-07-08 11:22:29.421568 DEBUG::Object: random_effects_formula, Size: 0
+2026-07-08 11:22:29.42172 DEBUG::Object: ranef_function, Size: 0
+2026-07-08 11:22:29.421867 DEBUG::Object: save_models, Size: 56
+2026-07-08 11:22:29.422009 DEBUG::Object: small_random_effects, Size: 56
+2026-07-08 11:22:29.422149 DEBUG::Object: strata, Size: 48
+2026-07-08 11:22:29.422289 DEBUG::Object: subtract_median, Size: 56
+2026-07-08 11:22:29.42245 DEBUG::Object: summary_function, Size: 49424
+2026-07-08 11:22:29.422651 DEBUG::Object: func_to_run, Size: 435336
+2026-07-08 11:22:29.422842 INFO::Fitting model to feature number 1, GH1
+2026-07-08 11:22:29.424504 INFO::Fitting model to feature number 2, CE1
+2026-07-08 11:22:29.426014 INFO::Fitting model to feature number 3, CE4
+2026-07-08 11:22:29.42767 INFO::Fitting model to feature number 4, GH10
+2026-07-08 11:22:29.429338 INFO::Fitting model to feature number 5, GH16_7
+2026-07-08 11:22:29.430863 INFO::Fitting model to feature number 6, GH26
+2026-07-08 11:22:29.432826 INFO::Fitting model to feature number 7, GH29
+2026-07-08 11:22:29.434335 INFO::Fitting model to feature number 8, GH43_1
+2026-07-08 11:22:29.435224 WARNING::Fitting problem for feature 8 returning NA
+2026-07-08 11:22:29.436054 INFO::Fitting model to feature number 9, GH43_10
+2026-07-08 11:22:29.436961 INFO::Fitting model to feature number 10, GH43_26
+2026-07-08 11:22:29.438523 INFO::Fitting model to feature number 11, GH51_1
+2026-07-08 11:22:29.440066 INFO::Fitting model to feature number 12, AA3_2
+2026-07-08 11:22:29.441581 INFO::Fitting model to feature number 13, AA5_2
+2026-07-08 11:22:29.443113 INFO::Fitting model to feature number 14, AA6
+2026-07-08 11:22:29.444558 INFO::Fitting model to feature number 15, CE5
+2026-07-08 11:22:29.446279 INFO::Fitting model to feature number 16, GH105
+2026-07-08 11:22:29.447777 INFO::Fitting model to feature number 17, GH3
+2026-07-08 11:22:29.449208 INFO::Fitting model to feature number 18, GH18
+2026-07-08 11:22:29.450096 INFO::Fitting model to feature number 19, GH19_1
+2026-07-08 11:22:29.451568 INFO::Fitting model to feature number 20, GH20
+2026-07-08 11:22:29.452986 INFO::Fitting model to feature number 21, GH24
+2026-07-08 11:22:29.454406 INFO::Fitting model to feature number 22, GH25
+2026-07-08 11:22:29.466163 WARNING::Deleting existing residuals file: data/maaslin3_output/without_ash/ref_pine/fits/residuals_linear.rds
+2026-07-08 11:22:29.467351 INFO::Writing residuals to file data/maaslin3_output/without_ash/ref_pine/fits/residuals_linear.rds
+2026-07-08 11:22:29.468102 WARNING::Deleting existing fitted file: data/maaslin3_output/without_ash/ref_pine/fits/fitted_linear.rds
+2026-07-08 11:22:29.468722 INFO::Writing fitted values to file data/maaslin3_output/without_ash/ref_pine/fits/fitted_linear.rds
+2026-07-08 11:22:29.469344 WARNING::Deleting existing residuals file: data/maaslin3_output/without_ash/ref_pine/fits/residuals_logistic.rds
+2026-07-08 11:22:29.469981 INFO::Writing residuals to file data/maaslin3_output/without_ash/ref_pine/fits/residuals_logistic.rds
+2026-07-08 11:22:29.470836 WARNING::Deleting existing fitted file: data/maaslin3_output/without_ash/ref_pine/fits/fitted_logistic.rds
+2026-07-08 11:22:29.471456 INFO::Writing fitted values to file data/maaslin3_output/without_ash/ref_pine/fits/fitted_logistic.rds
+2026-07-08 11:22:29.472616 INFO::Writing all the results to file (ordered 
+            by increasing individual q-values): data/maaslin3_output/without_ash/ref_pine/all_results.tsv
+2026-07-08 11:22:29.473988 INFO::Writing the significant results without errors (those which have joint q-values less than or equal to the threshold of 0.100000 ) to file (ordered by increasing individual q-values): data/maaslin3_output/without_ash/ref_pine/significant_results.tsv
+2026-07-08 11:22:29.474928 INFO::Writing summary plot of significant
+                        results to file: data/maaslin3_output/without_ash/ref_pine/figures/summary_plot.pdf

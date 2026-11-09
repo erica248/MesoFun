@@ -5,7 +5,7 @@
 # Points colored by stand type; each plot includes an OLS fit with 95% CI.
 # Also writes a formatted summary table (HTML + CSV) per subset folder.
 #
-# Output folders under figures/scatterplots/:
+# Output folders under figures/Other_Analyses/scatter_correlations/:
 #   All_StandTypes/
 #   No_OakOutlier/        (excludes stake 04-12)
 
@@ -16,9 +16,9 @@ library(stringr)
 source("R/00_config.R")
 
 # ── Paths ─────────────────────────────────────────────────────────────────────
-PROJECT_DIR <- PROJECT_ROOT
-SUMMARY_TSV <- file.path(PROJECT_DIR, "MetaG/Metagenome_Analysis/data/summary_stats.tsv")
-OUT_DIR     <- file.path(PROJECT_DIR, "MetaG/Metagenome_Analysis/figures/scatter_correlations")
+# Assembly-based per-sample summary statistics, archived with the assembly analysis.
+SUMMARY_TSV <- "Assembly_Analysis_OLD/data/summary_stats.tsv"
+OUT_DIR     <- file.path(FIG_DIR, "scatter_correlations")
 # ─────────────────────────────────────────────────────────────────────────────
 
 # ── Data ──────────────────────────────────────────────────────────────────────

@@ -4,7 +4,7 @@
 # Rows = family_base sorted by membership tier (Core → Shared → Unique), then pgc.
 # Dots colored by STAND_COLORS; left annotation strips for CAZy class, origin,
 # substrate, and decay type.
-# Outputs to figures/19b/
+# Outputs to figures/Other_Analyses/19b/
 
 suppressMessages({
   library(dplyr)

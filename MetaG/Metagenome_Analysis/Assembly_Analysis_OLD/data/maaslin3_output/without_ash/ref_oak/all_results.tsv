@@ -1,0 +1,89 @@
+"feature"	"metadata"	"value"	"name"	"coef"	"null_hypothesis"	"stderr"	"pval_individual"	"qval_individual"	"pval_joint"	"qval_joint"	"error"	"model"	"N"	"N_not_zero"
+"CE4"	"stand_type"	"pine"	"stand_typepine"	-0.937301093270883	0.516560220592856	0.808395782636928	0.13892148090037	0.898389624613054	0.258543783945189	0.820713440103433	NA	"abundance"	30	7
+"CE5"	"stand_type"	"pine"	"stand_typepine"	-0.731549543970542	0.516560220592856	0.562163232314218	0.0869586739212667	0.898389624613054	0.166355536872388	0.820713440103433	NA	"abundance"	30	8
+"GH20"	"stand_type"	"mixed"	"stand_typemixed"	2.21824036162377	-0.56329719183155	0.355847903730767	0.0182145026697997	0.898389624613054	0.0360972372320913	0.820713440103433	NA	"abundance"	30	6
+"GH24"	"stand_type"	"mixed"	"stand_typemixed"	0.31645382165109	-0.56329719183155	0.472051331328674	0.25036373019011	0.898389624613054	0.438045462985514	0.820713440103433	NA	"abundance"	30	6
+"GH29"	"stand_type"	"pine"	"stand_typepine"	-0.61136354252727	0.516560220592856	0.30426090365523	0.221421223486153	0.898389624613054	0.393815088762202	0.820713440103433	NA	"abundance"	30	4
+"GH3"	"stand_type"	"mixed"	"stand_typemixed"	0.673214223944298	-0.56329719183155	0.621916501654671	0.130180085930746	0.898389624613054	0.243413317088555	0.820713440103433	NA	"abundance"	30	12
+"AA5_2"	"stand_type"	"mixed"	"stand_typemixed"	-2.64552984411232	0	1.87966098625872	0.159293837788374	0.898389624613054	0.159293837788374	0.820713440103433	NA	"prevalence"	30	4
+"AA5_2"	"stand_type"	"pine"	"stand_typepine"	-1.15745278869104	0	1.13732426928581	0.308821433460737	0.898389624613054	0.52227218915673	0.820713440103433	NA	"prevalence"	30	4
+"AA6"	"stand_type"	"mixed"	"stand_typemixed"	-1.56642052703205	0	1.11614877706776	0.160492964763255	0.898389624613054	0.295227937788011	0.820713440103433	NA	"prevalence"	30	8
+"CE1"	"stand_type"	"mixed"	"stand_typemixed"	-1.15745278837286	0	1.13731596587509	0.308817901507294	0.898389624613054	0.522267306723219	0.820713440103433	NA	"prevalence"	30	6
+"CE4"	"stand_type"	"mixed"	"stand_typemixed"	-2.1610215286637	0	1.90927557347569	0.257695747170423	0.898389624613054	0.257695747170423	0.820713440103433	NA	"prevalence"	30	7
+"CE4"	"stand_type"	"pine"	"stand_typepine"	1.27296567581289	0	0.961026237192008	0.185307197820538	0.898389624613054	0.258543783945189	0.820713440103433	NA	"prevalence"	30	7
+"CE5"	"stand_type"	"mixed"	"stand_typemixed"	-3.81347682618149	0	1.8669294990735	0.041087454039406	0.898389624613054	0.041087454039406	0.820713440103433	NA	"prevalence"	30	8
+"CE5"	"stand_type"	"pine"	"stand_typepine"	-1.65245529751779	0	0.968109186085312	0.0878426133610913	0.898389624613054	0.166355536872388	0.820713440103433	NA	"prevalence"	30	8
+"GH10"	"stand_type"	"mixed"	"stand_typemixed"	2.1610215286637	0	1.90927557347569	0.257695747170423	0.898389624613054	0.257695747170423	0.820713440103433	NA	"prevalence"	30	3
+"GH105"	"stand_type"	"mixed"	"stand_typemixed"	2.1610215286637	0	1.90927557347569	0.257695747170422	0.898389624613054	0.257695747170422	0.820713440103433	NA	"prevalence"	30	3
+"GH16_7"	"stand_type"	"pine"	"stand_typepine"	-1.15745278837286	0	1.13731596587509	0.308817901507294	0.898389624613054	0.522267306723219	0.820713440103433	NA	"prevalence"	30	6
+"GH18"	"stand_type"	"pine"	"stand_typepine"	-2.1610215286637	0	1.90927557347569	0.257695747170423	0.898389624613054	0.257695747170423	0.820713440103433	NA	"prevalence"	30	3
+"GH20"	"stand_type"	"mixed"	"stand_typemixed"	-1.15745278837286	0	1.13731596587509	0.308817901507295	0.898389624613054	0.0360972372320913	0.820713440103433	NA	"prevalence"	30	6
+"GH25"	"stand_type"	"mixed"	"stand_typemixed"	-1.15745278837286	0	1.13731596587509	0.308817901507294	0.898389624613054	0.52226730672322	0.820713440103433	NA	"prevalence"	30	8
+"GH43_1"	"stand_type"	"pine"	"stand_typepine"	2.1610215286637	0	1.90927557347569	0.257695747170423	0.898389624613054	0.257695747170423	0.820713440103433	NA	"prevalence"	30	2
+"GH51_1"	"stand_type"	"mixed"	"stand_typemixed"	2.1610215286637	0	1.90927557347569	0.257695747170422	0.898389624613054	0.257695747170422	0.820713440103433	NA	"prevalence"	30	3
+"GH29"	"stand_type"	"mixed"	"stand_typemixed"	-1.50444482615578	-0.56329719183155	0.351330229258451	0.353048680835208	0.908482431240703	0.581453990630936	0.882206054750386	NA	"abundance"	30	4
+"AA3_2"	"stand_type"	"mixed"	"stand_typemixed"	1.48807705542127	0	1.98844276861124	0.454241215620351	0.908482431240703	0.454241215620351	0.820713440103433	NA	"prevalence"	30	2
+"AA3_2"	"stand_type"	"pine"	"stand_typepine"	1.48807705542127	0	1.98844276861124	0.454241215620351	0.908482431240703	0.454241215620351	0.820713440103433	NA	"prevalence"	30	2
+"GH10"	"stand_type"	"pine"	"stand_typepine"	1.48807705542127	0	1.98844276861124	0.454241215620351	0.908482431240703	0.454241215620351	0.820713440103433	NA	"prevalence"	30	3
+"GH105"	"stand_type"	"pine"	"stand_typepine"	1.48807705542127	0	1.98844276861124	0.454241215620351	0.908482431240703	0.454241215620351	0.820713440103433	NA	"prevalence"	30	3
+"GH19_1"	"stand_type"	"mixed"	"stand_typemixed"	-1.48807705542127	0	1.98844276861124	0.454241215620352	0.908482431240703	0.454241215620352	0.820713440103433	NA	"prevalence"	30	2
+"GH26"	"stand_type"	"mixed"	"stand_typemixed"	-1.48807705542127	0	1.98844276861124	0.454241215620351	0.908482431240703	0.454241215620351	0.820713440103433	NA	"prevalence"	30	2
+"GH43_10"	"stand_type"	"pine"	"stand_typepine"	-1.48807705542127	0	1.98844276861124	0.454241215620351	0.908482431240703	0.454241215620351	0.820713440103433	NA	"prevalence"	30	2
+"GH43_26"	"stand_type"	"mixed"	"stand_typemixed"	-1.48807705542127	0	1.98844276861124	0.454241215620351	0.908482431240703	0.454241215620351	0.820713440103433	NA	"prevalence"	30	2
+"GH51_1"	"stand_type"	"pine"	"stand_typepine"	1.48807705542128	0	1.98844276861124	0.45424121562035	0.908482431240703	0.45424121562035	0.820713440103433	NA	"prevalence"	30	3
+"CE1"	"stand_type"	"pine"	"stand_typepine"	0.90089078776808	0.516560220592856	0.443636907208679	0.492209675034455	0.954588460672882	0.742148985871386	1	NA	"abundance"	30	6
+"AA5_2"	"stand_type"	"pine"	"stand_typepine"	1.23188526423038	0.516560220592856	1.35069797793005	0.639548061900519	0.987020736919231	0.52227218915673	0.820713440103433	NA	"abundance"	30	4
+"GH24"	"stand_type"	"pine"	"stand_typepine"	0.246736786925133	0.516560220592856	0.472051331328673	0.602462884496775	0.987020736919231	0.841964241797376	1	NA	"abundance"	30	6
+"GH25"	"stand_type"	"mixed"	"stand_typemixed"	-1.21257149191216	-0.56329719183155	1.47355773719879	0.666270743834309	0.987020736919231	0.52226730672322	0.820713440103433	NA	"abundance"	30	8
+"GH3"	"stand_type"	"pine"	"stand_typepine"	0.26706118285856	0.516560220592856	0.621916501654671	0.678576756631971	0.987020736919231	0.896687098622777	1	NA	"abundance"	30	12
+"AA6"	"stand_type"	"pine"	"stand_typepine"	-0.408967738659195	0	0.908310214536983	0.652529342236717	0.987020736919231	0.879264141993551	1	NA	"prevalence"	30	8
+"CE1"	"stand_type"	"pine"	"stand_typepine"	-0.484508315448722	0	0.992438792556816	0.625408400847475	0.987020736919231	0.742148985871386	1	NA	"prevalence"	30	6
+"GH16_7"	"stand_type"	"mixed"	"stand_typemixed"	-0.484508315448721	0	0.992438792556816	0.625408400847475	0.987020736919231	0.859681133844354	1	NA	"prevalence"	30	6
+"GH18"	"stand_type"	"mixed"	"stand_typemixed"	-0.672944473242425	0	1.18562822407122	0.570316979460832	0.987020736919231	0.815372501860337	1	NA	"prevalence"	30	3
+"GH20"	"stand_type"	"pine"	"stand_typepine"	-0.484508315448722	0	0.992438792556816	0.625408400847475	0.987020736919231	0.859681133844354	1	NA	"prevalence"	30	6
+"GH25"	"stand_type"	"pine"	"stand_typepine"	0.408967738659194	0	0.908310214536982	0.652529342236718	0.987020736919231	0.879264141993552	1	NA	"prevalence"	30	8
+"GH29"	"stand_type"	"pine"	"stand_typepine"	0.672944472924135	0	1.18562026116682	0.570314390585801	0.987020736919231	0.393815088762202	0.820713440103433	NA	"prevalence"	30	4
+"AA6"	"stand_type"	"mixed"	"stand_typemixed"	-0.149513342671203	-0.56329719183155	1.54719222138718	0.787744305246522	1	0.295227937788011	0.820713440103433	NA	"abundance"	30	8
+"AA6"	"stand_type"	"pine"	"stand_typepine"	0.697779303508633	0.516560220592856	1.05693350120201	0.863610680919539	1	0.879264141993551	1	NA	"abundance"	30	8
+"CE1"	"stand_type"	"mixed"	"stand_typemixed"	-0.591083717715078	-0.56329719183155	0.561161232356879	0.967577847439282	1	0.522267306723219	0.820713440103433	NA	"abundance"	30	6
+"GH16_7"	"stand_type"	"mixed"	"stand_typemixed"	-0.795328712827019	-0.56329719183155	0.891396702641195	0.811175517965842	1	0.859681133844354	1	NA	"abundance"	30	6
+"GH16_7"	"stand_type"	"pine"	"stand_typepine"	0.704648952770455	0.516560220592856	1.127537551644	0.872195341811419	1	0.522267306723219	0.820713440103433	NA	"abundance"	30	6
+"GH18"	"stand_type"	"mixed"	"stand_typemixed"	-0.56329719183155	-0.56329719183155	0.811030159220752	1	1	0.815372501860337	1	NA	"abundance"	30	3
+"GH20"	"stand_type"	"pine"	"stand_typepine"	0.516560220592856	0.516560220592856	0.281322469096388	1	1	0.859681133844354	1	NA	"abundance"	30	6
+"GH25"	"stand_type"	"pine"	"stand_typepine"	0.803454945068762	0.516560220592856	0.974666828780768	0.770521773939442	1	0.879264141993552	1	NA	"abundance"	30	8
+"GH1"	"stand_type"	"mixed"	"stand_typemixed"	-5.81442909621677e-16	0	1.3092930355547	1	1	1	1	NA	"prevalence"	30	3
+"GH1"	"stand_type"	"pine"	"stand_typepine"	-5.20462379601056e-16	0	1.3092930355547	1	1	1	1	NA	"prevalence"	30	3
+"GH19_1"	"stand_type"	"pine"	"stand_typepine"	1.00090262691399e-15	0	1.30930734141595	1	1	1	1	NA	"prevalence"	30	2
+"GH24"	"stand_type"	"mixed"	"stand_typemixed"	0	0	1.04744572863061	1	1	0.438045462985514	0.820713440103433	NA	"prevalence"	30	6
+"GH24"	"stand_type"	"pine"	"stand_typepine"	8.3324249082111e-16	0	1.04744572863061	0.999999999999999	1	0.841964241797376	1	NA	"prevalence"	30	6
+"GH26"	"stand_type"	"pine"	"stand_typepine"	2.58035847411328e-16	0	1.30930734141595	1	1	1	1	NA	"prevalence"	30	2
+"GH29"	"stand_type"	"mixed"	"stand_typemixed"	2.90721454810838e-16	0	1.3092930355547	1	1	0.581453990630936	0.882206054750386	NA	"prevalence"	30	4
+"GH3"	"stand_type"	"mixed"	"stand_typemixed"	2.93652445127219e-16	0	0.881662028300919	1	1	0.243413317088555	0.820713440103433	NA	"prevalence"	30	12
+"GH3"	"stand_type"	"pine"	"stand_typepine"	-6.35814293602408e-17	0	0.88166202830092	1	1	0.896687098622777	1	NA	"prevalence"	30	12
+"GH43_1"	"stand_type"	"mixed"	"stand_typemixed"	6.22934206728887e-16	0	2.48867908212348	1	1	1	1	NA	"prevalence"	30	2
+"GH43_10"	"stand_type"	"mixed"	"stand_typemixed"	4.36086947025223e-16	0	1.30930734141595	1	1	1	1	NA	"prevalence"	30	2
+"GH43_26"	"stand_type"	"pine"	"stand_typepine"	5.6365897751628e-17	0	1.30930734141595	1	1	1	1	NA	"prevalence"	30	2
+"AA3_2"	"stand_type"	"mixed"	"stand_typemixed"	NA	NA	NA	NA	NA	0.454241215620351	0.820713440103433	"No data points have the baseline factor level"	"abundance"	30	2
+"AA3_2"	"stand_type"	"pine"	"stand_typepine"	NA	NA	NA	NA	NA	0.454241215620351	0.820713440103433	"No data points have the baseline factor level"	"abundance"	30	2
+"AA5_2"	"stand_type"	"mixed"	"stand_typemixed"	NA	NA	NA	NA	NA	0.159293837788374	0.820713440103433	"Fitting error (NA p-value returned from fitting procedure)"	"abundance"	30	4
+"CE4"	"stand_type"	"mixed"	"stand_typemixed"	NA	NA	NA	NA	NA	0.257695747170423	0.820713440103433	"Fitting error (NA p-value returned from fitting procedure)"	"abundance"	30	7
+"CE5"	"stand_type"	"mixed"	"stand_typemixed"	NA	NA	NA	NA	NA	0.041087454039406	0.820713440103433	"Fitting error (NA p-value returned from fitting procedure)"	"abundance"	30	8
+"GH1"	"stand_type"	"mixed"	"stand_typemixed"	1.42905463401936	NA	NA	NA	NA	1	1	"Fitting error (NA p-value returned from fitting procedure)"	"abundance"	30	3
+"GH1"	"stand_type"	"pine"	"stand_typepine"	2.0920268800396	NA	NA	NA	NA	1	1	"Fitting error (NA p-value returned from fitting procedure)"	"abundance"	30	3
+"GH10"	"stand_type"	"mixed"	"stand_typemixed"	NA	NA	NA	NA	NA	0.257695747170423	0.820713440103433	"No data points have the baseline factor level"	"abundance"	30	3
+"GH10"	"stand_type"	"pine"	"stand_typepine"	NA	NA	NA	NA	NA	0.454241215620351	0.820713440103433	"No data points have the baseline factor level"	"abundance"	30	3
+"GH105"	"stand_type"	"mixed"	"stand_typemixed"	NA	NA	NA	NA	NA	0.257695747170422	0.820713440103433	"No data points have the baseline factor level"	"abundance"	30	3
+"GH105"	"stand_type"	"pine"	"stand_typepine"	NA	NA	NA	NA	NA	0.454241215620351	0.820713440103433	"No data points have the baseline factor level"	"abundance"	30	3
+"GH18"	"stand_type"	"pine"	"stand_typepine"	NA	NA	NA	NA	NA	0.257695747170423	0.820713440103433	"Fitting error (NA p-value returned from fitting procedure)"	"abundance"	30	3
+"GH19_1"	"stand_type"	"mixed"	"stand_typemixed"	NA	NA	NA	NA	NA	0.454241215620352	0.820713440103433	"Fitting error (NA p-value returned from fitting procedure)"	"abundance"	30	2
+"GH19_1"	"stand_type"	"pine"	"stand_typepine"	-0.550702281108191	NA	NA	NA	NA	1	1	"Fitting error (NA p-value returned from fitting procedure)"	"abundance"	30	2
+"GH26"	"stand_type"	"mixed"	"stand_typemixed"	NA	NA	NA	NA	NA	0.454241215620351	0.820713440103433	"Fitting error (NA p-value returned from fitting procedure)"	"abundance"	30	2
+"GH26"	"stand_type"	"pine"	"stand_typepine"	0.029504189167701	NA	NA	NA	NA	1	1	"Fitting error (NA p-value returned from fitting procedure)"	"abundance"	30	2
+"GH43_1"	"stand_type"	"mixed"	"stand_typemixed"	NA	NA	NA	NA	NA	1	1	"No data points have the baseline factor level"	"abundance"	30	2
+"GH43_1"	"stand_type"	"pine"	"stand_typepine"	NA	NA	NA	NA	NA	0.257695747170423	0.820713440103433	"No data points have the baseline factor level"	"abundance"	30	2
+"GH43_10"	"stand_type"	"mixed"	"stand_typemixed"	1.42880027001221	NA	NA	NA	NA	1	1	"Fitting error (NA p-value returned from fitting procedure)"	"abundance"	30	2
+"GH43_10"	"stand_type"	"pine"	"stand_typepine"	NA	NA	NA	NA	NA	0.454241215620351	0.820713440103433	"Fitting error (NA p-value returned from fitting procedure)"	"abundance"	30	2
+"GH43_26"	"stand_type"	"mixed"	"stand_typemixed"	NA	NA	NA	NA	NA	0.454241215620351	0.820713440103433	"Fitting error (NA p-value returned from fitting procedure)"	"abundance"	30	2
+"GH43_26"	"stand_type"	"pine"	"stand_typepine"	-1.21234215415796	NA	NA	NA	NA	1	1	"Fitting error (NA p-value returned from fitting procedure)"	"abundance"	30	2
+"GH51_1"	"stand_type"	"mixed"	"stand_typemixed"	NA	NA	NA	NA	NA	0.257695747170422	0.820713440103433	"No data points have the baseline factor level"	"abundance"	30	3
+"GH51_1"	"stand_type"	"pine"	"stand_typepine"	NA	NA	NA	NA	NA	0.45424121562035	0.820713440103433	"No data points have the baseline factor level"	"abundance"	30	3

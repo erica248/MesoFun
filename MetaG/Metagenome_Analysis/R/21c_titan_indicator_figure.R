@@ -10,7 +10,7 @@
 # raw and partial on AM basal area (residuals of ranks), since the taxa were selected for tracking
 # AM basal area, which also predicts CAZymes. p-values use the spatially constrained null (Moran
 # spectral randomization of CAZy, or of its residuals for partial rho), BH across taxa.
-# Requires script 21 (TITAN_GRADIENT=am_basal_area) to have run. Outputs to figures/21/am_basal_area/
+# Requires script 21 (TITAN_GRADIENT=am_basal_area) to have run. Outputs to figures/Other_Analyses/21/am_basal_area/
 
 suppressMessages(library(dplyr))
 source("R/00_config.R")

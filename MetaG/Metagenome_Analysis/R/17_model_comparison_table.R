@@ -5,7 +5,7 @@
 # Family chosen per response: Gaussian if residuals are normal and <5% zeros,
 # else Tweedie GLM via glmmTMB (log link; power p estimated by ML internally).
 # Best model selected by ΔAIC < 2 rule (simpler model wins only if ΔAIC strictly < 2).
-# Outputs to figures/17/
+# Figure 3a. Outputs to figures/Figure3a_MetagenomeCAZymes_LMs/
 
 suppressMessages({
   library(dplyr)
@@ -242,7 +242,7 @@ sap_pct_df <- its_clean %>%
   select(stake, sap_pct)
 
 stand_order <- STAND_ORDER
-out_dir     <- file.path(FIG_DIR, "17")
+out_dir     <- paper_dir("fig3a")
 dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
 
 cazy_long_v2 <- all_cazy_v2 %>%
@@ -292,8 +292,8 @@ results_list <- lapply(RESPONSE_DEFS, function(rd) {
 results_df <- do.call(rbind, Filter(Negate(is.null), results_list))
 
 write.csv(results_df[, !names(results_df) %in% "section"],
-          file.path(out_dir, "17_model_comparison_table.csv"), row.names = FALSE)
-cat("CSV saved to", file.path(out_dir, "17_model_comparison_table.csv"), "\n")
+          file.path(out_dir, "Figure3a_MetagenomeCAZymes_LMs.csv"), row.names = FALSE)
+cat("CSV saved to", file.path(out_dir, "Figure3a_MetagenomeCAZymes_LMs.csv"), "\n")
 
 # === kable visualization ===
 
@@ -412,11 +412,11 @@ html_str <- paste0(
   '</body></html>'
 )
 
-html_path <- file.path(out_dir, "17_model_comparison_table.html")
+html_path <- file.path(out_dir, "Figure3a_MetagenomeCAZymes_LMs.html")
 writeLines(html_str, html_path, useBytes = TRUE)
 cat("HTML saved to", html_path, "\n")
 
-png_path <- file.path(out_dir, "17_model_comparison_table.png")
+png_path <- file.path(out_dir, "Figure3a_MetagenomeCAZymes_LMs.png")
 tryCatch(
   webshot2::webshot(
     url      = paste0("file://", normalizePath(html_path, mustWork = TRUE)),

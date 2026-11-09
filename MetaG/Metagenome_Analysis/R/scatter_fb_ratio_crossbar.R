@@ -5,7 +5,7 @@
 #   Rows  = origins (Plant Biomass, Fungal Biomass, Bacterial Biomass)
 #   Cols  = "All [Origin]" | dotted gap | substrate sub-panels
 # Uses gaussian_cld for CLD letters (log-ratios are continuous/approx. normal).
-# Output: figures/scatter_fb_ratio/fb_ratio_crossbar.png
+# Output: figures/Other_Analyses/scatter_fb_ratio/fb_ratio_crossbar.png
 #
 # Run after scatter_fb_ratio_am.R (shares the same output directory).
 
@@ -18,9 +18,7 @@ source("R/00_config.R")
 source("R/utils_base_plots.R")
 source("R/utils_stats.R")
 
-PROJECT_DIR <- PROJECT_ROOT
-RATIO_DIR   <- file.path(PROJECT_DIR,
-                "MetaG/CAZy_readMapping_data/data/cazy_ratios")
+RATIO_DIR   <- file.path(DATA_DIR, "cazy_ratios")
 OUT_DIR     <- file.path(FIG_DIR, "scatter_fb_ratio")
 
 # ── Load ratio files ──────────────────────────────────────────────────────────

@@ -1,0 +1,21 @@
+"Variable_Type","Variable","Protein_R2","Protein_p","Protein_n","CAZyme_R2","CAZyme_p","CAZyme_n"
+"Abiotic","VWC (2024 average)",0.005,0.8022,15,0.003,0.8564,15
+"Abiotic","VWC (2026-06-15)",0,0.9744,23,0,0.9411,23
+"Abiotic","Carbon:Nitrogen Ratio",0.026,0.4477,24,0.057,0.2606,24
+"Abiotic","Soil pH",0.233,0.017,24,0.396,0.001,24
+"Plant","Total Basal Area (cm2 per m2)",0.002,0.8433,24,0.002,0.8386,24
+"Plant","EM Trees (% Basal Area)",0.048,0.3039,24,0.02,0.5063,24
+"Plant","AM Basal Area (cm2 per m2)",0.04,0.3509,24,0.006,0.7137,24
+"Plant","Tree Diversity by Basal Area",0.063,0.2352,24,0.03,0.4214,24
+"Plant","Total Stems (per m2)",0.058,0.2569,24,0.012,0.6098,24
+"Plant","Tree Diversity by Stem Density",0,0.9431,24,0.001,0.904,24
+"Plant","EM Stems (% of Total)",0.007,0.6938,24,0.005,0.7457,24
+"Plant","AM Stems (per m2)",0.053,0.2787,24,0.01,0.6407,24
+"Plant","Herbaceous Richness",0.15,0.0679,23,0.13,0.0906,23
+"Fungal","ITS Copies (qPCR)",0.005,0.7318,24,0,0.9926,24
+"Fungal","ITS OTU Richness",0.055,0.2698,24,0.083,0.1713,24
+"Fungal","EMF OTU Richness",0.008,0.6872,24,0,0.9197,24
+"Fungal","Saprotroph OTU Richness",0.073,0.2031,24,0.091,0.1519,24
+"Fungal","Saprotroph Relative Abundance",0.008,0.6704,24,0.001,0.8609,24
+"Fungal","Ectomycorrhizal Relative Abundance",0.102,0.1284,24,0.114,0.1066,24
+"Fungal","Plant Pathogen Relative Abundance",0.023,0.4838,24,0.011,0.6203,24

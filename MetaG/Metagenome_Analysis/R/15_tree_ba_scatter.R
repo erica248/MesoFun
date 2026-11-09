@@ -2,7 +2,7 @@
 # soil abiotic variables (pH, C:N ratio). Reveals collinearity between stand
 # composition and soil chemistry.
 # Layout: 2 rows (pH, C:N) x 3 cols (Pine/Oak/Maple BA) + legend column.
-# Outputs to figures/15/
+# Outputs to figures/Other_Analyses/15/
 
 suppressMessages({
   library(dplyr)

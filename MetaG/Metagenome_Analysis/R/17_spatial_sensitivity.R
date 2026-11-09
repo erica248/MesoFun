@@ -9,7 +9,8 @@
 #              trend surface, and spatial-cluster fixed effects (within-cluster effects only).
 #   Model selection: M1/M2/M3 by the Table 17 dAIC < 2 rule, under OLS and exponential GLS.
 # All Table 17 responses are currently Gaussian, which GLS requires; any that are not get flagged.
-# Outputs to figures/17/ as 17_spatial_*
+# Checks on the Figure 3a models themselves. Outputs to figures/SupplementalTableX_CazymeSpatialStats/
+# as Fig3aModels_*
 
 suppressMessages({
   library(dplyr)
@@ -117,7 +118,7 @@ names(model_data) <- vapply(RESPONSE_DEFS, `[[`, character(1), "name")
 d_ref <- model_data[[1]]
 stopifnot(all(vapply(model_data, function(d) identical(d$stake, d_ref$stake), logical(1))))
 
-out_dir <- file.path(FIG_DIR, "17")
+out_dir <- paper_dir("spatial_stats")
 dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
 
 cat("Stakes:", nrow(d_ref), " Spatial clusters:", paste(table(d_ref$block), collapse = ", "), "\n")
@@ -182,8 +183,8 @@ moran_df <- do.call(rbind, lapply(names(MORAN_WEIGHTS), function(wn) {
     }))
   )
 }))
-write.csv(moran_df, file.path(out_dir, "17_spatial_morans_i.csv"), row.names = FALSE)
-cat("CSV saved to", file.path(out_dir, "17_spatial_morans_i.csv"), "\n")
+write.csv(moran_df, file.path(out_dir, "Fig3aModels_MoransI_residuals.csv"), row.names = FALSE)
+cat("CSV saved to", file.path(out_dir, "Fig3aModels_MoransI_residuals.csv"), "\n")
 
 # --- Power of Moran's I, and OLS false positives for am_ba, under exponential errors ---
 XtX_inv   <- chol2inv(qr.R(qr_m3))
@@ -211,8 +212,8 @@ power_df <- do.call(rbind, lapply(ASSUMED_RANGES, function(rng) {
     )
   }))
 }))
-write.csv(power_df, file.path(out_dir, "17_spatial_moran_power.csv"), row.names = FALSE)
-cat("CSV saved to", file.path(out_dir, "17_spatial_moran_power.csv"), "\n")
+write.csv(power_df, file.path(out_dir, "Fig3aModels_MoransI_power.csv"), row.names = FALSE)
+cat("CSV saved to", file.path(out_dir, "Fig3aModels_MoransI_power.csv"), "\n")
 
 # --- GLS helpers ---
 # Fit an exponential GLS with a free range from each start and keep the best likelihood.
@@ -316,11 +317,11 @@ terms_df     <- do.call(rbind, lapply(fit_results, `[[`, "terms"))
 selection_df <- do.call(rbind, lapply(fit_results, `[[`, "selection"))
 rownames(terms_df) <- NULL
 
-write.csv(terms_df, file.path(out_dir, "17_spatial_sensitivity_all_terms.csv"), row.names = FALSE)
-cat("CSV saved to", file.path(out_dir, "17_spatial_sensitivity_all_terms.csv"), "\n")
+write.csv(terms_df, file.path(out_dir, "Fig3aModels_spatial_sensitivity_all_terms.csv"), row.names = FALSE)
+cat("CSV saved to", file.path(out_dir, "Fig3aModels_spatial_sensitivity_all_terms.csv"), "\n")
 write.csv(selection_df[, names(selection_df) != "section"],
-          file.path(out_dir, "17_spatial_gls_model_selection.csv"), row.names = FALSE)
-cat("CSV saved to", file.path(out_dir, "17_spatial_gls_model_selection.csv"), "\n")
+          file.path(out_dir, "Fig3aModels_GLS_model_selection.csv"), row.names = FALSE)
+cat("CSV saved to", file.path(out_dir, "Fig3aModels_GLS_model_selection.csv"), "\n")
 
 # === kable visualization ===
 
@@ -420,11 +421,11 @@ html_str <- paste0(
   '</body></html>'
 )
 
-html_path <- file.path(out_dir, "17_spatial_sensitivity_table.html")
+html_path <- file.path(out_dir, "Fig3aModels_spatial_sensitivity_table.html")
 writeLines(html_str, html_path, useBytes = TRUE)
 cat("HTML saved to", html_path, "\n")
 
-png_path <- file.path(out_dir, "17_spatial_sensitivity_table.png")
+png_path <- file.path(out_dir, "Fig3aModels_spatial_sensitivity_table.png")
 tryCatch(
   webshot2::webshot(
     url      = paste0("file://", normalizePath(html_path, mustWork = TRUE)),

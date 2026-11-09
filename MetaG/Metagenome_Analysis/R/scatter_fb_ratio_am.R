@@ -4,8 +4,8 @@
 # Responses: overall F:B ratio, ratio by origin (3 categories), ratio by
 # substrate (9 categories).  Points coloured by stand type; OLS fit + 95% CI.
 #
-# Ratio files from: CAZy_readMapping_data/data/cazy_ratios/
-# Output:           figures/scatter_fb_ratio/
+# Ratio files from: data/cazy_ratios/
+# Output:           figures/Other_Analyses/scatter_fb_ratio/
 
 suppressMessages(library(readr))
 suppressMessages(library(dplyr))
@@ -13,9 +13,7 @@ suppressMessages(library(stringr))
 
 source("R/00_config.R")
 
-PROJECT_DIR <- PROJECT_ROOT
-RATIO_DIR   <- file.path(PROJECT_DIR,
-                "MetaG/CAZy_readMapping_data/data/cazy_ratios")
+RATIO_DIR   <- file.path(DATA_DIR, "cazy_ratios")
 OUT_DIR     <- file.path(FIG_DIR, "scatter_fb_ratio")
 
 # ── Load stake covariates ─────────────────────────────────────────────────────

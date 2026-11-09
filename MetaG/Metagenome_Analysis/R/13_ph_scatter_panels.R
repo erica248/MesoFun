@@ -1,7 +1,7 @@
 # Figure: pH vs. CAZyme pseudo-genome counts, paneled by origin x substrate.
 # Layout: "All [Origin]" column leftmost, dotted-line gap, then individual substrates.
 # Y-axis label only on leftmost (All) panel per row. Boxes around each panel.
-# Outputs to figures/13/
+# Outputs to figures/Other_Analyses/13/
 
 suppressMessages({
   library(dplyr)

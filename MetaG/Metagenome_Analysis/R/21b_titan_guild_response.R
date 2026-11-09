@@ -13,7 +13,7 @@
 #   rho of the guild's total relative abundance (all its OTUs) with AM basal area and with Total
 #   CAZy genes per genome (is a guild that shifts with AM basal area also linked to the CAZymes?).
 # Relative abundances are shares of fungal ITS reads, not absolute fungal biomass.
-# Requires script 21 (TITAN_GRADIENT=am_basal_area) to have run. Outputs to figures/21/am_basal_area/
+# Requires script 21 (TITAN_GRADIENT=am_basal_area) to have run. Outputs to figures/Other_Analyses/21/am_basal_area/
 
 suppressMessages({
   library(dplyr)

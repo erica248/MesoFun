@@ -2,7 +2,7 @@
 # Rows = individual CAZy families (>=20 total hits + known annotation).
 # Columns = individual samples ordered by stand type + optional mean columns.
 # MaAsLin3 differential abundance → CLD letters on mean columns.
-# Outputs to figures/11/
+# Outputs to figures/Other_Analyses/11/
 
 suppressMessages({
   library(dplyr)

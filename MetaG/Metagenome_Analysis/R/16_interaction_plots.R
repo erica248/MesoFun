@@ -1,7 +1,7 @@
 # Figure 16: Interaction plots — pH and C:N vs. CAZy aggregate pseudo-genome counts,
 # with separate OLS regression lines + 95% CI ribbons per stand type.
 # Layout: 4 rows (Total, Plant, Fungal, Bacterial) x 2 cols (pH, C:N) + legend.
-# Outputs to figures/16/
+# Outputs to figures/Other_Analyses/16/
 
 suppressMessages({
   library(dplyr)

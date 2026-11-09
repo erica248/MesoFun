@@ -1,229 +1,403 @@
 "feature"	"metadata"	"value"	"name"	"coef"	"null_hypothesis"	"stderr"	"pval_individual"	"qval_individual"	"pval_joint"	"qval_joint"	"error"	"model"	"N"	"N_not_zero"
-"AA1"	"stand_type"	"ash"	"stand_typeash"	3.77948989399959	0.670274389161353	0.564165034387703	0.0576629044025208	0.902244727798237	0.112000798260907	0.846184057333181	NA	"abundance"	40	4
-"AA3_2"	"stand_type"	"mixed"	"stand_typemixed"	0.969216859248939	-0.870186964904171	1.01611726149938	0.335649436729084	0.902244727798237	0.558638329081617	0.950518947989617	NA	"abundance"	40	4
-"AA5_2"	"stand_type"	"ash"	"stand_typeash"	-1.00713620308233	0.670274389161353	1.51533025167017	0.357477737486025	0.902244727798237	0.587165142173922	0.984365091291575	NA	"abundance"	40	6
-"AA6"	"stand_type"	"ash"	"stand_typeash"	-1.24584951517214	0.670274389161353	1.10766612937267	0.156615107900712	0.902244727798237	0.288701923778672	0.846184057333181	NA	"abundance"	40	11
-"CE4"	"stand_type"	"oak"	"stand_typeoak"	0.937301093270882	-0.516560220592856	0.899322827394042	0.135988559059372	0.902244727798237	0.253484229923699	0.846184057333181	NA	"abundance"	40	14
-"CE5"	"stand_type"	"ash"	"stand_typeash"	-0.101500566942713	0.670274389161353	0.843244848471327	0.438542532101136	0.902244727798237	0.684765511740596	1	NA	"abundance"	40	9
-"CE5"	"stand_type"	"oak"	"stand_typeoak"	0.731549543970542	-0.516560220592856	0.562163232314218	0.0877460208627485	0.902244727798237	0.167792677548251	0.846184057333181	NA	"abundance"	40	9
-"GH10"	"stand_type"	"mixed"	"stand_typemixed"	-1.66958415795753	-0.870186964904171	0.0158153539007449	0.312649786032801	0.902244727798237	0.527549683359245	0.911222180347788	NA	"abundance"	40	3
-"GH20"	"stand_type"	"mixed"	"stand_typemixed"	1.70168014103092	-0.870186964904171	0.377433698698564	0.020171261081495	0.902244727798237	0.0399356423893722	0.846184057333181	NA	"abundance"	40	6
-"GH24"	"stand_type"	"ash"	"stand_typeash"	1.83646839905132	0.670274389161353	0.578142447078364	0.232082272419228	0.902244727798237	0.410302363667183	0.846184057333181	NA	"abundance"	40	7
-"GH24"	"stand_type"	"mixed"	"stand_typemixed"	0.0697170347259595	-0.870186964904171	0.472051331328673	0.208278422212407	0.902244727798237	0.373176943265525	0.846184057333181	NA	"abundance"	40	7
-"GH25"	"stand_type"	"ash"	"stand_typeash"	-1.37491631790789	0.670274389161353	1.00890000880435	0.120161683940296	0.902244727798237	0.225884537593224	0.846184057333181	NA	"abundance"	40	10
-"GH25"	"stand_type"	"mixed"	"stand_typemixed"	-2.01602643698092	-0.870186964904171	1.30248431069592	0.412269779467878	0.902244727798237	0.298228405409207	0.846184057333181	NA	"abundance"	40	10
-"GH29"	"stand_type"	"oak"	"stand_typeoak"	0.61136354252727	-0.516560220592856	0.304260903655229	0.219901624263425	0.902244727798237	0.391446524173158	0.846184057333181	NA	"abundance"	40	5
-"GH3"	"stand_type"	"mixed"	"stand_typemixed"	0.406153041085738	-0.870186964904171	0.545431959080377	0.074264455000032	0.902244727798237	0.143013700723612	0.846184057333181	NA	"abundance"	40	20
-"GH43_1"	"stand_type"	"ash"	"stand_typeash"	-0.567031332753039	0.670274389161353	1.00520757702675	0.458859250054001	0.902244727798237	0.707166688747882	1	NA	"abundance"	40	3
-"AA1"	"stand_type"	"ash"	"stand_typeash"	1.13789226283655	0	1.12509062327204	0.311835394212284	0.902244727798237	0.112000798260907	0.846184057333181	NA	"prevalence"	40	4
-"AA1"	"stand_type"	"mixed"	"stand_typemixed"	-1.4006354783896	0	1.89657267772948	0.460205364514535	0.902244727798237	0.460205364514535	0.846184057333181	NA	"prevalence"	40	4
-"AA1"	"stand_type"	"oak"	"stand_typeoak"	-1.4006354783896	0	1.89657267772948	0.460205364514535	0.902244727798237	0.460205364514535	0.846184057333181	NA	"prevalence"	40	4
-"AA3"	"stand_type"	"ash"	"stand_typeash"	2.05997467890301	0	1.81755444062183	0.257055903958436	0.902244727798237	0.257055903958436	0.846184057333181	NA	"prevalence"	40	2
-"AA3_2"	"stand_type"	"oak"	"stand_typeoak"	-1.4006354783896	0	1.89657267772948	0.460205364514536	0.902244727798237	0.460205364514536	0.846184057333181	NA	"prevalence"	40	4
-"AA5"	"stand_type"	"ash"	"stand_typeash"	2.05997467890301	0	1.81755444062183	0.257055903958437	0.902244727798237	0.257055903958437	0.846184057333181	NA	"prevalence"	40	2
-"AA5_1"	"stand_type"	"ash"	"stand_typeash"	2.05997467890301	0	1.81755444062183	0.257055903958436	0.902244727798237	0.257055903958436	0.846184057333181	NA	"prevalence"	40	2
-"AA5_2"	"stand_type"	"mixed"	"stand_typemixed"	-1.40063547838959	0	1.89657267772948	0.460205364514536	0.902244727798237	0.460205364514536	0.846184057333181	NA	"prevalence"	40	6
-"AA5_2"	"stand_type"	"oak"	"stand_typeoak"	1.13789226283655	0	1.12509062327204	0.311835394212283	0.902244727798237	0.526429475341036	0.911222180347788	NA	"prevalence"	40	6
-"AA6"	"stand_type"	"mixed"	"stand_typemixed"	-1.13789226263796	0	1.12508418835737	0.311832626760559	0.902244727798237	0.526425666408727	0.911222180347788	NA	"prevalence"	40	11
-"CE1"	"stand_type"	"ash"	"stand_typeash"	2.52050728044893	0	1.03966867678328	0.0153363647295911	0.902244727798237	0.0304375253760632	0.846184057333181	NA	"prevalence"	40	14
-"CE4"	"stand_type"	"ash"	"stand_typeash"	0.78170057790139	0	0.896650734618053	0.383317210145257	0.902244727798237	0.619702336696971	1	NA	"prevalence"	40	14
-"CE4"	"stand_type"	"mixed"	"stand_typemixed"	-3.32022831912753	0	1.77063309333876	0.0607700963376528	0.902244727798237	0.0607700963376528	0.846184057333181	NA	"prevalence"	40	14
-"CE4"	"stand_type"	"oak"	"stand_typeoak"	-1.26025364022453	0	0.955274117680045	0.187082657589365	0.902244727798237	0.253484229923699	0.846184057333181	NA	"prevalence"	40	14
-"CE5"	"stand_type"	"mixed"	"stand_typemixed"	-2.05997467890301	0	1.81755444062183	0.257055903958437	0.902244727798237	0.257055903958437	0.846184057333181	NA	"prevalence"	40	9
-"CE5"	"stand_type"	"oak"	"stand_typeoak"	1.63673121145944	0	0.96223167185613	0.088947839159798	0.902244727798237	0.167792677548251	0.846184057333181	NA	"prevalence"	40	9
-"GH1"	"stand_type"	"ash"	"stand_typeash"	-1.40063547838959	0	1.89657267772948	0.460205364514536	0.902244727798237	0.460205364514536	0.846184057333181	NA	"prevalence"	40	3
-"GH10"	"stand_type"	"ash"	"stand_typeash"	-1.40063547838959	0	1.89657267772948	0.460205364514536	0.902244727798237	0.460205364514536	0.846184057333181	NA	"prevalence"	40	3
-"GH10"	"stand_type"	"oak"	"stand_typeoak"	-1.4006354783896	0	1.89657267772948	0.460205364514536	0.902244727798237	0.460205364514536	0.846184057333181	NA	"prevalence"	40	3
-"GH105"	"stand_type"	"ash"	"stand_typeash"	-1.40063547838959	0	1.89657267772948	0.460205364514536	0.902244727798237	0.460205364514536	0.846184057333181	NA	"prevalence"	40	3
-"GH105"	"stand_type"	"oak"	"stand_typeoak"	-1.4006354783896	0	1.89657267772948	0.460205364514536	0.902244727798237	0.460205364514536	0.846184057333181	NA	"prevalence"	40	3
-"GH12"	"stand_type"	"ash"	"stand_typeash"	1.40063547838959	0	1.89657267772947	0.460205364514535	0.902244727798237	0.460205364514535	0.846184057333181	NA	"prevalence"	40	2
-"GH12"	"stand_type"	"oak"	"stand_typeoak"	1.4006354783896	0	1.89657267772948	0.460205364514535	0.902244727798237	0.460205364514535	0.846184057333181	NA	"prevalence"	40	2
-"GH16_21"	"stand_type"	"ash"	"stand_typeash"	2.53852774122614	0	1.78743896248399	0.155548335808246	0.902244727798237	0.155548335808246	0.846184057333181	NA	"prevalence"	40	4
-"GH16_21"	"stand_type"	"mixed"	"stand_typemixed"	1.40063547838959	0	1.89657267772948	0.460205364514536	0.902244727798237	0.460205364514536	0.846184057333181	NA	"prevalence"	40	4
-"GH16_7"	"stand_type"	"ash"	"stand_typeash"	-1.40063547838959	0	1.89657267772948	0.460205364514535	0.902244727798237	0.460205364514535	0.846184057333181	NA	"prevalence"	40	6
-"GH16_7"	"stand_type"	"oak"	"stand_typeoak"	1.13789226283655	0	1.12509062327204	0.311835394212284	0.902244727798237	0.526429475341037	0.911222180347788	NA	"prevalence"	40	6
-"GH16_9"	"stand_type"	"ash"	"stand_typeash"	1.40063547838959	0	1.89657267772948	0.460205364514536	0.902244727798237	0.460205364514536	0.846184057333181	NA	"prevalence"	40	2
-"GH16_9"	"stand_type"	"oak"	"stand_typeoak"	1.4006354783896	0	1.89657267772948	0.460205364514535	0.902244727798237	0.460205364514535	0.846184057333181	NA	"prevalence"	40	2
-"GH17"	"stand_type"	"ash"	"stand_typeash"	2.05997467890301	0	1.81755444062183	0.257055903958437	0.902244727798237	0.257055903958437	0.846184057333181	NA	"prevalence"	40	3
-"GH17"	"stand_type"	"oak"	"stand_typeoak"	1.4006354783896	0	1.89657267772948	0.460205364514535	0.902244727798237	0.460205364514535	0.846184057333181	NA	"prevalence"	40	3
-"GH18"	"stand_type"	"ash"	"stand_typeash"	2.53852774122614	0	1.787438962484	0.155548335808247	0.902244727798237	0.155548335808247	0.846184057333181	NA	"prevalence"	40	6
-"GH18"	"stand_type"	"mixed"	"stand_typemixed"	1.40063547838959	0	1.89657267772948	0.460205364514537	0.902244727798237	0.460205364514537	0.846184057333181	NA	"prevalence"	40	6
-"GH18"	"stand_type"	"oak"	"stand_typeoak"	2.05997467890301	0	1.81755444062184	0.257055903958438	0.902244727798237	0.257055903958438	0.846184057333181	NA	"prevalence"	40	6
-"GH19_1"	"stand_type"	"ash"	"stand_typeash"	-1.40063547838959	0	1.89657267772948	0.460205364514536	0.902244727798237	0.460205364514536	0.846184057333181	NA	"prevalence"	40	2
-"GH19_1"	"stand_type"	"mixed"	"stand_typemixed"	-1.4006354783896	0	1.89657267772948	0.460205364514535	0.902244727798237	0.460205364514535	0.846184057333181	NA	"prevalence"	40	2
-"GH20"	"stand_type"	"ash"	"stand_typeash"	-2.05997467890301	0	1.81755444062183	0.257055903958437	0.902244727798237	0.257055903958437	0.846184057333181	NA	"prevalence"	40	6
-"GH25"	"stand_type"	"ash"	"stand_typeash"	-0.883776068989556	0	0.962231599493667	0.35837546203518	0.902244727798237	0.225884537593224	0.846184057333181	NA	"prevalence"	40	10
-"GH25"	"stand_type"	"mixed"	"stand_typemixed"	-1.5431152693043	0	1.10424599800055	0.162281912221783	0.902244727798237	0.298228405409207	0.846184057333181	NA	"prevalence"	40	10
-"GH26"	"stand_type"	"mixed"	"stand_typemixed"	-1.40063547838959	0	1.89657267772948	0.460205364514536	0.902244727798237	0.460205364514536	0.846184057333181	NA	"prevalence"	40	3
-"GH27"	"stand_type"	"ash"	"stand_typeash"	2.05997467890301	0	1.81755444062183	0.257055903958437	0.902244727798237	0.257055903958437	0.846184057333181	NA	"prevalence"	40	2
-"GH3"	"stand_type"	"ash"	"stand_typeash"	1.63673121145938	0	0.962231599493667	0.0889478151385098	0.902244727798237	0.169983916459105	0.846184057333181	NA	"prevalence"	40	20
-"GH30_10"	"stand_type"	"ash"	"stand_typeash"	2.05997467890301	0	1.81755444062183	0.257055903958436	0.902244727798237	0.257055903958436	0.846184057333181	NA	"prevalence"	40	2
-"GH39"	"stand_type"	"ash"	"stand_typeash"	2.05997467890301	0	1.81755444062183	0.257055903958436	0.902244727798237	0.257055903958436	0.846184057333181	NA	"prevalence"	40	2
-"GH43_1"	"stand_type"	"mixed"	"stand_typemixed"	-2.05997467890301	0	1.81755444062183	0.257055903958437	0.902244727798237	0.257055903958437	0.846184057333181	NA	"prevalence"	40	3
-"GH43_1"	"stand_type"	"oak"	"stand_typeoak"	-2.05997467890301	0	1.81755444062183	0.257055903958436	0.902244727798237	0.257055903958436	0.846184057333181	NA	"prevalence"	40	3
-"GH43_10"	"stand_type"	"mixed"	"stand_typemixed"	1.4006354783896	0	1.89657267772947	0.460205364514535	0.902244727798237	0.460205364514535	0.846184057333181	NA	"prevalence"	40	2
-"GH43_10"	"stand_type"	"oak"	"stand_typeoak"	1.4006354783896	0	1.89657267772948	0.460205364514534	0.902244727798237	0.460205364514534	0.846184057333181	NA	"prevalence"	40	2
-"GH43_12"	"stand_type"	"ash"	"stand_typeash"	1.40063547838959	0	1.89657267772947	0.460205364514535	0.902244727798237	0.460205364514535	0.846184057333181	NA	"prevalence"	40	2
-"GH43_12"	"stand_type"	"oak"	"stand_typeoak"	1.40063547838959	0	1.89657267772948	0.460205364514535	0.902244727798237	0.460205364514535	0.846184057333181	NA	"prevalence"	40	2
-"GH43_24"	"stand_type"	"mixed"	"stand_typemixed"	-1.40063547838959	0	1.89657267772948	0.460205364514535	0.902244727798237	0.460205364514535	0.846184057333181	NA	"prevalence"	40	2
-"GH43_24"	"stand_type"	"oak"	"stand_typeoak"	-1.4006354783896	0	1.89657267772948	0.460205364514535	0.902244727798237	0.460205364514535	0.846184057333181	NA	"prevalence"	40	2
-"GH43_26"	"stand_type"	"ash"	"stand_typeash"	-1.40063547838959	0	1.89657267772948	0.460205364514536	0.902244727798237	0.460205364514536	0.846184057333181	NA	"prevalence"	40	2
-"GH43_26"	"stand_type"	"mixed"	"stand_typemixed"	-1.40063547838959	0	1.89657267772948	0.460205364514536	0.902244727798237	0.460205364514536	0.846184057333181	NA	"prevalence"	40	2
-"GH43_30"	"stand_type"	"ash"	"stand_typeash"	2.05997467890301	0	1.81755444062183	0.257055903958436	0.902244727798237	0.257055903958436	0.846184057333181	NA	"prevalence"	40	2
-"GH5_40"	"stand_type"	"ash"	"stand_typeash"	2.53852774122614	0	1.78743896248399	0.155548335808244	0.902244727798237	0.155548335808244	0.846184057333181	NA	"prevalence"	40	3
-"GH5_41"	"stand_type"	"ash"	"stand_typeash"	1.40063547838959	0	1.89657267772947	0.460205364514535	0.902244727798237	0.460205364514535	0.846184057333181	NA	"prevalence"	40	2
-"GH5_41"	"stand_type"	"mixed"	"stand_typemixed"	1.40063547838959	0	1.89657267772947	0.460205364514535	0.902244727798237	0.460205364514535	0.846184057333181	NA	"prevalence"	40	2
-"GH51_1"	"stand_type"	"ash"	"stand_typeash"	-1.40063547838959	0	1.89657267772948	0.460205364514536	0.902244727798237	0.460205364514536	0.846184057333181	NA	"prevalence"	40	3
-"GH51_1"	"stand_type"	"oak"	"stand_typeoak"	-1.40063547838959	0	1.89657267772948	0.460205364514536	0.902244727798237	0.460205364514536	0.846184057333181	NA	"prevalence"	40	3
-"CE4"	"stand_type"	"ash"	"stand_typeash"	1.19089913648793	0.670274389161353	0.629394868900706	0.515393855392627	0.929365860098	0.619702336696971	1	NA	"abundance"	40	14
-"GH105"	"stand_type"	"mixed"	"stand_typemixed"	0.322446060488343	-0.870186964904171	1.15898182013794	0.484149971746022	0.929365860098	0.73389874835037	1	NA	"abundance"	40	3
-"AA3_2"	"stand_type"	"ash"	"stand_typeash"	0.659339200513415	0	1.17234594322366	0.573836638449771	0.929365860098	0.818384789272209	1	NA	"prevalence"	40	4
-"AA5_2"	"stand_type"	"ash"	"stand_typeash"	0.659339200513415	0	1.17234594322366	0.573836638449771	0.929365860098	0.587165142173922	0.984365091291575	NA	"prevalence"	40	6
-"CE1"	"stand_type"	"mixed"	"stand_typemixed"	-0.659339200314748	0	1.17233976752493	0.573834620474732	0.929365860098	0.818383069294085	1	NA	"prevalence"	40	14
-"CE5"	"stand_type"	"ash"	"stand_typeash"	-0.659339200513415	0	1.17234594322366	0.573836638449771	0.929365860098	0.684765511740596	1	NA	"prevalence"	40	9
-"GH10"	"stand_type"	"mixed"	"stand_typemixed"	0.659339200513413	0	1.17234594322366	0.573836638449772	0.929365860098	0.527549683359245	0.911222180347788	NA	"prevalence"	40	3
-"GH105"	"stand_type"	"mixed"	"stand_typemixed"	0.659339200513414	0	1.17234594322366	0.573836638449772	0.929365860098	0.73389874835037	1	NA	"prevalence"	40	3
-"GH16_7"	"stand_type"	"mixed"	"stand_typemixed"	0.659339200513414	0	1.17234594322366	0.573836638449772	0.929365860098	0.818384789272209	1	NA	"prevalence"	40	6
-"GH20"	"stand_type"	"mixed"	"stand_typemixed"	-0.659339200513413	0	1.17234594322366	0.573836638449772	0.929365860098	0.0399356423893722	0.846184057333181	NA	"prevalence"	40	6
-"GH24"	"stand_type"	"ash"	"stand_typeash"	-0.659339200314747	0	1.17233976752493	0.573834620474733	0.929365860098	0.410302363667183	0.846184057333181	NA	"prevalence"	40	7
-"GH29"	"stand_type"	"ash"	"stand_typeash"	-0.659339200314746	0	1.17233976752493	0.573834620474733	0.929365860098	0.818383069294085	1	NA	"prevalence"	40	5
-"GH29"	"stand_type"	"mixed"	"stand_typemixed"	-0.659339200314746	0	1.17233976752493	0.573834620474733	0.929365860098	0.818383069294085	1	NA	"prevalence"	40	5
-"GH29"	"stand_type"	"oak"	"stand_typeoak"	-0.659339200314747	0	1.17233976752493	0.573834620474732	0.929365860098	0.391446524173158	0.846184057333181	NA	"prevalence"	40	5
-"GH43_1"	"stand_type"	"ash"	"stand_typeash"	-0.659339200513415	0	1.17234594322366	0.573836638449771	0.929365860098	0.707166688747882	1	NA	"prevalence"	40	3
-"GH51_1"	"stand_type"	"mixed"	"stand_typemixed"	0.659339200513415	0	1.17234594322366	0.573836638449771	0.929365860098	0.818384789272209	1	NA	"prevalence"	40	3
-"AA3_2"	"stand_type"	"ash"	"stand_typeash"	1.27988993331911	0.670274389161353	0.879983361682341	0.640164466337167	0.96347985337614	0.818384789272209	1	NA	"abundance"	40	4
-"AA5_2"	"stand_type"	"oak"	"stand_typeoak"	-1.23188526423038	-0.516560220592856	1.42866706225746	0.639168813061175	0.96347985337614	0.526429475341036	0.911222180347788	NA	"abundance"	40	6
-"GH16_7"	"stand_type"	"mixed"	"stand_typemixed"	-1.49997766559747	-0.870186964904171	1.19593417321493	0.627350660106173	0.96347985337614	0.818384789272209	1	NA	"abundance"	40	6
-"GH24"	"stand_type"	"oak"	"stand_typeoak"	-0.246736786925131	-0.516560220592856	0.472051331328673	0.604198625632784	0.96347985337614	0.843341272049023	1	NA	"abundance"	40	7
-"GH3"	"stand_type"	"oak"	"stand_typeoak"	-0.26706118285856	-0.516560220592856	0.545431959080377	0.637444572581265	0.96347985337614	0.868553562049219	1	NA	"abundance"	40	20
-"CE1"	"stand_type"	"oak"	"stand_typeoak"	0.478553062323213	0	0.986075482838751	0.627455909378368	0.96347985337614	0.861210900542902	1	NA	"prevalence"	40	14
-"GH20"	"stand_type"	"oak"	"stand_typeoak"	0.478553062323135	0	0.986075622500046	0.627455958129242	0.96347985337614	0.861210936866599	1	NA	"prevalence"	40	6
-"AA6"	"stand_type"	"oak"	"stand_typeoak"	0.405223006666342	0	0.904059484456367	0.653990068198643	0.964797229322751	0.88027712709482	1	NA	"prevalence"	40	11
-"GH25"	"stand_type"	"oak"	"stand_typeoak"	-0.405223006666343	0	0.904059484456367	0.653990068198643	0.964797229322751	0.88027712709482	1	NA	"prevalence"	40	10
-"CE1"	"stand_type"	"mixed"	"stand_typemixed"	-1.49197450548316	-0.870186964904171	1.51107479233273	0.678374374612078	0.988551821868706	0.818383069294085	1	NA	"abundance"	40	14
-"GH29"	"stand_type"	"ash"	"stand_typeash"	0.992230023816521	0.670274389161353	0.304260903655229	0.68336132652669	0.988551821868706	0.818383069294085	1	NA	"abundance"	40	5
-"AA6"	"stand_type"	"mixed"	"stand_typemixed"	-0.847292646179837	-0.870186964904171	1.56647646274015	0.98804717388793	1	0.526425666408727	0.911222180347788	NA	"abundance"	40	11
-"AA6"	"stand_type"	"oak"	"stand_typeoak"	-0.697779303508634	-0.516560220592856	1.03612678876164	0.859018756691346	1	0.88027712709482	1	NA	"abundance"	40	11
-"CE1"	"stand_type"	"ash"	"stand_typeash"	0.837131841829597	0.670274389161353	0.97539458426308	0.871172838149816	1	0.0304375253760632	0.846184057333181	NA	"abundance"	40	14
-"CE1"	"stand_type"	"oak"	"stand_typeoak"	-0.900890787768081	-0.516560220592856	1.12628865158079	0.729182418073674	1	0.861210900542902	1	NA	"abundance"	40	14
-"GH16_7"	"stand_type"	"oak"	"stand_typeoak"	-0.704648952770455	-0.516560220592856	1.127537551644	0.873129284079229	1	0.526429475341037	0.911222180347788	NA	"abundance"	40	6
-"GH20"	"stand_type"	"oak"	"stand_typeoak"	-0.516560220592856	-0.516560220592856	0.281322469096388	1	1	0.861210936866599	1	NA	"abundance"	40	6
-"GH25"	"stand_type"	"oak"	"stand_typeoak"	-0.803454945068763	-0.516560220592856	0.889766173675729	0.748258206141702	1	0.88027712709482	1	NA	"abundance"	40	10
-"GH29"	"stand_type"	"mixed"	"stand_typemixed"	-0.893081283628505	-0.870186964904171	0.304260903655229	0.970013200064957	1	0.818383069294085	1	NA	"abundance"	40	5
-"GH3"	"stand_type"	"ash"	"stand_typeash"	0.503416936493109	0.670274389161353	0.472357932599521	0.796599993490148	1	0.169983916459105	0.846184057333181	NA	"abundance"	40	20
-"GH51_1"	"stand_type"	"mixed"	"stand_typemixed"	-1.26014257928755	-0.870186964904171	0.889877542028105	0.738265733419972	1	0.818384789272209	1	NA	"abundance"	40	3
-"AA3"	"stand_type"	"mixed"	"stand_typemixed"	1.35456330063764e-15	0	2.35076520646812	1	1	1	1	NA	"prevalence"	40	2
-"AA3"	"stand_type"	"oak"	"stand_typeoak"	8.50392584510887e-16	0	2.35076520646812	1	1	1	1	NA	"prevalence"	40	2
-"AA3_2"	"stand_type"	"mixed"	"stand_typemixed"	1.32676332097514e-16	0	1.29146381593864	1	1	0.558638329081617	0.950518947989617	NA	"prevalence"	40	4
-"AA5"	"stand_type"	"mixed"	"stand_typemixed"	-1.05250597842405e-15	0	2.35076520646812	1	1	1	1	NA	"prevalence"	40	2
-"AA5"	"stand_type"	"oak"	"stand_typeoak"	-7.59113812045071e-16	0	2.35076520646812	1	1	1	1	NA	"prevalence"	40	2
-"AA5_1"	"stand_type"	"mixed"	"stand_typemixed"	5.01729448035766e-16	0	2.35076520646812	1	1	1	1	NA	"prevalence"	40	2
-"AA5_1"	"stand_type"	"oak"	"stand_typeoak"	4.65025628333583e-17	0	2.35076520646812	1	1	1	1	NA	"prevalence"	40	2
-"AA6"	"stand_type"	"ash"	"stand_typeash"	-7.71367352304407e-16	0	0.929396986344935	0.999999999999999	1	0.288701923778672	0.846184057333181	NA	"prevalence"	40	11
-"GH1"	"stand_type"	"mixed"	"stand_typemixed"	-7.14009862948752e-16	0	1.29146381593864	1	1	1	1	NA	"prevalence"	40	3
-"GH1"	"stand_type"	"oak"	"stand_typeoak"	-5.54203598073706e-16	0	1.29146381593864	1	1	1	1	NA	"prevalence"	40	3
-"GH12"	"stand_type"	"mixed"	"stand_typemixed"	1.3167774375997e-15	0	2.35076520646812	1	1	1	1	NA	"prevalence"	40	2
-"GH16_21"	"stand_type"	"oak"	"stand_typeoak"	-1.34254355052452e-15	0	2.35076520646813	1	1	1	1	NA	"prevalence"	40	4
-"GH16_9"	"stand_type"	"mixed"	"stand_typemixed"	-6.90031027575132e-16	0	2.35076520646813	1	1	1	1	NA	"prevalence"	40	2
-"GH17"	"stand_type"	"mixed"	"stand_typemixed"	2.14161299064252e-15	0	2.35076520646813	0.999999999999999	1	0.999999999999999	1	NA	"prevalence"	40	3
-"GH19_1"	"stand_type"	"oak"	"stand_typeoak"	3.34289323618349e-16	0	1.29146381593864	1	1	1	1	NA	"prevalence"	40	2
-"GH24"	"stand_type"	"mixed"	"stand_typemixed"	-8.12021197850168e-16	0	1.03966867678328	0.999999999999999	1	0.373176943265525	0.846184057333181	NA	"prevalence"	40	7
-"GH24"	"stand_type"	"oak"	"stand_typeoak"	2.43746918000157e-16	0	1.03966867678328	1	1	0.843341272049023	1	NA	"prevalence"	40	7
-"GH26"	"stand_type"	"ash"	"stand_typeash"	2.23595984415682e-16	0	1.29146381593864	1	1	1	1	NA	"prevalence"	40	3
-"GH26"	"stand_type"	"oak"	"stand_typeoak"	2.46685493915583e-16	0	1.29146381593864	1	1	1	1	NA	"prevalence"	40	3
-"GH27"	"stand_type"	"mixed"	"stand_typemixed"	-1.05250597842405e-15	0	2.35076520646812	1	1	1	1	NA	"prevalence"	40	2
-"GH27"	"stand_type"	"oak"	"stand_typeoak"	-7.59113812045071e-16	0	2.35076520646812	1	1	1	1	NA	"prevalence"	40	2
-"GH3"	"stand_type"	"mixed"	"stand_typemixed"	2.65134237749039e-16	0	0.877991084603925	1	1	0.143013700723612	0.846184057333181	NA	"prevalence"	40	20
-"GH3"	"stand_type"	"oak"	"stand_typeoak"	4.08278845543983e-16	0	0.877991084603926	1	1	0.868553562049219	1	NA	"prevalence"	40	20
-"GH30_10"	"stand_type"	"mixed"	"stand_typemixed"	-3.32761154223474e-17	0	2.35076520646812	1	1	1	1	NA	"prevalence"	40	2
-"GH30_10"	"stand_type"	"oak"	"stand_typeoak"	-1.398272645697e-15	0	2.35076520646812	1	1	1	1	NA	"prevalence"	40	2
-"GH39"	"stand_type"	"mixed"	"stand_typemixed"	-2.32346417054874e-16	0	2.35076520646812	1	1	1	1	NA	"prevalence"	40	2
-"GH39"	"stand_type"	"oak"	"stand_typeoak"	-6.02428435580994e-16	0	2.35076520646812	1	1	1	1	NA	"prevalence"	40	2
-"GH43_10"	"stand_type"	"ash"	"stand_typeash"	2.21309107168261e-15	0	2.35076520646812	0.999999999999999	1	0.999999999999999	1	NA	"prevalence"	40	2
-"GH43_12"	"stand_type"	"mixed"	"stand_typemixed"	1.2282287764305e-16	0	2.35076520646812	1	1	1	1	NA	"prevalence"	40	2
-"GH43_24"	"stand_type"	"ash"	"stand_typeash"	-7.64305286557836e-16	0	1.29146381593864	1	1	1	1	NA	"prevalence"	40	2
-"GH43_26"	"stand_type"	"oak"	"stand_typeoak"	7.21042674057568e-17	0	1.29146381593864	1	1	1	1	NA	"prevalence"	40	2
-"GH43_30"	"stand_type"	"mixed"	"stand_typemixed"	3.68007728868622e-16	0	2.35076520646812	1	1	1	1	NA	"prevalence"	40	2
-"GH43_30"	"stand_type"	"oak"	"stand_typeoak"	-8.19637002038441e-16	0	2.35076520646812	1	1	1	1	NA	"prevalence"	40	2
-"GH5_40"	"stand_type"	"mixed"	"stand_typemixed"	7.65174266803956e-16	0	2.35076520646812	1	1	1	1	NA	"prevalence"	40	3
-"GH5_40"	"stand_type"	"oak"	"stand_typeoak"	1.3491358676477e-15	0	2.35076520646812	1	1	1	1	NA	"prevalence"	40	3
-"GH5_41"	"stand_type"	"oak"	"stand_typeoak"	-1.49960117628925e-15	0	2.35076520646812	1	1	1	1	NA	"prevalence"	40	2
-"AA1"	"stand_type"	"mixed"	"stand_typemixed"	NA	NA	NA	NA	NA	0.460205364514535	0.846184057333181	"Fitting error (NA p-value returned from fitting procedure)"	"abundance"	40	4
-"AA1"	"stand_type"	"oak"	"stand_typeoak"	NA	NA	NA	NA	NA	0.460205364514535	0.846184057333181	"Fitting error (NA p-value returned from fitting procedure)"	"abundance"	40	4
-"AA3"	"stand_type"	"ash"	"stand_typeash"	NA	NA	NA	NA	NA	0.257055903958436	0.846184057333181	"No data points have the baseline factor level"	"abundance"	40	2
-"AA3"	"stand_type"	"mixed"	"stand_typemixed"	NA	NA	NA	NA	NA	1	1	"No data points have the baseline factor level"	"abundance"	40	2
-"AA3"	"stand_type"	"oak"	"stand_typeoak"	NA	NA	NA	NA	NA	1	1	"No data points have the baseline factor level"	"abundance"	40	2
-"AA3_2"	"stand_type"	"oak"	"stand_typeoak"	NA	NA	NA	NA	NA	0.460205364514536	0.846184057333181	"Fitting error (NA p-value returned from fitting procedure)"	"abundance"	40	4
-"AA5"	"stand_type"	"ash"	"stand_typeash"	NA	NA	NA	NA	NA	0.257055903958437	0.846184057333181	"No data points have the baseline factor level"	"abundance"	40	2
-"AA5"	"stand_type"	"mixed"	"stand_typemixed"	NA	NA	NA	NA	NA	1	1	"No data points have the baseline factor level"	"abundance"	40	2
-"AA5"	"stand_type"	"oak"	"stand_typeoak"	NA	NA	NA	NA	NA	1	1	"No data points have the baseline factor level"	"abundance"	40	2
-"AA5_1"	"stand_type"	"ash"	"stand_typeash"	NA	NA	NA	NA	NA	0.257055903958436	0.846184057333181	"No data points have the baseline factor level"	"abundance"	40	2
-"AA5_1"	"stand_type"	"mixed"	"stand_typemixed"	NA	NA	NA	NA	NA	1	1	"No data points have the baseline factor level"	"abundance"	40	2
-"AA5_1"	"stand_type"	"oak"	"stand_typeoak"	NA	NA	NA	NA	NA	1	1	"No data points have the baseline factor level"	"abundance"	40	2
-"AA5_2"	"stand_type"	"mixed"	"stand_typemixed"	NA	NA	NA	NA	NA	0.460205364514536	0.846184057333181	"Fitting error (NA p-value returned from fitting procedure)"	"abundance"	40	6
-"CE4"	"stand_type"	"mixed"	"stand_typemixed"	NA	NA	NA	NA	NA	0.0607700963376528	0.846184057333181	"Fitting error (NA p-value returned from fitting procedure)"	"abundance"	40	14
-"CE5"	"stand_type"	"mixed"	"stand_typemixed"	NA	NA	NA	NA	NA	0.257055903958437	0.846184057333181	"Fitting error (NA p-value returned from fitting procedure)"	"abundance"	40	9
-"GH1"	"stand_type"	"ash"	"stand_typeash"	NA	NA	NA	NA	NA	0.460205364514536	0.846184057333181	"Fitting error (NA p-value returned from fitting procedure)"	"abundance"	40	3
-"GH1"	"stand_type"	"mixed"	"stand_typemixed"	-0.662972246020246	NA	NA	NA	NA	1	1	"Fitting error (NA p-value returned from fitting procedure)"	"abundance"	40	3
-"GH1"	"stand_type"	"oak"	"stand_typeoak"	-2.0920268800396	NA	NA	NA	NA	1	1	"Fitting error (NA p-value returned from fitting procedure)"	"abundance"	40	3
-"GH10"	"stand_type"	"ash"	"stand_typeash"	NA	NA	NA	NA	NA	0.460205364514536	0.846184057333181	"Fitting error (NA p-value returned from fitting procedure)"	"abundance"	40	3
-"GH10"	"stand_type"	"oak"	"stand_typeoak"	NA	NA	NA	NA	NA	0.460205364514536	0.846184057333181	"Fitting error (NA p-value returned from fitting procedure)"	"abundance"	40	3
-"GH105"	"stand_type"	"ash"	"stand_typeash"	NA	NA	NA	NA	NA	0.460205364514536	0.846184057333181	"Fitting error (NA p-value returned from fitting procedure)"	"abundance"	40	3
-"GH105"	"stand_type"	"oak"	"stand_typeoak"	NA	NA	NA	NA	NA	0.460205364514536	0.846184057333181	"Fitting error (NA p-value returned from fitting procedure)"	"abundance"	40	3
-"GH12"	"stand_type"	"ash"	"stand_typeash"	NA	NA	NA	NA	NA	0.460205364514535	0.846184057333181	"No data points have the baseline factor level"	"abundance"	40	2
-"GH12"	"stand_type"	"mixed"	"stand_typemixed"	NA	NA	NA	NA	NA	1	1	"No data points have the baseline factor level"	"abundance"	40	2
-"GH12"	"stand_type"	"oak"	"stand_typeoak"	NA	NA	NA	NA	NA	0.460205364514535	0.846184057333181	"No data points have the baseline factor level"	"abundance"	40	2
-"GH16_21"	"stand_type"	"ash"	"stand_typeash"	NA	NA	NA	NA	NA	0.155548335808246	0.846184057333181	"No data points have the baseline factor level"	"abundance"	40	4
-"GH16_21"	"stand_type"	"mixed"	"stand_typemixed"	NA	NA	NA	NA	NA	0.460205364514536	0.846184057333181	"No data points have the baseline factor level"	"abundance"	40	4
-"GH16_21"	"stand_type"	"oak"	"stand_typeoak"	NA	NA	NA	NA	NA	1	1	"No data points have the baseline factor level"	"abundance"	40	4
-"GH16_7"	"stand_type"	"ash"	"stand_typeash"	NA	NA	NA	NA	NA	0.460205364514535	0.846184057333181	"Fitting error (NA p-value returned from fitting procedure)"	"abundance"	40	6
-"GH16_9"	"stand_type"	"ash"	"stand_typeash"	NA	NA	NA	NA	NA	0.460205364514536	0.846184057333181	"No data points have the baseline factor level"	"abundance"	40	2
-"GH16_9"	"stand_type"	"mixed"	"stand_typemixed"	NA	NA	NA	NA	NA	1	1	"No data points have the baseline factor level"	"abundance"	40	2
-"GH16_9"	"stand_type"	"oak"	"stand_typeoak"	NA	NA	NA	NA	NA	0.460205364514535	0.846184057333181	"No data points have the baseline factor level"	"abundance"	40	2
-"GH17"	"stand_type"	"ash"	"stand_typeash"	NA	NA	NA	NA	NA	0.257055903958437	0.846184057333181	"No data points have the baseline factor level"	"abundance"	40	3
-"GH17"	"stand_type"	"mixed"	"stand_typemixed"	NA	NA	NA	NA	NA	0.999999999999999	1	"No data points have the baseline factor level"	"abundance"	40	3
-"GH17"	"stand_type"	"oak"	"stand_typeoak"	NA	NA	NA	NA	NA	0.460205364514535	0.846184057333181	"No data points have the baseline factor level"	"abundance"	40	3
-"GH18"	"stand_type"	"ash"	"stand_typeash"	NA	NA	NA	NA	NA	0.155548335808247	0.846184057333181	"No data points have the baseline factor level"	"abundance"	40	6
-"GH18"	"stand_type"	"mixed"	"stand_typemixed"	NA	NA	NA	NA	NA	0.460205364514537	0.846184057333181	"No data points have the baseline factor level"	"abundance"	40	6
-"GH18"	"stand_type"	"oak"	"stand_typeoak"	NA	NA	NA	NA	NA	0.257055903958438	0.846184057333181	"No data points have the baseline factor level"	"abundance"	40	6
-"GH19_1"	"stand_type"	"ash"	"stand_typeash"	NA	NA	NA	NA	NA	0.460205364514536	0.846184057333181	"Fitting error (NA p-value returned from fitting procedure)"	"abundance"	40	2
-"GH19_1"	"stand_type"	"mixed"	"stand_typemixed"	NA	NA	NA	NA	NA	0.460205364514535	0.846184057333181	"Fitting error (NA p-value returned from fitting procedure)"	"abundance"	40	2
-"GH19_1"	"stand_type"	"oak"	"stand_typeoak"	0.550702281108191	NA	NA	NA	NA	1	1	"Fitting error (NA p-value returned from fitting procedure)"	"abundance"	40	2
-"GH20"	"stand_type"	"ash"	"stand_typeash"	NA	NA	NA	NA	NA	0.257055903958437	0.846184057333181	"Fitting error (NA p-value returned from fitting procedure)"	"abundance"	40	6
-"GH26"	"stand_type"	"ash"	"stand_typeash"	-3.05948383662611	NA	NA	NA	NA	1	1	"Fitting error (NA p-value returned from fitting procedure)"	"abundance"	40	3
-"GH26"	"stand_type"	"mixed"	"stand_typemixed"	NA	NA	NA	NA	NA	0.460205364514536	0.846184057333181	"Fitting error (NA p-value returned from fitting procedure)"	"abundance"	40	3
-"GH26"	"stand_type"	"oak"	"stand_typeoak"	-0.0295041891677035	NA	NA	NA	NA	1	1	"Fitting error (NA p-value returned from fitting procedure)"	"abundance"	40	3
-"GH27"	"stand_type"	"ash"	"stand_typeash"	NA	NA	NA	NA	NA	0.257055903958437	0.846184057333181	"No data points have the baseline factor level"	"abundance"	40	2
-"GH27"	"stand_type"	"mixed"	"stand_typemixed"	NA	NA	NA	NA	NA	1	1	"No data points have the baseline factor level"	"abundance"	40	2
-"GH27"	"stand_type"	"oak"	"stand_typeoak"	NA	NA	NA	NA	NA	1	1	"No data points have the baseline factor level"	"abundance"	40	2
-"GH30_10"	"stand_type"	"ash"	"stand_typeash"	NA	NA	NA	NA	NA	0.257055903958436	0.846184057333181	"No data points have the baseline factor level"	"abundance"	40	2
-"GH30_10"	"stand_type"	"mixed"	"stand_typemixed"	NA	NA	NA	NA	NA	1	1	"No data points have the baseline factor level"	"abundance"	40	2
-"GH30_10"	"stand_type"	"oak"	"stand_typeoak"	NA	NA	NA	NA	NA	1	1	"No data points have the baseline factor level"	"abundance"	40	2
-"GH39"	"stand_type"	"ash"	"stand_typeash"	NA	NA	NA	NA	NA	0.257055903958436	0.846184057333181	"No data points have the baseline factor level"	"abundance"	40	2
-"GH39"	"stand_type"	"mixed"	"stand_typemixed"	NA	NA	NA	NA	NA	1	1	"No data points have the baseline factor level"	"abundance"	40	2
-"GH39"	"stand_type"	"oak"	"stand_typeoak"	NA	NA	NA	NA	NA	1	1	"No data points have the baseline factor level"	"abundance"	40	2
-"GH43_1"	"stand_type"	"mixed"	"stand_typemixed"	NA	NA	NA	NA	NA	0.257055903958437	0.846184057333181	"Fitting error (NA p-value returned from fitting procedure)"	"abundance"	40	3
-"GH43_1"	"stand_type"	"oak"	"stand_typeoak"	NA	NA	NA	NA	NA	0.257055903958436	0.846184057333181	"Fitting error (NA p-value returned from fitting procedure)"	"abundance"	40	3
-"GH43_10"	"stand_type"	"ash"	"stand_typeash"	NA	NA	NA	NA	NA	0.999999999999999	1	"No data points have the baseline factor level"	"abundance"	40	2
-"GH43_10"	"stand_type"	"mixed"	"stand_typemixed"	NA	NA	NA	NA	NA	0.460205364514535	0.846184057333181	"No data points have the baseline factor level"	"abundance"	40	2
-"GH43_10"	"stand_type"	"oak"	"stand_typeoak"	NA	NA	NA	NA	NA	0.460205364514534	0.846184057333181	"No data points have the baseline factor level"	"abundance"	40	2
-"GH43_12"	"stand_type"	"ash"	"stand_typeash"	NA	NA	NA	NA	NA	0.460205364514535	0.846184057333181	"No data points have the baseline factor level"	"abundance"	40	2
-"GH43_12"	"stand_type"	"mixed"	"stand_typemixed"	NA	NA	NA	NA	NA	1	1	"No data points have the baseline factor level"	"abundance"	40	2
-"GH43_12"	"stand_type"	"oak"	"stand_typeoak"	NA	NA	NA	NA	NA	0.460205364514535	0.846184057333181	"No data points have the baseline factor level"	"abundance"	40	2
-"GH43_24"	"stand_type"	"ash"	"stand_typeash"	1.16086058767497	NA	NA	NA	NA	1	1	"Fitting error (NA p-value returned from fitting procedure)"	"abundance"	40	2
-"GH43_24"	"stand_type"	"mixed"	"stand_typemixed"	NA	NA	NA	NA	NA	0.460205364514535	0.846184057333181	"Fitting error (NA p-value returned from fitting procedure)"	"abundance"	40	2
-"GH43_24"	"stand_type"	"oak"	"stand_typeoak"	NA	NA	NA	NA	NA	0.460205364514535	0.846184057333181	"Fitting error (NA p-value returned from fitting procedure)"	"abundance"	40	2
-"GH43_26"	"stand_type"	"ash"	"stand_typeash"	NA	NA	NA	NA	NA	0.460205364514536	0.846184057333181	"Fitting error (NA p-value returned from fitting procedure)"	"abundance"	40	2
-"GH43_26"	"stand_type"	"mixed"	"stand_typemixed"	NA	NA	NA	NA	NA	0.460205364514536	0.846184057333181	"Fitting error (NA p-value returned from fitting procedure)"	"abundance"	40	2
-"GH43_26"	"stand_type"	"oak"	"stand_typeoak"	1.21234215415796	NA	NA	NA	NA	1	1	"Fitting error (NA p-value returned from fitting procedure)"	"abundance"	40	2
-"GH43_30"	"stand_type"	"ash"	"stand_typeash"	NA	NA	NA	NA	NA	0.257055903958436	0.846184057333181	"No data points have the baseline factor level"	"abundance"	40	2
-"GH43_30"	"stand_type"	"mixed"	"stand_typemixed"	NA	NA	NA	NA	NA	1	1	"No data points have the baseline factor level"	"abundance"	40	2
-"GH43_30"	"stand_type"	"oak"	"stand_typeoak"	NA	NA	NA	NA	NA	1	1	"No data points have the baseline factor level"	"abundance"	40	2
-"GH5_40"	"stand_type"	"ash"	"stand_typeash"	NA	NA	NA	NA	NA	0.155548335808244	0.846184057333181	"No data points have the baseline factor level"	"abundance"	40	3
-"GH5_40"	"stand_type"	"mixed"	"stand_typemixed"	NA	NA	NA	NA	NA	1	1	"No data points have the baseline factor level"	"abundance"	40	3
-"GH5_40"	"stand_type"	"oak"	"stand_typeoak"	NA	NA	NA	NA	NA	1	1	"No data points have the baseline factor level"	"abundance"	40	3
-"GH5_41"	"stand_type"	"ash"	"stand_typeash"	NA	NA	NA	NA	NA	0.460205364514535	0.846184057333181	"No data points have the baseline factor level"	"abundance"	40	2
-"GH5_41"	"stand_type"	"mixed"	"stand_typemixed"	NA	NA	NA	NA	NA	0.460205364514535	0.846184057333181	"No data points have the baseline factor level"	"abundance"	40	2
-"GH5_41"	"stand_type"	"oak"	"stand_typeoak"	NA	NA	NA	NA	NA	1	1	"No data points have the baseline factor level"	"abundance"	40	2
-"GH51_1"	"stand_type"	"ash"	"stand_typeash"	NA	NA	NA	NA	NA	0.460205364514536	0.846184057333181	"Fitting error (NA p-value returned from fitting procedure)"	"abundance"	40	3
-"GH51_1"	"stand_type"	"oak"	"stand_typeoak"	NA	NA	NA	NA	NA	0.460205364514536	0.846184057333181	"Fitting error (NA p-value returned from fitting procedure)"	"abundance"	40	3
+"AA12"	"stand_type"	"ash"	"stand_typeash"	0.333360630836714	-0.213733973135811	0.154570309001555	0.00165155122255278	0.1189116880238	0.00165155122255278	0.110653931911036	NA	"abundance"	40	40
+"GH11"	"stand_type"	"ash"	"stand_typeash"	-1.03895058566719	-0.213733973135811	0.237404739529247	0.00155350394756315	0.1189116880238	0.00155350394756315	0.110653931911036	NA	"abundance"	40	40
+"GH25"	"stand_type"	"ash"	"stand_typeash"	-0.888559664997063	-0.213733973135811	0.178705382125094	0.000776733717890554	0.1189116880238	0.000776733717890554	0.110653931911036	NA	"abundance"	40	40
+"CE12"	"stand_type"	"ash"	"stand_typeash"	-0.892806726248831	-0.213733973135811	0.221942179521014	0.00487373765781252	0.150389619155358	0.00487373765781252	0.139945895602902	NA	"abundance"	40	40
+"CE8"	"stand_type"	"ash"	"stand_typeash"	-0.730348449583212	-0.213733973135811	0.165663347417912	0.00467804737422606	0.150389619155358	0.00467804737422606	0.139945895602902	NA	"abundance"	40	40
+"GH105"	"stand_type"	"ash"	"stand_typeash"	0.179369765153396	-0.213733973135811	0.11956217063455	0.00389399375703359	0.150389619155358	0.00389399375703359	0.139945895602902	NA	"abundance"	40	40
+"GH115"	"stand_type"	"ash"	"stand_typeash"	0.157740666870055	-0.213733973135811	0.113809655607682	0.00438197514641248	0.150389619155358	0.00438197514641248	0.139945895602902	NA	"abundance"	40	40
+"GH53"	"stand_type"	"ash"	"stand_typeash"	-0.567984110090391	-0.213733973135811	0.12272126468795	0.0101052802012908	0.250930946368598	0.0101052802012908	0.233505186204112	NA	"abundance"	40	40
+"GH81"	"stand_type"	"ash"	"stand_typeash"	-0.691782204419128	-0.213733973135811	0.171565444045341	0.0104554560986916	0.250930946368598	0.0104554560986916	0.233505186204112	NA	"abundance"	40	40
+"GH6"	"stand_type"	"ash"	"stand_typeash"	0.134871188732652	-0.213733973135811	0.124947969506695	0.0128021581646245	0.276526616355889	0.0128021581646245	0.257323379108952	NA	"abundance"	40	40
+"AA6"	"stand_type"	"ash"	"stand_typeash"	-0.625647333635641	-0.213733973135811	0.156032491214416	0.0153953324668056	0.2771159844025	0.0153953324668056	0.257871818818993	NA	"abundance"	40	40
+"GH30"	"stand_type"	"ash"	"stand_typeash"	-0.559126066952778	-0.213733973135811	0.127561242322256	0.0149485490613861	0.2771159844025	0.0149485490613861	0.257871818818993	NA	"abundance"	40	40
+"GH24"	"stand_type"	"ash"	"stand_typeash"	0.0704079395194065	-0.213733973135811	0.111701512422352	0.0237984900901003	0.395421066112435	0.0237984900901003	0.367961269854627	NA	"abundance"	40	40
+"CE2"	"stand_type"	"ash"	"stand_typeash"	-1.09044495971127	-0.213733973135811	0.37337533468954	0.0256633540063002	0.395948890382917	0.0506681002737476	0.678952543668218	NA	"abundance"	40	39
+"GH28"	"stand_type"	"ash"	"stand_typeash"	-0.526720612367074	-0.213733973135811	0.131918838373233	0.0305500741161099	0.439921067271982	0.0305500741161099	0.438611778381292	NA	"abundance"	40	40
+"AA1"	"stand_type"	"ash"	"stand_typeash"	-0.0715009280404538	-0.213733973135811	0.106246682719135	0.218735047045796	1	0.218735047045796	1	NA	"abundance"	40	40
+"AA1"	"stand_type"	"mixed"	"stand_typemixed"	-0.1119957126353	-0.1119957126353	0.106246682719135	1	1	1	1	NA	"abundance"	40	40
+"AA1"	"stand_type"	"oak"	"stand_typeoak"	0.0631665316590837	0.0667982345392204	0.106246682719135	0.972839655590614	1	0.972839655590614	1	NA	"abundance"	40	40
+"AA11"	"stand_type"	"ash"	"stand_typeash"	-0.452380092881106	-0.213733973135811	0.131908902025509	0.0930715923953418	1	0.0930715923953418	0.964138980822975	NA	"abundance"	40	40
+"AA11"	"stand_type"	"mixed"	"stand_typemixed"	-0.105770564410124	-0.1119957126353	0.131908902025509	0.962483252914063	1	0.962483252914063	1	NA	"abundance"	40	40
+"AA11"	"stand_type"	"oak"	"stand_typeoak"	0.0322144581182149	0.0667982345392204	0.131908902025509	0.793940989234095	1	0.793940989234095	1	NA	"abundance"	40	40
+"AA12"	"stand_type"	"mixed"	"stand_typemixed"	-0.0309033844615176	-0.1119957126353	0.154570309001555	0.602352117642113	1	0.602352117642113	1	NA	"abundance"	40	40
+"AA12"	"stand_type"	"oak"	"stand_typeoak"	0.0854681175544953	0.0667982345392204	0.154570309001555	0.904305307889685	1	0.904305307889685	1	NA	"abundance"	40	40
+"AA2"	"stand_type"	"ash"	"stand_typeash"	-0.204256007655664	-0.213733973135811	0.12607320829875	0.942184447252542	1	0.942184447252542	1	NA	"abundance"	40	40
+"AA2"	"stand_type"	"mixed"	"stand_typemixed"	-0.12431302211444	-0.1119957126353	0.12607320829875	0.92247115878068	1	0.92247115878068	1	NA	"abundance"	40	40
+"AA2"	"stand_type"	"oak"	"stand_typeoak"	0.00828717876938477	0.0667982345392204	0.126073208298749	0.644831060440768	1	0.644831060440768	1	NA	"abundance"	40	40
+"AA3"	"stand_type"	"ash"	"stand_typeash"	-0.178455759347082	-0.213733973135811	0.100678909338123	0.743814139403581	1	0.743814139403581	1	NA	"abundance"	40	40
+"AA3"	"stand_type"	"mixed"	"stand_typemixed"	-0.118593809481124	-0.1119957126353	0.100678909338123	0.948353803251213	1	0.948353803251213	1	NA	"abundance"	40	40
+"AA3"	"stand_type"	"oak"	"stand_typeoak"	0.0711463783784041	0.0667982345392204	0.100678909338123	0.965762764591137	1	0.965762764591137	1	NA	"abundance"	40	40
+"AA4"	"stand_type"	"ash"	"stand_typeash"	-0.271701731132919	-0.213733973135811	0.115689346693504	0.633621527133527	1	0.633621527133527	1	NA	"abundance"	40	40
+"AA4"	"stand_type"	"mixed"	"stand_typemixed"	-0.0387658731988531	-0.1119957126353	0.115689346693504	0.530817865847095	1	0.530817865847095	1	NA	"abundance"	40	40
+"AA4"	"stand_type"	"oak"	"stand_typeoak"	0.116856697245805	0.0667982345392204	0.115689346693504	0.668769317147491	1	0.668769317147491	1	NA	"abundance"	40	40
+"AA5"	"stand_type"	"ash"	"stand_typeash"	-0.239439208233047	-0.213733973135811	0.108369377099727	0.822655185273646	1	0.822655185273646	1	NA	"abundance"	40	40
+"AA5"	"stand_type"	"mixed"	"stand_typemixed"	-0.112512723167273	-0.1119957126353	0.108369377099727	0.996214280536945	1	0.996214280536945	1	NA	"abundance"	40	40
+"AA5"	"stand_type"	"oak"	"stand_typeoak"	0.0513848807304297	0.0667982345392204	0.108369377099727	0.887766854278956	1	0.887766854278956	1	NA	"abundance"	40	40
+"AA6"	"stand_type"	"mixed"	"stand_typemixed"	-0.055816539187385	-0.1119957126353	0.156032491214416	0.720361279436567	1	0.720361279436567	1	NA	"abundance"	40	40
+"AA6"	"stand_type"	"oak"	"stand_typeoak"	0.187884752241495	0.0667982345392204	0.156032491214416	0.44464754008694	1	0.44464754008694	1	NA	"abundance"	40	40
+"AA8"	"stand_type"	"ash"	"stand_typeash"	-0.700108822623097	-0.213733973135811	0.419536677689272	0.254597204392814	1	0.254597204392814	1	NA	"abundance"	40	40
+"AA8"	"stand_type"	"mixed"	"stand_typemixed"	-0.443278571190592	-0.1119957126353	0.419536677689272	0.433191088128952	1	0.433191088128952	1	NA	"abundance"	40	40
+"AA8"	"stand_type"	"oak"	"stand_typeoak"	-0.217690878955061	0.0667982345392204	0.419536677689272	0.500389452972887	1	0.500389452972887	1	NA	"abundance"	40	40
+"CBM1"	"stand_type"	"ash"	"stand_typeash"	-0.149478166968246	-0.213733973135811	0.129065521106918	0.633809983408188	1	0.633809983408188	1	NA	"abundance"	40	40
+"CBM1"	"stand_type"	"mixed"	"stand_typemixed"	0.0023350990991558	-0.1119957126353	0.129065521106918	0.388325383756413	1	0.388325383756413	1	NA	"abundance"	40	40
+"CBM1"	"stand_type"	"oak"	"stand_typeoak"	0.15042512091725	0.0667982345392204	0.129065521106918	0.52185310824452	1	0.52185310824452	1	NA	"abundance"	40	40
+"CE1"	"stand_type"	"ash"	"stand_typeash"	-0.294133119919139	-0.213733973135811	0.137457751386179	0.572276095534241	1	0.572276095534241	1	NA	"abundance"	40	40
+"CE1"	"stand_type"	"mixed"	"stand_typemixed"	-0.167937642337135	-0.1119957126353	0.137457751386179	0.685783154394267	1	0.685783154394267	1	NA	"abundance"	40	40
+"CE1"	"stand_type"	"oak"	"stand_typeoak"	-0.00394430594255945	0.0667982345392204	0.137457751386179	0.614551220325555	1	0.614551220325555	1	NA	"abundance"	40	40
+"CE12"	"stand_type"	"mixed"	"stand_typemixed"	0.0123615654431964	-0.1119957126353	0.221942179521014	0.580499389748492	1	0.580499389748492	1	NA	"abundance"	40	40
+"CE12"	"stand_type"	"oak"	"stand_typeoak"	0.00153169353081752	0.0667982345392204	0.221942179521014	0.771579577168999	1	0.771579577168999	1	NA	"abundance"	40	40
+"CE15"	"stand_type"	"ash"	"stand_typeash"	-0.548543058989534	-0.213733973135811	0.196960077447443	0.104518290716378	1	0.104518290716378	1	NA	"abundance"	40	40
+"CE15"	"stand_type"	"mixed"	"stand_typemixed"	-0.269958810248866	-0.1119957126353	0.196960077447443	0.427218314289725	1	0.427218314289725	1	NA	"abundance"	40	40
+"CE15"	"stand_type"	"oak"	"stand_typeoak"	-0.0661584558540418	0.0667982345392204	0.196960077447443	0.502829182243731	1	0.502829182243731	1	NA	"abundance"	40	40
+"CE16"	"stand_type"	"ash"	"stand_typeash"	-0.197210673468106	-0.213733973135811	0.109146903561782	0.885660273328648	1	0.885660273328648	1	NA	"abundance"	40	40
+"CE16"	"stand_type"	"mixed"	"stand_typemixed"	-0.074920685106336	-0.1119957126353	0.109146903561782	0.735707602465306	1	0.735707602465306	1	NA	"abundance"	40	40
+"CE16"	"stand_type"	"oak"	"stand_typeoak"	0.092160506800682	0.0667982345392204	0.109146903561782	0.817962994509899	1	0.817962994509899	1	NA	"abundance"	40	40
+"CE2"	"stand_type"	"mixed"	"stand_typemixed"	0.0570195342746626	-0.1119957126353	0.363416864451067	0.643847531615486	1	0.873155419263618	1	NA	"abundance"	40	39
+"CE2"	"stand_type"	"oak"	"stand_typeoak"	0.409331150402369	0.0667982345392204	0.363416864451067	0.350970046994397	1	0.578760120101545	1	NA	"abundance"	40	39
+"CE4"	"stand_type"	"ash"	"stand_typeash"	-0.213733973135811	-0.213733973135811	0.110770846008218	1	1	1	1	NA	"abundance"	40	40
+"CE4"	"stand_type"	"mixed"	"stand_typemixed"	-0.060973917227651	-0.1119957126353	0.110770846008218	0.648980538777182	1	0.648980538777182	1	NA	"abundance"	40	40
+"CE4"	"stand_type"	"oak"	"stand_typeoak"	0.0652801767466507	0.0667982345392204	0.110770846008218	0.98914965931476	1	0.98914965931476	1	NA	"abundance"	40	40
+"CE5"	"stand_type"	"ash"	"stand_typeash"	-0.234347809961679	-0.213733973135811	0.10664116224195	0.854507079547631	1	0.854507079547631	1	NA	"abundance"	40	40
+"CE5"	"stand_type"	"mixed"	"stand_typemixed"	-0.131266521295911	-0.1119957126353	0.10664116224195	0.857265614349976	1	0.857265614349976	1	NA	"abundance"	40	40
+"CE5"	"stand_type"	"oak"	"stand_typeoak"	0.00925677996537642	0.0667982345392204	0.10664116224195	0.594176764839975	1	0.594176764839975	1	NA	"abundance"	40	40
+"CE6"	"stand_type"	"ash"	"stand_typeash"	-0.696187373165978	-0.213733973135811	0.475491680197811	0.317516870316758	1	0.534216777697767	1	NA	"abundance"	40	35
+"CE6"	"stand_type"	"mixed"	"stand_typemixed"	-0.760379940561216	-0.1119957126353	0.46129468742541	0.169689661261947	1	0.310584741384699	1	NA	"abundance"	40	35
+"CE6"	"stand_type"	"oak"	"stand_typeoak"	-0.714873653184611	0.0667982345392204	0.46129468742541	0.100176010345054	1	0.190316787641457	1	NA	"abundance"	40	35
+"CE8"	"stand_type"	"mixed"	"stand_typemixed"	-0.0950379843620165	-0.1119957126353	0.165663347417912	0.918776524696522	1	0.918776524696522	1	NA	"abundance"	40	40
+"CE8"	"stand_type"	"oak"	"stand_typeoak"	0.095613689665808	0.0667982345392204	0.165663347417912	0.862095825223803	1	0.862095825223803	1	NA	"abundance"	40	40
+"GH1"	"stand_type"	"ash"	"stand_typeash"	-0.133867053234456	-0.213733973135811	0.107436761395333	0.487760082206896	1	0.487760082206896	1	NA	"abundance"	40	40
+"GH1"	"stand_type"	"mixed"	"stand_typemixed"	-0.0373585797926329	-0.1119957126353	0.107436761395333	0.493340721978436	1	0.493340721978436	1	NA	"abundance"	40	40
+"GH1"	"stand_type"	"oak"	"stand_typeoak"	0.0997016718406453	0.0667982345392204	0.107436761395333	0.761340795560041	1	0.761340795560041	1	NA	"abundance"	40	40
+"GH10"	"stand_type"	"ash"	"stand_typeash"	-0.198457994563421	-0.213733973135811	0.135766170991137	0.913363400368203	1	0.913363400368203	1	NA	"abundance"	40	40
+"GH10"	"stand_type"	"mixed"	"stand_typemixed"	-0.201879173843069	-0.1119957126353	0.135766170991137	0.512318543046733	1	0.512318543046733	1	NA	"abundance"	40	40
+"GH10"	"stand_type"	"oak"	"stand_typeoak"	-0.0109738951516059	0.0667982345392204	0.135766170991137	0.569761835221097	1	0.569761835221097	1	NA	"abundance"	40	40
+"GH105"	"stand_type"	"mixed"	"stand_typemixed"	-0.0497827515109192	-0.1119957126353	0.11956217063455	0.605893683377819	1	0.605893683377819	1	NA	"abundance"	40	40
+"GH105"	"stand_type"	"oak"	"stand_typeoak"	0.0667982345392204	0.0667982345392204	0.11956217063455	1	1	1	1	NA	"abundance"	40	40
+"GH11"	"stand_type"	"mixed"	"stand_typemixed"	-0.155265114732924	-0.1119957126353	0.237404739529247	0.855519487053019	1	0.855519487053019	1	NA	"abundance"	40	40
+"GH11"	"stand_type"	"oak"	"stand_typeoak"	0.21195651845362	0.0667982345392204	0.237404739529247	0.543054087617334	1	0.543054087617334	1	NA	"abundance"	40	40
+"GH115"	"stand_type"	"mixed"	"stand_typemixed"	-0.080134133728156	-0.1119957126353	0.113809655607682	0.781025818451558	1	0.781025818451558	1	NA	"abundance"	40	40
+"GH115"	"stand_type"	"oak"	"stand_typeoak"	0.0868297739574907	0.0667982345392204	0.113809655607682	0.861793811186481	1	0.861793811186481	1	NA	"abundance"	40	40
+"GH12"	"stand_type"	"ash"	"stand_typeash"	-0.080474592420756	-0.213733973135811	0.112057723117988	0.271228393123783	1	0.271228393123783	1	NA	"abundance"	40	40
+"GH12"	"stand_type"	"mixed"	"stand_typemixed"	-0.109557554138249	-0.1119957126353	0.112057723117988	0.982741908338805	1	0.982741908338805	1	NA	"abundance"	40	40
+"GH12"	"stand_type"	"oak"	"stand_typeoak"	0.0418189239718234	0.0667982345392204	0.112057723117988	0.824774722519077	1	0.824774722519077	1	NA	"abundance"	40	40
+"GH128"	"stand_type"	"ash"	"stand_typeash"	-0.0176714681959115	-0.213733973135811	0.111763900548556	0.10972683115248	1	0.10972683115248	1	NA	"abundance"	40	40
+"GH128"	"stand_type"	"mixed"	"stand_typemixed"	-0.0949789417339154	-0.1119957126353	0.111763900548556	0.879400325976414	1	0.879400325976414	1	NA	"abundance"	40	40
+"GH128"	"stand_type"	"oak"	"stand_typeoak"	0.087794878172364	0.0667982345392204	0.111763900548556	0.852390691394775	1	0.852390691394775	1	NA	"abundance"	40	40
+"GH131"	"stand_type"	"ash"	"stand_typeash"	-0.11080963210835	-0.213733973135811	0.118331588799801	0.413961727905295	1	0.413961727905295	1	NA	"abundance"	40	40
+"GH131"	"stand_type"	"mixed"	"stand_typemixed"	-0.068942871464575	-0.1119957126353	0.118331588799801	0.719308091944699	1	0.719308091944699	1	NA	"abundance"	40	40
+"GH131"	"stand_type"	"oak"	"stand_typeoak"	0.0469303358336333	0.0667982345392204	0.118331588799801	0.867265052264914	1	0.867265052264914	1	NA	"abundance"	40	40
+"GH16"	"stand_type"	"ash"	"stand_typeash"	-0.126739084306911	-0.213733973135811	0.110729776796063	0.464573598603293	1	0.464573598603293	1	NA	"abundance"	40	40
+"GH16"	"stand_type"	"mixed"	"stand_typemixed"	-0.0993453507192726	-0.1119957126353	0.110729776796063	0.909635917662511	1	0.909635917662511	1	NA	"abundance"	40	40
+"GH16"	"stand_type"	"oak"	"stand_typeoak"	0.0684043604034313	0.0667982345392204	0.110729776796063	0.988525319034972	1	0.988525319034972	1	NA	"abundance"	40	40
+"GH17"	"stand_type"	"ash"	"stand_typeash"	-0.263483907980599	-0.213733973135811	0.106114659539401	0.657861696876768	1	0.657861696876768	1	NA	"abundance"	40	40
+"GH17"	"stand_type"	"mixed"	"stand_typemixed"	-0.0895022904096125	-0.1119957126353	0.106114659539401	0.833460658484932	1	0.833460658484932	1	NA	"abundance"	40	40
+"GH17"	"stand_type"	"oak"	"stand_typeoak"	0.0173198077271518	0.0667982345392204	0.1061146595394	0.644167420540733	1	0.644167420540733	1	NA	"abundance"	40	40
+"GH18"	"stand_type"	"ash"	"stand_typeash"	-0.272504250271375	-0.213733973135811	0.108642852706514	0.608567462857649	1	0.608567462857649	1	NA	"abundance"	40	40
+"GH18"	"stand_type"	"mixed"	"stand_typemixed"	-0.103709056007208	-0.1119957126353	0.108642852706514	0.939651390052319	1	0.939651390052319	1	NA	"abundance"	40	40
+"GH18"	"stand_type"	"oak"	"stand_typeoak"	0.0593115172944543	0.0667982345392204	0.108642852706514	0.945517403521893	1	0.945517403521893	1	NA	"abundance"	40	40
+"GH19"	"stand_type"	"ash"	"stand_typeash"	-0.201021429505178	-0.213733973135811	0.465806819980706	0.978310587279438	1	0.999529569375837	1	NA	"abundance"	40	34
+"GH19"	"stand_type"	"mixed"	"stand_typemixed"	-0.788782870457589	-0.1119957126353	0.465806819980706	0.156138812349274	1	0.287898295976706	1	NA	"abundance"	40	34
+"GH19"	"stand_type"	"oak"	"stand_typeoak"	-0.287020061063493	0.0667982345392204	0.497968436797282	0.481580684068006	1	0.526425666408727	1	NA	"abundance"	40	34
+"GH2"	"stand_type"	"ash"	"stand_typeash"	-0.0134798038182901	-0.213733973135811	0.108179059847943	0.0935510415720193	1	0.0935510415720193	0.964138980822975	NA	"abundance"	40	40
+"GH2"	"stand_type"	"mixed"	"stand_typemixed"	-0.11180527573008	-0.1119957126353	0.108179059847943	0.998605860591641	1	0.998605860591641	1	NA	"abundance"	40	40
+"GH2"	"stand_type"	"oak"	"stand_typeoak"	0.0765676696982455	0.0667982345392204	0.108179059847943	0.928307490283118	1	0.928307490283118	1	NA	"abundance"	40	40
+"GH20"	"stand_type"	"ash"	"stand_typeash"	-0.252475007375816	-0.213733973135811	0.116795927251404	0.750913983926511	1	0.750913983926511	1	NA	"abundance"	40	40
+"GH20"	"stand_type"	"mixed"	"stand_typemixed"	-0.0793000127334718	-0.1119957126353	0.116795927251404	0.780591098588477	1	0.780591098588477	1	NA	"abundance"	40	40
+"GH20"	"stand_type"	"oak"	"stand_typeoak"	0.0859003846465055	0.0667982345392204	0.116795927251404	0.87071886712149	1	0.87071886712149	1	NA	"abundance"	40	40
+"GH23"	"stand_type"	"ash"	"stand_typeash"	-0.120307462051499	-0.213733973135811	0.191346652698412	0.631490308177742	1	0.631490308177742	1	NA	"abundance"	40	40
+"GH23"	"stand_type"	"mixed"	"stand_typemixed"	-0.216781679806596	-0.1119957126353	0.191346652698412	0.586221163979423	1	0.586221163979423	1	NA	"abundance"	40	40
+"GH23"	"stand_type"	"oak"	"stand_typeoak"	-0.101329349638759	0.0667982345392204	0.191346652698411	0.384517012171021	1	0.384517012171021	1	NA	"abundance"	40	40
+"GH24"	"stand_type"	"mixed"	"stand_typemixed"	-0.0701228875278127	-0.1119957126353	0.111701512422352	0.709799207251188	1	0.709799207251188	1	NA	"abundance"	40	40
+"GH24"	"stand_type"	"oak"	"stand_typeoak"	0.0105119059008335	0.0667982345392204	0.111701512422352	0.618012937904366	1	0.618012937904366	1	NA	"abundance"	40	40
+"GH25"	"stand_type"	"mixed"	"stand_typemixed"	-0.0896068987384205	-0.1119957126353	0.178705382125094	0.900312791787824	1	0.900312791787824	1	NA	"abundance"	40	40
+"GH25"	"stand_type"	"oak"	"stand_typeoak"	0.079485944764505	0.0667982345392204	0.178705382125094	0.943418698832484	1	0.943418698832484	1	NA	"abundance"	40	40
+"GH26"	"stand_type"	"ash"	"stand_typeash"	-0.491717345494026	-0.213733973135811	0.168875847953885	0.118381959845754	1	0.118381959845754	1	NA	"abundance"	40	40
+"GH26"	"stand_type"	"mixed"	"stand_typemixed"	-0.113172446849888	-0.1119957126353	0.168875847953885	0.994455214420768	1	0.994455214420768	1	NA	"abundance"	40	40
+"GH26"	"stand_type"	"oak"	"stand_typeoak"	0.152492920304508	0.0667982345392204	0.168875847953885	0.613772931381784	1	0.613772931381784	1	NA	"abundance"	40	40
+"GH27"	"stand_type"	"ash"	"stand_typeash"	-0.251059593011726	-0.213733973135811	0.109952770691036	0.747516280676503	1	0.747516280676503	1	NA	"abundance"	40	40
+"GH27"	"stand_type"	"mixed"	"stand_typemixed"	-0.114611191682606	-0.1119957126353	0.109952770691036	0.98110268001271	1	0.98110268001271	1	NA	"abundance"	40	40
+"GH27"	"stand_type"	"oak"	"stand_typeoak"	0.0840545608657883	0.0667982345392204	0.109952770691036	0.876542143652776	1	0.876542143652776	1	NA	"abundance"	40	40
+"GH28"	"stand_type"	"mixed"	"stand_typemixed"	-0.227397161429552	-0.1119957126353	0.131918838373233	0.390971072097002	1	0.390971072097002	1	NA	"abundance"	40	40
+"GH28"	"stand_type"	"oak"	"stand_typeoak"	-0.0902025750269819	0.0667982345392204	0.131918838373233	0.244939763998428	1	0.244939763998428	1	NA	"abundance"	40	40
+"GH29"	"stand_type"	"ash"	"stand_typeash"	-0.134979179074345	-0.213733973135811	0.120298639248348	0.53473804783455	1	0.53473804783455	1	NA	"abundance"	40	40
+"GH29"	"stand_type"	"mixed"	"stand_typemixed"	-0.192778068822703	-0.1119957126353	0.120298639248348	0.505836823758672	1	0.505836823758672	1	NA	"abundance"	40	40
+"GH29"	"stand_type"	"oak"	"stand_typeoak"	0.0124312544936456	0.0667982345392204	0.120298639248348	0.653469834248977	1	0.653469834248977	1	NA	"abundance"	40	40
+"GH3"	"stand_type"	"ash"	"stand_typeash"	-0.163249062843491	-0.213733973135811	0.105744620196033	0.653974642032484	1	0.653974642032484	1	NA	"abundance"	40	40
+"GH3"	"stand_type"	"mixed"	"stand_typemixed"	-0.120639790752583	-0.1119957126353	0.105744620196033	0.935385896169879	1	0.935385896169879	1	NA	"abundance"	40	40
+"GH3"	"stand_type"	"oak"	"stand_typeoak"	0.0364745488028819	0.0667982345392204	0.105744620196033	0.776073078337219	1	0.776073078337219	1	NA	"abundance"	40	40
+"GH30"	"stand_type"	"mixed"	"stand_typemixed"	-0.134183304094786	-0.1119957126353	0.127561242322256	0.862418936570362	1	0.862418936570362	1	NA	"abundance"	40	40
+"GH30"	"stand_type"	"oak"	"stand_typeoak"	0.0405438307896264	0.0667982345392204	0.127561242322256	0.837802920570029	1	0.837802920570029	1	NA	"abundance"	40	40
+"GH35"	"stand_type"	"ash"	"stand_typeash"	-0.294002229779836	-0.213733973135811	0.163314040386333	0.631245643673578	1	0.631245643673578	1	NA	"abundance"	40	40
+"GH35"	"stand_type"	"mixed"	"stand_typemixed"	-0.0449703496026991	-0.1119957126353	0.163314040386333	0.682846541934555	1	0.682846541934555	1	NA	"abundance"	40	40
+"GH35"	"stand_type"	"oak"	"stand_typeoak"	0.0717577268124616	0.0667982345392204	0.163314040386333	0.975820668201963	1	0.975820668201963	1	NA	"abundance"	40	40
+"GH36"	"stand_type"	"ash"	"stand_typeash"	-0.204539835797487	-0.213733973135811	0.111063039582378	0.937360633291132	1	0.937360633291132	1	NA	"abundance"	40	40
+"GH36"	"stand_type"	"mixed"	"stand_typemixed"	-0.073246157765299	-0.1119957126353	0.111063039582378	0.729692042134607	1	0.729692042134607	1	NA	"abundance"	40	40
+"GH36"	"stand_type"	"oak"	"stand_typeoak"	0.124076434970313	0.0667982345392204	0.111063039582378	0.610282489847294	1	0.610282489847294	1	NA	"abundance"	40	40
+"GH39"	"stand_type"	"ash"	"stand_typeash"	-0.321866565215015	-0.213733973135811	0.187751840677356	0.570919866545894	1	0.570919866545894	1	NA	"abundance"	40	40
+"GH39"	"stand_type"	"mixed"	"stand_typemixed"	-0.1182722427951	-0.1119957126353	0.187751840677356	0.973380593999658	1	0.973380593999658	1	NA	"abundance"	40	40
+"GH39"	"stand_type"	"oak"	"stand_typeoak"	0.0742304582920588	0.0667982345392204	0.187751840677356	0.968517414161694	1	0.968517414161694	1	NA	"abundance"	40	40
+"GH43"	"stand_type"	"ash"	"stand_typeash"	-0.106211652482121	-0.213733973135811	0.109026139594997	0.359854699616432	1	0.359854699616432	1	NA	"abundance"	40	40
+"GH43"	"stand_type"	"mixed"	"stand_typemixed"	-0.106573824974832	-0.1119957126353	0.109026139594997	0.96074169151691	1	0.96074169151691	1	NA	"abundance"	40	40
+"GH43"	"stand_type"	"oak"	"stand_typeoak"	0.113738669716969	0.0667982345392204	0.109026139594997	0.670060497678853	1	0.670060497678853	1	NA	"abundance"	40	40
+"GH44"	"stand_type"	"ash"	"stand_typeash"	-0.125773808690503	-0.213733973135811	0.44234786761989	0.843123677195103	1	0.975389819343214	1	NA	"abundance"	40	37
+"GH44"	"stand_type"	"mixed"	"stand_typemixed"	-0.425679181691994	-0.1119957126353	0.46918076525615	0.507423842032121	1	0.448034070156987	1	NA	"abundance"	40	37
+"GH44"	"stand_type"	"oak"	"stand_typeoak"	-0.307579792441984	0.0667982345392204	0.454469231556586	0.414980198743313	1	0.657751832137587	1	NA	"abundance"	40	37
+"GH45"	"stand_type"	"ash"	"stand_typeash"	-0.42642133873134	-0.213733973135811	0.158590613032671	0.200312387433204	1	0.200312387433204	1	NA	"abundance"	40	40
+"GH45"	"stand_type"	"mixed"	"stand_typemixed"	-0.129740852406255	-0.1119957126353	0.158590613032671	0.911134158130787	1	0.911134158130787	1	NA	"abundance"	40	40
+"GH45"	"stand_type"	"oak"	"stand_typeoak"	0.0819981989242125	0.0667982345392204	0.158590613032671	0.923921869781597	1	0.923921869781597	1	NA	"abundance"	40	40
+"GH46"	"stand_type"	"ash"	"stand_typeash"	-0.202615998940969	-0.213733973135811	0.158929469026507	0.94567621778024	1	0.94567621778024	1	NA	"abundance"	40	40
+"GH46"	"stand_type"	"mixed"	"stand_typemixed"	-0.218041499855279	-0.1119957126353	0.158929469026507	0.507477158680895	1	0.507477158680895	1	NA	"abundance"	40	40
+"GH46"	"stand_type"	"oak"	"stand_typeoak"	0.0373114434917378	0.0667982345392204	0.158929469026507	0.85306711139026	1	0.85306711139026	1	NA	"abundance"	40	40
+"GH5"	"stand_type"	"ash"	"stand_typeash"	-0.43723744006102	-0.213733973135811	0.123646823779932	0.0959342269475597	1	0.0959342269475597	0.964138980822975	NA	"abundance"	40	40
+"GH5"	"stand_type"	"mixed"	"stand_typemixed"	-0.101693556961876	-0.1119957126353	0.123646823779932	0.933880747365926	1	0.933880747365926	1	NA	"abundance"	40	40
+"GH5"	"stand_type"	"oak"	"stand_typeoak"	0.0379766327686911	0.0667982345392204	0.123646823779932	0.816553702776825	1	0.816553702776825	1	NA	"abundance"	40	40
+"GH51"	"stand_type"	"ash"	"stand_typeash"	0.0398380959760526	-0.213733973135811	0.136984219702975	0.085783607015034	1	0.085783607015034	0.964138980822975	NA	"abundance"	40	40
+"GH51"	"stand_type"	"mixed"	"stand_typemixed"	-0.0146959323350551	-0.1119957126353	0.136984219702975	0.482059316227458	1	0.482059316227458	1	NA	"abundance"	40	40
+"GH51"	"stand_type"	"oak"	"stand_typeoak"	0.0548722869458034	0.0667982345392204	0.136984219702975	0.930910403593748	1	0.930910403593748	1	NA	"abundance"	40	40
+"GH53"	"stand_type"	"mixed"	"stand_typemixed"	-0.15099794909996	-0.1119957126353	0.12272126468795	0.75177203387403	1	0.75177203387403	1	NA	"abundance"	40	40
+"GH53"	"stand_type"	"oak"	"stand_typeoak"	0.103246823942669	0.0667982345392204	0.12272126468795	0.767852822334121	1	0.767852822334121	1	NA	"abundance"	40	40
+"GH54"	"stand_type"	"ash"	"stand_typeash"	-0.396861922992035	-0.213733973135811	0.3045877030306	0.550976263340728	1	0.550976263340728	1	NA	"abundance"	40	40
+"GH54"	"stand_type"	"mixed"	"stand_typemixed"	-0.36486175672094	-0.1119957126353	0.3045877030306	0.410544239822379	1	0.410544239822379	1	NA	"abundance"	40	40
+"GH54"	"stand_type"	"oak"	"stand_typeoak"	-0.105308160501793	0.0667982345392204	0.3045877030306	0.573738289026568	1	0.573738289026568	1	NA	"abundance"	40	40
+"GH55"	"stand_type"	"ash"	"stand_typeash"	-0.190772935865593	-0.213733973135811	0.168923619568895	0.893722144182957	1	0.893722144182957	1	NA	"abundance"	40	40
+"GH55"	"stand_type"	"mixed"	"stand_typemixed"	-0.145871593134181	-0.1119957126353	0.168923619568895	0.841404129793328	1	0.841404129793328	1	NA	"abundance"	40	40
+"GH55"	"stand_type"	"oak"	"stand_typeoak"	0.193175716502464	0.0667982345392204	0.168923619568895	0.458540851824998	1	0.458540851824998	1	NA	"abundance"	40	40
+"GH6"	"stand_type"	"mixed"	"stand_typemixed"	-0.0484351695421976	-0.1119957126353	0.124947969506695	0.61452432598739	1	0.61452432598739	1	NA	"abundance"	40	40
+"GH6"	"stand_type"	"oak"	"stand_typeoak"	0.0763324912926331	0.0667982345392204	0.124947969506695	0.939388500706015	1	0.939388500706015	1	NA	"abundance"	40	40
+"GH62"	"stand_type"	"ash"	"stand_typeash"	-0.438199416787413	-0.213733973135811	0.224259991065067	0.326391912639695	1	0.326391912639695	1	NA	"abundance"	40	40
+"GH62"	"stand_type"	"mixed"	"stand_typemixed"	-0.14083403252477	-0.1119957126353	0.224259991065067	0.897816762283719	1	0.897816762283719	1	NA	"abundance"	40	40
+"GH62"	"stand_type"	"oak"	"stand_typeoak"	-0.00964261624331314	0.0667982345392204	0.224259991065067	0.736393230265199	1	0.736393230265199	1	NA	"abundance"	40	40
+"GH63"	"stand_type"	"ash"	"stand_typeash"	-0.142474264902697	-0.213733973135811	0.201303897343191	0.727125244574809	1	0.727125244574809	1	NA	"abundance"	40	40
+"GH63"	"stand_type"	"mixed"	"stand_typemixed"	-0.137903146745419	-0.1119957126353	0.201303897343191	0.897859670887813	1	0.897859670887813	1	NA	"abundance"	40	40
+"GH63"	"stand_type"	"oak"	"stand_typeoak"	0.155820862503072	0.0667982345392204	0.201303897343191	0.659762747786122	1	0.659762747786122	1	NA	"abundance"	40	40
+"GH64"	"stand_type"	"ash"	"stand_typeash"	-0.104991371543656	-0.213733973135811	0.125685729481322	0.412338395812522	1	0.412338395812522	1	NA	"abundance"	40	40
+"GH64"	"stand_type"	"mixed"	"stand_typemixed"	-0.0893897160921409	-0.1119957126353	0.125685729481322	0.858033348238247	1	0.858033348238247	1	NA	"abundance"	40	40
+"GH64"	"stand_type"	"oak"	"stand_typeoak"	0.105169119261023	0.0667982345392204	0.125685729481322	0.761610803772122	1	0.761610803772122	1	NA	"abundance"	40	40
+"GH67"	"stand_type"	"ash"	"stand_typeash"	0.0219771385018641	-0.213733973135811	0.121425632677725	0.075441572610359	1	0.075441572610359	0.947734755917635	NA	"abundance"	40	40
+"GH67"	"stand_type"	"mixed"	"stand_typemixed"	-0.151458302475048	-0.1119957126353	0.121425632677725	0.746724751209167	1	0.746724751209167	1	NA	"abundance"	40	40
+"GH67"	"stand_type"	"oak"	"stand_typeoak"	0.036800608432566	0.0667982345392204	0.121425632677725	0.806391684749827	1	0.806391684749827	1	NA	"abundance"	40	40
+"GH7"	"stand_type"	"ash"	"stand_typeash"	-0.0350897473922001	-0.213733973135811	0.134732814333641	0.212068746726278	1	0.212068746726278	1	NA	"abundance"	40	40
+"GH7"	"stand_type"	"mixed"	"stand_typemixed"	-0.0727802456099003	-0.1119957126353	0.134732814333641	0.772127260128789	1	0.772127260128789	1	NA	"abundance"	40	40
+"GH7"	"stand_type"	"oak"	"stand_typeoak"	0.0799793910014602	0.0667982345392204	0.13473281433364	0.922419111939499	1	0.922419111939499	1	NA	"abundance"	40	40
+"GH74"	"stand_type"	"ash"	"stand_typeash"	-0.631211343295471	-0.213733973135811	0.349421251861896	0.241370406588634	1	0.241370406588634	1	NA	"abundance"	40	40
+"GH74"	"stand_type"	"mixed"	"stand_typemixed"	-0.259427468420245	-0.1119957126353	0.349421251861896	0.674492878086393	1	0.674492878086393	1	NA	"abundance"	40	40
+"GH74"	"stand_type"	"oak"	"stand_typeoak"	0.0851290982181305	0.0667982345392204	0.349421251861896	0.958221583832821	1	0.958221583832821	1	NA	"abundance"	40	40
+"GH78"	"stand_type"	"ash"	"stand_typeash"	-0.146506540915875	-0.213733973135811	0.123296319250475	0.603843591651713	1	0.603843591651713	1	NA	"abundance"	40	40
+"GH78"	"stand_type"	"mixed"	"stand_typemixed"	-0.0626125207216745	-0.1119957126353	0.123296319250475	0.690923275977796	1	0.690923275977796	1	NA	"abundance"	40	40
+"GH78"	"stand_type"	"oak"	"stand_typeoak"	0.0623849288964224	0.0667982345392204	0.123296319250475	0.971600022309066	1	0.971600022309066	1	NA	"abundance"	40	40
+"GH8"	"stand_type"	"ash"	"stand_typeash"	-0.435991721944125	-0.213733973135811	0.539023246745371	0.681522555887318	1	0.708621751501113	1	NA	"abundance"	40	38
+"GH8"	"stand_type"	"mixed"	"stand_typemixed"	-0.419111842857628	-0.1119957126353	0.52464670265731	0.560875131810119	1	0.80716935013722	1	NA	"abundance"	40	38
+"GH8"	"stand_type"	"oak"	"stand_typeoak"	0.0207475387071779	0.0667982345392204	0.539023246745371	0.932471544842763	1	0.708621751501114	1	NA	"abundance"	40	38
+"GH81"	"stand_type"	"mixed"	"stand_typemixed"	-0.228204901924938	-0.1119957126353	0.171565444045341	0.501811706516671	1	0.501811706516671	1	NA	"abundance"	40	40
+"GH81"	"stand_type"	"oak"	"stand_typeoak"	-0.0491309032214779	0.0667982345392204	0.171565444045341	0.502988964468084	1	0.502988964468084	1	NA	"abundance"	40	40
+"GH9"	"stand_type"	"ash"	"stand_typeash"	-0.772877390440929	-0.213733973135811	0.350578034013106	0.121009055948347	1	0.121009055948347	1	NA	"abundance"	40	40
+"GH9"	"stand_type"	"mixed"	"stand_typemixed"	0.0231241638312993	-0.1119957126353	0.350578034013106	0.700723837222775	1	0.700723837222775	1	NA	"abundance"	40	40
+"GH9"	"stand_type"	"oak"	"stand_typeoak"	-0.213747606948219	0.0667982345392204	0.350578034013106	0.428010052895267	1	0.428010052895267	1	NA	"abundance"	40	40
+"GH93"	"stand_type"	"ash"	"stand_typeash"	-0.260454534582308	-0.213733973135811	0.141691912005335	0.748393787980968	1	0.748393787980968	1	NA	"abundance"	40	40
+"GH93"	"stand_type"	"mixed"	"stand_typemixed"	0.0103508532060902	-0.1119957126353	0.141691912005335	0.394853659918927	1	0.394853659918927	1	NA	"abundance"	40	40
+"GH93"	"stand_type"	"oak"	"stand_typeoak"	0.123508177337191	0.0667982345392204	0.141691912005334	0.690269877112068	1	0.690269877112068	1	NA	"abundance"	40	40
+"GH95"	"stand_type"	"ash"	"stand_typeash"	-0.13165552302308	-0.213733973135811	0.112575544322346	0.493280557275347	1	0.493280557275347	1	NA	"abundance"	40	40
+"GH95"	"stand_type"	"mixed"	"stand_typemixed"	-0.133796952810765	-0.1119957126353	0.112575544322346	0.84713814124385	1	0.84713814124385	1	NA	"abundance"	40	40
+"GH95"	"stand_type"	"oak"	"stand_typeoak"	0.0296266683359055	0.0667982345392204	0.112575544322346	0.743709185480184	1	0.743709185480184	1	NA	"abundance"	40	40
+"CE2"	"stand_type"	"ash"	"stand_typeash"	-1.4006354783896	0	1.89657267772948	0.460205364514534	1	0.0506681002737476	0.678952543668218	NA	"prevalence"	40	39
+"CE2"	"stand_type"	"mixed"	"stand_typemixed"	-1.36018144053379e-14	0	2.35076520646813	0.999999999999995	1	0.873155419263618	1	NA	"prevalence"	40	39
+"CE2"	"stand_type"	"oak"	"stand_typeoak"	-1.1669847096849e-14	0	2.35076520646812	0.999999999999996	1	0.578760120101545	1	NA	"prevalence"	40	39
+"CE6"	"stand_type"	"ash"	"stand_typeash"	-0.659339200314752	0	1.17233976752494	0.573834620474732	1	0.534216777697767	1	NA	"prevalence"	40	35
+"CE6"	"stand_type"	"mixed"	"stand_typemixed"	-4.7760418741642e-15	0	1.29145271053822	0.999999999999997	1	0.310584741384699	1	NA	"prevalence"	40	35
+"CE6"	"stand_type"	"oak"	"stand_typeoak"	-4.28762008359301e-15	0	1.29145271053822	0.999999999999997	1	0.190316787641457	1	NA	"prevalence"	40	35
+"GH19"	"stand_type"	"ash"	"stand_typeash"	-1.46563245789808e-16	0	1.29145271053821	1	1	0.999529569375837	1	NA	"prevalence"	40	34
+"GH19"	"stand_type"	"mixed"	"stand_typemixed"	-7.99497915806981e-17	0	1.29145271053821	1	1	0.287898295976706	1	NA	"prevalence"	40	34
+"GH19"	"stand_type"	"oak"	"stand_typeoak"	-1.13789226263796	0	1.12508418835737	0.311832626760558	1	0.526425666408727	1	NA	"prevalence"	40	34
+"GH44"	"stand_type"	"ash"	"stand_typeash"	-3.45115137256557e-15	0	2.35076520646814	0.999999999999999	1	0.975389819343214	1	NA	"prevalence"	40	37
+"GH44"	"stand_type"	"mixed"	"stand_typemixed"	-2.05997467890301	0	1.81755444062184	0.257055903958438	1	0.448034070156987	1	NA	"prevalence"	40	37
+"GH44"	"stand_type"	"oak"	"stand_typeoak"	-1.40063547838961	0	1.89657267772949	0.460205364514535	1	0.657751832137587	1	NA	"prevalence"	40	37
+"GH8"	"stand_type"	"ash"	"stand_typeash"	-1.40063547838961	0	1.89657267772949	0.460205364514534	1	0.708621751501113	1	NA	"prevalence"	40	38
+"GH8"	"stand_type"	"mixed"	"stand_typemixed"	-6.60788303765445e-15	0	2.35076520646814	0.999999999999998	1	0.80716935013722	1	NA	"prevalence"	40	38
+"GH8"	"stand_type"	"oak"	"stand_typeoak"	-1.4006354783896	0	1.89657267772949	0.460205364514535	1	0.708621751501114	1	NA	"prevalence"	40	38
+"AA1"	"stand_type"	"ash"	"stand_typeash"	NA	0	NA	NA	NA	0.218735047045796	1	"All logistic values are the same"	"prevalence"	40	40
+"AA1"	"stand_type"	"mixed"	"stand_typemixed"	NA	0	NA	NA	NA	1	1	"All logistic values are the same"	"prevalence"	40	40
+"AA1"	"stand_type"	"oak"	"stand_typeoak"	NA	0	NA	NA	NA	0.972839655590614	1	"All logistic values are the same"	"prevalence"	40	40
+"AA11"	"stand_type"	"ash"	"stand_typeash"	NA	0	NA	NA	NA	0.0930715923953418	0.964138980822975	"All logistic values are the same"	"prevalence"	40	40
+"AA11"	"stand_type"	"mixed"	"stand_typemixed"	NA	0	NA	NA	NA	0.962483252914063	1	"All logistic values are the same"	"prevalence"	40	40
+"AA11"	"stand_type"	"oak"	"stand_typeoak"	NA	0	NA	NA	NA	0.793940989234095	1	"All logistic values are the same"	"prevalence"	40	40
+"AA12"	"stand_type"	"ash"	"stand_typeash"	NA	0	NA	NA	NA	0.00165155122255278	0.110653931911036	"All logistic values are the same"	"prevalence"	40	40
+"AA12"	"stand_type"	"mixed"	"stand_typemixed"	NA	0	NA	NA	NA	0.602352117642113	1	"All logistic values are the same"	"prevalence"	40	40
+"AA12"	"stand_type"	"oak"	"stand_typeoak"	NA	0	NA	NA	NA	0.904305307889685	1	"All logistic values are the same"	"prevalence"	40	40
+"AA2"	"stand_type"	"ash"	"stand_typeash"	NA	0	NA	NA	NA	0.942184447252542	1	"All logistic values are the same"	"prevalence"	40	40
+"AA2"	"stand_type"	"mixed"	"stand_typemixed"	NA	0	NA	NA	NA	0.92247115878068	1	"All logistic values are the same"	"prevalence"	40	40
+"AA2"	"stand_type"	"oak"	"stand_typeoak"	NA	0	NA	NA	NA	0.644831060440768	1	"All logistic values are the same"	"prevalence"	40	40
+"AA3"	"stand_type"	"ash"	"stand_typeash"	NA	0	NA	NA	NA	0.743814139403581	1	"All logistic values are the same"	"prevalence"	40	40
+"AA3"	"stand_type"	"mixed"	"stand_typemixed"	NA	0	NA	NA	NA	0.948353803251213	1	"All logistic values are the same"	"prevalence"	40	40
+"AA3"	"stand_type"	"oak"	"stand_typeoak"	NA	0	NA	NA	NA	0.965762764591137	1	"All logistic values are the same"	"prevalence"	40	40
+"AA4"	"stand_type"	"ash"	"stand_typeash"	NA	0	NA	NA	NA	0.633621527133527	1	"All logistic values are the same"	"prevalence"	40	40
+"AA4"	"stand_type"	"mixed"	"stand_typemixed"	NA	0	NA	NA	NA	0.530817865847095	1	"All logistic values are the same"	"prevalence"	40	40
+"AA4"	"stand_type"	"oak"	"stand_typeoak"	NA	0	NA	NA	NA	0.668769317147491	1	"All logistic values are the same"	"prevalence"	40	40
+"AA5"	"stand_type"	"ash"	"stand_typeash"	NA	0	NA	NA	NA	0.822655185273646	1	"All logistic values are the same"	"prevalence"	40	40
+"AA5"	"stand_type"	"mixed"	"stand_typemixed"	NA	0	NA	NA	NA	0.996214280536945	1	"All logistic values are the same"	"prevalence"	40	40
+"AA5"	"stand_type"	"oak"	"stand_typeoak"	NA	0	NA	NA	NA	0.887766854278956	1	"All logistic values are the same"	"prevalence"	40	40
+"AA6"	"stand_type"	"ash"	"stand_typeash"	NA	0	NA	NA	NA	0.0153953324668056	0.257871818818993	"All logistic values are the same"	"prevalence"	40	40
+"AA6"	"stand_type"	"mixed"	"stand_typemixed"	NA	0	NA	NA	NA	0.720361279436567	1	"All logistic values are the same"	"prevalence"	40	40
+"AA6"	"stand_type"	"oak"	"stand_typeoak"	NA	0	NA	NA	NA	0.44464754008694	1	"All logistic values are the same"	"prevalence"	40	40
+"AA8"	"stand_type"	"ash"	"stand_typeash"	NA	0	NA	NA	NA	0.254597204392814	1	"All logistic values are the same"	"prevalence"	40	40
+"AA8"	"stand_type"	"mixed"	"stand_typemixed"	NA	0	NA	NA	NA	0.433191088128952	1	"All logistic values are the same"	"prevalence"	40	40
+"AA8"	"stand_type"	"oak"	"stand_typeoak"	NA	0	NA	NA	NA	0.500389452972887	1	"All logistic values are the same"	"prevalence"	40	40
+"CBM1"	"stand_type"	"ash"	"stand_typeash"	NA	0	NA	NA	NA	0.633809983408188	1	"All logistic values are the same"	"prevalence"	40	40
+"CBM1"	"stand_type"	"mixed"	"stand_typemixed"	NA	0	NA	NA	NA	0.388325383756413	1	"All logistic values are the same"	"prevalence"	40	40
+"CBM1"	"stand_type"	"oak"	"stand_typeoak"	NA	0	NA	NA	NA	0.52185310824452	1	"All logistic values are the same"	"prevalence"	40	40
+"CE1"	"stand_type"	"ash"	"stand_typeash"	NA	0	NA	NA	NA	0.572276095534241	1	"All logistic values are the same"	"prevalence"	40	40
+"CE1"	"stand_type"	"mixed"	"stand_typemixed"	NA	0	NA	NA	NA	0.685783154394267	1	"All logistic values are the same"	"prevalence"	40	40
+"CE1"	"stand_type"	"oak"	"stand_typeoak"	NA	0	NA	NA	NA	0.614551220325555	1	"All logistic values are the same"	"prevalence"	40	40
+"CE12"	"stand_type"	"ash"	"stand_typeash"	NA	0	NA	NA	NA	0.00487373765781252	0.139945895602902	"All logistic values are the same"	"prevalence"	40	40
+"CE12"	"stand_type"	"mixed"	"stand_typemixed"	NA	0	NA	NA	NA	0.580499389748492	1	"All logistic values are the same"	"prevalence"	40	40
+"CE12"	"stand_type"	"oak"	"stand_typeoak"	NA	0	NA	NA	NA	0.771579577168999	1	"All logistic values are the same"	"prevalence"	40	40
+"CE15"	"stand_type"	"ash"	"stand_typeash"	NA	0	NA	NA	NA	0.104518290716378	1	"All logistic values are the same"	"prevalence"	40	40
+"CE15"	"stand_type"	"mixed"	"stand_typemixed"	NA	0	NA	NA	NA	0.427218314289725	1	"All logistic values are the same"	"prevalence"	40	40
+"CE15"	"stand_type"	"oak"	"stand_typeoak"	NA	0	NA	NA	NA	0.502829182243731	1	"All logistic values are the same"	"prevalence"	40	40
+"CE16"	"stand_type"	"ash"	"stand_typeash"	NA	0	NA	NA	NA	0.885660273328648	1	"All logistic values are the same"	"prevalence"	40	40
+"CE16"	"stand_type"	"mixed"	"stand_typemixed"	NA	0	NA	NA	NA	0.735707602465306	1	"All logistic values are the same"	"prevalence"	40	40
+"CE16"	"stand_type"	"oak"	"stand_typeoak"	NA	0	NA	NA	NA	0.817962994509899	1	"All logistic values are the same"	"prevalence"	40	40
+"CE4"	"stand_type"	"ash"	"stand_typeash"	NA	0	NA	NA	NA	1	1	"All logistic values are the same"	"prevalence"	40	40
+"CE4"	"stand_type"	"mixed"	"stand_typemixed"	NA	0	NA	NA	NA	0.648980538777182	1	"All logistic values are the same"	"prevalence"	40	40
+"CE4"	"stand_type"	"oak"	"stand_typeoak"	NA	0	NA	NA	NA	0.98914965931476	1	"All logistic values are the same"	"prevalence"	40	40
+"CE5"	"stand_type"	"ash"	"stand_typeash"	NA	0	NA	NA	NA	0.854507079547631	1	"All logistic values are the same"	"prevalence"	40	40
+"CE5"	"stand_type"	"mixed"	"stand_typemixed"	NA	0	NA	NA	NA	0.857265614349976	1	"All logistic values are the same"	"prevalence"	40	40
+"CE5"	"stand_type"	"oak"	"stand_typeoak"	NA	0	NA	NA	NA	0.594176764839975	1	"All logistic values are the same"	"prevalence"	40	40
+"CE8"	"stand_type"	"ash"	"stand_typeash"	NA	0	NA	NA	NA	0.00467804737422606	0.139945895602902	"All logistic values are the same"	"prevalence"	40	40
+"CE8"	"stand_type"	"mixed"	"stand_typemixed"	NA	0	NA	NA	NA	0.918776524696522	1	"All logistic values are the same"	"prevalence"	40	40
+"CE8"	"stand_type"	"oak"	"stand_typeoak"	NA	0	NA	NA	NA	0.862095825223803	1	"All logistic values are the same"	"prevalence"	40	40
+"GH1"	"stand_type"	"ash"	"stand_typeash"	NA	0	NA	NA	NA	0.487760082206896	1	"All logistic values are the same"	"prevalence"	40	40
+"GH1"	"stand_type"	"mixed"	"stand_typemixed"	NA	0	NA	NA	NA	0.493340721978436	1	"All logistic values are the same"	"prevalence"	40	40
+"GH1"	"stand_type"	"oak"	"stand_typeoak"	NA	0	NA	NA	NA	0.761340795560041	1	"All logistic values are the same"	"prevalence"	40	40
+"GH10"	"stand_type"	"ash"	"stand_typeash"	NA	0	NA	NA	NA	0.913363400368203	1	"All logistic values are the same"	"prevalence"	40	40
+"GH10"	"stand_type"	"mixed"	"stand_typemixed"	NA	0	NA	NA	NA	0.512318543046733	1	"All logistic values are the same"	"prevalence"	40	40
+"GH10"	"stand_type"	"oak"	"stand_typeoak"	NA	0	NA	NA	NA	0.569761835221097	1	"All logistic values are the same"	"prevalence"	40	40
+"GH105"	"stand_type"	"ash"	"stand_typeash"	NA	0	NA	NA	NA	0.00389399375703359	0.139945895602902	"All logistic values are the same"	"prevalence"	40	40
+"GH105"	"stand_type"	"mixed"	"stand_typemixed"	NA	0	NA	NA	NA	0.605893683377819	1	"All logistic values are the same"	"prevalence"	40	40
+"GH105"	"stand_type"	"oak"	"stand_typeoak"	NA	0	NA	NA	NA	1	1	"All logistic values are the same"	"prevalence"	40	40
+"GH11"	"stand_type"	"ash"	"stand_typeash"	NA	0	NA	NA	NA	0.00155350394756315	0.110653931911036	"All logistic values are the same"	"prevalence"	40	40
+"GH11"	"stand_type"	"mixed"	"stand_typemixed"	NA	0	NA	NA	NA	0.855519487053019	1	"All logistic values are the same"	"prevalence"	40	40
+"GH11"	"stand_type"	"oak"	"stand_typeoak"	NA	0	NA	NA	NA	0.543054087617334	1	"All logistic values are the same"	"prevalence"	40	40
+"GH115"	"stand_type"	"ash"	"stand_typeash"	NA	0	NA	NA	NA	0.00438197514641248	0.139945895602902	"All logistic values are the same"	"prevalence"	40	40
+"GH115"	"stand_type"	"mixed"	"stand_typemixed"	NA	0	NA	NA	NA	0.781025818451558	1	"All logistic values are the same"	"prevalence"	40	40
+"GH115"	"stand_type"	"oak"	"stand_typeoak"	NA	0	NA	NA	NA	0.861793811186481	1	"All logistic values are the same"	"prevalence"	40	40
+"GH12"	"stand_type"	"ash"	"stand_typeash"	NA	0	NA	NA	NA	0.271228393123783	1	"All logistic values are the same"	"prevalence"	40	40
+"GH12"	"stand_type"	"mixed"	"stand_typemixed"	NA	0	NA	NA	NA	0.982741908338805	1	"All logistic values are the same"	"prevalence"	40	40
+"GH12"	"stand_type"	"oak"	"stand_typeoak"	NA	0	NA	NA	NA	0.824774722519077	1	"All logistic values are the same"	"prevalence"	40	40
+"GH128"	"stand_type"	"ash"	"stand_typeash"	NA	0	NA	NA	NA	0.10972683115248	1	"All logistic values are the same"	"prevalence"	40	40
+"GH128"	"stand_type"	"mixed"	"stand_typemixed"	NA	0	NA	NA	NA	0.879400325976414	1	"All logistic values are the same"	"prevalence"	40	40
+"GH128"	"stand_type"	"oak"	"stand_typeoak"	NA	0	NA	NA	NA	0.852390691394775	1	"All logistic values are the same"	"prevalence"	40	40
+"GH131"	"stand_type"	"ash"	"stand_typeash"	NA	0	NA	NA	NA	0.413961727905295	1	"All logistic values are the same"	"prevalence"	40	40
+"GH131"	"stand_type"	"mixed"	"stand_typemixed"	NA	0	NA	NA	NA	0.719308091944699	1	"All logistic values are the same"	"prevalence"	40	40
+"GH131"	"stand_type"	"oak"	"stand_typeoak"	NA	0	NA	NA	NA	0.867265052264914	1	"All logistic values are the same"	"prevalence"	40	40
+"GH16"	"stand_type"	"ash"	"stand_typeash"	NA	0	NA	NA	NA	0.464573598603293	1	"All logistic values are the same"	"prevalence"	40	40
+"GH16"	"stand_type"	"mixed"	"stand_typemixed"	NA	0	NA	NA	NA	0.909635917662511	1	"All logistic values are the same"	"prevalence"	40	40
+"GH16"	"stand_type"	"oak"	"stand_typeoak"	NA	0	NA	NA	NA	0.988525319034972	1	"All logistic values are the same"	"prevalence"	40	40
+"GH17"	"stand_type"	"ash"	"stand_typeash"	NA	0	NA	NA	NA	0.657861696876768	1	"All logistic values are the same"	"prevalence"	40	40
+"GH17"	"stand_type"	"mixed"	"stand_typemixed"	NA	0	NA	NA	NA	0.833460658484932	1	"All logistic values are the same"	"prevalence"	40	40
+"GH17"	"stand_type"	"oak"	"stand_typeoak"	NA	0	NA	NA	NA	0.644167420540733	1	"All logistic values are the same"	"prevalence"	40	40
+"GH18"	"stand_type"	"ash"	"stand_typeash"	NA	0	NA	NA	NA	0.608567462857649	1	"All logistic values are the same"	"prevalence"	40	40
+"GH18"	"stand_type"	"mixed"	"stand_typemixed"	NA	0	NA	NA	NA	0.939651390052319	1	"All logistic values are the same"	"prevalence"	40	40
+"GH18"	"stand_type"	"oak"	"stand_typeoak"	NA	0	NA	NA	NA	0.945517403521893	1	"All logistic values are the same"	"prevalence"	40	40
+"GH2"	"stand_type"	"ash"	"stand_typeash"	NA	0	NA	NA	NA	0.0935510415720193	0.964138980822975	"All logistic values are the same"	"prevalence"	40	40
+"GH2"	"stand_type"	"mixed"	"stand_typemixed"	NA	0	NA	NA	NA	0.998605860591641	1	"All logistic values are the same"	"prevalence"	40	40
+"GH2"	"stand_type"	"oak"	"stand_typeoak"	NA	0	NA	NA	NA	0.928307490283118	1	"All logistic values are the same"	"prevalence"	40	40
+"GH20"	"stand_type"	"ash"	"stand_typeash"	NA	0	NA	NA	NA	0.750913983926511	1	"All logistic values are the same"	"prevalence"	40	40
+"GH20"	"stand_type"	"mixed"	"stand_typemixed"	NA	0	NA	NA	NA	0.780591098588477	1	"All logistic values are the same"	"prevalence"	40	40
+"GH20"	"stand_type"	"oak"	"stand_typeoak"	NA	0	NA	NA	NA	0.87071886712149	1	"All logistic values are the same"	"prevalence"	40	40
+"GH23"	"stand_type"	"ash"	"stand_typeash"	NA	0	NA	NA	NA	0.631490308177742	1	"All logistic values are the same"	"prevalence"	40	40
+"GH23"	"stand_type"	"mixed"	"stand_typemixed"	NA	0	NA	NA	NA	0.586221163979423	1	"All logistic values are the same"	"prevalence"	40	40
+"GH23"	"stand_type"	"oak"	"stand_typeoak"	NA	0	NA	NA	NA	0.384517012171021	1	"All logistic values are the same"	"prevalence"	40	40
+"GH24"	"stand_type"	"ash"	"stand_typeash"	NA	0	NA	NA	NA	0.0237984900901003	0.367961269854627	"All logistic values are the same"	"prevalence"	40	40
+"GH24"	"stand_type"	"mixed"	"stand_typemixed"	NA	0	NA	NA	NA	0.709799207251188	1	"All logistic values are the same"	"prevalence"	40	40
+"GH24"	"stand_type"	"oak"	"stand_typeoak"	NA	0	NA	NA	NA	0.618012937904366	1	"All logistic values are the same"	"prevalence"	40	40
+"GH25"	"stand_type"	"ash"	"stand_typeash"	NA	0	NA	NA	NA	0.000776733717890554	0.110653931911036	"All logistic values are the same"	"prevalence"	40	40
+"GH25"	"stand_type"	"mixed"	"stand_typemixed"	NA	0	NA	NA	NA	0.900312791787824	1	"All logistic values are the same"	"prevalence"	40	40
+"GH25"	"stand_type"	"oak"	"stand_typeoak"	NA	0	NA	NA	NA	0.943418698832484	1	"All logistic values are the same"	"prevalence"	40	40
+"GH26"	"stand_type"	"ash"	"stand_typeash"	NA	0	NA	NA	NA	0.118381959845754	1	"All logistic values are the same"	"prevalence"	40	40
+"GH26"	"stand_type"	"mixed"	"stand_typemixed"	NA	0	NA	NA	NA	0.994455214420768	1	"All logistic values are the same"	"prevalence"	40	40
+"GH26"	"stand_type"	"oak"	"stand_typeoak"	NA	0	NA	NA	NA	0.613772931381784	1	"All logistic values are the same"	"prevalence"	40	40
+"GH27"	"stand_type"	"ash"	"stand_typeash"	NA	0	NA	NA	NA	0.747516280676503	1	"All logistic values are the same"	"prevalence"	40	40
+"GH27"	"stand_type"	"mixed"	"stand_typemixed"	NA	0	NA	NA	NA	0.98110268001271	1	"All logistic values are the same"	"prevalence"	40	40
+"GH27"	"stand_type"	"oak"	"stand_typeoak"	NA	0	NA	NA	NA	0.876542143652776	1	"All logistic values are the same"	"prevalence"	40	40
+"GH28"	"stand_type"	"ash"	"stand_typeash"	NA	0	NA	NA	NA	0.0305500741161099	0.438611778381292	"All logistic values are the same"	"prevalence"	40	40
+"GH28"	"stand_type"	"mixed"	"stand_typemixed"	NA	0	NA	NA	NA	0.390971072097002	1	"All logistic values are the same"	"prevalence"	40	40
+"GH28"	"stand_type"	"oak"	"stand_typeoak"	NA	0	NA	NA	NA	0.244939763998428	1	"All logistic values are the same"	"prevalence"	40	40
+"GH29"	"stand_type"	"ash"	"stand_typeash"	NA	0	NA	NA	NA	0.53473804783455	1	"All logistic values are the same"	"prevalence"	40	40
+"GH29"	"stand_type"	"mixed"	"stand_typemixed"	NA	0	NA	NA	NA	0.505836823758672	1	"All logistic values are the same"	"prevalence"	40	40
+"GH29"	"stand_type"	"oak"	"stand_typeoak"	NA	0	NA	NA	NA	0.653469834248977	1	"All logistic values are the same"	"prevalence"	40	40
+"GH3"	"stand_type"	"ash"	"stand_typeash"	NA	0	NA	NA	NA	0.653974642032484	1	"All logistic values are the same"	"prevalence"	40	40
+"GH3"	"stand_type"	"mixed"	"stand_typemixed"	NA	0	NA	NA	NA	0.935385896169879	1	"All logistic values are the same"	"prevalence"	40	40
+"GH3"	"stand_type"	"oak"	"stand_typeoak"	NA	0	NA	NA	NA	0.776073078337219	1	"All logistic values are the same"	"prevalence"	40	40
+"GH30"	"stand_type"	"ash"	"stand_typeash"	NA	0	NA	NA	NA	0.0149485490613861	0.257871818818993	"All logistic values are the same"	"prevalence"	40	40
+"GH30"	"stand_type"	"mixed"	"stand_typemixed"	NA	0	NA	NA	NA	0.862418936570362	1	"All logistic values are the same"	"prevalence"	40	40
+"GH30"	"stand_type"	"oak"	"stand_typeoak"	NA	0	NA	NA	NA	0.837802920570029	1	"All logistic values are the same"	"prevalence"	40	40
+"GH35"	"stand_type"	"ash"	"stand_typeash"	NA	0	NA	NA	NA	0.631245643673578	1	"All logistic values are the same"	"prevalence"	40	40
+"GH35"	"stand_type"	"mixed"	"stand_typemixed"	NA	0	NA	NA	NA	0.682846541934555	1	"All logistic values are the same"	"prevalence"	40	40
+"GH35"	"stand_type"	"oak"	"stand_typeoak"	NA	0	NA	NA	NA	0.975820668201963	1	"All logistic values are the same"	"prevalence"	40	40
+"GH36"	"stand_type"	"ash"	"stand_typeash"	NA	0	NA	NA	NA	0.937360633291132	1	"All logistic values are the same"	"prevalence"	40	40
+"GH36"	"stand_type"	"mixed"	"stand_typemixed"	NA	0	NA	NA	NA	0.729692042134607	1	"All logistic values are the same"	"prevalence"	40	40
+"GH36"	"stand_type"	"oak"	"stand_typeoak"	NA	0	NA	NA	NA	0.610282489847294	1	"All logistic values are the same"	"prevalence"	40	40
+"GH39"	"stand_type"	"ash"	"stand_typeash"	NA	0	NA	NA	NA	0.570919866545894	1	"All logistic values are the same"	"prevalence"	40	40
+"GH39"	"stand_type"	"mixed"	"stand_typemixed"	NA	0	NA	NA	NA	0.973380593999658	1	"All logistic values are the same"	"prevalence"	40	40
+"GH39"	"stand_type"	"oak"	"stand_typeoak"	NA	0	NA	NA	NA	0.968517414161694	1	"All logistic values are the same"	"prevalence"	40	40
+"GH43"	"stand_type"	"ash"	"stand_typeash"	NA	0	NA	NA	NA	0.359854699616432	1	"All logistic values are the same"	"prevalence"	40	40
+"GH43"	"stand_type"	"mixed"	"stand_typemixed"	NA	0	NA	NA	NA	0.96074169151691	1	"All logistic values are the same"	"prevalence"	40	40
+"GH43"	"stand_type"	"oak"	"stand_typeoak"	NA	0	NA	NA	NA	0.670060497678853	1	"All logistic values are the same"	"prevalence"	40	40
+"GH45"	"stand_type"	"ash"	"stand_typeash"	NA	0	NA	NA	NA	0.200312387433204	1	"All logistic values are the same"	"prevalence"	40	40
+"GH45"	"stand_type"	"mixed"	"stand_typemixed"	NA	0	NA	NA	NA	0.911134158130787	1	"All logistic values are the same"	"prevalence"	40	40
+"GH45"	"stand_type"	"oak"	"stand_typeoak"	NA	0	NA	NA	NA	0.923921869781597	1	"All logistic values are the same"	"prevalence"	40	40
+"GH46"	"stand_type"	"ash"	"stand_typeash"	NA	0	NA	NA	NA	0.94567621778024	1	"All logistic values are the same"	"prevalence"	40	40
+"GH46"	"stand_type"	"mixed"	"stand_typemixed"	NA	0	NA	NA	NA	0.507477158680895	1	"All logistic values are the same"	"prevalence"	40	40
+"GH46"	"stand_type"	"oak"	"stand_typeoak"	NA	0	NA	NA	NA	0.85306711139026	1	"All logistic values are the same"	"prevalence"	40	40
+"GH5"	"stand_type"	"ash"	"stand_typeash"	NA	0	NA	NA	NA	0.0959342269475597	0.964138980822975	"All logistic values are the same"	"prevalence"	40	40
+"GH5"	"stand_type"	"mixed"	"stand_typemixed"	NA	0	NA	NA	NA	0.933880747365926	1	"All logistic values are the same"	"prevalence"	40	40
+"GH5"	"stand_type"	"oak"	"stand_typeoak"	NA	0	NA	NA	NA	0.816553702776825	1	"All logistic values are the same"	"prevalence"	40	40
+"GH51"	"stand_type"	"ash"	"stand_typeash"	NA	0	NA	NA	NA	0.085783607015034	0.964138980822975	"All logistic values are the same"	"prevalence"	40	40
+"GH51"	"stand_type"	"mixed"	"stand_typemixed"	NA	0	NA	NA	NA	0.482059316227458	1	"All logistic values are the same"	"prevalence"	40	40
+"GH51"	"stand_type"	"oak"	"stand_typeoak"	NA	0	NA	NA	NA	0.930910403593748	1	"All logistic values are the same"	"prevalence"	40	40
+"GH53"	"stand_type"	"ash"	"stand_typeash"	NA	0	NA	NA	NA	0.0101052802012908	0.233505186204112	"All logistic values are the same"	"prevalence"	40	40
+"GH53"	"stand_type"	"mixed"	"stand_typemixed"	NA	0	NA	NA	NA	0.75177203387403	1	"All logistic values are the same"	"prevalence"	40	40
+"GH53"	"stand_type"	"oak"	"stand_typeoak"	NA	0	NA	NA	NA	0.767852822334121	1	"All logistic values are the same"	"prevalence"	40	40
+"GH54"	"stand_type"	"ash"	"stand_typeash"	NA	0	NA	NA	NA	0.550976263340728	1	"All logistic values are the same"	"prevalence"	40	40
+"GH54"	"stand_type"	"mixed"	"stand_typemixed"	NA	0	NA	NA	NA	0.410544239822379	1	"All logistic values are the same"	"prevalence"	40	40
+"GH54"	"stand_type"	"oak"	"stand_typeoak"	NA	0	NA	NA	NA	0.573738289026568	1	"All logistic values are the same"	"prevalence"	40	40
+"GH55"	"stand_type"	"ash"	"stand_typeash"	NA	0	NA	NA	NA	0.893722144182957	1	"All logistic values are the same"	"prevalence"	40	40
+"GH55"	"stand_type"	"mixed"	"stand_typemixed"	NA	0	NA	NA	NA	0.841404129793328	1	"All logistic values are the same"	"prevalence"	40	40
+"GH55"	"stand_type"	"oak"	"stand_typeoak"	NA	0	NA	NA	NA	0.458540851824998	1	"All logistic values are the same"	"prevalence"	40	40
+"GH6"	"stand_type"	"ash"	"stand_typeash"	NA	0	NA	NA	NA	0.0128021581646245	0.257323379108952	"All logistic values are the same"	"prevalence"	40	40
+"GH6"	"stand_type"	"mixed"	"stand_typemixed"	NA	0	NA	NA	NA	0.61452432598739	1	"All logistic values are the same"	"prevalence"	40	40
+"GH6"	"stand_type"	"oak"	"stand_typeoak"	NA	0	NA	NA	NA	0.939388500706015	1	"All logistic values are the same"	"prevalence"	40	40
+"GH62"	"stand_type"	"ash"	"stand_typeash"	NA	0	NA	NA	NA	0.326391912639695	1	"All logistic values are the same"	"prevalence"	40	40
+"GH62"	"stand_type"	"mixed"	"stand_typemixed"	NA	0	NA	NA	NA	0.897816762283719	1	"All logistic values are the same"	"prevalence"	40	40
+"GH62"	"stand_type"	"oak"	"stand_typeoak"	NA	0	NA	NA	NA	0.736393230265199	1	"All logistic values are the same"	"prevalence"	40	40
+"GH63"	"stand_type"	"ash"	"stand_typeash"	NA	0	NA	NA	NA	0.727125244574809	1	"All logistic values are the same"	"prevalence"	40	40
+"GH63"	"stand_type"	"mixed"	"stand_typemixed"	NA	0	NA	NA	NA	0.897859670887813	1	"All logistic values are the same"	"prevalence"	40	40
+"GH63"	"stand_type"	"oak"	"stand_typeoak"	NA	0	NA	NA	NA	0.659762747786122	1	"All logistic values are the same"	"prevalence"	40	40
+"GH64"	"stand_type"	"ash"	"stand_typeash"	NA	0	NA	NA	NA	0.412338395812522	1	"All logistic values are the same"	"prevalence"	40	40
+"GH64"	"stand_type"	"mixed"	"stand_typemixed"	NA	0	NA	NA	NA	0.858033348238247	1	"All logistic values are the same"	"prevalence"	40	40
+"GH64"	"stand_type"	"oak"	"stand_typeoak"	NA	0	NA	NA	NA	0.761610803772122	1	"All logistic values are the same"	"prevalence"	40	40
+"GH67"	"stand_type"	"ash"	"stand_typeash"	NA	0	NA	NA	NA	0.075441572610359	0.947734755917635	"All logistic values are the same"	"prevalence"	40	40
+"GH67"	"stand_type"	"mixed"	"stand_typemixed"	NA	0	NA	NA	NA	0.746724751209167	1	"All logistic values are the same"	"prevalence"	40	40
+"GH67"	"stand_type"	"oak"	"stand_typeoak"	NA	0	NA	NA	NA	0.806391684749827	1	"All logistic values are the same"	"prevalence"	40	40
+"GH7"	"stand_type"	"ash"	"stand_typeash"	NA	0	NA	NA	NA	0.212068746726278	1	"All logistic values are the same"	"prevalence"	40	40
+"GH7"	"stand_type"	"mixed"	"stand_typemixed"	NA	0	NA	NA	NA	0.772127260128789	1	"All logistic values are the same"	"prevalence"	40	40
+"GH7"	"stand_type"	"oak"	"stand_typeoak"	NA	0	NA	NA	NA	0.922419111939499	1	"All logistic values are the same"	"prevalence"	40	40
+"GH74"	"stand_type"	"ash"	"stand_typeash"	NA	0	NA	NA	NA	0.241370406588634	1	"All logistic values are the same"	"prevalence"	40	40
+"GH74"	"stand_type"	"mixed"	"stand_typemixed"	NA	0	NA	NA	NA	0.674492878086393	1	"All logistic values are the same"	"prevalence"	40	40
+"GH74"	"stand_type"	"oak"	"stand_typeoak"	NA	0	NA	NA	NA	0.958221583832821	1	"All logistic values are the same"	"prevalence"	40	40
+"GH78"	"stand_type"	"ash"	"stand_typeash"	NA	0	NA	NA	NA	0.603843591651713	1	"All logistic values are the same"	"prevalence"	40	40
+"GH78"	"stand_type"	"mixed"	"stand_typemixed"	NA	0	NA	NA	NA	0.690923275977796	1	"All logistic values are the same"	"prevalence"	40	40
+"GH78"	"stand_type"	"oak"	"stand_typeoak"	NA	0	NA	NA	NA	0.971600022309066	1	"All logistic values are the same"	"prevalence"	40	40
+"GH81"	"stand_type"	"ash"	"stand_typeash"	NA	0	NA	NA	NA	0.0104554560986916	0.233505186204112	"All logistic values are the same"	"prevalence"	40	40
+"GH81"	"stand_type"	"mixed"	"stand_typemixed"	NA	0	NA	NA	NA	0.501811706516671	1	"All logistic values are the same"	"prevalence"	40	40
+"GH81"	"stand_type"	"oak"	"stand_typeoak"	NA	0	NA	NA	NA	0.502988964468084	1	"All logistic values are the same"	"prevalence"	40	40
+"GH9"	"stand_type"	"ash"	"stand_typeash"	NA	0	NA	NA	NA	0.121009055948347	1	"All logistic values are the same"	"prevalence"	40	40
+"GH9"	"stand_type"	"mixed"	"stand_typemixed"	NA	0	NA	NA	NA	0.700723837222775	1	"All logistic values are the same"	"prevalence"	40	40
+"GH9"	"stand_type"	"oak"	"stand_typeoak"	NA	0	NA	NA	NA	0.428010052895267	1	"All logistic values are the same"	"prevalence"	40	40
+"GH93"	"stand_type"	"ash"	"stand_typeash"	NA	0	NA	NA	NA	0.748393787980968	1	"All logistic values are the same"	"prevalence"	40	40
+"GH93"	"stand_type"	"mixed"	"stand_typemixed"	NA	0	NA	NA	NA	0.394853659918927	1	"All logistic values are the same"	"prevalence"	40	40
+"GH93"	"stand_type"	"oak"	"stand_typeoak"	NA	0	NA	NA	NA	0.690269877112068	1	"All logistic values are the same"	"prevalence"	40	40
+"GH95"	"stand_type"	"ash"	"stand_typeash"	NA	0	NA	NA	NA	0.493280557275347	1	"All logistic values are the same"	"prevalence"	40	40
+"GH95"	"stand_type"	"mixed"	"stand_typemixed"	NA	0	NA	NA	NA	0.84713814124385	1	"All logistic values are the same"	"prevalence"	40	40
+"GH95"	"stand_type"	"oak"	"stand_typeoak"	NA	0	NA	NA	NA	0.743709185480184	1	"All logistic values are the same"	"prevalence"	40	40

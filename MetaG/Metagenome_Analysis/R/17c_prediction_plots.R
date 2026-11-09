@@ -3,7 +3,7 @@
 # Two lines per plot: pH at 10th vs 90th percentile of the data.
 # All other predictors held at their mean.
 # Data points overlaid, colored by stand type.
-# Outputs one PNG per response variable to figures/17c/.
+# Outputs one PNG per response variable to figures/Other_Analyses/17c/.
 
 suppressMessages({
   library(dplyr)

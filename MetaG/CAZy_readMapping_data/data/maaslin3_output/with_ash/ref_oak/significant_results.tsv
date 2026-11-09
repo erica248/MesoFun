@@ -1,5 +1,0 @@
-"feature"	"metadata"	"value"	"name"	"coef"	"null_hypothesis"	"stderr"	"pval_individual"	"qval_individual"	"pval_joint"	"qval_joint"	"error"	"model"	"N"	"N_not_zero"
-"GH11"	"stand_type"	"ash"	"stand_typeash"	-1.25090710412081	-0.290506451470028	0.237404739529247	0.000337206357081232	0.0728365731295462	0.000337206357081232	0.0677784777733277	NA	"abundance"	40	40
-"GH25"	"stand_type"	"ash"	"stand_typeash"	-0.968045609761568	-0.290506451470028	0.178705382125094	0.000817155875253217	0.0882528345273474	0.000817155875253217	0.0821241654629483	NA	"abundance"	40	40
-"GH11"	"stand_type"	"ash"	"stand_typeash"	NA	0	NA	NA	NA	0.000337206357081232	0.0677784777733277	"All logistic values are the same"	"prevalence"	40	40
-"GH25"	"stand_type"	"ash"	"stand_typeash"	NA	0	NA	NA	NA	0.000817155875253217	0.0821241654629483	"All logistic values are the same"	"prevalence"	40	40

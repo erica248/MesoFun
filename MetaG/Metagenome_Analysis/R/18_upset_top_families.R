@@ -1,7 +1,7 @@
 # Figure 18: UpSet plot of CAZyme families (family_base) per stand type.
 # Membership: any detection (total pgc > 0) within a stand type — presence/absence.
 # Top annotation shows origin + substrate composition of each intersection.
-# Outputs to figures/18/
+# Outputs to figures/Other_Analyses/18/
 
 suppressMessages({
   library(dplyr)

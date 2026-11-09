@@ -1,7 +1,7 @@
 # Figure 10b: Paneled crossbar plot of CAZyme family richness (distinct family_base)
 # by origin x substrate — same layout as Figure 10 but y-axis = richness not pgc.
 # Layout: "All [Origin]" column leftmost, dotted-line gap, then individual substrates.
-# Outputs to figures/10b/
+# Outputs to figures/Other_Analyses/10b/
 
 suppressMessages({
   library(dplyr)

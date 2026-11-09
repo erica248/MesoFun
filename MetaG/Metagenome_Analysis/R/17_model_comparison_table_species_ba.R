@@ -5,7 +5,7 @@
 # Family chosen per response: Gaussian if residuals are normal and <5% zeros,
 # else Tweedie GLM via glmmTMB (log link; power p estimated by ML internally).
 # Best model selected by 2-AIC rule.
-# Outputs to figures/17/ as 17_model_comparison_table_speciesBA.*
+# Outputs to figures/Other_Analyses/17/ as 17_model_comparison_table_speciesBA.*
 
 suppressMessages({
   library(dplyr)

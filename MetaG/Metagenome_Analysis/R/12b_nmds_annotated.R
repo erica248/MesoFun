@@ -1,6 +1,6 @@
 # Figure 3b: NMDS ordination identical to 12_nmds_ordination.R but restricted to
 # CAZy families with known substrate annotations (same annotated-family set as Figure 11).
-# Outputs to figures/12b/
+# Supplemental Figure 4 h. Outputs to figures/SupplementalFigure4_CAZymeStandType/
 
 suppressMessages({
   library(dplyr)
@@ -44,7 +44,7 @@ annotated_bases <- lookup_raw %>%
   pull(family_base)
 
 stand_order <- STAND_ORDER
-out_dir     <- file.path(FIG_DIR, "12b")
+out_dir     <- paper_dir("sfig4")
 dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
 
 cazy_long_v2 <- cazy_long_v2_raw %>%
@@ -142,7 +142,7 @@ stand_cld <- tryCatch(
 cat("CLD:", paste(names(stand_cld), stand_cld, sep = "=", collapse = ", "), "\n")
 
 # Figure
-open_png(file.path(out_dir, "12b_nmds_annotatedCazymeFamilies.png"),
+open_png(file.path(out_dir, "SupplementalFigure4_CAZymeStandType_h.png"),
          width_px = 900, height_px = 900,
          res = plot_resolution)
 minimal_par(mar = c(4.5, 4.5, 3.5, 1.5))
@@ -230,7 +230,7 @@ if (nrow(sig_terms) > 0) {
 }
 
 dev.off()
-cat("NMDS figure written to", file.path(out_dir, "12b_nmds_annotated.png"), "\n")
+cat("NMDS figure written to", file.path(out_dir, "SupplementalFigure4_CAZymeStandType_h.png"), "\n")
 
 # ── CSV outputs ──────────────────────────────────────────────────────────────
 
@@ -248,7 +248,7 @@ perm_csv <- data.frame(
   F_stat     = round(perm_tbl$F, 3),
   p_value    = perm_tbl$`Pr(>F)`
 )
-write.csv(perm_csv, file.path(out_dir, "12b_permanova.csv"), row.names = FALSE)
+write.csv(perm_csv, file.path(out_dir, "SupplementalFigure4_CAZymeStandType_h_permanova.csv"), row.names = FALSE)
 
 # 2. Pairwise PERMANOVA with CLD
 pw_csv <- pw_df
@@ -257,7 +257,7 @@ pw_csv$F     <- round(pw_csv$F,  3)
 pw_csv$cld_A <- sapply(strsplit(pw_csv$pair, "-"), function(x) stand_cld[x[1]])
 pw_csv$cld_B <- sapply(strsplit(pw_csv$pair, "-"), function(x) stand_cld[x[2]])
 pw_csv$sig_adj <- pw_csv$p_adj < 0.05
-write.csv(pw_csv, file.path(out_dir, "12b_pairwise_permanova.csv"), row.names = FALSE)
+write.csv(pw_csv, file.path(out_dir, "SupplementalFigure4_CAZymeStandType_h_pairwise_permanova.csv"), row.names = FALSE)
 
 # 3. Envfit (all substrates)
 ef_csv <- data.frame(
@@ -269,6 +269,6 @@ ef_csv <- data.frame(
   significant   = env_fit$vectors$pvals < 0.05,
   passes_filter = env_fit$vectors$pvals < 0.05 & env_fit$vectors$r >= 0.10
 )
-write.csv(ef_csv, file.path(out_dir, "12b_envfit.csv"), row.names = FALSE)
+write.csv(ef_csv, file.path(out_dir, "SupplementalFigure4_CAZymeStandType_h_envfit.csv"), row.names = FALSE)
 
 cat("CSV tables written to", out_dir, "\n")

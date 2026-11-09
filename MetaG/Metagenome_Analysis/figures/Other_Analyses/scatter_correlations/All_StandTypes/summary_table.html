@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html><head><meta charset="UTF-8">
+<title>Correlation Summary — All_StandTypes</title>
+<style>
+  body  { font-family: Arial, sans-serif; font-size: 13px; margin: 24px; }
+  h2    { margin-bottom: 4px; }
+  p.sub { color: #555; margin-top: 0; font-size: 12px; }
+  table { border-collapse: collapse; width: 100%; max-width: 860px; }
+  th, td { border: 1px solid #ccc; padding: 5px 10px; text-align: left; }
+  th     { background: #f0f0f0; }
+  .group-hdr { background: #dce8f5; font-weight: bold; font-style: italic;
+               letter-spacing: 0.04em; }
+  .sig  { font-weight: bold; color: #b00; }
+  tfoot td { font-size: 11px; color: #555; border: none; padding-top: 6px; }
+</style></head><body>
+<h2>Correlation Summary &mdash; All_StandTypes</h2>
+<p class="sub">Response variables: Predicted Protein Richness and CAZyme Richness.
+Predictors fit by OLS; 95% CI shown on scatter plots.<br>
+* p &lt; 0.05 &nbsp; ** p &lt; 0.01 &nbsp; *** p &lt; 0.001</p>
+<table>
+<thead><tr><th>Variable</th><th>Protein R<sup>2</sup></th><th>Protein <i>p</i></th><th>n</th><th>CAZyme R<sup>2</sup></th><th>CAZyme <i>p</i></th><th>n</th></tr></thead>
+<tbody><tr><td colspan="7" class="group-hdr">Abiotic</td></tr>
+<tr><td>VWC (2024 average)</td><td>0.005</td><td>0.8022</td><td>15</td><td>0.003</td><td>0.8564</td><td>15</td></tr>
+<tr><td>VWC (2026-06-15)</td><td>0.000</td><td>0.9744</td><td>23</td><td>0.000</td><td>0.9411</td><td>23</td></tr>
+<tr><td>Carbon:Nitrogen Ratio</td><td>0.026</td><td>0.4477</td><td>24</td><td>0.057</td><td>0.2606</td><td>24</td></tr>
+<tr><td>Soil pH</td><td class="sig">0.233</td><td class="sig">0.0170*</td><td>24</td><td class="sig">0.396</td><td class="sig">0.0010**</td><td>24</td></tr>
+<tr><td colspan="7" class="group-hdr">Plant</td></tr>
+<tr><td>Total Basal Area (cm2 per m2)</td><td>0.002</td><td>0.8433</td><td>24</td><td>0.002</td><td>0.8386</td><td>24</td></tr>
+<tr><td>EM Trees (% Basal Area)</td><td>0.048</td><td>0.3039</td><td>24</td><td>0.020</td><td>0.5063</td><td>24</td></tr>
+<tr><td>AM Basal Area (cm2 per m2)</td><td>0.040</td><td>0.3509</td><td>24</td><td>0.006</td><td>0.7137</td><td>24</td></tr>
+<tr><td>Tree Diversity by Basal Area</td><td>0.063</td><td>0.2352</td><td>24</td><td>0.030</td><td>0.4214</td><td>24</td></tr>
+<tr><td>Total Stems (per m2)</td><td>0.058</td><td>0.2569</td><td>24</td><td>0.012</td><td>0.6098</td><td>24</td></tr>
+<tr><td>Tree Diversity by Stem Density</td><td>0.000</td><td>0.9431</td><td>24</td><td>0.001</td><td>0.9040</td><td>24</td></tr>
+<tr><td>EM Stems (% of Total)</td><td>0.007</td><td>0.6938</td><td>24</td><td>0.005</td><td>0.7457</td><td>24</td></tr>
+<tr><td>AM Stems (per m2)</td><td>0.053</td><td>0.2787</td><td>24</td><td>0.010</td><td>0.6407</td><td>24</td></tr>
+<tr><td>Herbaceous Richness</td><td>0.150</td><td>0.0679</td><td>23</td><td>0.130</td><td>0.0906</td><td>23</td></tr>
+<tr><td colspan="7" class="group-hdr">Fungal</td></tr>
+<tr><td>ITS Copies (qPCR)</td><td>0.005</td><td>0.7318</td><td>24</td><td>0.000</td><td>0.9926</td><td>24</td></tr>
+<tr><td>ITS OTU Richness</td><td>0.055</td><td>0.2698</td><td>24</td><td>0.083</td><td>0.1713</td><td>24</td></tr>
+<tr><td>EMF OTU Richness</td><td>0.008</td><td>0.6872</td><td>24</td><td>0.000</td><td>0.9197</td><td>24</td></tr>
+<tr><td>Saprotroph OTU Richness</td><td>0.073</td><td>0.2031</td><td>24</td><td>0.091</td><td>0.1519</td><td>24</td></tr>
+<tr><td>Saprotroph Relative Abundance</td><td>0.008</td><td>0.6704</td><td>24</td><td>0.001</td><td>0.8609</td><td>24</td></tr>
+<tr><td>Ectomycorrhizal Relative Abundance</td><td>0.102</td><td>0.1284</td><td>24</td><td>0.114</td><td>0.1066</td><td>24</td></tr>
+<tr><td>Plant Pathogen Relative Abundance</td><td>0.023</td><td>0.4838</td><td>24</td><td>0.011</td><td>0.6203</td><td>24</td></tr></tbody>
+<tfoot><tr><td colspan="7">n = observations with complete data for that predictor pair.</td></tr></tfoot>
+</table>
+</body></html>

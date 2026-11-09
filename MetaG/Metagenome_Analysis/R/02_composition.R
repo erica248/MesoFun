@@ -1,5 +1,5 @@
 # Descriptive composition: CAZy class breakdown by sample / stand type. Base R graphics.
-# Outputs to figures/02/
+# Outputs to figures/Other_Analyses/02/
 
 library(dplyr)
 library(tidyr)

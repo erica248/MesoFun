@@ -22,9 +22,9 @@
 # correction) on the predictors; Moran's I on the first residual axes and a Mantel test of
 # residual against geographic distance. The reference used distances to site centroids, which
 # ignore the predictors and are undefined for a one-stake stand.
-# Stand membership is written to 17_spatial_permanova_stands.csv; 17_spatial_permanova_xlsx.py packages
-# the results into 17_spatial_permanova_results.xlsx.
-# Outputs to figures/17/ as 17_spatial_permanova_*
+# Stand membership is written to PERMANOVA_stands.csv; 17_spatial_permanova_xlsx.py packages
+# the results into PERMANOVA_results.xlsx.
+# Outputs to figures/SupplementalTableX_CazymeSpatialStats/ as PERMANOVA_*
 
 suppressMessages({
   library(dplyr)
@@ -130,7 +130,7 @@ bray <- vegdist(composition, method = "bray")
 cat("Stakes:", nrow(stake_env), " Stands:", paste(table(stake_env$stand), collapse = ", "),
     " Composition:", ncol(composition), "families\n")
 
-out_dir <- file.path(FIG_DIR, "17")
+out_dir <- paper_dir("spatial_stats")
 dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
 
 stakes_csv <- read.csv(PATH_STAKES, check.names = FALSE, fileEncoding = "UTF-8-BOM")
@@ -142,7 +142,7 @@ stand_df <- data.frame(
   AM_basal_area_cm2_per_m2 = stake_env$am_ba
 )
 write.csv(stand_df[order(stand_df$stand, stand_df$stake), ],
-          file.path(out_dir, "17_spatial_permanova_stands.csv"), row.names = FALSE)
+          file.path(out_dir, "PERMANOVA_stands.csv"), row.names = FALSE)
 
 # ── PERMANOVA models ──────────────────────────────────────────────────────────
 
@@ -185,8 +185,8 @@ permanova_df <- do.call(rbind, c(
   lapply(colnames(responses), function(r) run_permanovas(dist(responses[, r]), r)),
   list(run_permanovas(bray, "CAZyme composition"))
 ))
-write.csv(permanova_df, file.path(out_dir, "17_spatial_permanova_results.csv"), row.names = FALSE)
-cat("CSV saved to", file.path(out_dir, "17_spatial_permanova_results.csv"), "\n")
+write.csv(permanova_df, file.path(out_dir, "PERMANOVA_results.csv"), row.names = FALSE)
+cat("CSV saved to", file.path(out_dir, "PERMANOVA_results.csv"), "\n")
 
 # ── Moran's I on residuals ────────────────────────────────────────────────────
 
@@ -243,8 +243,8 @@ for (model in names(designs)) {
     stringsAsFactors = FALSE)
 }
 moran_df <- do.call(rbind, moran_rows)
-write.csv(moran_df, file.path(out_dir, "17_spatial_permanova_residual_morans.csv"), row.names = FALSE)
-cat("CSV saved to", file.path(out_dir, "17_spatial_permanova_residual_morans.csv"), "\n")
+write.csv(moran_df, file.path(out_dir, "PERMANOVA_residual_morans.csv"), row.names = FALSE)
+cat("CSV saved to", file.path(out_dir, "PERMANOVA_residual_morans.csv"), "\n")
 
 # ── Summary table ─────────────────────────────────────────────────────────────
 
@@ -312,11 +312,11 @@ html_str <- paste0(
   'table { border-collapse: collapse; } th, td { white-space: nowrap; }</style>',
   '</head><body>', as.character(kt), '</body></html>'
 )
-html_path <- file.path(out_dir, "17_spatial_permanova_table.html")
+html_path <- file.path(out_dir, "PERMANOVA_table.html")
 writeLines(html_str, html_path, useBytes = TRUE)
 cat("HTML saved to", html_path, "\n")
 
-png_path <- file.path(out_dir, "17_spatial_permanova_table.png")
+png_path <- file.path(out_dir, "PERMANOVA_table.png")
 tryCatch(
   webshot2::webshot(url = paste0("file://", normalizePath(html_path, mustWork = TRUE)),
                     file = png_path, vwidth = 3200, zoom = 3, delay = 1, selector = "body"),

@@ -7,7 +7,7 @@
 # CAZymes; raw rho is partly inherited from that shared gradient.
 # p-values use the spatially constrained null (Moran spectral randomization of each CAZy response,
 # or of its residuals for partial rho); BH across all cells of a heatmap.
-# Requires script 21 (TITAN_GRADIENT=am_basal_area) to have run. Outputs to figures/21/am_basal_area/
+# Requires script 21 (TITAN_GRADIENT=am_basal_area) to have run. Outputs to figures/Other_Analyses/21/am_basal_area/
 
 suppressMessages(library(dplyr))
 source("R/00_config.R")

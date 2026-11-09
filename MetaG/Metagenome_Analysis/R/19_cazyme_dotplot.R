@@ -2,7 +2,7 @@
 # Rows = family_base sorted by membership tier (Core → Shared → Unique), then pgc.
 # Dots colored by STAND_COLORS; left annotation strips for CAZy class, origin,
 # substrate, and decay type.
-# Outputs to figures/19/
+# Supplemental Figure 3. Outputs to figures/SupplementalFigure3_CazymeDotPlot/
 
 suppressMessages({
   library(dplyr)
@@ -56,7 +56,7 @@ fam_decay <- cazy_long2 %>%
   ))
 
 stand_order <- STAND_ORDER
-out_dir     <- file.path(FIG_DIR, "19")
+out_dir     <- paper_dir("sfig3")
 dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
 
 d <- cazy_long %>%
@@ -275,7 +275,7 @@ ht <- Heatmap(
   column_title_gp     = gpar(fontsize = 11, fontface = "bold")
 )
 
-open_png(file.path(out_dir, "19_cazyme_dotplot.png"),
+open_png(file.path(out_dir, "SupplementalFigure3_CazymeDotPlot.png"),
          width_px  = 1200,
          height_px = 300 + 20 * n_fam,
          res       = plot_resolution)
@@ -294,4 +294,4 @@ for (sl in seq_len(n_slices)) {
 }
 
 dev.off()
-cat("Saved:", file.path(out_dir, "19_cazyme_dotplot.png"), "\n")
+cat("Saved:", file.path(out_dir, "SupplementalFigure3_CazymeDotPlot.png"), "\n")

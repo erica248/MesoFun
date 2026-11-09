@@ -4,7 +4,7 @@
 # as response variables: Total, Plant Biomass, Fungal Biomass, Bacterial Biomass.
 # Same predictor sets (abiotic, plant, fungal) and same subset logic.
 #
-# Output: figures/scatterplots_pgc/<subset>/<response>_*.pdf + summary tables
+# Output: figures/Other_Analyses/scatter_pgc_correlations/<subset>/<response>_*.pdf + summary tables
 
 suppressMessages({
   library(dplyr)
