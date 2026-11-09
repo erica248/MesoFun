@@ -10,16 +10,29 @@
 ### Metagenome Analyses
 **Peter Falb**
 
-Here the primary goals are to extract functional profiles from fungi that would be expected to be related to mesophication. Primarily, I see this potentially as a shift from ecto- dominated forests to mixed AM-EM, which would likely entail a decline in functional genes related to ectomycorrhizae foraging: CAZyme activity and organic N mining.
+The goal is to test how the fungal capacity to decompose soil organic matter changes with mesophication, i.e. the shift from ectomycorrhizal-dominated (pine, oak) to arbuscular mycorrhizal-dominated (maple-oak) stands. Fungal decay potential is measured as the abundance of CAZyme (carbohydrate-active enzyme) genes in soil metagenomes.
 
-As I am generally new to metagenomes, I am roughly following the standard JGI metagenome pipeline and tools:
+#### Metagenome Quality Control (`MetaG/Metagenome_QC/`)
 
-#### Metagenome Quality Control
+Reads were denoised and filtered following the NMDC Metagenome Workflow, adapted for the University of Minnesota Agate supercomputer (SLURM; https://github.com/peterhfalb/MetagenomeQC). BBDuk trimmed Illumina adapters (k-mer, k = 23/11) and removed PhiX174 spike-in reads, poly-G tails (≥ 5 nt) and paired-end overlap artifacts. BBDuk then quality-trimmed 3' ends (Phred < 0) and removed reads with mean quality < 3, > 3 ambiguous bases, or length < 51 bp. This removed 0.216% (± 0.01% SD) of reads across the 30 samples, leaving 94.4 (± 17.6 SD) million reads per sample, all with mean Phred quality > 10.
 
-BBDuk is used for all quality filtering steps. *First*, Adapters and PhiX spike-ins are removed, as well as poly-G tails and paired-end read overlap artifacts. *Second*, reads are filtered/trimmed for quality and length: 3' ends are trimmed off with Phred < 0, and reads are discarded that fall below various quality thresholds (mean quality, ambiguous bases, short reads).
+Genome equivalents, used to normalize gene counts, follow Pellitier & Zak. Near-single-copy fungal ortholog groups were taken from OrthoDB v12 (Fungi, NCBI taxid 4751): groups present in ≥ 90% of fungal species and single-copy in ≥ 90% of those, giving 1,204 groups. Quality-filtered reads were mapped to these with DIAMOND blastx (--sensitive, e-value ≤ 1e-5, one target per read), forward and reverse reads separately and then combined. Counts were averaged across member sequences within each group, and the geometric mean across groups gave the per-sample genome-equivalent estimate (1.67 ± 0.115 SD per sample).
 
-#### Metagenome Assembly
+#### CAZyme Annotation
 
-Metagenomes were multi-assembled using the recommended JGI/NMDC steps for environmental metagenomes. *First*, bbcms is used to do k-mer based error correction (instead of the error correction built-in to metaSPAdes) -- generally, any k-mer only seen once is assumed to be erroneous. This is supposedly preferable to the built in error correction in metaSPAdes for environmental metagenomes due to large differences in coverage across organisms. *Second*, metaSPAdes is used with default settings for assembly with k-mer counting at 33, 55, 77, 99, and 127. *Thirds*, assembled contigs and scaffolds are filtered to remove assemblies below 500 bp, and contigs are renamed to match their parent scaffolds. bbstats is used to generate statistics on final contigs. *Finally*, bbmap maps raw reads back to contigs, to get per-contig depth (or "abundance"), which is reported in covstats.txt. Raw BAM files were kept in scratch due to large storage requirements.
+Assembly (MetaSPAdes) with eukaryotic gene prediction (MetaEuk) was tried first, but because only ~1% of the DNA was fungal, very few CAZyme reads assembled and the data were too sparse, so assembly was dropped. Instead, quality-filtered reads were mapped directly to the CAZy database (CAZyDB.07242025.fa) with DIAMOND blastx (v2.0.15, --sensitive, --max-target-seqs 1, e-value ≤ 1e-5), following the competitive all-kingdom approach of Bahram et al. R1 and R2 reads were mapped separately and merged. Hits were kept at ≥ 50% amino acid identity and e-value ≤ 1e-9, and read pairs from the same insert were deduplicated by keeping the highest bit-score hit per read pair and CAZy family. This gave about 1.9 million (± 371,702 SD) CAZyme reads per sample.
 
-#### Metagenome Functional Annotation
+About 86.6% of CAZy sequences matched an NCBI taxid; the rest were JGI MycoCosm sequences with the taxid in the sequence identifier. Taxids were expanded to full lineages with taxonomizr::getTaxonomy() against a local NCBI taxonomy database, and hits in fungal phyla were assigned to Fungi: 1.8% (± 0.137% SD) of reads, or 34,968 (± 7,659 SD) fungal CAZyme reads per sample. With 150 bp reads, taxonomy was not assigned below phylum (e.g. to ectomycorrhizal vs. saprotrophic guilds).
+
+Family counts were divided by the per-sample genome equivalents, giving pseudo-genome counts (pgc): the abundance of each gene family per fungal genome equivalent. A curated lookup table maps CAZyme families to the substrates they act on (cellulose, hemicellulose, lignin, chitin, glucans, peptidoglycan, ...) and to the biomass those substrates come from (plant, fungal, bacterial), based on fungal genomics studies and CAZypedia, with white-rot enzymes from Floudas et al. (Supplementary Table 1). Families were mapped only when known to be highly substrate-specific. Family pgc were summed within each origin and substrate category for analysis.
+
+#### CAZyme Analysis (`MetaG/Metagenome_Analysis/`)
+
+The analysis uses the 24 metagenome stakes assigned to a stand type (8 each in pine, oak and maple-oak).
+
+- Stand-type differences: CAZyme pgc for each origin and substrate compared among stand types (Supplementary Figure 4 a-g), and family composition by NMDS and PERMANOVA with environmental vectors (Supplementary Figure 4 h). Mean pgc of each family by stand type (Supplementary Figure 3).
+- Drivers of CAZyme abundance: linear models for 10 CAZyme categories comparing abiotic predictors (pH, C:N), plus fungal predictors (ITS copies, ITS richness, saprotroph relative abundance), plus AM tree basal area, with Gaussian or Tweedie models and selection by ΔAIC < 2 (Figure 3a). Spearman correlations of each family with abiotic, fungal and mesophication predictors (Figure 3b).
+- Spatial checks: Moran's I on model residuals, exponential GLS and within-cluster sensitivity of the Figure 3a models, and PERMANOVA with stands as sites (Supplementary Table X).
+- Other analyses not in the paper (figures/Other_Analyses/), including TITAN indicator taxa along the AM gradients.
+
+Run from `MetaG/Metagenome_Analysis/`: `Rscript run_all.R` builds the paper figures and tables into their own folders under `figures/`, and `Rscript run_other_analyses.R` builds everything else. See `MetaG/Metagenome_Analysis/README.md` for details. The earlier assembly-based analysis is archived in `MetaG/Metagenome_Analysis/Assembly_Analysis_OLD/`.
