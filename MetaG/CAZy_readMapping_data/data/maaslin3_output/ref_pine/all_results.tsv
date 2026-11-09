@@ -1,0 +1,269 @@
+"feature"	"metadata"	"value"	"name"	"coef"	"null_hypothesis"	"stderr"	"pval_individual"	"qval_individual"	"pval_joint"	"qval_joint"	"error"	"model"	"N"	"N_not_zero"
+"AA1"	"stand_type"	"maple_oak"	"stand_typemaple_oak"	-0.109904202580155	-0.11435886630337	0.131200456630639	0.973135396076086	1	0.973135396076086	1	NA	"abundance"	24	24
+"AA1"	"stand_type"	"oak"	"stand_typeoak"	0.121168802849103	0.12407062967315	0.131200456630639	0.982458120485972	1	0.982458120485972	1	NA	"abundance"	24	24
+"AA11"	"stand_type"	"maple_oak"	"stand_typemaple_oak"	-0.0799724403358394	-0.11435886630337	0.141799184383765	0.810533475076005	1	0.810533475076005	1	NA	"abundance"	24	24
+"AA11"	"stand_type"	"oak"	"stand_typeoak"	0.132189340960519	0.12407062967315	0.141799184383765	0.954538294634337	1	0.954538294634337	1	NA	"abundance"	24	24
+"AA12"	"stand_type"	"maple_oak"	"stand_typemaple_oak"	0.00572746320214872	-0.11435886630337	0.17100906603284	0.494876527549934	1	0.494876527549934	1	NA	"abundance"	24	24
+"AA12"	"stand_type"	"oak"	"stand_typeoak"	0.272017102378449	0.12407062967315	0.17100906603284	0.396179177059722	1	0.396179177059722	1	NA	"abundance"	24	24
+"AA2"	"stand_type"	"maple_oak"	"stand_typemaple_oak"	-0.155001266672935	-0.11435886630337	0.135990888478039	0.767601755507876	1	0.767601755507876	1	NA	"abundance"	24	24
+"AA2"	"stand_type"	"oak"	"stand_typeoak"	0.0738267068690439	0.12407062967315	0.135990888478039	0.714140578566441	1	0.714140578566441	1	NA	"abundance"	24	24
+"AA3"	"stand_type"	"maple_oak"	"stand_typemaple_oak"	-0.11435886630337	-0.11435886630337	0.124640292135227	1	1	1	1	NA	"abundance"	24	24
+"AA3"	"stand_type"	"oak"	"stand_typeoak"	0.142086172654557	0.12407062967315	0.124640292135227	0.885774587233411	1	0.885774587233411	1	NA	"abundance"	24	24
+"AA4"	"stand_type"	"maple_oak"	"stand_typemaple_oak"	-0.0475769626936189	-0.11435886630337	0.126976588758019	0.604891486589485	1	0.604891486589485	1	NA	"abundance"	24	24
+"AA4"	"stand_type"	"oak"	"stand_typeoak"	0.12407062967315	0.12407062967315	0.126976588758019	1	1	1	1	NA	"abundance"	24	24
+"AA5"	"stand_type"	"maple_oak"	"stand_typemaple_oak"	-0.0961629091125205	-0.11435886630337	0.128815409896286	0.888545558015079	1	0.888545558015079	1	NA	"abundance"	24	24
+"AA5"	"stand_type"	"oak"	"stand_typeoak"	0.143345093314753	0.12407062967315	0.128815409896286	0.881805539257875	1	0.881805539257875	1	NA	"abundance"	24	24
+"AA6"	"stand_type"	"maple_oak"	"stand_typemaple_oak"	-0.0337981811012019	-0.11435886630337	0.128628324734942	0.539534015860021	1	0.539534015860021	1	NA	"abundance"	24	24
+"AA6"	"stand_type"	"oak"	"stand_typeoak"	0.268996155360056	0.12407062967315	0.128628324734942	0.273753828767001	1	0.273753828767001	1	NA	"abundance"	24	24
+"AA8"	"stand_type"	"maple_oak"	"stand_typemaple_oak"	-0.750192428405613	-0.11435886630337	0.488329454728318	0.206277754587399	1	0.206277754587399	1	NA	"abundance"	24	24
+"AA8"	"stand_type"	"oak"	"stand_typeoak"	-0.286158386548339	0.12407062967315	0.488329454728319	0.408954342641642	1	0.408954342641642	1	NA	"abundance"	24	24
+"CBM1"	"stand_type"	"maple_oak"	"stand_typemaple_oak"	-0.0182978957136681	-0.11435886630337	0.141594922846199	0.502772671156091	1	0.502772671156091	1	NA	"abundance"	24	24
+"CBM1"	"stand_type"	"oak"	"stand_typeoak"	0.198881352067897	0.12407062967315	0.141594922846199	0.601850159648602	1	0.601850159648602	1	NA	"abundance"	24	24
+"CE1"	"stand_type"	"maple_oak"	"stand_typemaple_oak"	-0.101419022578808	-0.11435886630337	0.158603017999115	0.935670861140029	1	0.935670861140029	1	NA	"abundance"	24	24
+"CE1"	"stand_type"	"oak"	"stand_typeoak"	0.0983054292815857	0.12407062967315	0.158603017999115	0.871949141903547	1	0.871949141903547	1	NA	"abundance"	24	24
+"CE12"	"stand_type"	"maple_oak"	"stand_typemaple_oak"	-0.0988667971841408	-0.11435886630337	0.262269134784787	0.953216716386499	1	0.953216716386499	1	NA	"abundance"	24	24
+"CE12"	"stand_type"	"oak"	"stand_typeoak"	-0.13076615285847	0.12407062967315	0.262269134784787	0.341069107954876	1	0.341069107954876	1	NA	"abundance"	24	24
+"CE15"	"stand_type"	"maple_oak"	"stand_typemaple_oak"	-0.471957431899763	-0.11435886630337	0.202425702878138	0.0931393212087542	1	0.0931393212087542	1	NA	"abundance"	24	24
+"CE15"	"stand_type"	"oak"	"stand_typeoak"	-0.202334006762196	0.12407062967315	0.202425702878138	0.122855604051786	1	0.122855604051786	1	NA	"abundance"	24	24
+"CE16"	"stand_type"	"maple_oak"	"stand_typemaple_oak"	-0.08668339408983	-0.11435886630337	0.128843697778541	0.831433144130564	1	0.831433144130564	1	NA	"abundance"	24	24
+"CE16"	"stand_type"	"oak"	"stand_typeoak"	0.139827600061412	0.12407062967315	0.128843697778541	0.903393486850031	1	0.903393486850031	1	NA	"abundance"	24	24
+"CE2"	"stand_type"	"maple_oak"	"stand_typemaple_oak"	-0.0177513953341848	-0.11435886630337	0.329671966665394	0.773219330000419	1	0.773219330000419	1	NA	"abundance"	24	24
+"CE2"	"stand_type"	"oak"	"stand_typeoak"	0.280250905361644	0.12407062967315	0.329671966665394	0.639126161775213	1	0.639126161775213	1	NA	"abundance"	24	24
+"CE4"	"stand_type"	"maple_oak"	"stand_typemaple_oak"	-0.0633028069874961	-0.11435886630337	0.133039612582067	0.704883855757558	1	0.704883855757558	1	NA	"abundance"	24	24
+"CE4"	"stand_type"	"oak"	"stand_typeoak"	0.112777818590682	0.12407062967315	0.133039612582067	0.932622125117261	1	0.932622125117261	1	NA	"abundance"	24	24
+"CE5"	"stand_type"	"maple_oak"	"stand_typemaple_oak"	-0.132214713709729	-0.11435886630337	0.129637443246452	0.891230311852456	1	0.891230311852456	1	NA	"abundance"	24	24
+"CE5"	"stand_type"	"oak"	"stand_typeoak"	0.0452377422890447	0.12407062967315	0.129637443246452	0.548828322180098	1	0.548828322180098	1	NA	"abundance"	24	24
+"CE6"	"stand_type"	"maple_oak"	"stand_typemaple_oak"	-0.494929451296666	-0.11435886630337	0.572911425108313	0.51346298719709	1	0.696808741535232	1	NA	"abundance"	24	22
+"CE6"	"stand_type"	"oak"	"stand_typeoak"	-0.442073093549534	0.12407062967315	0.572911425108313	0.334354291372485	1	0.556915790585774	1	NA	"abundance"	24	22
+"CE8"	"stand_type"	"maple_oak"	"stand_typemaple_oak"	-0.0830035222226548	-0.11435886630337	0.143116382559212	0.828329596575573	1	0.828329596575573	1	NA	"abundance"	24	24
+"CE8"	"stand_type"	"oak"	"stand_typeoak"	0.21026018895929	0.12407062967315	0.143116382559212	0.552930716234076	1	0.552930716234076	1	NA	"abundance"	24	24
+"GH1"	"stand_type"	"maple_oak"	"stand_typemaple_oak"	-0.0363767758356562	-0.11435886630337	0.129956752333854	0.555514729744691	1	0.555514729744691	1	NA	"abundance"	24	24
+"GH1"	"stand_type"	"oak"	"stand_typeoak"	0.126958699265872	0.12407062967315	0.129956752333854	0.982377091708728	1	0.982377091708728	1	NA	"abundance"	24	24
+"GH10"	"stand_type"	"maple_oak"	"stand_typemaple_oak"	-0.240624323223826	-0.11435886630337	0.148486573987007	0.407014157652692	1	0.407014157652692	1	NA	"abundance"	24	24
+"GH10"	"stand_type"	"oak"	"stand_typeoak"	0.0888981759413718	0.12407062967315	0.148486573987007	0.81463419991386	1	0.81463419991386	1	NA	"abundance"	24	24
+"GH105"	"stand_type"	"maple_oak"	"stand_typemaple_oak"	-0.0339869767865894	-0.11435886630337	0.125346375198941	0.529436196849811	1	0.529436196849811	1	NA	"abundance"	24	24
+"GH105"	"stand_type"	"oak"	"stand_typeoak"	0.186309814910568	0.12407062967315	0.125346375198941	0.623676649994507	1	0.623676649994507	1	NA	"abundance"	24	24
+"GH11"	"stand_type"	"maple_oak"	"stand_typemaple_oak"	-0.149927983070533	-0.11435886630337	0.202146360774726	0.861302553147982	1	0.861302553147982	1	NA	"abundance"	24	24
+"GH11"	"stand_type"	"oak"	"stand_typeoak"	0.346681871833309	0.12407062967315	0.202146360774726	0.28369596630781	1	0.28369596630781	1	NA	"abundance"	24	24
+"GH115"	"stand_type"	"maple_oak"	"stand_typemaple_oak"	-0.0847433861251721	-0.11435886630337	0.138879731124437	0.832174372953342	1	0.832174372953342	1	NA	"abundance"	24	24
+"GH115"	"stand_type"	"oak"	"stand_typeoak"	0.133492219205259	0.12407062967315	0.138879731124437	0.94625602662422	1	0.94625602662422	1	NA	"abundance"	24	24
+"GH12"	"stand_type"	"maple_oak"	"stand_typemaple_oak"	-0.139529308704226	-0.11435886630337	0.138888628390785	0.857500290361676	1	0.857500290361676	1	NA	"abundance"	24	24
+"GH12"	"stand_type"	"oak"	"stand_typeoak"	0.0590717468128886	0.12407062967315	0.138888628390785	0.643095686019452	1	0.643095686019452	1	NA	"abundance"	24	24
+"GH128"	"stand_type"	"maple_oak"	"stand_typemaple_oak"	-0.124660414039471	-0.11435886630337	0.132738160012169	0.938678893568782	1	0.938678893568782	1	NA	"abundance"	24	24
+"GH128"	"stand_type"	"oak"	"stand_typeoak"	0.115769893513567	0.12407062967315	0.132738160012169	0.95028072791248	1	0.95028072791248	1	NA	"abundance"	24	24
+"GH131"	"stand_type"	"maple_oak"	"stand_typemaple_oak"	-0.0730816874945263	-0.11435886630337	0.133561083683231	0.759685635842821	1	0.759685635842821	1	NA	"abundance"	24	24
+"GH131"	"stand_type"	"oak"	"stand_typeoak"	0.0998481031666062	0.12407062967315	0.133561083683231	0.857095895992179	1	0.857095895992179	1	NA	"abundance"	24	24
+"GH16"	"stand_type"	"maple_oak"	"stand_typemaple_oak"	-0.122971976015202	-0.11435886630337	0.130789221310154	0.947774721239547	1	0.947774721239547	1	NA	"abundance"	24	24
+"GH16"	"stand_type"	"oak"	"stand_typeoak"	0.0979656116508022	0.12407062967315	0.130789221310154	0.843014190250476	1	0.843014190250476	1	NA	"abundance"	24	24
+"GH17"	"stand_type"	"maple_oak"	"stand_typemaple_oak"	-0.101844463133135	-0.11435886630337	0.128446530344957	0.922778159270854	1	0.922778159270854	1	NA	"abundance"	24	24
+"GH17"	"stand_type"	"oak"	"stand_typeoak"	0.0664933318252116	0.12407062967315	0.128446530344957	0.657619689486643	1	0.657619689486643	1	NA	"abundance"	24	24
+"GH18"	"stand_type"	"maple_oak"	"stand_typemaple_oak"	-0.102527292108148	-0.11435886630337	0.130175283532212	0.92827454265147	1	0.92827454265147	1	NA	"abundance"	24	24
+"GH18"	"stand_type"	"oak"	"stand_typeoak"	0.116268588052745	0.12407062967315	0.130175283532212	0.952359529898152	1	0.952359529898152	1	NA	"abundance"	24	24
+"GH19"	"stand_type"	"maple_oak"	"stand_typemaple_oak"	-0.719772841469612	-0.11435886630337	0.570554712520556	0.301748945560231	1	0.512445464973751	1	NA	"abundance"	24	21
+"GH19"	"stand_type"	"oak"	"stand_typeoak"	-0.0605252397875456	0.12407062967315	0.613327886912948	0.766238583226307	1	0.806945720183292	1	NA	"abundance"	24	21
+"GH2"	"stand_type"	"maple_oak"	"stand_typemaple_oak"	-0.119359719140004	-0.11435886630337	0.129521354271809	0.969500550139424	1	0.969500550139424	1	NA	"abundance"	24	24
+"GH2"	"stand_type"	"oak"	"stand_typeoak"	0.161193150789332	0.12407062967315	0.129521354271809	0.776309561346183	1	0.776309561346183	1	NA	"abundance"	24	24
+"GH20"	"stand_type"	"maple_oak"	"stand_typemaple_oak"	-0.0859852924637456	-0.11435886630337	0.12937468149081	0.82768079494073	1	0.82768079494073	1	NA	"abundance"	24	24
+"GH20"	"stand_type"	"oak"	"stand_typeoak"	0.196791270972023	0.12407062967315	0.12937468149081	0.57965271934357	1	0.57965271934357	1	NA	"abundance"	24	24
+"GH23"	"stand_type"	"maple_oak"	"stand_typemaple_oak"	-0.254699690876192	-0.11435886630337	0.202912820591468	0.495059423690499	1	0.495059423690499	1	NA	"abundance"	24	24
+"GH23"	"stand_type"	"oak"	"stand_typeoak"	-0.0851352036334196	0.12407062967315	0.202912820591468	0.313424106431966	1	0.313424106431966	1	NA	"abundance"	24	24
+"GH24"	"stand_type"	"maple_oak"	"stand_typemaple_oak"	-0.0641063988189079	-0.11435886630337	0.137997294803692	0.719296494982252	1	0.719296494982252	1	NA	"abundance"	24	24
+"GH24"	"stand_type"	"oak"	"stand_typeoak"	0.0683040204902887	0.12407062967315	0.137997294803692	0.688938320617782	1	0.688938320617782	1	NA	"abundance"	24	24
+"GH25"	"stand_type"	"maple_oak"	"stand_typemaple_oak"	-0.0531397257452809	-0.11435886630337	0.151591199757225	0.689561186202333	1	0.689561186202333	1	NA	"abundance"	24	24
+"GH25"	"stand_type"	"oak"	"stand_typeoak"	0.195383529391757	0.12407062967315	0.151591199757225	0.641192503280396	1	0.641192503280396	1	NA	"abundance"	24	24
+"GH26"	"stand_type"	"maple_oak"	"stand_typemaple_oak"	-0.124678977113612	-0.11435886630337	0.197845737550832	0.958622916404793	1	0.958622916404793	1	NA	"abundance"	24	24
+"GH26"	"stand_type"	"oak"	"stand_typeoak"	0.168783150232789	0.12407062967315	0.197845737550832	0.822089373859846	1	0.822089373859846	1	NA	"abundance"	24	24
+"GH27"	"stand_type"	"maple_oak"	"stand_typemaple_oak"	-0.108983905614103	-0.11435886630337	0.117290487551792	0.963723122659809	1	0.963723122659809	1	NA	"abundance"	24	24
+"GH27"	"stand_type"	"oak"	"stand_typeoak"	0.146316019918386	0.12407062967315	0.117290487551792	0.850933255641658	1	0.850933255641658	1	NA	"abundance"	24	24
+"GH28"	"stand_type"	"maple_oak"	"stand_typemaple_oak"	-0.299744186205613	-0.11435886630337	0.154050998560761	0.244570559047412	1	0.244570559047412	1	NA	"abundance"	24	24
+"GH28"	"stand_type"	"oak"	"stand_typeoak"	-0.0570788415548625	0.12407062967315	0.154050998560761	0.255135422716247	1	0.255135422716247	1	NA	"abundance"	24	24
+"GH29"	"stand_type"	"maple_oak"	"stand_typemaple_oak"	-0.149379464619302	-0.11435886630337	0.138613201034007	0.802274685886517	1	0.802274685886517	1	NA	"abundance"	24	24
+"GH29"	"stand_type"	"oak"	"stand_typeoak"	0.128803793135896	0.12407062967315	0.138613201034007	0.972892225946138	1	0.972892225946138	1	NA	"abundance"	24	24
+"GH3"	"stand_type"	"maple_oak"	"stand_typemaple_oak"	-0.11155420440408	-0.11435886630337	0.129628547008745	0.98294788299518	1	0.98294788299518	1	NA	"abundance"	24	24
+"GH3"	"stand_type"	"oak"	"stand_typeoak"	0.0886070817915437	0.12407062967315	0.129628547008745	0.785870160491501	1	0.785870160491501	1	NA	"abundance"	24	24
+"GH30"	"stand_type"	"maple_oak"	"stand_typemaple_oak"	-0.127642925622612	-0.11435886630337	0.123240330095043	0.915027216692804	1	0.915027216692804	1	NA	"abundance"	24	24
+"GH30"	"stand_type"	"oak"	"stand_typeoak"	0.123850892505281	0.12407062967315	0.123240330095043	0.998587423851564	1	0.998587423851564	1	NA	"abundance"	24	24
+"GH35"	"stand_type"	"maple_oak"	"stand_typemaple_oak"	-0.0692126376498552	-0.11435886630337	0.166304513156617	0.787941673159839	1	0.787941673159839	1	NA	"abundance"	24	24
+"GH35"	"stand_type"	"oak"	"stand_typeoak"	0.243742854626491	0.12407062967315	0.166304513156617	0.477379029642867	1	0.477379029642867	1	NA	"abundance"	24	24
+"GH36"	"stand_type"	"maple_oak"	"stand_typemaple_oak"	-0.0513828055310982	-0.11435886630337	0.12295284232605	0.613973874433829	1	0.613973874433829	1	NA	"abundance"	24	24
+"GH36"	"stand_type"	"oak"	"stand_typeoak"	0.188825167172072	0.12407062967315	0.12295284232605	0.602119165956424	1	0.602119165956424	1	NA	"abundance"	24	24
+"GH39"	"stand_type"	"maple_oak"	"stand_typemaple_oak"	-0.197652250110271	-0.11435886630337	0.183339560485979	0.652641975271724	1	0.652641975271724	1	NA	"abundance"	24	24
+"GH39"	"stand_type"	"oak"	"stand_typeoak"	0.0941046233524695	0.12407062967315	0.183339560485979	0.871111333215645	1	0.871111333215645	1	NA	"abundance"	24	24
+"GH43"	"stand_type"	"maple_oak"	"stand_typemaple_oak"	-0.0879271911041082	-0.11435886630337	0.134026762627131	0.844478318686969	1	0.844478318686969	1	NA	"abundance"	24	24
+"GH43"	"stand_type"	"oak"	"stand_typeoak"	0.207717854526687	0.12407062967315	0.134026762627131	0.538243400388925	1	0.538243400388925	1	NA	"abundance"	24	24
+"GH44"	"stand_type"	"maple_oak"	"stand_typemaple_oak"	-0.549712905601706	-0.11435886630337	0.472001455356855	0.366797285085429	1	0.599054321824816	1	NA	"abundance"	24	22
+"GH44"	"stand_type"	"oak"	"stand_typeoak"	-0.263613592105068	0.12407062967315	0.472001455356855	0.420373698011571	1	0.664033350043219	1	NA	"abundance"	24	22
+"GH45"	"stand_type"	"maple_oak"	"stand_typemaple_oak"	-0.167870639751314	-0.11435886630337	0.193929312223503	0.783879130689764	1	0.783879130689764	1	NA	"abundance"	24	24
+"GH45"	"stand_type"	"oak"	"stand_typeoak"	0.0812887870060565	0.12407062967315	0.193929312223503	0.826500690565416	1	0.826500690565416	1	NA	"abundance"	24	24
+"GH46"	"stand_type"	"maple_oak"	"stand_typemaple_oak"	-0.232227407105017	-0.11435886630337	0.186809831356007	0.533775950024862	1	0.533775950024862	1	NA	"abundance"	24	24
+"GH46"	"stand_type"	"oak"	"stand_typeoak"	0.101290726408202	0.12407062967315	0.186809831356007	0.903300574139224	1	0.903300574139224	1	NA	"abundance"	24	24
+"GH5"	"stand_type"	"maple_oak"	"stand_typemaple_oak"	-0.113666454369533	-0.11435886630337	0.138081758088211	0.996035207373567	1	0.996035207373567	1	NA	"abundance"	24	24
+"GH5"	"stand_type"	"oak"	"stand_typeoak"	0.102907915899238	0.12407062967315	0.138081758088211	0.87891888823408	1	0.87891888823408	1	NA	"abundance"	24	24
+"GH51"	"stand_type"	"maple_oak"	"stand_typemaple_oak"	-0.06039587196105	-0.11435886630337	0.142161388829484	0.707843311964698	1	0.707843311964698	1	NA	"abundance"	24	24
+"GH51"	"stand_type"	"oak"	"stand_typeoak"	0.183076602394688	0.12407062967315	0.142161388829484	0.681741407235911	1	0.681741407235911	1	NA	"abundance"	24	24
+"GH53"	"stand_type"	"maple_oak"	"stand_typemaple_oak"	-0.158454445329215	-0.11435886630337	0.119611864496087	0.714504012335457	1	0.714504012335457	1	NA	"abundance"	24	24
+"GH53"	"stand_type"	"oak"	"stand_typeoak"	0.161107047524206	0.12407062967315	0.119611864496087	0.759372559144795	1	0.759372559144795	1	NA	"abundance"	24	24
+"GH54"	"stand_type"	"maple_oak"	"stand_typemaple_oak"	-0.42376111429491	-0.11435886630337	0.347755538149656	0.382257233830989	1	0.382257233830989	1	NA	"abundance"	24	24
+"GH54"	"stand_type"	"oak"	"stand_typeoak"	0.200127958876001	0.12407062967315	0.347755538149656	0.827868134641519	1	0.827868134641519	1	NA	"abundance"	24	24
+"GH55"	"stand_type"	"maple_oak"	"stand_typemaple_oak"	-0.145917779590973	-0.11435886630337	0.208007941919432	0.880284067712062	1	0.880284067712062	1	NA	"abundance"	24	24
+"GH55"	"stand_type"	"oak"	"stand_typeoak"	0.311646341837546	0.12407062967315	0.208007941919432	0.376117401303682	1	0.376117401303682	1	NA	"abundance"	24	24
+"GH6"	"stand_type"	"maple_oak"	"stand_typemaple_oak"	-0.0508305932912896	-0.11435886630337	0.124476136465634	0.613878994790843	1	0.613878994790843	1	NA	"abundance"	24	24
+"GH6"	"stand_type"	"oak"	"stand_typeoak"	0.126856948952324	0.12407062967315	0.124476136465634	0.982251683802261	1	0.982251683802261	1	NA	"abundance"	24	24
+"GH62"	"stand_type"	"maple_oak"	"stand_typemaple_oak"	-0.167423044353454	-0.11435886630337	0.244376517270969	0.829231157153401	1	0.829231157153401	1	NA	"abundance"	24	24
+"GH62"	"stand_type"	"oak"	"stand_typeoak"	0.0935980283291512	0.12407062967315	0.244376517270969	0.90134544214193	1	0.90134544214193	1	NA	"abundance"	24	24
+"GH63"	"stand_type"	"maple_oak"	"stand_typemaple_oak"	-0.204369358944256	-0.11435886630337	0.222571442098897	0.688850702529803	1	0.688850702529803	1	NA	"abundance"	24	24
+"GH63"	"stand_type"	"oak"	"stand_typeoak"	0.28295899602061	0.12407062967315	0.222571442098897	0.482034299820794	1	0.482034299820794	1	NA	"abundance"	24	24
+"GH64"	"stand_type"	"maple_oak"	"stand_typemaple_oak"	-0.0825837768309707	-0.11435886630337	0.148307613840794	0.831938559459983	1	0.831938559459983	1	NA	"abundance"	24	24
+"GH64"	"stand_type"	"oak"	"stand_typeoak"	0.16565656816263	0.12407062967315	0.148307613840795	0.780896818462369	1	0.780896818462369	1	NA	"abundance"	24	24
+"GH67"	"stand_type"	"maple_oak"	"stand_typemaple_oak"	-0.120728191306834	-0.11435886630337	0.154066518462351	0.967188162488884	1	0.967188162488884	1	NA	"abundance"	24	24
+"GH67"	"stand_type"	"oak"	"stand_typeoak"	0.110419353794356	0.12407062967315	0.154066518462351	0.929733858991103	1	0.929733858991103	1	NA	"abundance"	24	24
+"GH7"	"stand_type"	"maple_oak"	"stand_typemaple_oak"	-0.102307342777928	-0.11435886630337	0.167934241977379	0.943289497256847	1	0.943289497256847	1	NA	"abundance"	24	24
+"GH7"	"stand_type"	"oak"	"stand_typeoak"	0.167748019370067	0.12407062967315	0.167934241977379	0.796153147720294	1	0.796153147720294	1	NA	"abundance"	24	24
+"GH74"	"stand_type"	"maple_oak"	"stand_typemaple_oak"	-0.49720691399989	-0.11435886630337	0.302898204091614	0.219728380652392	1	0.219728380652392	1	NA	"abundance"	24	24
+"GH74"	"stand_type"	"oak"	"stand_typeoak"	-0.110061227902726	0.12407062967315	0.302898204091614	0.446289750890592	1	0.446289750890592	1	NA	"abundance"	24	24
+"GH78"	"stand_type"	"maple_oak"	"stand_typemaple_oak"	-0.0265272840232698	-0.11435886630337	0.154273126863192	0.573537254912305	1	0.573537254912305	1	NA	"abundance"	24	24
+"GH78"	"stand_type"	"oak"	"stand_typeoak"	0.161076031873773	0.12407062967315	0.154273126863192	0.811472115004628	1	0.811472115004628	1	NA	"abundance"	24	24
+"GH8"	"stand_type"	"maple_oak"	"stand_typemaple_oak"	-0.359496072536993	-0.11435886630337	0.612399104345554	0.692218021668468	1	0.696808741535235	1	NA	"abundance"	24	23
+"GH8"	"stand_type"	"oak"	"stand_typeoak"	0.424860287537855	0.12407062967315	0.612399104345554	0.627745171388213	1	0.696808741535234	1	NA	"abundance"	24	23
+"GH81"	"stand_type"	"maple_oak"	"stand_typemaple_oak"	-0.259604744604082	-0.11435886630337	0.184669526621995	0.439099925200517	1	0.439099925200517	1	NA	"abundance"	24	24
+"GH81"	"stand_type"	"oak"	"stand_typeoak"	-0.0824950089392396	0.12407062967315	0.184669526621995	0.276843227204561	1	0.276843227204561	1	NA	"abundance"	24	24
+"GH9"	"stand_type"	"maple_oak"	"stand_typemaple_oak"	-0.227792828251775	-0.11435886630337	0.355232835962428	0.751684631305778	1	0.751684631305778	1	NA	"abundance"	24	24
+"GH9"	"stand_type"	"oak"	"stand_typeoak"	-0.24132474085749	0.12407062967315	0.355232835962428	0.314214165747364	1	0.314214165747364	1	NA	"abundance"	24	24
+"GH93"	"stand_type"	"maple_oak"	"stand_typemaple_oak"	0.0180706079772841	-0.11435886630337	0.153731784373045	0.399085557127858	1	0.399085557127858	1	NA	"abundance"	24	24
+"GH93"	"stand_type"	"oak"	"stand_typeoak"	0.268519065290292	0.12407062967315	0.153731784373045	0.3587715896282	1	0.3587715896282	1	NA	"abundance"	24	24
+"GH95"	"stand_type"	"maple_oak"	"stand_typemaple_oak"	-0.127172940727244	-0.11435886630337	0.146776755565079	0.93083685910938	1	0.93083685910938	1	NA	"abundance"	24	24
+"GH95"	"stand_type"	"oak"	"stand_typeoak"	0.111241572906873	0.12407062967315	0.146776755565079	0.93088000772934	1	0.93088000772934	1	NA	"abundance"	24	24
+"CE6"	"stand_type"	"maple_oak"	"stand_typemaple_oak"	-1.51412773262966	0	2.00158991739573	0.449371941811201	1	0.696808741535232	1	NA	"prevalence"	24	22
+"CE6"	"stand_type"	"oak"	"stand_typeoak"	-1.51412773262966	0	2.00158991739573	0.449371941811201	1	0.556915790585774	1	NA	"prevalence"	24	22
+"GH19"	"stand_type"	"maple_oak"	"stand_typemaple_oak"	1.51412773262966	0	2.00158991739574	0.449371941811203	1	0.512445464973751	1	NA	"prevalence"	24	21
+"GH19"	"stand_type"	"oak"	"stand_typeoak"	-0.706219262127296	0	1.21360199479779	0.560620574199578	1	0.806945720183292	1	NA	"prevalence"	24	21
+"GH44"	"stand_type"	"maple_oak"	"stand_typemaple_oak"	-1.51412773262966	0	2.00158991739573	0.449371941811201	1	0.599054321824816	1	NA	"prevalence"	24	22
+"GH44"	"stand_type"	"oak"	"stand_typeoak"	-1.51412773262966	0	2.00158991739573	0.449371941811201	1	0.664033350043219	1	NA	"prevalence"	24	22
+"GH8"	"stand_type"	"maple_oak"	"stand_typemaple_oak"	1.51412773262966	0	2.00158991739574	0.449371941811203	1	0.696808741535235	1	NA	"prevalence"	24	23
+"GH8"	"stand_type"	"oak"	"stand_typeoak"	1.51412773262966	0	2.00158991739574	0.449371941811202	1	0.696808741535234	1	NA	"prevalence"	24	23
+"AA1"	"stand_type"	"maple_oak"	"stand_typemaple_oak"	NA	0	NA	NA	NA	0.973135396076086	1	"All logistic values are the same"	"prevalence"	24	24
+"AA1"	"stand_type"	"oak"	"stand_typeoak"	NA	0	NA	NA	NA	0.982458120485972	1	"All logistic values are the same"	"prevalence"	24	24
+"AA11"	"stand_type"	"maple_oak"	"stand_typemaple_oak"	NA	0	NA	NA	NA	0.810533475076005	1	"All logistic values are the same"	"prevalence"	24	24
+"AA11"	"stand_type"	"oak"	"stand_typeoak"	NA	0	NA	NA	NA	0.954538294634337	1	"All logistic values are the same"	"prevalence"	24	24
+"AA12"	"stand_type"	"maple_oak"	"stand_typemaple_oak"	NA	0	NA	NA	NA	0.494876527549934	1	"All logistic values are the same"	"prevalence"	24	24
+"AA12"	"stand_type"	"oak"	"stand_typeoak"	NA	0	NA	NA	NA	0.396179177059722	1	"All logistic values are the same"	"prevalence"	24	24
+"AA2"	"stand_type"	"maple_oak"	"stand_typemaple_oak"	NA	0	NA	NA	NA	0.767601755507876	1	"All logistic values are the same"	"prevalence"	24	24
+"AA2"	"stand_type"	"oak"	"stand_typeoak"	NA	0	NA	NA	NA	0.714140578566441	1	"All logistic values are the same"	"prevalence"	24	24
+"AA3"	"stand_type"	"maple_oak"	"stand_typemaple_oak"	NA	0	NA	NA	NA	1	1	"All logistic values are the same"	"prevalence"	24	24
+"AA3"	"stand_type"	"oak"	"stand_typeoak"	NA	0	NA	NA	NA	0.885774587233411	1	"All logistic values are the same"	"prevalence"	24	24
+"AA4"	"stand_type"	"maple_oak"	"stand_typemaple_oak"	NA	0	NA	NA	NA	0.604891486589485	1	"All logistic values are the same"	"prevalence"	24	24
+"AA4"	"stand_type"	"oak"	"stand_typeoak"	NA	0	NA	NA	NA	1	1	"All logistic values are the same"	"prevalence"	24	24
+"AA5"	"stand_type"	"maple_oak"	"stand_typemaple_oak"	NA	0	NA	NA	NA	0.888545558015079	1	"All logistic values are the same"	"prevalence"	24	24
+"AA5"	"stand_type"	"oak"	"stand_typeoak"	NA	0	NA	NA	NA	0.881805539257875	1	"All logistic values are the same"	"prevalence"	24	24
+"AA6"	"stand_type"	"maple_oak"	"stand_typemaple_oak"	NA	0	NA	NA	NA	0.539534015860021	1	"All logistic values are the same"	"prevalence"	24	24
+"AA6"	"stand_type"	"oak"	"stand_typeoak"	NA	0	NA	NA	NA	0.273753828767001	1	"All logistic values are the same"	"prevalence"	24	24
+"AA8"	"stand_type"	"maple_oak"	"stand_typemaple_oak"	NA	0	NA	NA	NA	0.206277754587399	1	"All logistic values are the same"	"prevalence"	24	24
+"AA8"	"stand_type"	"oak"	"stand_typeoak"	NA	0	NA	NA	NA	0.408954342641642	1	"All logistic values are the same"	"prevalence"	24	24
+"CBM1"	"stand_type"	"maple_oak"	"stand_typemaple_oak"	NA	0	NA	NA	NA	0.502772671156091	1	"All logistic values are the same"	"prevalence"	24	24
+"CBM1"	"stand_type"	"oak"	"stand_typeoak"	NA	0	NA	NA	NA	0.601850159648602	1	"All logistic values are the same"	"prevalence"	24	24
+"CE1"	"stand_type"	"maple_oak"	"stand_typemaple_oak"	NA	0	NA	NA	NA	0.935670861140029	1	"All logistic values are the same"	"prevalence"	24	24
+"CE1"	"stand_type"	"oak"	"stand_typeoak"	NA	0	NA	NA	NA	0.871949141903547	1	"All logistic values are the same"	"prevalence"	24	24
+"CE12"	"stand_type"	"maple_oak"	"stand_typemaple_oak"	NA	0	NA	NA	NA	0.953216716386499	1	"All logistic values are the same"	"prevalence"	24	24
+"CE12"	"stand_type"	"oak"	"stand_typeoak"	NA	0	NA	NA	NA	0.341069107954876	1	"All logistic values are the same"	"prevalence"	24	24
+"CE15"	"stand_type"	"maple_oak"	"stand_typemaple_oak"	NA	0	NA	NA	NA	0.0931393212087542	1	"All logistic values are the same"	"prevalence"	24	24
+"CE15"	"stand_type"	"oak"	"stand_typeoak"	NA	0	NA	NA	NA	0.122855604051786	1	"All logistic values are the same"	"prevalence"	24	24
+"CE16"	"stand_type"	"maple_oak"	"stand_typemaple_oak"	NA	0	NA	NA	NA	0.831433144130564	1	"All logistic values are the same"	"prevalence"	24	24
+"CE16"	"stand_type"	"oak"	"stand_typeoak"	NA	0	NA	NA	NA	0.903393486850031	1	"All logistic values are the same"	"prevalence"	24	24
+"CE2"	"stand_type"	"maple_oak"	"stand_typemaple_oak"	NA	0	NA	NA	NA	0.773219330000419	1	"All logistic values are the same"	"prevalence"	24	24
+"CE2"	"stand_type"	"oak"	"stand_typeoak"	NA	0	NA	NA	NA	0.639126161775213	1	"All logistic values are the same"	"prevalence"	24	24
+"CE4"	"stand_type"	"maple_oak"	"stand_typemaple_oak"	NA	0	NA	NA	NA	0.704883855757558	1	"All logistic values are the same"	"prevalence"	24	24
+"CE4"	"stand_type"	"oak"	"stand_typeoak"	NA	0	NA	NA	NA	0.932622125117261	1	"All logistic values are the same"	"prevalence"	24	24
+"CE5"	"stand_type"	"maple_oak"	"stand_typemaple_oak"	NA	0	NA	NA	NA	0.891230311852456	1	"All logistic values are the same"	"prevalence"	24	24
+"CE5"	"stand_type"	"oak"	"stand_typeoak"	NA	0	NA	NA	NA	0.548828322180098	1	"All logistic values are the same"	"prevalence"	24	24
+"CE8"	"stand_type"	"maple_oak"	"stand_typemaple_oak"	NA	0	NA	NA	NA	0.828329596575573	1	"All logistic values are the same"	"prevalence"	24	24
+"CE8"	"stand_type"	"oak"	"stand_typeoak"	NA	0	NA	NA	NA	0.552930716234076	1	"All logistic values are the same"	"prevalence"	24	24
+"GH1"	"stand_type"	"maple_oak"	"stand_typemaple_oak"	NA	0	NA	NA	NA	0.555514729744691	1	"All logistic values are the same"	"prevalence"	24	24
+"GH1"	"stand_type"	"oak"	"stand_typeoak"	NA	0	NA	NA	NA	0.982377091708728	1	"All logistic values are the same"	"prevalence"	24	24
+"GH10"	"stand_type"	"maple_oak"	"stand_typemaple_oak"	NA	0	NA	NA	NA	0.407014157652692	1	"All logistic values are the same"	"prevalence"	24	24
+"GH10"	"stand_type"	"oak"	"stand_typeoak"	NA	0	NA	NA	NA	0.81463419991386	1	"All logistic values are the same"	"prevalence"	24	24
+"GH105"	"stand_type"	"maple_oak"	"stand_typemaple_oak"	NA	0	NA	NA	NA	0.529436196849811	1	"All logistic values are the same"	"prevalence"	24	24
+"GH105"	"stand_type"	"oak"	"stand_typeoak"	NA	0	NA	NA	NA	0.623676649994507	1	"All logistic values are the same"	"prevalence"	24	24
+"GH11"	"stand_type"	"maple_oak"	"stand_typemaple_oak"	NA	0	NA	NA	NA	0.861302553147982	1	"All logistic values are the same"	"prevalence"	24	24
+"GH11"	"stand_type"	"oak"	"stand_typeoak"	NA	0	NA	NA	NA	0.28369596630781	1	"All logistic values are the same"	"prevalence"	24	24
+"GH115"	"stand_type"	"maple_oak"	"stand_typemaple_oak"	NA	0	NA	NA	NA	0.832174372953342	1	"All logistic values are the same"	"prevalence"	24	24
+"GH115"	"stand_type"	"oak"	"stand_typeoak"	NA	0	NA	NA	NA	0.94625602662422	1	"All logistic values are the same"	"prevalence"	24	24
+"GH12"	"stand_type"	"maple_oak"	"stand_typemaple_oak"	NA	0	NA	NA	NA	0.857500290361676	1	"All logistic values are the same"	"prevalence"	24	24
+"GH12"	"stand_type"	"oak"	"stand_typeoak"	NA	0	NA	NA	NA	0.643095686019452	1	"All logistic values are the same"	"prevalence"	24	24
+"GH128"	"stand_type"	"maple_oak"	"stand_typemaple_oak"	NA	0	NA	NA	NA	0.938678893568782	1	"All logistic values are the same"	"prevalence"	24	24
+"GH128"	"stand_type"	"oak"	"stand_typeoak"	NA	0	NA	NA	NA	0.95028072791248	1	"All logistic values are the same"	"prevalence"	24	24
+"GH131"	"stand_type"	"maple_oak"	"stand_typemaple_oak"	NA	0	NA	NA	NA	0.759685635842821	1	"All logistic values are the same"	"prevalence"	24	24
+"GH131"	"stand_type"	"oak"	"stand_typeoak"	NA	0	NA	NA	NA	0.857095895992179	1	"All logistic values are the same"	"prevalence"	24	24
+"GH16"	"stand_type"	"maple_oak"	"stand_typemaple_oak"	NA	0	NA	NA	NA	0.947774721239547	1	"All logistic values are the same"	"prevalence"	24	24
+"GH16"	"stand_type"	"oak"	"stand_typeoak"	NA	0	NA	NA	NA	0.843014190250476	1	"All logistic values are the same"	"prevalence"	24	24
+"GH17"	"stand_type"	"maple_oak"	"stand_typemaple_oak"	NA	0	NA	NA	NA	0.922778159270854	1	"All logistic values are the same"	"prevalence"	24	24
+"GH17"	"stand_type"	"oak"	"stand_typeoak"	NA	0	NA	NA	NA	0.657619689486643	1	"All logistic values are the same"	"prevalence"	24	24
+"GH18"	"stand_type"	"maple_oak"	"stand_typemaple_oak"	NA	0	NA	NA	NA	0.92827454265147	1	"All logistic values are the same"	"prevalence"	24	24
+"GH18"	"stand_type"	"oak"	"stand_typeoak"	NA	0	NA	NA	NA	0.952359529898152	1	"All logistic values are the same"	"prevalence"	24	24
+"GH2"	"stand_type"	"maple_oak"	"stand_typemaple_oak"	NA	0	NA	NA	NA	0.969500550139424	1	"All logistic values are the same"	"prevalence"	24	24
+"GH2"	"stand_type"	"oak"	"stand_typeoak"	NA	0	NA	NA	NA	0.776309561346183	1	"All logistic values are the same"	"prevalence"	24	24
+"GH20"	"stand_type"	"maple_oak"	"stand_typemaple_oak"	NA	0	NA	NA	NA	0.82768079494073	1	"All logistic values are the same"	"prevalence"	24	24
+"GH20"	"stand_type"	"oak"	"stand_typeoak"	NA	0	NA	NA	NA	0.57965271934357	1	"All logistic values are the same"	"prevalence"	24	24
+"GH23"	"stand_type"	"maple_oak"	"stand_typemaple_oak"	NA	0	NA	NA	NA	0.495059423690499	1	"All logistic values are the same"	"prevalence"	24	24
+"GH23"	"stand_type"	"oak"	"stand_typeoak"	NA	0	NA	NA	NA	0.313424106431966	1	"All logistic values are the same"	"prevalence"	24	24
+"GH24"	"stand_type"	"maple_oak"	"stand_typemaple_oak"	NA	0	NA	NA	NA	0.719296494982252	1	"All logistic values are the same"	"prevalence"	24	24
+"GH24"	"stand_type"	"oak"	"stand_typeoak"	NA	0	NA	NA	NA	0.688938320617782	1	"All logistic values are the same"	"prevalence"	24	24
+"GH25"	"stand_type"	"maple_oak"	"stand_typemaple_oak"	NA	0	NA	NA	NA	0.689561186202333	1	"All logistic values are the same"	"prevalence"	24	24
+"GH25"	"stand_type"	"oak"	"stand_typeoak"	NA	0	NA	NA	NA	0.641192503280396	1	"All logistic values are the same"	"prevalence"	24	24
+"GH26"	"stand_type"	"maple_oak"	"stand_typemaple_oak"	NA	0	NA	NA	NA	0.958622916404793	1	"All logistic values are the same"	"prevalence"	24	24
+"GH26"	"stand_type"	"oak"	"stand_typeoak"	NA	0	NA	NA	NA	0.822089373859846	1	"All logistic values are the same"	"prevalence"	24	24
+"GH27"	"stand_type"	"maple_oak"	"stand_typemaple_oak"	NA	0	NA	NA	NA	0.963723122659809	1	"All logistic values are the same"	"prevalence"	24	24
+"GH27"	"stand_type"	"oak"	"stand_typeoak"	NA	0	NA	NA	NA	0.850933255641658	1	"All logistic values are the same"	"prevalence"	24	24
+"GH28"	"stand_type"	"maple_oak"	"stand_typemaple_oak"	NA	0	NA	NA	NA	0.244570559047412	1	"All logistic values are the same"	"prevalence"	24	24
+"GH28"	"stand_type"	"oak"	"stand_typeoak"	NA	0	NA	NA	NA	0.255135422716247	1	"All logistic values are the same"	"prevalence"	24	24
+"GH29"	"stand_type"	"maple_oak"	"stand_typemaple_oak"	NA	0	NA	NA	NA	0.802274685886517	1	"All logistic values are the same"	"prevalence"	24	24
+"GH29"	"stand_type"	"oak"	"stand_typeoak"	NA	0	NA	NA	NA	0.972892225946138	1	"All logistic values are the same"	"prevalence"	24	24
+"GH3"	"stand_type"	"maple_oak"	"stand_typemaple_oak"	NA	0	NA	NA	NA	0.98294788299518	1	"All logistic values are the same"	"prevalence"	24	24
+"GH3"	"stand_type"	"oak"	"stand_typeoak"	NA	0	NA	NA	NA	0.785870160491501	1	"All logistic values are the same"	"prevalence"	24	24
+"GH30"	"stand_type"	"maple_oak"	"stand_typemaple_oak"	NA	0	NA	NA	NA	0.915027216692804	1	"All logistic values are the same"	"prevalence"	24	24
+"GH30"	"stand_type"	"oak"	"stand_typeoak"	NA	0	NA	NA	NA	0.998587423851564	1	"All logistic values are the same"	"prevalence"	24	24
+"GH35"	"stand_type"	"maple_oak"	"stand_typemaple_oak"	NA	0	NA	NA	NA	0.787941673159839	1	"All logistic values are the same"	"prevalence"	24	24
+"GH35"	"stand_type"	"oak"	"stand_typeoak"	NA	0	NA	NA	NA	0.477379029642867	1	"All logistic values are the same"	"prevalence"	24	24
+"GH36"	"stand_type"	"maple_oak"	"stand_typemaple_oak"	NA	0	NA	NA	NA	0.613973874433829	1	"All logistic values are the same"	"prevalence"	24	24
+"GH36"	"stand_type"	"oak"	"stand_typeoak"	NA	0	NA	NA	NA	0.602119165956424	1	"All logistic values are the same"	"prevalence"	24	24
+"GH39"	"stand_type"	"maple_oak"	"stand_typemaple_oak"	NA	0	NA	NA	NA	0.652641975271724	1	"All logistic values are the same"	"prevalence"	24	24
+"GH39"	"stand_type"	"oak"	"stand_typeoak"	NA	0	NA	NA	NA	0.871111333215645	1	"All logistic values are the same"	"prevalence"	24	24
+"GH43"	"stand_type"	"maple_oak"	"stand_typemaple_oak"	NA	0	NA	NA	NA	0.844478318686969	1	"All logistic values are the same"	"prevalence"	24	24
+"GH43"	"stand_type"	"oak"	"stand_typeoak"	NA	0	NA	NA	NA	0.538243400388925	1	"All logistic values are the same"	"prevalence"	24	24
+"GH45"	"stand_type"	"maple_oak"	"stand_typemaple_oak"	NA	0	NA	NA	NA	0.783879130689764	1	"All logistic values are the same"	"prevalence"	24	24
+"GH45"	"stand_type"	"oak"	"stand_typeoak"	NA	0	NA	NA	NA	0.826500690565416	1	"All logistic values are the same"	"prevalence"	24	24
+"GH46"	"stand_type"	"maple_oak"	"stand_typemaple_oak"	NA	0	NA	NA	NA	0.533775950024862	1	"All logistic values are the same"	"prevalence"	24	24
+"GH46"	"stand_type"	"oak"	"stand_typeoak"	NA	0	NA	NA	NA	0.903300574139224	1	"All logistic values are the same"	"prevalence"	24	24
+"GH5"	"stand_type"	"maple_oak"	"stand_typemaple_oak"	NA	0	NA	NA	NA	0.996035207373567	1	"All logistic values are the same"	"prevalence"	24	24
+"GH5"	"stand_type"	"oak"	"stand_typeoak"	NA	0	NA	NA	NA	0.87891888823408	1	"All logistic values are the same"	"prevalence"	24	24
+"GH51"	"stand_type"	"maple_oak"	"stand_typemaple_oak"	NA	0	NA	NA	NA	0.707843311964698	1	"All logistic values are the same"	"prevalence"	24	24
+"GH51"	"stand_type"	"oak"	"stand_typeoak"	NA	0	NA	NA	NA	0.681741407235911	1	"All logistic values are the same"	"prevalence"	24	24
+"GH53"	"stand_type"	"maple_oak"	"stand_typemaple_oak"	NA	0	NA	NA	NA	0.714504012335457	1	"All logistic values are the same"	"prevalence"	24	24
+"GH53"	"stand_type"	"oak"	"stand_typeoak"	NA	0	NA	NA	NA	0.759372559144795	1	"All logistic values are the same"	"prevalence"	24	24
+"GH54"	"stand_type"	"maple_oak"	"stand_typemaple_oak"	NA	0	NA	NA	NA	0.382257233830989	1	"All logistic values are the same"	"prevalence"	24	24
+"GH54"	"stand_type"	"oak"	"stand_typeoak"	NA	0	NA	NA	NA	0.827868134641519	1	"All logistic values are the same"	"prevalence"	24	24
+"GH55"	"stand_type"	"maple_oak"	"stand_typemaple_oak"	NA	0	NA	NA	NA	0.880284067712062	1	"All logistic values are the same"	"prevalence"	24	24
+"GH55"	"stand_type"	"oak"	"stand_typeoak"	NA	0	NA	NA	NA	0.376117401303682	1	"All logistic values are the same"	"prevalence"	24	24
+"GH6"	"stand_type"	"maple_oak"	"stand_typemaple_oak"	NA	0	NA	NA	NA	0.613878994790843	1	"All logistic values are the same"	"prevalence"	24	24
+"GH6"	"stand_type"	"oak"	"stand_typeoak"	NA	0	NA	NA	NA	0.982251683802261	1	"All logistic values are the same"	"prevalence"	24	24
+"GH62"	"stand_type"	"maple_oak"	"stand_typemaple_oak"	NA	0	NA	NA	NA	0.829231157153401	1	"All logistic values are the same"	"prevalence"	24	24
+"GH62"	"stand_type"	"oak"	"stand_typeoak"	NA	0	NA	NA	NA	0.90134544214193	1	"All logistic values are the same"	"prevalence"	24	24
+"GH63"	"stand_type"	"maple_oak"	"stand_typemaple_oak"	NA	0	NA	NA	NA	0.688850702529803	1	"All logistic values are the same"	"prevalence"	24	24
+"GH63"	"stand_type"	"oak"	"stand_typeoak"	NA	0	NA	NA	NA	0.482034299820794	1	"All logistic values are the same"	"prevalence"	24	24
+"GH64"	"stand_type"	"maple_oak"	"stand_typemaple_oak"	NA	0	NA	NA	NA	0.831938559459983	1	"All logistic values are the same"	"prevalence"	24	24
+"GH64"	"stand_type"	"oak"	"stand_typeoak"	NA	0	NA	NA	NA	0.780896818462369	1	"All logistic values are the same"	"prevalence"	24	24
+"GH67"	"stand_type"	"maple_oak"	"stand_typemaple_oak"	NA	0	NA	NA	NA	0.967188162488884	1	"All logistic values are the same"	"prevalence"	24	24
+"GH67"	"stand_type"	"oak"	"stand_typeoak"	NA	0	NA	NA	NA	0.929733858991103	1	"All logistic values are the same"	"prevalence"	24	24
+"GH7"	"stand_type"	"maple_oak"	"stand_typemaple_oak"	NA	0	NA	NA	NA	0.943289497256847	1	"All logistic values are the same"	"prevalence"	24	24
+"GH7"	"stand_type"	"oak"	"stand_typeoak"	NA	0	NA	NA	NA	0.796153147720294	1	"All logistic values are the same"	"prevalence"	24	24
+"GH74"	"stand_type"	"maple_oak"	"stand_typemaple_oak"	NA	0	NA	NA	NA	0.219728380652392	1	"All logistic values are the same"	"prevalence"	24	24
+"GH74"	"stand_type"	"oak"	"stand_typeoak"	NA	0	NA	NA	NA	0.446289750890592	1	"All logistic values are the same"	"prevalence"	24	24
+"GH78"	"stand_type"	"maple_oak"	"stand_typemaple_oak"	NA	0	NA	NA	NA	0.573537254912305	1	"All logistic values are the same"	"prevalence"	24	24
+"GH78"	"stand_type"	"oak"	"stand_typeoak"	NA	0	NA	NA	NA	0.811472115004628	1	"All logistic values are the same"	"prevalence"	24	24
+"GH81"	"stand_type"	"maple_oak"	"stand_typemaple_oak"	NA	0	NA	NA	NA	0.439099925200517	1	"All logistic values are the same"	"prevalence"	24	24
+"GH81"	"stand_type"	"oak"	"stand_typeoak"	NA	0	NA	NA	NA	0.276843227204561	1	"All logistic values are the same"	"prevalence"	24	24
+"GH9"	"stand_type"	"maple_oak"	"stand_typemaple_oak"	NA	0	NA	NA	NA	0.751684631305778	1	"All logistic values are the same"	"prevalence"	24	24
+"GH9"	"stand_type"	"oak"	"stand_typeoak"	NA	0	NA	NA	NA	0.314214165747364	1	"All logistic values are the same"	"prevalence"	24	24
+"GH93"	"stand_type"	"maple_oak"	"stand_typemaple_oak"	NA	0	NA	NA	NA	0.399085557127858	1	"All logistic values are the same"	"prevalence"	24	24
+"GH93"	"stand_type"	"oak"	"stand_typeoak"	NA	0	NA	NA	NA	0.3587715896282	1	"All logistic values are the same"	"prevalence"	24	24
+"GH95"	"stand_type"	"maple_oak"	"stand_typemaple_oak"	NA	0	NA	NA	NA	0.93083685910938	1	"All logistic values are the same"	"prevalence"	24	24
+"GH95"	"stand_type"	"oak"	"stand_typeoak"	NA	0	NA	NA	NA	0.93088000772934	1	"All logistic values are the same"	"prevalence"	24	24

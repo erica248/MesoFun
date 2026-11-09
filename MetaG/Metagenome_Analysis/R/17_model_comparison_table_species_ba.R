@@ -5,7 +5,7 @@
 # Family chosen per response: Gaussian if residuals are normal and <5% zeros,
 # else Tweedie GLM via glmmTMB (log link; power p estimated by ML internally).
 # Best model selected by 2-AIC rule.
-# Outputs to figures/17/with_ash/ and figures/17/without_ash/ as 17_model_comparison_table_speciesBA.*
+# Outputs to figures/17/ as 17_model_comparison_table_speciesBA.*
 
 suppressMessages({
   library(dplyr)
@@ -250,227 +250,220 @@ sap_pct_df <- its_clean %>%
   ) %>%
   select(stake, sap_pct)
 
-ash_subsets <- list(
-  list(name = "with_ash",    stands = c("pine", "oak", "mixed", "ash")),
-  list(name = "without_ash", stands = STAND_ORDER_V2)
+stand_order <- STAND_ORDER
+out_dir     <- file.path(FIG_DIR, "17")
+dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
+
+cazy_long_v2 <- all_cazy_v2 %>%
+  filter(stand_type %in% stand_order) %>%
+  mutate(stand_type = factor(stand_type, levels = stand_order))
+
+stake_raw_env <- read_stake_data() %>%
+  filter(metagenomics == "yes")
+pine_cols  <- intersect(c("PIST", "PIRE", "PIGL"),         names(stake_raw_env))
+oak_cols   <- intersect(c("QUXX", "QUMA", "QURU"),         names(stake_raw_env))
+maple_cols <- intersect(c("ACSA", "ACRU", "ACSP", "ACXX"), names(stake_raw_env))
+stake_raw_env$pine_ba  <- rowSums(stake_raw_env[, pine_cols,  drop = FALSE], na.rm = TRUE)
+stake_raw_env$oak_ba   <- rowSums(stake_raw_env[, oak_cols,   drop = FALSE], na.rm = TRUE)
+stake_raw_env$maple_ba <- rowSums(stake_raw_env[, maple_cols, drop = FALSE], na.rm = TRUE)
+stake_env <- stake_raw_env %>%
+  select(stake, pH, CN_ratio, vwc = `vwc_2026-06-15`, its_richness = ITS_OTU_richness,
+         pine_ba, oak_ba, maple_ba) %>%
+  left_join(its_qpcr,   by = "stake") %>%
+  left_join(sap_pct_df, by = "stake")
+
+results_list <- lapply(RESPONSE_DEFS, function(rd) {
+  pgc_df <- agg_pgc(cazy_long_v2, filter_origin = rd$origin, filter_substrate = rd$substrate)
+  res    <- fit_models(pgc_df, stake_env, stand_order)
+  if (is.null(res)) { cat("Skipped (n<10):", rd$name, "\n"); return(NULL) }
+  cat(sprintf("%-20s [%-6s] zeros=%3.0f%% SW=%.3f  best=%-2s  M3 R²=%.3f  pH β=%+.2f  ITS β=%s\n",
+              rd$name, res$family, res$zero_pct * 100, res$sw_p,
+              res$best_2aic %||% "—", res$M3_R2,
+              ifelse(is.na(res$beta_pH), 0, res$beta_pH),
+              ifelse(is.na(res$beta_its_copies), "—", sprintf("%+.2f", res$beta_its_copies))))
+  data.frame(
+    Response          = rd$name,  section = rd$section,
+    n                 = res$n,
+    family            = res$family,
+    zero_pct          = res$zero_pct,
+    sw_p              = res$sw_p,
+    best_2aic         = res$best_2aic,
+    AIC_M1            = res$AIC_M1,            AIC_M2             = res$AIC_M2,             AIC_M3            = res$AIC_M3,
+    M1_R2             = res$M1_R2,             M2_R2              = res$M2_R2,              M3_R2             = res$M3_R2,
+    m3_pH_p           = res$m3_pH_p,           m3_CN_p            = res$m3_CN_p,            m3_vwc_p          = res$m3_vwc_p,
+    m3_its_copies_p    = res$m3_its_copies_p,    m3_its_richness_p  = res$m3_its_richness_p,
+    m3_sap_pct_p      = res$m3_sap_pct_p,
+    m3_pine_ba_p      = res$m3_pine_ba_p,      m3_oak_ba_p        = res$m3_oak_ba_p,      m3_maple_ba_p     = res$m3_maple_ba_p,
+    beta_pH           = res$beta_pH,           beta_pH_hci           = res$beta_pH_hci,
+    beta_CN           = res$beta_CN,           beta_CN_hci           = res$beta_CN_hci,
+    beta_vwc          = res$beta_vwc,          beta_vwc_hci          = res$beta_vwc_hci,
+    beta_its_copies   = res$beta_its_copies,   beta_its_copies_hci   = res$beta_its_copies_hci,
+    beta_its_richness = res$beta_its_richness, beta_its_richness_hci = res$beta_its_richness_hci,
+    beta_sap_pct      = res$beta_sap_pct,      beta_sap_pct_hci      = res$beta_sap_pct_hci,
+    beta_pine_ba      = res$beta_pine_ba,      beta_pine_ba_hci      = res$beta_pine_ba_hci,
+    beta_oak_ba       = res$beta_oak_ba,       beta_oak_ba_hci       = res$beta_oak_ba_hci,
+    beta_maple_ba     = res$beta_maple_ba,     beta_maple_ba_hci     = res$beta_maple_ba_hci,
+    stringsAsFactors = FALSE
+  )
+})
+results_df <- do.call(rbind, Filter(Negate(is.null), results_list))
+
+write.csv(results_df[, !names(results_df) %in% "section"],
+          file.path(out_dir, "17_model_comparison_table_speciesBA.csv"), row.names = FALSE)
+cat("CSV saved to", file.path(out_dir, "17_model_comparison_table_speciesBA.csv"), "\n")
+
+# === kable visualization ===
+
+p_cell <- function(p) {
+  txt <- ifelse(is.na(p), "—",
+                ifelse(p < 0.001, "<0.001", sprintf("%.4f", p)))
+  ifelse(!is.na(p) & p < 0.05,
+         cell_spec(txt, bold = TRUE, color = "firebrick", format = "html"),
+         txt)
+}
+
+aic_cell <- function(a, best, which_m) {
+  txt <- ifelse(is.na(a), "—", sprintf("%.1f", a))
+  ifelse(!is.na(best) & best == which_m,
+         cell_spec(txt, bold = TRUE, background = "#c8f5d8", color = "seagreen", format = "html"),
+         txt)
+}
+
+# Beta cell: all estimates from M3. in_best = logical vector; grey + italic when FALSE.
+# Bold when p < 0.05 regardless of in_best. ± as literal character avoids escaping issues.
+beta_cell_m3 <- function(b, hci, p, in_best) {
+  mapply(function(bi, hi, pi, ib) {
+    if (is.na(bi) || is.na(hi)) return("—")
+    txt <- sprintf("%+.2f±%.2f", bi, hi)
+    sig <- !is.na(pi) && pi < 0.05
+    if (!ib) {
+      cell_spec(txt, color = "gray70", italic = TRUE, bold = sig, format = "html")
+    } else {
+      col <- if (!is.na(bi) && bi > 0) "#1a5276" else "#7b241c"
+      cell_spec(txt, bold = sig, color = col, format = "html")
+    }
+  }, b, hci, p, in_best, USE.NAMES = FALSE)
+}
+
+abiotic_in_best <- rep(TRUE, nrow(results_df))
+its_in_best     <- results_df$best_2aic %in% c("M2", "M3")
+ba_in_best      <- results_df$best_2aic == "M3"
+
+disp <- data.frame(
+  Response          = results_df$Response,
+  n                 = as.character(results_df$n),
+  Family            = results_df$family,
+  Zeros             = sprintf("%.0f%%", results_df$zero_pct * 100),
+  SW_p              = p_cell(results_df$sw_p),
+  Best              = results_df$best_2aic,
+  M1_R2             = ifelse(is.na(results_df$M1_R2), "—", sprintf("%.3f", results_df$M1_R2)),
+  M2_R2             = ifelse(is.na(results_df$M2_R2), "—", sprintf("%.3f", results_df$M2_R2)),
+  M3_R2             = ifelse(is.na(results_df$M3_R2), "—", sprintf("%.3f", results_df$M3_R2)),
+  AIC_M1            = aic_cell(results_df$AIC_M1, results_df$best_2aic, "M1"),
+  AIC_M2            = aic_cell(results_df$AIC_M2, results_df$best_2aic, "M2"),
+  AIC_M3            = aic_cell(results_df$AIC_M3, results_df$best_2aic, "M3"),
+  beta_pH           = beta_cell_m3(results_df$beta_pH,           results_df$beta_pH_hci,           results_df$m3_pH_p,           abiotic_in_best),
+  beta_CN           = beta_cell_m3(results_df$beta_CN,           results_df$beta_CN_hci,           results_df$m3_CN_p,           abiotic_in_best),
+  beta_vwc          = beta_cell_m3(results_df$beta_vwc,          results_df$beta_vwc_hci,          results_df$m3_vwc_p,          abiotic_in_best),
+  beta_its_copies    = beta_cell_m3(results_df$beta_its_copies,    results_df$beta_its_copies_hci,    results_df$m3_its_copies_p,    its_in_best),
+  beta_its_richness  = beta_cell_m3(results_df$beta_its_richness,  results_df$beta_its_richness_hci,  results_df$m3_its_richness_p,  its_in_best),
+  beta_sap_pct      = beta_cell_m3(results_df$beta_sap_pct,      results_df$beta_sap_pct_hci,      results_df$m3_sap_pct_p,   its_in_best),
+  beta_pine_ba      = beta_cell_m3(results_df$beta_pine_ba,      results_df$beta_pine_ba_hci,      results_df$m3_pine_ba_p,   ba_in_best),
+  beta_oak_ba       = beta_cell_m3(results_df$beta_oak_ba,       results_df$beta_oak_ba_hci,       results_df$m3_oak_ba_p,    ba_in_best),
+  beta_maple_ba     = beta_cell_m3(results_df$beta_maple_ba,     results_df$beta_maple_ba_hci,     results_df$m3_maple_ba_p,  ba_in_best),
+  stringsAsFactors  = FALSE
 )
 
-for (sub_info in ash_subsets) {
-  stand_order <- sub_info$stands
-  out_dir     <- file.path(FIG_DIR, "17", sub_info$name)
-  dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
+col_names_html <- c(
+  "Response", "n", "Family", "Zeros", "S-W p",
+  "Best",
+  "<b>M1</b><br><i>abiotic</i>",
+  "<b>M2</b><br><i>abiotic +<br>fungal</i>",
+  "<b>M3</b><br><i>M2 +<br>basal area</i>",
+  "<b>M1</b><br><i>abiotic</i>",
+  "<b>M2</b><br><i>abiotic +<br>fungal</i>",
+  "<b>M3</b><br><i>M2 +<br>basal area</i>",
+  "pH", "C:N", "VWC", "ITS<br>copies", "ITS<br>richness", "Saprotroph<br>%",
+  "Pine<br>BA", "Oak<br>BA", "Maple<br>BA"
+)
 
-  cazy_long_v2 <- all_cazy_v2 %>%
-    filter(stand_type %in% stand_order) %>%
-    mutate(stand_type = factor(stand_type, levels = stand_order))
+sec_rows <- list(
+  Total     = range(which(results_df$section == "Total")),
+  Origin    = range(which(results_df$section == "Origin")),
+  Substrate = range(which(results_df$section == "Substrate"))
+)
 
-  stake_raw_env <- read.csv(PATH_STAKE_DATA, check.names = FALSE) %>%
-    filter(metagenomics == "yes")
-  pine_cols  <- intersect(c("PIST", "PIRE", "PIGL"),         names(stake_raw_env))
-  oak_cols   <- intersect(c("QUXX", "QUMA", "QURU"),         names(stake_raw_env))
-  maple_cols <- intersect(c("ACSA", "ACRU", "ACSP", "ACXX"), names(stake_raw_env))
-  stake_raw_env$pine_ba  <- rowSums(stake_raw_env[, pine_cols,  drop = FALSE], na.rm = TRUE)
-  stake_raw_env$oak_ba   <- rowSums(stake_raw_env[, oak_cols,   drop = FALSE], na.rm = TRUE)
-  stake_raw_env$maple_ba <- rowSums(stake_raw_env[, maple_cols, drop = FALSE], na.rm = TRUE)
-  stake_env <- stake_raw_env %>%
-    select(stake, pH, CN_ratio, vwc = `vwc_2026-06-15`, its_richness = ITS_OTU_richness,
-           pine_ba, oak_ba, maple_ba) %>%
-    left_join(its_qpcr,   by = "stake") %>%
-    left_join(sap_pct_df, by = "stake")
-
-  results_list <- lapply(RESPONSE_DEFS, function(rd) {
-    pgc_df <- agg_pgc(cazy_long_v2, filter_origin = rd$origin, filter_substrate = rd$substrate)
-    res    <- fit_models(pgc_df, stake_env, stand_order)
-    if (is.null(res)) { cat("Skipped (n<10):", rd$name, "\n"); return(NULL) }
-    cat(sprintf("%-20s [%-6s] zeros=%3.0f%% SW=%.3f  best=%-2s  M3 R²=%.3f  pH β=%+.2f  ITS β=%s\n",
-                rd$name, res$family, res$zero_pct * 100, res$sw_p,
-                res$best_2aic %||% "—", res$M3_R2,
-                ifelse(is.na(res$beta_pH), 0, res$beta_pH),
-                ifelse(is.na(res$beta_its_copies), "—", sprintf("%+.2f", res$beta_its_copies))))
-    data.frame(
-      Response          = rd$name,  section = rd$section,
-      n                 = res$n,
-      family            = res$family,
-      zero_pct          = res$zero_pct,
-      sw_p              = res$sw_p,
-      best_2aic         = res$best_2aic,
-      AIC_M1            = res$AIC_M1,            AIC_M2             = res$AIC_M2,             AIC_M3            = res$AIC_M3,
-      M1_R2             = res$M1_R2,             M2_R2              = res$M2_R2,              M3_R2             = res$M3_R2,
-      m3_pH_p           = res$m3_pH_p,           m3_CN_p            = res$m3_CN_p,            m3_vwc_p          = res$m3_vwc_p,
-      m3_its_copies_p    = res$m3_its_copies_p,    m3_its_richness_p  = res$m3_its_richness_p,
-      m3_sap_pct_p      = res$m3_sap_pct_p,
-      m3_pine_ba_p      = res$m3_pine_ba_p,      m3_oak_ba_p        = res$m3_oak_ba_p,      m3_maple_ba_p     = res$m3_maple_ba_p,
-      beta_pH           = res$beta_pH,           beta_pH_hci           = res$beta_pH_hci,
-      beta_CN           = res$beta_CN,           beta_CN_hci           = res$beta_CN_hci,
-      beta_vwc          = res$beta_vwc,          beta_vwc_hci          = res$beta_vwc_hci,
-      beta_its_copies   = res$beta_its_copies,   beta_its_copies_hci   = res$beta_its_copies_hci,
-      beta_its_richness = res$beta_its_richness, beta_its_richness_hci = res$beta_its_richness_hci,
-      beta_sap_pct      = res$beta_sap_pct,      beta_sap_pct_hci      = res$beta_sap_pct_hci,
-      beta_pine_ba      = res$beta_pine_ba,      beta_pine_ba_hci      = res$beta_pine_ba_hci,
-      beta_oak_ba       = res$beta_oak_ba,       beta_oak_ba_hci       = res$beta_oak_ba_hci,
-      beta_maple_ba     = res$beta_maple_ba,     beta_maple_ba_hci     = res$beta_maple_ba_hci,
-      stringsAsFactors = FALSE
-    )
-  })
-  results_df <- do.call(rbind, Filter(Negate(is.null), results_list))
-
-  write.csv(results_df[, !names(results_df) %in% "section"],
-            file.path(out_dir, "17_model_comparison_table_speciesBA.csv"), row.names = FALSE)
-  cat("CSV saved to", file.path(out_dir, "17_model_comparison_table_speciesBA.csv"), "\n")
-
-  # === kable visualization ===
-
-  p_cell <- function(p) {
-    txt <- ifelse(is.na(p), "—",
-                  ifelse(p < 0.001, "<0.001", sprintf("%.4f", p)))
-    ifelse(!is.na(p) & p < 0.05,
-           cell_spec(txt, bold = TRUE, color = "firebrick", format = "html"),
-           txt)
-  }
-
-  aic_cell <- function(a, best, which_m) {
-    txt <- ifelse(is.na(a), "—", sprintf("%.1f", a))
-    ifelse(!is.na(best) & best == which_m,
-           cell_spec(txt, bold = TRUE, background = "#c8f5d8", color = "seagreen", format = "html"),
-           txt)
-  }
-
-  # Beta cell: all estimates from M3. in_best = logical vector; grey + italic when FALSE.
-  # Bold when p < 0.05 regardless of in_best. ± as literal character avoids escaping issues.
-  beta_cell_m3 <- function(b, hci, p, in_best) {
-    mapply(function(bi, hi, pi, ib) {
-      if (is.na(bi) || is.na(hi)) return("—")
-      txt <- sprintf("%+.2f±%.2f", bi, hi)
-      sig <- !is.na(pi) && pi < 0.05
-      if (!ib) {
-        cell_spec(txt, color = "gray70", italic = TRUE, bold = sig, format = "html")
-      } else {
-        col <- if (!is.na(bi) && bi > 0) "#1a5276" else "#7b241c"
-        cell_spec(txt, bold = sig, color = col, format = "html")
-      }
-    }, b, hci, p, in_best, USE.NAMES = FALSE)
-  }
-
-  abiotic_in_best <- rep(TRUE, nrow(results_df))
-  its_in_best     <- results_df$best_2aic %in% c("M2", "M3")
-  ba_in_best      <- results_df$best_2aic == "M3"
-
-  disp <- data.frame(
-    Response          = results_df$Response,
-    n                 = as.character(results_df$n),
-    Family            = results_df$family,
-    Zeros             = sprintf("%.0f%%", results_df$zero_pct * 100),
-    SW_p              = p_cell(results_df$sw_p),
-    Best              = results_df$best_2aic,
-    M1_R2             = ifelse(is.na(results_df$M1_R2), "—", sprintf("%.3f", results_df$M1_R2)),
-    M2_R2             = ifelse(is.na(results_df$M2_R2), "—", sprintf("%.3f", results_df$M2_R2)),
-    M3_R2             = ifelse(is.na(results_df$M3_R2), "—", sprintf("%.3f", results_df$M3_R2)),
-    AIC_M1            = aic_cell(results_df$AIC_M1, results_df$best_2aic, "M1"),
-    AIC_M2            = aic_cell(results_df$AIC_M2, results_df$best_2aic, "M2"),
-    AIC_M3            = aic_cell(results_df$AIC_M3, results_df$best_2aic, "M3"),
-    beta_pH           = beta_cell_m3(results_df$beta_pH,           results_df$beta_pH_hci,           results_df$m3_pH_p,           abiotic_in_best),
-    beta_CN           = beta_cell_m3(results_df$beta_CN,           results_df$beta_CN_hci,           results_df$m3_CN_p,           abiotic_in_best),
-    beta_vwc          = beta_cell_m3(results_df$beta_vwc,          results_df$beta_vwc_hci,          results_df$m3_vwc_p,          abiotic_in_best),
-    beta_its_copies    = beta_cell_m3(results_df$beta_its_copies,    results_df$beta_its_copies_hci,    results_df$m3_its_copies_p,    its_in_best),
-    beta_its_richness  = beta_cell_m3(results_df$beta_its_richness,  results_df$beta_its_richness_hci,  results_df$m3_its_richness_p,  its_in_best),
-    beta_sap_pct      = beta_cell_m3(results_df$beta_sap_pct,      results_df$beta_sap_pct_hci,      results_df$m3_sap_pct_p,   its_in_best),
-    beta_pine_ba      = beta_cell_m3(results_df$beta_pine_ba,      results_df$beta_pine_ba_hci,      results_df$m3_pine_ba_p,   ba_in_best),
-    beta_oak_ba       = beta_cell_m3(results_df$beta_oak_ba,       results_df$beta_oak_ba_hci,       results_df$m3_oak_ba_p,    ba_in_best),
-    beta_maple_ba     = beta_cell_m3(results_df$beta_maple_ba,     results_df$beta_maple_ba_hci,     results_df$m3_maple_ba_p,  ba_in_best),
-    stringsAsFactors  = FALSE
-  )
-
-  col_names_html <- c(
-    "Response", "n", "Family", "Zeros", "S-W p",
-    "Best",
-    "<b>M1</b><br><i>abiotic</i>",
-    "<b>M2</b><br><i>abiotic +<br>fungal</i>",
-    "<b>M3</b><br><i>M2 +<br>basal area</i>",
-    "<b>M1</b><br><i>abiotic</i>",
-    "<b>M2</b><br><i>abiotic +<br>fungal</i>",
-    "<b>M3</b><br><i>M2 +<br>basal area</i>",
-    "pH", "C:N", "VWC", "ITS<br>copies", "ITS<br>richness", "Saprotroph<br>%",
-    "Pine<br>BA", "Oak<br>BA", "Maple<br>BA"
-  )
-
-  sec_rows <- list(
-    Total     = range(which(results_df$section == "Total")),
-    Origin    = range(which(results_df$section == "Origin")),
-    Substrate = range(which(results_df$section == "Substrate"))
-  )
-
-  kt <- kable(disp, format = "html", escape = FALSE,
-              col.names = col_names_html,
-              align     = c("l", "c", "c", "c", "c",
-                            "c",
-                            "c", "c", "c",
-                            "c", "c", "c",
-                            "c", "c", "c", "c", "c", "c", "c", "c", "c")) %>%
-    kable_paper(c("hover", "striped"), full_width = TRUE, font_size = 11) %>%
-    add_header_above(
-      c(" " = 3,
-        "Diagnostics" = 2,
-        "Model" = 1,
-        "R²" = 3,
-        "AIC" = 3,
-        "M3 Std. β ± 95% CI" = 9),
-      escape = FALSE, bold = TRUE,
-      background = c("white", "#f9e4b7", "#d4e6f1", "#d5f5e3", "#d5f5e3", "#e8daef")
-    ) %>%
-    pack_rows("Total",     sec_rows$Total[1],     sec_rows$Total[2],     bold = TRUE) %>%
-    pack_rows("Origin",    sec_rows$Origin[1],    sec_rows$Origin[2],    bold = TRUE) %>%
-    pack_rows("Substrate", sec_rows$Substrate[1], sec_rows$Substrate[2], bold = TRUE) %>%
-    column_spec(1, bold = TRUE, width = "9em") %>%
-    column_spec(2:3, width = "4em") %>%
-    column_spec(4,  border_left = "2px solid #777") %>%   # Diagnostics
-    column_spec(6,  border_left = "2px solid #777") %>%   # Model (Best)
-    column_spec(7,  border_left = "2px solid #777") %>%   # R²
-    column_spec(10, border_left = "2px solid #777") %>%   # AIC
-    column_spec(13, border_left = "2px solid #777") %>%   # M3 betas
-    footnote(
-      general = paste0(
-        "<i>All betas from M3 (full model; Wald tests). <i>",
-        "<i>Grey italic β = predictor not in best AIC model; bold β = p < 0.05 (M3 Wald). <i>",
-        "<i>Green AIC = best model (2-ΔAIC rule). BA = basal area (m² per m²). <i>",
-        "<i>Gaussian β: sd(x)/sd(y) | Tw-GLM β: sd(x)×coef [log(μ) per SD of x]. <i>",
-        "<i>R²: r² or cor(fitted,obs)². Gaussian* = Tweedie fallback. <i>"
-      ),
-      escape = FALSE, footnote_as_chunk = TRUE
-    )
-
-  # Build self-contained HTML (no pandoc): inline the bundled lightable CSS
-  lightable_css <- paste(readLines(
-    system.file("lightable-0.0.1/lightable.css", package = "kableExtra"), warn = FALSE
-  ), collapse = "\n")
-
-  html_str <- paste0(
-    '<!DOCTYPE html><html><head><meta charset="UTF-8">',
-    '<style>', lightable_css, '</style>',
-    '<style>',
-    'body { display: inline-block; padding: 20px; background: white; font-family: Arial, Helvetica, sans-serif; }',
-    'table { border-collapse: collapse; }',
-    'th, td { white-space: nowrap; }',
-    '</style>',
-    '</head><body>',
-    as.character(kt),
-    '</body></html>'
-  )
-
-  html_path <- file.path(out_dir, "17_model_comparison_table_speciesBA.html")
-  writeLines(html_str, html_path, useBytes = TRUE)
-  cat("HTML saved to", html_path, "\n")
-
-  png_path <- file.path(out_dir, "17_model_comparison_table_speciesBA.png")
-  tryCatch(
-    webshot2::webshot(
-      url      = paste0("file://", normalizePath(html_path, mustWork = TRUE)),
-      file     = png_path,
-      vwidth   = 3200,
-      zoom     = 3,
-      delay    = 1,
-      selector = "body"
+kt <- kable(disp, format = "html", escape = FALSE,
+            col.names = col_names_html,
+            align     = c("l", "c", "c", "c", "c",
+                          "c",
+                          "c", "c", "c",
+                          "c", "c", "c",
+                          "c", "c", "c", "c", "c", "c", "c", "c", "c")) %>%
+  kable_paper(c("hover", "striped"), full_width = TRUE, font_size = 11) %>%
+  add_header_above(
+    c(" " = 3,
+      "Diagnostics" = 2,
+      "Model" = 1,
+      "R²" = 3,
+      "AIC" = 3,
+      "M3 Std. β ± 95% CI" = 9),
+    escape = FALSE, bold = TRUE,
+    background = c("white", "#f9e4b7", "#d4e6f1", "#d5f5e3", "#d5f5e3", "#e8daef")
+  ) %>%
+  pack_rows("Total",     sec_rows$Total[1],     sec_rows$Total[2],     bold = TRUE) %>%
+  pack_rows("Origin",    sec_rows$Origin[1],    sec_rows$Origin[2],    bold = TRUE) %>%
+  pack_rows("Substrate", sec_rows$Substrate[1], sec_rows$Substrate[2], bold = TRUE) %>%
+  column_spec(1, bold = TRUE, width = "9em") %>%
+  column_spec(2:3, width = "4em") %>%
+  column_spec(4,  border_left = "2px solid #777") %>%   # Diagnostics
+  column_spec(6,  border_left = "2px solid #777") %>%   # Model (Best)
+  column_spec(7,  border_left = "2px solid #777") %>%   # R²
+  column_spec(10, border_left = "2px solid #777") %>%   # AIC
+  column_spec(13, border_left = "2px solid #777") %>%   # M3 betas
+  footnote(
+    general = paste0(
+      "<i>All betas from M3 (full model; Wald tests). <i>",
+      "<i>Grey italic β = predictor not in best AIC model; bold β = p < 0.05 (M3 Wald). <i>",
+      "<i>Green AIC = best model (2-ΔAIC rule). BA = basal area (m² per m²). <i>",
+      "<i>Gaussian β: sd(x)/sd(y) | Tw-GLM β: sd(x)×coef [log(μ) per SD of x]. <i>",
+      "<i>R²: r² or cor(fitted,obs)². Gaussian* = Tweedie fallback. <i>"
     ),
-    error = function(e) cat("PNG export failed:", conditionMessage(e), "\nHTML is at:", html_path, "\n")
+    escape = FALSE, footnote_as_chunk = TRUE
   )
-  cat("PNG saved to", png_path, "\n")
-}
+
+# Build self-contained HTML (no pandoc): inline the bundled lightable CSS
+lightable_css <- paste(readLines(
+  system.file("lightable-0.0.1/lightable.css", package = "kableExtra"), warn = FALSE
+), collapse = "\n")
+
+html_str <- paste0(
+  '<!DOCTYPE html><html><head><meta charset="UTF-8">',
+  '<style>', lightable_css, '</style>',
+  '<style>',
+  'body { display: inline-block; padding: 20px; background: white; font-family: Arial, Helvetica, sans-serif; }',
+  'table { border-collapse: collapse; }',
+  'th, td { white-space: nowrap; }',
+  '</style>',
+  '</head><body>',
+  as.character(kt),
+  '</body></html>'
+)
+
+html_path <- file.path(out_dir, "17_model_comparison_table_speciesBA.html")
+writeLines(html_str, html_path, useBytes = TRUE)
+cat("HTML saved to", html_path, "\n")
+
+png_path <- file.path(out_dir, "17_model_comparison_table_speciesBA.png")
+tryCatch(
+  webshot2::webshot(
+    url      = paste0("file://", normalizePath(html_path, mustWork = TRUE)),
+    file     = png_path,
+    vwidth   = 3200,
+    zoom     = 3,
+    delay    = 1,
+    selector = "body"
+  ),
+  error = function(e) cat("PNG export failed:", conditionMessage(e), "\nHTML is at:", html_path, "\n")
+)
+cat("PNG saved to", png_path, "\n")

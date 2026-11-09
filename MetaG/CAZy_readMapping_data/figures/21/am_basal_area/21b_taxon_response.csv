@@ -1,0 +1,485 @@
+"OTU_ID","rho","mean_rel_abund_pct","Class","primary_lifestyle","guild","agarico","label","direction","titan_indicator","change_point"
+"Seq000001",-0.220869565217391,2.92058338745787,"Sordariomycetes","wood_saprotroph","Wood saprotroph",FALSE,"Humicola sp.","Z- (decreaser)",FALSE,9.699975
+"Seq000002",0.580505006625929,2.49886983630313,"Sordariomycetes","animal_parasite","Parasite",FALSE,"Metarhizium anisopliae","Z+ (increaser)",TRUE,6.7655875
+"Seq000003",0.303478260869565,1.32856713279545,"Sordariomycetes",NA,"Unassigned",FALSE,"Keithomyces carneus","Z+ (increaser)",FALSE,13.49095
+"Seq000004",0.431304347826087,2.0128274121587,"Eurotiomycetes","unspecified_saprotroph","Other saprotroph",FALSE,"Penicillium zhuangii","Z+ (increaser)",FALSE,6.109275
+"Seq000005",0.0278260869565217,1.52089934282796,"Sordariomycetes","animal_parasite","Parasite",FALSE,"Beauveria sp.","Z- (decreaser)",FALSE,10.8287625
+"Seq000006",0.172173913043478,1.25074868709026,"Tremellomycetes","soil_saprotroph","Soil saprotroph",FALSE,"Solicoccozyma terricola","Z+ (increaser)",FALSE,4.6048875
+"Seq000007",0.197509578109053,0.959843646408146,"Leotiomycetes",NA,"Unassigned",FALSE,"Thelebolales_gen_Incertae_sedis sp.","Z+ (increaser)",FALSE,10.8287625
+"Seq000008",0.0913043478260869,2.11646310427747,"Mortierellomycetes",NA,"Unassigned",FALSE,"Podila humilis","Z+ (increaser)",FALSE,13.49095
+"Seq000009",0.0638706210143516,1.03920290438204,"Eurotiomycetes","ectomycorrhizal","Ectomycorrhizal",FALSE,"Elaphomyces decipiens","Z- (decreaser)",FALSE,5.70575
+"Seq000011",0.0234782608695652,0.734564276716439,"Tremellomycetes","soil_saprotroph","Soil saprotroph",FALSE,"Apiotrichum sp.","Z- (decreaser)",FALSE,5.70575
+"Seq000012",-0.355652173913043,3.04269956759549,"Leotiomycetes","soil_saprotroph","Soil saprotroph",FALSE,"Pseudogymnoascus roseus","Z- (decreaser)",FALSE,6.7655875
+"Seq000014",0.0417391304347826,1.19788879987402,"Pezizomycetes","plant_pathogen","Plant pathogen",FALSE,"Urnula craterium","Z- (decreaser)",FALSE,9.699975
+"Seq000019",0.220869565217391,0.775289937463855,"Mortierellomycetes",NA,"Unassigned",FALSE,"Linnemannia gamsii","Z+ (increaser)",FALSE,9.5148
+"Seq000020",-0.476521739130435,2.09237813586419,"Leotiomycetes",NA,"Unassigned",FALSE,"Pseudeurotiaceae (family)","Z- (decreaser)",TRUE,9.5148
+"Seq000021",-0.560022365500156,0.73659238259546,NA,NA,"Unassigned",FALSE,"Ascomycota (phylum)","Z- (decreaser)",TRUE,7.3172375
+"Seq000024",0.569254199149578,0.656272177855309,"Mortierellomycetes","soil_saprotroph","Soil saprotroph",FALSE,"Mortierella sp.","Z+ (increaser)",TRUE,5.257975
+"Seq000025",0.0365785956923306,0.603887793952632,"Leotiomycetes",NA,"Unassigned",FALSE,"Ascomycota (phylum)","Z- (decreaser)",FALSE,9.5148
+"Seq000026",0.135652173913043,0.396428514932999,"Eurotiomycetes","unspecified_saprotroph","Other saprotroph",FALSE,"Penicillium bialowiezense","Z+ (increaser)",FALSE,5.70575
+"Seq000027",-0.365052844931138,0.227998774958511,"Agaricomycetes","ectomycorrhizal","Ectomycorrhizal",FALSE,"Sebacina sp.","Z- (decreaser)",FALSE,9.699975
+"Seq000028",0.442815318721715,0.44317147028573,"Spiculogloeomycetes",NA,"Unassigned",FALSE,"Spiculogloeales_gen_Incertae_sedis sp.","Z+ (increaser)",FALSE,12.525975
+"Seq000029",0.254936273896293,0.0397547820806885,"Saccharomycetes","nectar/tap_saprotroph","Other saprotroph",FALSE,"Kurtzmaniella sp.","Z+ (increaser)",FALSE,8.423925
+"Seq000033",0.334782608695652,0.43586048658375,"Dothideomycetes",NA,"Unassigned",FALSE,"Melanommataceae (family)","Z+ (increaser)",FALSE,4.6048875
+"Seq000034",-0.604848806695127,0.741485003709584,"Sordariomycetes",NA,"Unassigned",FALSE,"Sordariomycetes (class)","Z- (decreaser)",TRUE,6.7655875
+"Seq000036",-0.144226921808547,0.356453845016536,"Sordariomycetes","litter_saprotroph","Litter saprotroph",FALSE,"Chloridium chloridioides","Z+ (increaser)",FALSE,4.8491875
+"Seq000037",-0.353043478260869,0.588510546004197,"Eurotiomycetes","unspecified_saprotroph","Other saprotroph",FALSE,"Penicillium aquadulcis","Z- (decreaser)",FALSE,6.109275
+"Seq000038",0.307826086956522,1.71361648493395,"Mortierellomycetes",NA,"Unassigned",FALSE,"Mortierellaceae (family)","Z+ (increaser)",FALSE,5.70575
+"Seq000040",0.0237694107464936,0.357268557593929,"Dothideomycetes","litter_saprotroph","Litter saprotroph",FALSE,"Sympodiella sp.","Z- (decreaser)",FALSE,12.525975
+"Seq000045",-0.26695652173913,0.993136620352976,"Mortierellomycetes",NA,"Unassigned",FALSE,"Podila humilis","Z- (decreaser)",FALSE,4.6048875
+"Seq000046",0.117391304347826,0.698927521657319,"Eurotiomycetes","unspecified_saprotroph","Other saprotroph",FALSE,"Penicillium sp.","Z+ (increaser)",FALSE,5.257975
+"Seq000047",0.246721160485345,0.790679962906946,"GS35",NA,"Unassigned",FALSE,"GS35_gen_Incertae_sedis sp.","Z+ (increaser)",FALSE,12.525975
+"Seq000049",-0.0669565217391304,0.402913083472742,"Mortierellomycetes",NA,"Unassigned",FALSE,"Tyroliella animi-liberi","Z- (decreaser)",FALSE,7.3172375
+"Seq000051",-0.552563197251248,0.44092406831003,"Umbelopsidomycetes","soil_saprotroph","Soil saprotroph",FALSE,"Umbelopsis isabellina","Z- (decreaser)",TRUE,5.257975
+"Seq000052",0.107973010120783,0.0731983122386691,"Spiculogloeomycetes",NA,"Unassigned",FALSE,"Spiculogloeales_gen_Incertae_sedis sp.","Z- (decreaser)",FALSE,6.109275
+"Seq000055",0.292173913043478,0.45722819774096,"Sordariomycetes",NA,"Unassigned",FALSE,"Lasionectriopsis spinosa","Z+ (increaser)",FALSE,9.5148
+"Seq000057",0.36695652173913,0.386766248374155,"Eurotiomycetes","unspecified_saprotroph","Other saprotroph",FALSE,"Penicillium sp.","Z+ (increaser)",FALSE,4.6048875
+"Seq000059",0.198260869565217,0.659352545677978,"Mucoromycetes","soil_saprotroph","Soil saprotroph",FALSE,"Absidia glauca","Z+ (increaser)",FALSE,13.3401
+"Seq000060",-0.457588495750086,0.130858232424922,"Mortierellomycetes","soil_saprotroph","Soil saprotroph",FALSE,"Mortierella rishikesha","Z- (decreaser)",TRUE,4.8491875
+"Seq000061",0.234837132372123,0.301881191183862,"Rozellomycotina_cls_Incertae_sedis",NA,"Unassigned",FALSE,"GS11_gen_Incertae_sedis sp.","Z+ (increaser)",FALSE,12.525975
+"Seq000062",-0.519130434782609,0.527948913343543,"Sordariomycetes","plant_pathogen","Plant pathogen",FALSE,"Ilyonectria mors-panacis","Z- (decreaser)",TRUE,9.699975
+"Seq000067",-0.537123025167195,0.480507963494844,"Leotiomycetes","litter_saprotroph","Litter saprotroph",FALSE,"Chalara sp.","Z- (decreaser)",FALSE,9.3768875
+"Seq000073",0.176675436799196,0.39899565966972,"Tremellomycetes","soil_saprotroph","Soil saprotroph",FALSE,"Apiotrichum sp.","Z+ (increaser)",FALSE,5.257975
+"Seq000075",0.0792313691549787,0.396923292272052,"Sordariomycetes","litter_saprotroph","Litter saprotroph",FALSE,"Lasionectriella sp.","Z- (decreaser)",FALSE,13.49095
+"Seq000081",-0.0544824106637297,0.486038645009706,"Saccharomycetes",NA,"Unassigned",FALSE,"Saccharomycetales_gen_Incertae_sedis sp.","Z- (decreaser)",FALSE,6.7655875
+"Seq000082",0.171304347826087,0.514572649634198,"Tremellomycetes","soil_saprotroph","Soil saprotroph",FALSE,"Saitozyma podzolica","Z+ (increaser)",FALSE,4.6048875
+"Seq000084",-0.0380933928217947,0.0413684550236981,"Eurotiomycetes","soil_saprotroph","Soil saprotroph",FALSE,"Anthopsis sp.","Z- (decreaser)",FALSE,9.699975
+"Seq000085",0.306359922434695,0.495503848887468,"Dothideomycetes","ectomycorrhizal","Ectomycorrhizal",FALSE,"Cenococcum sp.","Z+ (increaser)",FALSE,12.525975
+"Seq000086",0.304923778581841,0.49337757387794,"Agaricomycetes",NA,"Unassigned",FALSE,"Thelephoraceae (family)","Z+ (increaser)",FALSE,13.49095
+"Seq000088",0.523312788797779,0.406021261466144,"Eurotiomycetes","unspecified_saprotroph","Other saprotroph",FALSE,"Talaromyces sp.","Z+ (increaser)",FALSE,4.8491875
+"Seq000091",-0.556521739130435,0.294731897724418,"Zoopagomycetes",NA,"Unassigned",FALSE,"Zoopagales_gen_Incertae_sedis sp.","Z- (decreaser)",TRUE,12.525975
+"Seq000092",0.138260869565217,0.205542929438842,"Sordariomycetes","animal_parasite","Parasite",FALSE,"Metapochonia suchlasporia","Z+ (increaser)",FALSE,9.3768875
+"Seq000093",0.00869565217391304,0.740208219472349,"Mortierellomycetes",NA,"Unassigned",FALSE,"Mortierellaceae (family)","Z+ (increaser)",FALSE,10.8287625
+"Seq000094",-0.12,0.549451970256505,"Sordariomycetes","mycoparasite","Parasite",FALSE,"Trichoderma sp.","Z- (decreaser)",FALSE,9.699975
+"Seq000096",0.133154006521445,0.310781680095362,"Geoglossomycetes","soil_saprotroph","Soil saprotroph",FALSE,"Glutinoglossum sp.","Z+ (increaser)",FALSE,9.699975
+"Seq000101",-0.492971409765129,0.354399802089518,"Leotiomycetes",NA,"Unassigned",FALSE,"Helotiales (order)","Z- (decreaser)",FALSE,7.3172375
+"Seq000104",0.459393026403162,0.0536316157058957,"Sordariomycetes","plant_pathogen","Plant pathogen",FALSE,"Sporothrix sp.","Z+ (increaser)",FALSE,6.109275
+"Seq000109",0.20984087822859,0.386521314574146,"Agaricomycetes","ectomycorrhizal","Ectomycorrhizal",FALSE,"Thelephora griseocastanea","Z+ (increaser)",FALSE,4.8491875
+"Seq000110",0.065983506184923,0.226227677521176,"Dothideomycetes","plant_pathogen","Plant pathogen",FALSE,"Ramularia sp.","Z- (decreaser)",FALSE,9.699975
+"Seq000112",0.0678260869565217,0.430902341072906,"Eurotiomycetes","animal_parasite","Parasite",FALSE,"Exophiala sp.","Z+ (increaser)",FALSE,6.7655875
+"Seq000114",-0.396900787203249,0.0940283105727799,"Tremellomycetes",NA,"Unassigned",FALSE,"Carcinomycetaceae_gen_Incertae_sedis sp.","Z- (decreaser)",FALSE,4.6048875
+"Seq000116",-0.0139130434782609,0.552283870899861,"Umbelopsidomycetes","soil_saprotroph","Soil saprotroph",FALSE,"Umbelopsis changbaiensis","Z+ (increaser)",FALSE,13.49095
+"Seq000117",-0.166523676792622,0.0587080641929362,"Sordariomycetes",NA,"Unassigned",FALSE,"Glomerellales_gen_Incertae_sedis sp.","Z- (decreaser)",FALSE,9.699975
+"Seq000118",-0.37423860996874,0.591472713038288,"Microbotryomycetes",NA,"Unassigned",FALSE,"Leucosporidiales (order)","Z- (decreaser)",FALSE,6.7655875
+"Seq000119",0.0252173913043478,0.567341338262299,"Sordariomycetes","mycoparasite","Parasite",FALSE,"Trichoderma sp.","Z+ (increaser)",FALSE,13.3401
+"Seq000122",0.588695652173913,0.359705592543671,"Mortierellomycetes","soil_saprotroph","Soil saprotroph",FALSE,"Mortierella tsukubaensis","Z+ (increaser)",TRUE,4.6048875
+"Seq000123",0.0576424709935527,0.0684343717793256,"Leotiomycetes",NA,"Unassigned",FALSE,"Ascomycota (phylum)","Z+ (increaser)",FALSE,4.6048875
+"Seq000125",-0.445310946940318,0.253651374381904,"Sordariomycetes",NA,"Unassigned",FALSE,"Sordariomycetes (class)","Z- (decreaser)",FALSE,5.257975
+"Seq000127",0.102057470679634,0.283029498051876,"Eurotiomycetes","ectomycorrhizal","Ectomycorrhizal",FALSE,"Elaphomyces sp.","Z+ (increaser)",FALSE,6.7655875
+"Seq000131",-0.26483855190021,0.231325293810183,"Sordariomycetes",NA,"Unassigned",FALSE,"Neoacrodontium hydnicola","Z- (decreaser)",FALSE,12.525975
+"Seq000134",0.0148681292294855,0.40561892312659,"Pezizomycetes","ectomycorrhizal","Ectomycorrhizal",FALSE,"Humaria hemisphaerica","Z- (decreaser)",FALSE,5.257975
+"Seq000139",0.330434782608696,0.173235129545229,"Orbiliomycetes","wood_saprotroph","Wood saprotroph",FALSE,"Dactylella sp.","Z+ (increaser)",FALSE,4.6048875
+"Seq000140",-0.122635358411139,0.190952873917931,"Umbelopsidomycetes","soil_saprotroph","Soil saprotroph",FALSE,"Umbelopsis dimorpha","Z- (decreaser)",FALSE,5.70575
+"Seq000141",0.118308895442382,0.38686088318472,"Agaricomycetes","ectomycorrhizal","Ectomycorrhizal",FALSE,"Tomentella sp.","Z+ (increaser)",FALSE,4.6048875
+"Seq000145",0.411478287727193,0.120842218006061,NA,NA,"Unassigned",FALSE,"Ascomycota (phylum)","Z+ (increaser)",FALSE,9.699975
+"Seq000147",0.430511611118143,0.235717090043353,"Mortierellomycetes","soil_saprotroph","Soil saprotroph",FALSE,"Mortierella fluviae","Z+ (increaser)",FALSE,13.3401
+"Seq000148",0.216521739130435,0.113178969245277,"Dothideomycetes","litter_saprotroph","Litter saprotroph",FALSE,"Cladosporium herbarum","Z+ (increaser)",FALSE,4.6048875
+"Seq000150",-0.496516580037867,0.498116571848746,"Leotiomycetes",NA,"Unassigned",FALSE,"Helotiales (order)","Z- (decreaser)",FALSE,6.7655875
+"Seq000152",0.10695652173913,0.290256873164419,"Leotiomycetes",NA,"Unassigned",FALSE,"Helotiales (order)","Z+ (increaser)",FALSE,4.6048875
+"Seq000157",-0.11304347826087,0.144043737133302,"Rhizophydiomycetes",NA,"Unassigned",FALSE,"Chytridiomycota (phylum)","Z- (decreaser)",FALSE,9.699975
+"Seq000161",0.469523213850028,0.278173335887727,"Dothideomycetes","plant_pathogen","Plant pathogen",FALSE,"Petrakia sp.","Z+ (increaser)",TRUE,9.3768875
+"Seq000167",-0.00782608695652174,0.409837444927855,"Sordariomycetes",NA,"Unassigned",FALSE,"Nectriaceae (family)","Z+ (increaser)",FALSE,5.257975
+"Seq000173",0.405077514362548,0.212806468643657,"Rozellomycotina_cls_Incertae_sedis",NA,"Unassigned",FALSE,"Unassigned","Z+ (increaser)",FALSE,9.699975
+"Seq000183",0.439831434553348,0.193366176838725,"Leotiomycetes","wood_saprotroph","Wood saprotroph",FALSE,"Scytalidium sp.","Z+ (increaser)",FALSE,6.109275
+"Seq000185",0.609437408823924,0.112881616366031,"Eurotiomycetes",NA,"Unassigned",FALSE,"Aspergillaceae (family)","Z+ (increaser)",TRUE,10.8287625
+"Seq000190",-0.18695652173913,0.121505882029171,"Leotiomycetes","plant_pathogen","Plant pathogen",FALSE,"Coleophoma sp.","Z- (decreaser)",FALSE,5.70575
+"Seq000192",-0.0139130434782609,0.373640825133438,"Sordariomycetes","mycoparasite","Parasite",FALSE,"Trichoderma sp.","Z- (decreaser)",FALSE,4.8491875
+"Seq000193",-0.349188795710041,0.152182920429495,"Eurotiomycetes",NA,"Unassigned",FALSE,"Onygenaceae_gen_Incertae_sedis sp.","Z- (decreaser)",FALSE,4.8491875
+"Seq000196",0.0556521739130435,0.11667270461926,"Sordariomycetes","animal_parasite","Parasite",FALSE,"Metapochonia bulbillosa","Z+ (increaser)",FALSE,13.49095
+"Seq000206",-0.16695652173913,0.203674774771934,"Leotiomycetes","soil_saprotroph","Soil saprotroph",FALSE,"Humicolopsis cephalosporioides","Z+ (increaser)",FALSE,13.49095
+"Seq000207",0.0704347826086957,0.152912440800051,"Dothideomycetes",NA,"Unassigned",FALSE,"Pleosporales (order)","Z+ (increaser)",FALSE,4.6048875
+"Seq000215",0.465217391304348,0.110718339039679,"Sordariomycetes","animal_parasite","Parasite",FALSE,"Samsoniella hepiali","Z+ (increaser)",FALSE,4.8491875
+"Seq000220",0.263254341988337,0.182159557800856,"Sordariomycetes","wood_saprotroph","Wood saprotroph",FALSE,"Phomatospora sp.","Z+ (increaser)",FALSE,7.3172375
+"Seq000221",0.0226086956521739,0.120986687775934,"Sordariomycetes","mycoparasite","Parasite",FALSE,"Trichoderma sp.","Z+ (increaser)",FALSE,12.525975
+"Seq000222",-0.684863202633176,0.302743005010291,"Leotiomycetes","unspecified_saprotroph","Other saprotroph",FALSE,"Cryptosporiopsis sp.","Z- (decreaser)",TRUE,6.109275
+"Seq000223",0.155688393524438,0.213047425974196,"Agaricomycetes",NA,"Unassigned",FALSE,"Thelephoraceae (family)","Z+ (increaser)",FALSE,9.3768875
+"Seq000225",0.283849273990931,0.111951655905868,"Eurotiomycetes","unspecified_saprotroph","Other saprotroph",FALSE,"Aspergillus citrisporus","Z+ (increaser)",FALSE,4.8491875
+"Seq000231",-0.217042160791927,0.122141950959865,"Sordariomycetes","wood_saprotroph","Wood saprotroph",FALSE,"Clonostachys sp.","Z- (decreaser)",FALSE,9.699975
+"Seq000234",-0.0897955517089759,0.128097123877177,"Rhizophydiomycetes",NA,"Unassigned",FALSE,"Rhizophydiaceae (family)","Z- (decreaser)",FALSE,4.8491875
+"Seq000235",0.303418303289877,0.120231240067774,"Leotiomycetes","dung_saprotroph","Other saprotroph",FALSE,"Leuconeurospora sp.","Z+ (increaser)",FALSE,6.7655875
+"Seq000249",0.513997333983578,0.0908511464488714,"Microbotryomycetes",NA,"Unassigned",FALSE,"Microbotryomycetes (class)","Z+ (increaser)",FALSE,9.3768875
+"Seq000250",-0.180954766961683,0.138971314348763,"Sordariomycetes","animal_parasite","Parasite",FALSE,"Tolypocladium sp.","Z- (decreaser)",FALSE,10.8287625
+"Seq000259",-0.229180261995285,0.0682491565989691,"Sordariomycetes","plant_pathogen","Plant pathogen",FALSE,"Volutella sp.","Z- (decreaser)",FALSE,4.8491875
+"Seq000264",0.0791304347826087,0.0715392347567537,"Pezizomycotina_cls_Incertae_sedis",NA,"Unassigned",FALSE,"Ascomycota (phylum)","Z+ (increaser)",FALSE,5.257975
+"Seq000265",-0.339434356763922,0.128318242817347,"Leotiomycetes",NA,"Unassigned",FALSE,"Helotiales (order)","Z- (decreaser)",FALSE,9.5148
+"Seq000267",-0.0591304347826087,0.14549177108727,"Dothideomycetes",NA,"Unassigned",FALSE,"Didymellaceae (family)","Z- (decreaser)",FALSE,9.699975
+"Seq000269",0.161652390109134,0.182943295407041,NA,NA,"Unassigned",FALSE,"Ascomycota (phylum)","Z+ (increaser)",FALSE,8.423925
+"Seq000270",-0.391505282019476,0.12970317949305,"Mortierellomycetes","soil_saprotroph","Soil saprotroph",FALSE,"Mortierella sp.","Z- (decreaser)",FALSE,5.257975
+"Seq000273",0.254956260824332,0.0292268049790712,"Agaricomycetes",NA,"Unassigned",FALSE,"Hymenogastraceae (family)","Z+ (increaser)",FALSE,5.70575
+"Seq000275",-0.116623194734445,0.116823662938906,"Eurotiomycetes","unspecified_saprotroph","Other saprotroph",FALSE,"Penicillium sp.","Z- (decreaser)",FALSE,7.3172375
+"Seq000281",0.276930775957934,0.0755608183483458,NA,NA,"Unassigned",FALSE,"Unassigned","Z+ (increaser)",FALSE,13.49095
+"Seq000282",-0.178307258015117,0.0673718964364129,"Leotiomycetes","wood_saprotroph","Wood saprotroph",FALSE,"Hyalodendriella sp.","Z+ (increaser)",FALSE,4.6048875
+"Seq000287",0.117998265941768,0.0338207656350329,"Mortierellomycetes","soil_saprotroph","Soil saprotroph",FALSE,"Mortierella sp.","Z+ (increaser)",FALSE,4.6048875
+"Seq000294",-0.0436685386314793,0.153099823191388,"Eurotiomycetes","unspecified_saprotroph","Other saprotroph",FALSE,"Penicillium sp.","Z- (decreaser)",FALSE,5.257975
+"Seq000298",0.241356822404901,0.107432981123515,"Cystobasidiomycetes","mycoparasite","Parasite",FALSE,"Cystobasidium sp.","Z+ (increaser)",FALSE,4.8491875
+"Seq000300",0.205739143863597,0.123674403965561,"GS19",NA,"Unassigned",FALSE,"GS19_gen_Incertae_sedis sp.","Z+ (increaser)",FALSE,6.7655875
+"Seq000305",-0.194789893276866,0.0849487888797652,"Agaricomycetes","wood_saprotroph","Wood saprotroph",TRUE,"Trechispora sp.","Z- (decreaser)",FALSE,4.8491875
+"Seq000307",0.179955016867972,0.130122530725125,"Leotiomycetes","wood_saprotroph","Wood saprotroph",FALSE,"Scytalidium album","Z+ (increaser)",FALSE,7.3172375
+"Seq000308",0.338326592131248,0.0884134705223997,"Dothideomycetes",NA,"Unassigned",FALSE,"Mycosphaerellaceae (family)","Z+ (increaser)",FALSE,5.257975
+"Seq000309",-0.113538200441846,0.157502383156405,"Sordariomycetes","lichen_parasite","Parasite",FALSE,"Nectriopsis didymii","Z+ (increaser)",FALSE,12.525975
+"Seq000310",-0.0272908049311593,0.129487024811033,"Sordariomycetes",NA,"Unassigned",FALSE,"Sordariales (order)","Z+ (increaser)",FALSE,13.3401
+"Seq000313",-0.233941521928363,0.117817932641367,"Umbelopsidomycetes","soil_saprotroph","Soil saprotroph",FALSE,"Umbelopsis sp.","Z- (decreaser)",FALSE,6.7655875
+"Seq000315",-0.246718019401775,0.0682424600290144,"Sordariomycetes",NA,"Unassigned",FALSE,"Hypocreales (order)","Z- (decreaser)",FALSE,4.6048875
+"Seq000319",0.591852055476885,0.0192302248344843,"Dothideomycetes","plant_pathogen","Plant pathogen",FALSE,"Mycosphaerella latebrosa","Z+ (increaser)",FALSE,6.109275
+"Seq000325",-0.592239987787219,0.209951463581744,"Pezizomycetes","ectomycorrhizal","Ectomycorrhizal",FALSE,"Wilcoxina rehmii","Z- (decreaser)",TRUE,6.109275
+"Seq000326",-0.228703326675836,0.057039536742492,"Mortierellomycetes","soil_saprotroph","Soil saprotroph",FALSE,"Mortierella basiparvispora","Z- (decreaser)",FALSE,4.6048875
+"Seq000327",0.544109991348232,0.12523138359062,"Leotiomycetes","plant_pathogen","Plant pathogen",FALSE,"Pyrenopeziza sp.","Z+ (increaser)",TRUE,6.109275
+"Seq000331",-0.0313940340579016,0.0258786404700528,"Rozellomycota_cls_Incertae_sedis",NA,"Unassigned",FALSE,"Rozellomycota_gen_Incertae_sedis sp.","Z- (decreaser)",FALSE,13.49095
+"Seq000334",0.118308895442382,0.261359882147057,"Agaricomycetes","ectomycorrhizal","Ectomycorrhizal",FALSE,"Cortinarius sp.","Z+ (increaser)",FALSE,5.257975
+"Seq000337",0.395996668687853,0.116067655084292,"Rhizophydiomycetes",NA,"Unassigned",FALSE,"Rhizophydiales_gen_Incertae_sedis sp.","Z+ (increaser)",FALSE,4.6048875
+"Seq000338",-0.18612742340414,0.0571198945744159,"Agaricomycetes","ectomycorrhizal","Ectomycorrhizal",FALSE,"Suillus americanus","Z- (decreaser)",FALSE,12.525975
+"Seq000340",-0.0778430111900493,0.231870706517599,"Eurotiomycetes",NA,"Unassigned",FALSE,"Chaetothyriales (order)","Z+ (increaser)",FALSE,12.525975
+"Seq000341",-0.361572668115143,0.129223230229341,"Sordariomycetes",NA,"Unassigned",FALSE,"Plectosphaerellaceae (family)","Z- (decreaser)",FALSE,9.699975
+"Seq000344",-0.151840194792706,0.0758963544648674,"Sordariomycetes",NA,"Unassigned",FALSE,"Ramosiphorum sp.","Z- (decreaser)",FALSE,5.70575
+"Seq000350",-0.262515406708103,0.0292934045025773,"Tremellomycetes",NA,"Unassigned",FALSE,"Tremellomycetes (class)","Z- (decreaser)",FALSE,4.6048875
+"Seq000354",-0.0281620923987523,0.0967087181954945,"Agaricomycetes",NA,"Unassigned",FALSE,"Thelephoraceae (family)","Z- (decreaser)",FALSE,6.7655875
+"Seq000359",0.494455328061933,0.101480531461087,"Sordariomycetes","litter_saprotroph","Litter saprotroph",FALSE,"Chaetosphaeria myriocarpa","Z+ (increaser)",FALSE,13.49095
+"Seq000362",-0.501874547042899,0.166051363791966,"Microbotryomycetes","unspecified_saprotroph","Other saprotroph",FALSE,"Slooffia sp.","Z- (decreaser)",FALSE,6.7655875
+"Seq000363",-0.392143476910684,0.121091507959934,"Leotiomycetes","litter_saprotroph","Litter saprotroph",FALSE,"Tetracladium sp.","Z- (decreaser)",FALSE,9.5148
+"Seq000366",-0.244047818134768,0.116477976538909,"Agaricomycetes","ectomycorrhizal","Ectomycorrhizal",FALSE,"Thelephora stuposa","Z- (decreaser)",FALSE,6.109275
+"Seq000367",0.371849041512303,0.01909120316589,"Agaricomycetes","ectomycorrhizal","Ectomycorrhizal",FALSE,"Laccaria sp.","Z+ (increaser)",FALSE,5.257975
+"Seq000369",0.345941160393275,0.0707881477366832,NA,NA,"Unassigned",FALSE,"Ascomycota (phylum)","Z+ (increaser)",FALSE,9.3768875
+"Seq000370",0.0345498213965115,0.0341369226260853,"Rhizophydiomycetes",NA,"Unassigned",FALSE,"Rhizophydiales (order)","Z+ (increaser)",FALSE,4.6048875
+"Seq000376",-0.171462167307799,0.294498659691891,"Agaricomycetes","ectomycorrhizal","Ectomycorrhizal",FALSE,"Clavulina sp.","Z- (decreaser)",FALSE,9.5148
+"Seq000381",0.470589352124564,0.0547754555385061,"Eurotiomycetes","unspecified_saprotroph","Other saprotroph",FALSE,"Aspergillus sp.","Z+ (increaser)",FALSE,13.3401
+"Seq000382",0.255482484057407,0.189837166979419,"Agaricomycetes","litter_saprotroph","Litter saprotroph",TRUE,"Mycopan scabripes","Z+ (increaser)",FALSE,13.49095
+"Seq000383",0.33304347826087,0.119398603301247,"Umbelopsidomycetes","soil_saprotroph","Soil saprotroph",FALSE,"Umbelopsis dimorpha","Z- (decreaser)",FALSE,4.6048875
+"Seq000390",-0.168032923961644,0.0781280621580874,"Orbiliomycetes","wood_saprotroph","Wood saprotroph",FALSE,"Orbilia ellipsospora","Z+ (increaser)",FALSE,13.49095
+"Seq000391",0.189274937425783,0.110848481775341,"Sordariomycetes","animal_parasite","Parasite",FALSE,"Haptocillium sp.","Z+ (increaser)",FALSE,6.109275
+"Seq000395",0.110434782608696,0.070588726728707,"Agaricomycetes","litter_saprotroph","Litter saprotroph",TRUE,"Lycoperdon pyriforme","Z+ (increaser)",FALSE,6.7655875
+"Seq000398",-0.498383366308004,0.109599108144295,"Pezizomycetes","ectomycorrhizal","Ectomycorrhizal",FALSE,"Pustularia sp.","Z- (decreaser)",FALSE,6.109275
+"Seq000401",0.130758655877753,0.0242677047912464,"Eurotiomycetes","unspecified_saprotroph","Other saprotroph",FALSE,"Penicillium sp.","Z+ (increaser)",FALSE,6.7655875
+"Seq000405",0.26893520756895,0.0679836013987235,"Sordariomycetes","plant_pathogen","Plant pathogen",FALSE,"Sporothrix inflata","Z+ (increaser)",FALSE,13.49095
+"Seq000407",-0.24140059546662,0.0236273426069678,"Sanchytriomycetes","algal_parasite","Parasite",FALSE,"Sanchytrium sp.","Z- (decreaser)",FALSE,4.6048875
+"Seq000408",0.341193849475375,0.048099171758541,"Rozellomycotina_cls_Incertae_sedis",NA,"Unassigned",FALSE,"GS07_gen_Incertae_sedis sp.","Z+ (increaser)",FALSE,4.8491875
+"Seq000411",0.125054763018287,0.106784200074108,"Mortierellomycetes","soil_saprotroph","Soil saprotroph",FALSE,"Dissophora globulifera","Z+ (increaser)",FALSE,12.525975
+"Seq000414",-0.123443486318158,0.0528612190638275,"Chytridiomycota_cls_Incertae_sedis",NA,"Unassigned",FALSE,"Chytridiomycota_gen_Incertae_sedis sp.","Z- (decreaser)",FALSE,6.7655875
+"Seq000417",0.260383197285799,0.129285530400744,"Agaricostilbomycetes",NA,"Unassigned",FALSE,"Agaricostilbales_gen_Incertae_sedis sp.","Z+ (increaser)",FALSE,9.3768875
+"Seq000418",-0.0342842863984811,0.108463657297379,"Sordariomycetes",NA,"Unassigned",FALSE,"Coniochaetaceae (family)","Z- (decreaser)",FALSE,8.423925
+"Seq000419",-0.37703849554063,0.110971594522952,"Leotiomycetes","soil_saprotroph","Soil saprotroph",FALSE,"Oidiodendron chlamydosporicum","Z- (decreaser)",FALSE,5.257975
+"Seq000422",-0.0799161946084846,0.104561541610807,"Rhizophydiomycetes",NA,"Unassigned",FALSE,"Rhizophydiaceae_gen_Incertae_sedis sp.","Z- (decreaser)",FALSE,7.3172375
+"Seq000425",0.0710174503968536,0.00851687949886676,"Dothideomycetes",NA,"Unassigned",FALSE,"Melanommataceae (family)","Z+ (increaser)",FALSE,5.257975
+"Seq000435",-0.164224457895655,0.0628864808910773,"Sordariomycetes","plant_pathogen","Plant pathogen",FALSE,"Cytospora sp.","Z- (decreaser)",FALSE,9.699975
+"Seq000443",-0.329130091573553,0.0127790283219424,"Sordariomycetes",NA,"Unassigned",FALSE,"Bionectriaceae (family)","Z- (decreaser)",FALSE,4.8491875
+"Seq000445",0.289199522192489,0.0942557033029532,"Agaricomycetes",NA,"Unassigned",FALSE,"Clavariaceae_gen_Incertae_sedis sp.","Z+ (increaser)",FALSE,13.3401
+"Seq000446",0.0836603292665891,0.0807243882523279,"Mortierellomycetes",NA,"Unassigned",FALSE,"Gryganskiella cystojenkinii","Z+ (increaser)",FALSE,5.257975
+"Seq000449",-0.461233230057981,0.100401337335335,"Agaricomycetes","litter_saprotroph","Litter saprotroph",TRUE,"Mycena sp.","Z- (decreaser)",FALSE,6.109275
+"Seq000451",-0.166547856988312,0.0841736707153742,"Sordariomycetes","soil_saprotroph","Soil saprotroph",FALSE,"Striatibotrys sp.","Z- (decreaser)",FALSE,12.525975
+"Seq000453",-0.0131005615894438,0.110576157441334,"Sordariomycetes",NA,"Unassigned",FALSE,"Amplistromataceae (family)","Z- (decreaser)",FALSE,9.699975
+"Seq000457",0.375005956576254,0.0130459008513336,"Dothideomycetes","wood_saprotroph","Wood saprotroph",FALSE,"Dothiora sp.","Z+ (increaser)",FALSE,8.423925
+"Seq000458",-0.251477845384773,0.0923589308269353,"Leotiomycetes","unspecified_saprotroph","Other saprotroph",FALSE,"Polyphilus sp.","Z- (decreaser)",FALSE,8.423925
+"Seq000464",0.336720669985082,0.0199703928677017,"Leotiomycetes",NA,"Unassigned",FALSE,"Ascomycota (phylum)","Z+ (increaser)",FALSE,9.699975
+"Seq000465",-0.610816658226145,0.129720506575758,"Umbelopsidomycetes","soil_saprotroph","Soil saprotroph",FALSE,"Umbelopsis sp.","Z- (decreaser)",TRUE,6.7655875
+"Seq000469",-0.282442251768219,0.0903004036504253,"Eurotiomycetes","unspecified_saprotroph","Other saprotroph",FALSE,"Talaromyces sp.","Z- (decreaser)",FALSE,12.525975
+"Seq000476",-0.400391487582261,0.0136503549300409,"Sordariomycetes","litter_saprotroph","Litter saprotroph",FALSE,"Chloridium sp.","Z- (decreaser)",FALSE,4.6048875
+"Seq000478",0.0592239987787219,0.0708904394720688,"Dothideomycetes","dung_saprotroph","Other saprotroph",FALSE,"Preussia sp.","Z+ (increaser)",FALSE,5.257975
+"Seq000482",0.174956266399417,0.0429848657097389,"Saccharomycetes",NA,"Unassigned",FALSE,"Saccharomycetales_gen_Incertae_sedis sp.","Z+ (increaser)",FALSE,4.8491875
+"Seq000485",0.226330060846295,0.00566799571082069,"Sordariomycetes","litter_saprotroph","Litter saprotroph",FALSE,"Thelonectria truncata","Z+ (increaser)",FALSE,13.49095
+"Seq000487",0.136482161928267,0.199715481096709,"Agaricomycetes","ectomycorrhizal","Ectomycorrhizal",FALSE,"Tomentella sp.","Z+ (increaser)",FALSE,6.109275
+"Seq000490",-0.146314382769322,0.0116952485879325,"Dothideomycetes","foliar_endophyte","Other",FALSE,"Pyrenochaetopsis leptospora","Z- (decreaser)",FALSE,6.7655875
+"Seq000492",0.146303391191891,0.0702841379763845,"Sordariomycetes","litter_saprotroph","Litter saprotroph",FALSE,"Lasionectria castaneicola","Z+ (increaser)",FALSE,12.525975
+"Seq000500",0.139322029913879,0.0126635047995012,"Dothideomycetes","plant_pathogen","Plant pathogen",FALSE,"Ramularia sp.","Z+ (increaser)",FALSE,7.3172375
+"Seq000502",0.147374306710568,0.0517920711716452,"Sordariomycetes",NA,"Unassigned",FALSE,"Bionectriaceae (family)","Z+ (increaser)",FALSE,5.70575
+"Seq000505",0.43835467948513,0.0750224635287686,"Agaricomycetes","ectomycorrhizal","Ectomycorrhizal",FALSE,"Cortinarius sp.","Z+ (increaser)",FALSE,13.3401
+"Seq000509",-0.333155250927525,0.049377153109469,"Tremellomycetes","mycoparasite","Parasite",FALSE,"Syzygospora sp.","Z- (decreaser)",FALSE,4.6048875
+"Seq000514",0.0465286743979386,0.0830720291007766,"Dothideomycetes",NA,"Unassigned",FALSE,"Neptunomyces sp.","Z+ (increaser)",FALSE,4.8491875
+"Seq000515",0.0557781678919084,0.0420618805984243,"Leotiomycetes","plant_pathogen","Plant pathogen",FALSE,"Coleophoma sp.","Z- (decreaser)",FALSE,9.3768875
+"Seq000518",0.0691454680403231,0.043927385297936,NA,NA,"Unassigned",FALSE,"Ascomycota (phylum)","Z- (decreaser)",FALSE,9.699975
+"Seq000521",-0.305483144416343,0.0296641698706953,NA,NA,"Unassigned",FALSE,"Chytridiomycota (phylum)","Z- (decreaser)",FALSE,13.3401
+"Seq000524",0.425558963234666,0.0498456808436349,"Spizellomycetes",NA,"Unassigned",FALSE,"Spizellomycetales_gen_Incertae_sedis sp.","Z+ (increaser)",FALSE,9.3768875
+"Seq000525",-0.105683878267236,0.0483297969998076,"GS19",NA,"Unassigned",FALSE,"GS19_gen_Incertae_sedis sp.","Z- (decreaser)",FALSE,7.3172375
+"Seq000526",0.249782514095415,0.077118639862419,"Leotiomycetes",NA,"Unassigned",FALSE,"Helotiales (order)","Z+ (increaser)",FALSE,6.109275
+"Seq000534",0.505693224377596,0.0726685841095665,"Sordariomycetes",NA,"Unassigned",FALSE,"Chaetosphaeriaceae (family)","Z+ (increaser)",FALSE,7.3172375
+"Seq000536",0.262655520987688,0.00572324705448569,"Tremellomycetes","soil_saprotroph","Soil saprotroph",FALSE,"Vishniacozyma victoriae","Z+ (increaser)",FALSE,5.257975
+"Seq000538",-0.483500842488582,0.13603327323062,"Leotiomycetes","litter_saprotroph","Litter saprotroph",FALSE,"Hyaloscypha sp.","Z- (decreaser)",FALSE,5.70575
+"Seq000560",0.361823252474403,0.0433042569611432,"Mortierellomycetes",NA,"Unassigned",FALSE,"Mortierellales_gen_Incertae_sedis sp.","Z+ (increaser)",FALSE,9.5148
+"Seq000561",-0.152529498583362,0.0390877029302284,"Leotiomycetes",NA,"Unassigned",FALSE,"Helotiales (order)","Z- (decreaser)",FALSE,4.6048875
+"Seq000566",0.205705718390886,0.119501251767743,"Agaricomycetes","soil_saprotroph","Soil saprotroph",TRUE,"Clavaria neonigrita","Z+ (increaser)",FALSE,10.8287625
+"Seq000569",-0.693826565035402,0.0339431710110795,"Sordariomycetes","plant_pathogen","Plant pathogen",FALSE,"Trichothecium sp.","Z- (decreaser)",TRUE,4.6048875
+"Seq000572",0.0859233424904408,0.0290763451580031,"Saccharomycetes","nectar/tap_saprotroph","Other saprotroph",FALSE,"Lipomyces lipofer","Z+ (increaser)",FALSE,4.6048875
+"Seq000573",0.232989821212372,0.104191081104578,"GS18",NA,"Unassigned",FALSE,"GS18_ord_Incertae_sedis (order)","Z+ (increaser)",FALSE,9.5148
+"Seq000585",-0.683053957627141,0.0580809501536373,"Leotiomycetes",NA,"Unassigned",FALSE,"Myxotrichaceae (family)","Z- (decreaser)",TRUE,6.7655875
+"Seq000587",0.354588533687612,0.0366234867962955,"Dothideomycetes",NA,"Unassigned",FALSE,"Ascomycota (phylum)","Z+ (increaser)",FALSE,4.6048875
+"Seq000588",0.0426506756025835,0.0421505377429388,"Eurotiomycetes",NA,"Unassigned",FALSE,"Aspergillaceae (family)","Z+ (increaser)",FALSE,12.525975
+"Seq000589",0.427329141181068,0.0191158289957407,"Sordariomycetes",NA,"Unassigned",FALSE,"Chaetosphaeriaceae (family)","Z+ (increaser)",FALSE,6.109275
+"Seq000592",0.244047818134768,0.0564526852405131,"Leotiomycetes","soil_saprotroph","Soil saprotroph",FALSE,"Oidiodendron sp.","Z+ (increaser)",FALSE,13.3401
+"Seq000593",0.111012593643512,0.0579072270431792,"Pezizomycotina_cls_Incertae_sedis",NA,"Unassigned",FALSE,"Ascomycota (phylum)","Z+ (increaser)",FALSE,4.6048875
+"Seq000596",0.552919136139051,0.0315122165919567,"Leotiomycetes",NA,"Unassigned",FALSE,"Myxotrichaceae (family)","Z+ (increaser)",TRUE,10.8287625
+"Seq000597",0.291920179679905,0.0641883857944811,"Tremellomycetes","animal_parasite","Parasite",FALSE,"Cutaneotrichosporon moniliiforme","Z+ (increaser)",FALSE,10.8287625
+"Seq000600",0.4771740224588,0.114555586250954,"Sordariomycetes",NA,"Unassigned",FALSE,"Cephalothecaceae_gen_Incertae_sedis sp.","Z+ (increaser)",FALSE,13.49095
+"Seq000602",0.266909440442475,0.0501167771395781,"Sordariomycetes","wood_saprotroph","Wood saprotroph",FALSE,"Mariannaea fusiformis","Z+ (increaser)",FALSE,7.3172375
+"Seq000603",-0.569864049480192,0.113649600280178,NA,NA,"Unassigned",FALSE,"Ascomycota (phylum)","Z- (decreaser)",TRUE,4.8491875
+"Seq000608",0.150236885772051,0.0593243482442699,"Rozellomycota_cls_Incertae_sedis",NA,"Unassigned",FALSE,"Rozellomycota_gen_Incertae_sedis sp.","Z+ (increaser)",FALSE,4.8491875
+"Seq000636",-0.276125034884493,0.0397629314277802,"Leotiomycetes","soil_saprotroph","Soil saprotroph",FALSE,"Oidiodendron sp.","Z- (decreaser)",FALSE,5.257975
+"Seq000648",0.255897636380469,0.0219665577444518,"Dothideomycetes","plant_pathogen","Plant pathogen",FALSE,"Alternaria sp.","Z+ (increaser)",FALSE,7.3172375
+"Seq000650",0.50510677113017,0.0319191965638646,"Spizellomycetes",NA,"Unassigned",FALSE,"Spizellomycetales_gen_Incertae_sedis sp.","Z+ (increaser)",FALSE,6.7655875
+"Seq000652",-0.153713255982807,0.149196365731313,"Geminibasidiomycetes","soil_saprotroph","Soil saprotroph",FALSE,"Geminibasidium sp.","Z- (decreaser)",FALSE,6.7655875
+"Seq000654",0.225272865785555,0.0415648253821679,"Sordariomycetes","wood_saprotroph","Wood saprotroph",FALSE,"Atractospora decumbens","Z+ (increaser)",FALSE,6.109275
+"Seq000665",-0.0374902439929221,0.0714310955720837,"Dothideomycetes","dung_saprotroph","Other saprotroph",FALSE,"Preussia flanaganii","Z- (decreaser)",FALSE,10.8287625
+"Seq000667",0.0228616223077066,0.0134567213553417,"Lecanoromycetes",NA,"Unassigned",FALSE,"Acarosporales_gen_Incertae_sedis sp.","Z+ (increaser)",FALSE,5.257975
+"Seq000669",-0.0954472731346751,0.0224371898260515,"Sordariomycetes","mycoparasite","Parasite",FALSE,"Trichoderma sp.","Z- (decreaser)",FALSE,10.8287625
+"Seq000677",0.117970511057893,0.0193951509956998,"Dothideomycetes",NA,"Unassigned",FALSE,"Pleosporales (order)","Z- (decreaser)",FALSE,4.6048875
+"Seq000680",0.183137912931992,0.0465007575016986,"Sordariomycetes","plant_pathogen","Plant pathogen",FALSE,"Cylindrium elongatum","Z+ (increaser)",FALSE,4.8491875
+"Seq000687",0.237940522303207,0.0324223807633283,"Spizellomycetes","pollen_saprotroph","Other saprotroph",FALSE,"Spizellomyces lactosolyticus","Z+ (increaser)",FALSE,13.3401
+"Seq000694",0.0475388214929873,0.0727027725353682,"Sordariomycetes",NA,"Unassigned",FALSE,"Hypocreales (order)","Z- (decreaser)",FALSE,4.6048875
+"Seq000695",-0.0083244505878178,0.0214906099573255,"Agaricomycetes","wood_saprotroph","Wood saprotroph",TRUE,"Pholiota squarrosa","Z- (decreaser)",FALSE,9.699975
+"Seq000700",0.137137145593924,0.00412956029267509,"Leotiomycetes",NA,"Unassigned",FALSE,"Rutstroemiaceae (family)","Z+ (increaser)",FALSE,6.7655875
+"Seq000710",0.0525817313077252,0.0446099374837341,"Eurotiomycetes",NA,"Unassigned",FALSE,"Ascomycota (phylum)","Z+ (increaser)",FALSE,10.8287625
+"Seq000722",0.119152589175149,0.0391217573704544,"Leotiomycetes","wood_saprotroph","Wood saprotroph",FALSE,"Connersia sp.","Z+ (increaser)",FALSE,5.257975
+"Seq000730",-0.0302351372931517,0.0964817032802109,"Rozellomycotina_cls_Incertae_sedis",NA,"Unassigned",FALSE,"GS11_gen_Incertae_sedis sp.","Z- (decreaser)",FALSE,12.525975
+"Seq000743",-0.0372074999654739,0.0271171264098288,"Sordariomycetes","mycoparasite","Parasite",FALSE,"Pseudocosmospora sp.","Z+ (increaser)",FALSE,5.70575
+"Seq000746",0.0526508683976674,0.00549747690857517,"Leotiomycetes","wood_saprotroph","Wood saprotroph",FALSE,"Neobulgaria sp.","Z+ (increaser)",FALSE,6.7655875
+"Seq000752",0.274911008250172,0.0122833437992587,"Spizellomycetes",NA,"Unassigned",FALSE,"Spizellomycetales_gen_Incertae_sedis sp.","Z+ (increaser)",FALSE,9.699975
+"Seq000754",-0.075709974970313,0.0565847719110337,"Sordariomycetes","soil_saprotroph","Soil saprotroph",FALSE,"Cephalotrichum stemonitis","Z- (decreaser)",FALSE,4.8491875
+"Seq000778",0.244530540121479,0.0259845509206545,"Rozellomycotina_cls_Incertae_sedis",NA,"Unassigned",FALSE,"GS05_gen_Incertae_sedis sp.","Z+ (increaser)",FALSE,6.109275
+"Seq000782",0.130795405181256,0.0279980895391299,"Sordariomycetes",NA,"Unassigned",FALSE,"Ascomycota (phylum)","Z+ (increaser)",FALSE,6.7655875
+"Seq000793",-0.0797303570688727,0.100191426428792,"Cystobasidiomycetes","unspecified_saprotroph","Other saprotroph",FALSE,"Sakaguchia sp.","Z- (decreaser)",FALSE,13.49095
+"Seq000802",-0.117042712953513,0.0336774366345385,"GS17",NA,"Unassigned",FALSE,"GS17_ord_Incertae_sedis (order)","Z- (decreaser)",FALSE,9.5148
+"Seq000804",-0.265795837774059,0.0305083845881887,"Dothideomycetes",NA,"Unassigned",FALSE,"Didymosphaeriaceae (family)","Z- (decreaser)",FALSE,13.3401
+"Seq000805",0.104020381500065,0.0381674275072528,"Leotiomycetes",NA,"Unassigned",FALSE,"Ascomycota (phylum)","Z+ (increaser)",FALSE,7.3172375
+"Seq000807",0.00122443879994575,0.0206312112087992,NA,NA,"Unassigned",FALSE,"Ascomycota (phylum)","Z+ (increaser)",FALSE,9.3768875
+"Seq000814",-0.0599975011973419,0.0271423913026582,"Sordariomycetes",NA,"Unassigned",FALSE,"Chaetosphaeriaceae (family)","Z- (decreaser)",FALSE,4.6048875
+"Seq000815",-0.53610504311572,0.086286715708021,"Agaricomycetes","wood_saprotroph","Wood saprotroph",TRUE,"Trechispora sp.","Z- (decreaser)",FALSE,4.6048875
+"Seq000817",0.0736135971012866,0.0400964135720689,"Sordariomycetes","plant_pathogen","Plant pathogen",FALSE,"Cytospora sp.","Z+ (increaser)",FALSE,5.257975
+"Seq000818",-0.142964263400666,0.0460858671152118,"Agaricomycetes","plant_pathogen","Plant pathogen",FALSE,"Ganoderma sp.","Z- (decreaser)",FALSE,9.699975
+"Seq000827",0.250609775591146,0.0339264320953924,"Sordariomycetes","wood_saprotroph","Wood saprotroph",FALSE,"Daldinia childiae","Z+ (increaser)",FALSE,12.525975
+"Seq000832",-0.109368451280801,0.0409780684674947,"Agaricomycetes","soil_saprotroph","Soil saprotroph",TRUE,"Coprinellus micaceus","Z- (decreaser)",FALSE,9.699975
+"Seq000833",-0.33892355071175,0.0453640051191045,"Rozellomycotina_cls_Incertae_sedis",NA,"Unassigned",FALSE,"GS05_gen_Incertae_sedis sp.","Z- (decreaser)",FALSE,6.7655875
+"Seq000838",0.02598126956516,0.0415882151956938,"Mortierellomycetes","soil_saprotroph","Soil saprotroph",FALSE,"Mortierella bisporalis","Z+ (increaser)",FALSE,13.49095
+"Seq000845",-0.186322221807809,0.0150271260746623,NA,NA,"Unassigned",FALSE,"Ascomycota (phylum)","Z- (decreaser)",FALSE,6.109275
+"Seq000849",0.383904035985006,0.0184363649304241,"Eurotiomycetes","lichen_parasite","Parasite",FALSE,"Sclerococcum tardum","Z+ (increaser)",FALSE,6.109275
+"Seq000859",0.45494053976089,0.0327809859258056,"Microbotryomycetes",NA,"Unassigned",FALSE,"Microbotryomycetes_gen_Incertae_sedis sp.","Z+ (increaser)",TRUE,6.109275
+"Seq000862",0.393206194141332,0.0323663378770271,"Agaricomycetes",NA,"Unassigned",FALSE,"Clavariaceae_gen_Incertae_sedis sp.","Z+ (increaser)",FALSE,13.3401
+"Seq000864",-0.180786334057572,0.028203604365458,"Sordariomycetes","unspecified_saprotroph","Other saprotroph",FALSE,"Acremonium polychromum","Z- (decreaser)",FALSE,9.5148
+"Seq000872",0.430856053622236,0.0217890905739832,"Rozellomycota_cls_Incertae_sedis",NA,"Unassigned",FALSE,"Rozellomycota_gen_Incertae_sedis sp.","Z+ (increaser)",FALSE,13.49095
+"Seq000874",0.283390044559388,0.038842627767828,"Sordariomycetes",NA,"Unassigned",FALSE,"Ascomycota (phylum)","Z+ (increaser)",FALSE,13.49095
+"Seq000875",-0.593259098884986,0.0176404808577757,"Rozellomycotina_cls_Incertae_sedis",NA,"Unassigned",FALSE,"GS05_gen_Incertae_sedis sp.","Z- (decreaser)",TRUE,6.7655875
+"Seq000877",0.271147352219261,0.0507484063901387,"Fungi_cls_Incertae_sedis",NA,"Unassigned",FALSE,"Unassigned","Z+ (increaser)",FALSE,4.8491875
+"Seq000879",0.561859552665556,0.0118738055940574,"Pezizomycetes","ectomycorrhizal","Ectomycorrhizal",FALSE,"Genea sp.","Z+ (increaser)",TRUE,10.8287625
+"Seq000880",0.547924731634419,0.0645929342371944,"Agaricomycetes","soil_saprotroph","Soil saprotroph",TRUE,"Entoloma sp.","Z+ (increaser)",TRUE,7.3172375
+"Seq000887",0.0466342059424153,0.0187462197379928,"Microbotryomycetes","mycoparasite","Parasite",FALSE,"Mastigobasidium sp.","Z+ (increaser)",FALSE,4.6048875
+"Seq000898",0.120578978217737,0.0298890919186414,"Eurotiomycetes","unspecified_saprotroph","Other saprotroph",FALSE,"Penicillium ferraniaense","Z- (decreaser)",FALSE,4.8491875
+"Seq000901",-0.225459731933645,0.0233489326789713,"Eurotiomycetes","lichen_parasite","Parasite",FALSE,"Sclerococcum sp.","Z- (decreaser)",FALSE,4.6048875
+"Seq000902",-0.167795699274992,0.0157343265574683,"Microbotryomycetes","soil_saprotroph","Soil saprotroph",FALSE,"Leucosporidium sp.","Z- (decreaser)",FALSE,9.3768875
+"Seq000916",0.189091252782064,0.0578598559710344,"Eurotiomycetes",NA,"Unassigned",FALSE,"Chaetothyriales (order)","Z+ (increaser)",FALSE,9.5148
+"Seq000917",-0.506956474673394,0.0219401637542463,"Lecanoromycetes",NA,"Unassigned",FALSE,"Acarosporales_gen_Incertae_sedis sp.","Z- (decreaser)",FALSE,6.109275
+"Seq000919",-0.113735134940223,0.0132885944315334,"Sordariomycetes","plant_pathogen","Plant pathogen",FALSE,"Gibellulopsis piscis","Z- (decreaser)",FALSE,9.5148
+"Seq000922",-0.316061928404044,0.030762655801985,"Sordariomycetes","mycoparasite","Parasite",FALSE,"Trichoderma crystalligenum","Z- (decreaser)",FALSE,5.257975
+"Seq000938",0.273931525676802,0.0382571807564087,"Rhizophydiomycetes",NA,"Unassigned",FALSE,"Rhizophydiales_gen_Incertae_sedis sp.","Z+ (increaser)",FALSE,9.5148
+"Seq000944",-0.238819325748611,0.021798220251545,"Rhizophlyctidomycetes","litter_saprotroph","Litter saprotroph",FALSE,"Rhizophlyctis rosea","Z- (decreaser)",FALSE,6.109275
+"Seq000950",-0.075743839215429,0.198389111982469,"Dothideomycetes","ectomycorrhizal","Ectomycorrhizal",FALSE,"Cenococcum sp.","Z- (decreaser)",FALSE,4.6048875
+"Seq000952",-0.204371340047885,0.0171212304453264,"Tremellomycetes","unspecified_saprotroph","Other saprotroph",FALSE,"Mrakia sp.","Z- (decreaser)",FALSE,4.6048875
+"Seq000959",0.348965057984539,0.0426352816307871,"Archaeorhizomycetes",NA,"Unassigned",FALSE,"Ascomycota (phylum)","Z+ (increaser)",FALSE,10.8287625
+"Seq000961",-0.202032401991049,0.0105010065663178,"Sordariomycetes",NA,"Unassigned",FALSE,"Cordycipitaceae (family)","Z- (decreaser)",FALSE,5.70575
+"Seq000962",-0.0399900037484382,0.0138006428771915,"Rhizophlyctidomycetes","litter_saprotroph","Litter saprotroph",FALSE,"Rhizophlyctis rosea","Z+ (increaser)",FALSE,13.3401
+"Seq000971",-0.0126355797643022,0.0228766669645654,"Pezizomycetes",NA,"Unassigned",FALSE,"Ascobolaceae (family)","Z+ (increaser)",FALSE,5.257975
+"Seq000973",0.384314637568394,0.0368390343438466,"Agaricomycetes","litter_saprotroph","Litter saprotroph",TRUE,"Pluteus sp.","Z+ (increaser)",FALSE,6.7655875
+"Seq000974",-0.01714621673078,0.0351232715663258,"Sordariomycetes",NA,"Unassigned",FALSE,"Hypocreaceae (family)","Z- (decreaser)",FALSE,9.5148
+"Seq000981",0.418936974967516,0.0269087427497339,"Rhizophydiomycetes",NA,"Unassigned",FALSE,"Rhizophydiales_gen_Incertae_sedis sp.","Z+ (increaser)",FALSE,9.699975
+"Seq000992",-0.0434370823846425,0.0493027309621956,"Agaricomycetes","soil_saprotroph","Soil saprotroph",TRUE,"Ramariopsis sp.","Z- (decreaser)",FALSE,12.525975
+"Seq000994",0.20722329072007,0.0481718178374452,"Leotiomycetes","soil_saprotroph","Soil saprotroph",FALSE,"Oidiodendron rhodogenum","Z+ (increaser)",FALSE,13.49095
+"Seq001012",0.258730142753052,0.0156671144694362,"Rozellomycota_cls_Incertae_sedis",NA,"Unassigned",FALSE,"Rozellomycota_gen_Incertae_sedis sp.","Z+ (increaser)",FALSE,13.49095
+"Seq001014",-0.756704476085285,0.0308508639954297,NA,NA,"Unassigned",FALSE,"Ascomycota (phylum)","Z- (decreaser)",TRUE,5.70575
+"Seq001015",-0.0909344434780599,0.00913454425550045,"Leotiomycetes",NA,"Unassigned",FALSE,"Helotiales (order)","Z- (decreaser)",FALSE,4.6048875
+"Seq001017",-0.0103611645360035,0.0336532771745955,"Agaricostilbomycetes",NA,"Unassigned",FALSE,"Agaricostilbales_gen_Incertae_sedis sp.","Z+ (increaser)",FALSE,4.8491875
+"Seq001027",0.361481391891866,0.0358666476903144,"Mucoromycetes","soil_saprotroph","Soil saprotroph",FALSE,"Mucor sp.","Z+ (increaser)",FALSE,13.49095
+"Seq001042",0.241214443589313,0.0132401499134516,NA,NA,"Unassigned",FALSE,"Unassigned","Z+ (increaser)",FALSE,9.3768875
+"Seq001049",0.325778117884819,0.022609193606887,"Tremellomycetes","unspecified_saprotroph","Other saprotroph",FALSE,"Cryptococcus musci","Z+ (increaser)",FALSE,6.109275
+"Seq001050",0.226738970749654,0.0182994780493606,"Fungi_cls_Incertae_sedis",NA,"Unassigned",FALSE,"Unassigned","Z+ (increaser)",FALSE,6.109275
+"Seq001054",0.0355087251984268,0.0522052390952726,"Agaricomycetes","soil_saprotroph","Soil saprotroph",TRUE,"Ramariopsis sp.","Z- (decreaser)",FALSE,4.8491875
+"Seq001058",-0.167795699274992,0.0194295445837885,"Dothideomycetes",NA,"Unassigned",FALSE,"Dictyosporiaceae_gen_Incertae_sedis sp.","Z- (decreaser)",FALSE,5.70575
+"Seq001065",0.251530782517321,0.0385886531487145,"Dothideomycetes","plant_pathogen","Plant pathogen",FALSE,"Herpotrichia sp.","Z+ (increaser)",FALSE,12.525975
+"Seq001066",-0.130988900724348,0.043173870689852,"Sordariomycetes","litter_saprotroph","Litter saprotroph",FALSE,"Chloridium submersum","Z+ (increaser)",FALSE,13.49095
+"Seq001081",0.202032401991049,0.0426258534750707,"Agaricomycetes","wood_saprotroph","Wood saprotroph",TRUE,"Trechispora stevensonii","Z+ (increaser)",FALSE,4.8491875
+"Seq001086",-0.4546722173903,0.0107544104417447,"Eurotiomycetes","unspecified_saprotroph","Other saprotroph",FALSE,"Sagenomella sp.","Z- (decreaser)",FALSE,5.257975
+"Seq001087",0.473066785275311,0.0509689268893144,"Sordariomycetes","mycoparasite","Parasite",FALSE,"Trichoderma sp.","Z+ (increaser)",FALSE,6.7655875
+"Seq001094",-0.273201874591796,0.0257647879388118,"Sordariomycetes",NA,"Unassigned",FALSE,"Plectosphaerellaceae (family)","Z- (decreaser)",FALSE,12.525975
+"Seq001107",-0.112418635215638,0.0186127648218762,NA,NA,"Unassigned",FALSE,"Ascomycota (phylum)","Z- (decreaser)",FALSE,12.525975
+"Seq001133",0.244523483049682,0.01479767164103,"Rhizophydiomycetes",NA,"Unassigned",FALSE,"Rhizophydiales_gen_Incertae_sedis sp.","Z+ (increaser)",FALSE,9.3768875
+"Seq001136",-0.410897288515202,0.0129213515759085,"Eurotiomycetes",NA,"Unassigned",FALSE,"Sclerococcales (order)","Z- (decreaser)",FALSE,4.8491875
+"Seq001137",0.166713146376443,0.010692332820022,"Dothideomycetes",NA,"Unassigned",FALSE,"Occultibambusaceae (family)","Z+ (increaser)",FALSE,13.3401
+"Seq001141",-0.0839790078717202,0.019483949637605,"Mucoromycetes","soil_saprotroph","Soil saprotroph",FALSE,"Mucor ramosissimus","Z- (decreaser)",FALSE,9.699975
+"Seq001150",-0.00284337837350556,0.0222695213749433,"Mucoromycetes","soil_saprotroph","Soil saprotroph",FALSE,"Mucor moelleri","Z+ (increaser)",FALSE,4.8491875
+"Seq001153",0.606244677251398,0.0183939752165375,"Sordariomycetes","mycoparasite","Parasite",FALSE,"Sphaerostilbella sp.","Z+ (increaser)",TRUE,7.3172375
+"Seq001157",0.309774982269424,0.00595783945118739,"Taphrinomycetes","plant_pathogen","Plant pathogen",FALSE,"Taphrina sp.","Z+ (increaser)",FALSE,13.3401
+"Seq001159",-0.11691571304322,0.0148539844018548,"Sordariomycetes","plant_pathogen","Plant pathogen",FALSE,"Colletotrichum sp.","Z- (decreaser)",FALSE,9.3768875
+"Seq001165",0.0477531131978843,0.0227310948849377,"Pezizomycetes","ectomycorrhizal","Ectomycorrhizal",FALSE,"Humaria hemisphaerica","Z+ (increaser)",FALSE,8.423925
+"Seq001172",0.0085301351205167,0.0256868568477901,"Agaricomycetes","ectomycorrhizal","Ectomycorrhizal",FALSE,"Scleroderma areolatum","Z+ (increaser)",FALSE,13.3401
+"Seq001177",-0.145062088405477,0.0335477818644989,"Endogonomycetes",NA,"Unassigned",FALSE,"Endogonales_gen_Incertae_sedis sp.","Z- (decreaser)",FALSE,6.7655875
+"Seq001180",0.131014951594195,0.0202124645904751,"Rhizophydiomycetes","pollen_saprotroph","Other saprotroph",FALSE,"Operculomyces sp.","Z+ (increaser)",FALSE,5.70575
+"Seq001181",0.129844259682803,0.0482548434090291,"Sordariomycetes",NA,"Unassigned",FALSE,"Sordariomycetes (class)","Z- (decreaser)",FALSE,8.423925
+"Seq001194",0.172645870792351,0.0108361163945611,"Sordariomycetes","litter_saprotroph","Litter saprotroph",FALSE,"Chloridium sp.","Z+ (increaser)",FALSE,13.49095
+"Seq001195",0.313943285440906,0.0220796587125422,"Rhizophlyctidomycetes","litter_saprotroph","Litter saprotroph",FALSE,"Rhizophlyctis rosea","Z+ (increaser)",FALSE,5.257975
+"Seq001196",0.0216510579709667,0.0296806334921127,"Eurotiomycetes",NA,"Unassigned",FALSE,"Herpotrichiellaceae_gen_Incertae_sedis sp.","Z- (decreaser)",FALSE,4.6048875
+"Seq001203",-0.153054849993219,0.00348763029546365,"Leotiomycetes","soil_saprotroph","Soil saprotroph",FALSE,"Oidiodendron truncatum","Z- (decreaser)",FALSE,7.3172375
+"Seq001204",-0.489877545918368,0.0150506263316061,"Sordariomycetes",NA,"Unassigned",FALSE,"Atractosporales_gen_Incertae_sedis sp.","Z- (decreaser)",FALSE,4.8491875
+"Seq001205",0.0599975011973419,0.0245483862754786,"Pezizomycetes","soil_saprotroph","Soil saprotroph",FALSE,"Peziza ostracoderma","Z- (decreaser)",FALSE,8.423925
+"Seq001210",-0.362909284017076,0.00661067988738763,NA,NA,"Unassigned",FALSE,"Ascomycota (phylum)","Z- (decreaser)",FALSE,6.109275
+"Seq001211",-0.566915164374883,0.027229843432064,NA,NA,"Unassigned",FALSE,"Unassigned","Z- (decreaser)",FALSE,4.6048875
+"Seq001213",-0.0194323789615506,0.0205175822633323,"Eurotiomycetes","soil_saprotroph","Soil saprotroph",FALSE,"Capronia sp.","Z+ (increaser)",FALSE,12.525975
+"Seq001221",0.214946270147855,0.0246802557189355,"Agaricomycetes","litter_saprotroph","Litter saprotroph",TRUE,"Mycena sp.","Z+ (increaser)",FALSE,13.49095
+"Seq001226",0.10652617559528,0.0171462979776457,"Agaricomycetes","soil_saprotroph","Soil saprotroph",TRUE,"Ramariopsis sp.","Z+ (increaser)",FALSE,13.49095
+"Seq001237",0.125001985525418,0.0176545990465679,"Dothideomycetes",NA,"Unassigned",FALSE,"Pleosporales (order)","Z- (decreaser)",FALSE,12.525975
+"Seq001239",0.305189278756264,0.0290214349912368,"Leotiomycetes",NA,"Unassigned",FALSE,"Leotiomycetes (class)","Z+ (increaser)",FALSE,9.5148
+"Seq001242",0.547824233295406,0.0129007942060587,"Rhizophydiomycetes",NA,"Unassigned",FALSE,"Rhizophydiales_gen_Incertae_sedis sp.","Z+ (increaser)",FALSE,12.525975
+"Seq001250",-0.0379576027983183,0.0184228587075599,"Pezizomycetes",NA,"Unassigned",FALSE,"Pezizaceae (family)","Z- (decreaser)",FALSE,6.109275
+"Seq001252",0.0930995492751566,0.0243724883990088,"Agaricomycetes","soil_saprotroph","Soil saprotroph",TRUE,"Phallus sp.","Z+ (increaser)",FALSE,4.8491875
+"Seq001257",0.100503295999234,0.0222938762251415,"Rhizophydiomycetes","pollen_saprotroph","Other saprotroph",FALSE,"Operculomyces sp.","Z+ (increaser)",FALSE,10.8287625
+"Seq001264",-0.363499794692535,0.0812857038275064,"Sordariomycetes",NA,"Unassigned",FALSE,"Chaetomiaceae (family)","Z- (decreaser)",FALSE,7.3172375
+"Seq001269",0.172605248423185,0.0277428703607278,"Sordariomycetes","litter_saprotroph","Litter saprotroph",FALSE,"Chloridium peruense","Z+ (increaser)",FALSE,6.109275
+"Seq001284",0.02099475196793,0.0247502026792173,"Agaricomycetes","soil_saprotroph","Soil saprotroph",TRUE,"Ramariopsis crocea","Z- (decreaser)",FALSE,8.423925
+"Seq001294",-0.0598637011393173,0.0383232774116487,"Sordariomycetes","litter_saprotroph","Litter saprotroph",FALSE,"Niesslia aurantiaca","Z- (decreaser)",FALSE,9.3768875
+"Seq001297",0.445888541795086,0.0177661932073491,"Zoopagomycetes","mycoparasite","Parasite",FALSE,"Syncephalis obconica","Z+ (increaser)",FALSE,13.49095
+"Seq001301",0.05957669608202,0.00797313507411154,NA,NA,"Unassigned",FALSE,"Ascomycota (phylum)","Z+ (increaser)",FALSE,5.257975
+"Seq001306",-0.000914396194949319,0.0222660173403084,"Rhizophydiomycetes","algal_parasite","Parasite",FALSE,"Rhizophydium sp.","Z+ (increaser)",FALSE,4.6048875
+"Seq001315",-0.392170077687732,0.00783843244253373,"Pezizomycetes",NA,"Unassigned",FALSE,"Pyronemataceae (family)","Z- (decreaser)",FALSE,4.8491875
+"Seq001317",0.245788761324932,0.035983246716804,"Eurotiomycetes","soil_saprotroph","Soil saprotroph",FALSE,"Cladophialophora chaetospira","Z+ (increaser)",FALSE,9.5148
+"Seq001327",0.109164246519299,0.00438354074578481,"Sordariomycetes","animal_parasite","Parasite",FALSE,"Hirsutella minnesotensis","Z+ (increaser)",FALSE,5.70575
+"Seq001331",0.115074029996323,0.0294012570715858,"Tremellomycetes","soil_saprotroph","Soil saprotroph",FALSE,"Tausonia pullulans","Z+ (increaser)",FALSE,13.3401
+"Seq001348",0.498546958226186,0.0403950642505026,"Zoopagomycetes","mycoparasite","Parasite",FALSE,"Syncephalis parvula","Z+ (increaser)",TRUE,13.3401
+"Seq001349",-0.130550673153644,0.0125491330775846,"GS18",NA,"Unassigned",FALSE,"GS18_ord_Incertae_sedis_gen_Incertae_sedis sp.","Z- (decreaser)",FALSE,6.7655875
+"Seq001376",-0.343495875173292,0.00537187292030639,"Sordariomycetes",NA,"Unassigned",FALSE,"Sordariomycetes (class)","Z- (decreaser)",FALSE,6.7655875
+"Seq001378",0.0629842559037901,0.00815916283523307,"Leotiomycetes",NA,"Unassigned",FALSE,"Helotiales (order)","Z+ (increaser)",FALSE,4.6048875
+"Seq001400",0.155935526266852,0.00891005363183099,NA,NA,"Unassigned",FALSE,"Ascomycota (phylum)","Z+ (increaser)",FALSE,5.257975
+"Seq001401",0.23778872610128,0.0164867732019261,NA,NA,"Unassigned",FALSE,"Unassigned","Z+ (increaser)",FALSE,5.70575
+"Seq001405",-0.0580225214016195,0.0253407604255322,"Agaricomycetes","soil_saprotroph","Soil saprotroph",TRUE,"Coprinopsis strossmayeri","Z- (decreaser)",FALSE,13.49095
+"Seq001419",0.202032401991049,0.0587979634330208,"Microbotryomycetes","soil_saprotroph","Soil saprotroph",FALSE,"Leucosporidium sp.","Z+ (increaser)",FALSE,5.257975
+"Seq001434",0.259029113400087,0.0066822006312389,"Pezizomycotina_cls_Incertae_sedis",NA,"Unassigned",FALSE,"Ascomycota (phylum)","Z+ (increaser)",FALSE,9.699975
+"Seq001457",-0.18186888695612,0.0148745133662383,"Agaricomycetes","ectomycorrhizal","Ectomycorrhizal",FALSE,"Ramaria apiculata","Z- (decreaser)",FALSE,4.6048875
+"Seq001463",-0.0388647579231012,0.0248390604839547,"Agaricomycetes",NA,"Unassigned",FALSE,"Tremellodendropsidales_gen_Incertae_sedis sp.","Z+ (increaser)",FALSE,6.109275
+"Seq001464",0.524792983748577,0.0141151047171557,"Pezizomycetes","ectomycorrhizal","Ectomycorrhizal",FALSE,"Pachyphlodes virescens","Z+ (increaser)",FALSE,9.3768875
+"Seq001465",-0.155447353141384,0.00898389059022654,"Dothideomycetes","dung_saprotroph","Other saprotroph",FALSE,"Preussia persica","Z- (decreaser)",FALSE,9.699975
+"Seq001470",-0.572466845865787,0.0716655671340935,"Dothideomycetes","wood_saprotroph","Wood saprotroph",FALSE,"Mytilinidion sp.","Z- (decreaser)",TRUE,6.109275
+"Seq001475",-0.282029826321803,0.0124716434629611,"Eurotiomycetes","animal_parasite","Parasite",FALSE,"Exophiala moniliae","Z- (decreaser)",FALSE,4.6048875
+"Seq001511",-0.029228928260805,0.0131012564967556,"GS01_phy_Incertae_sedis_cls_Incertae_sedis",NA,"Unassigned",FALSE,"GS01_phy_Incertae_sedis_gen_Incertae_sedis sp.","Z- (decreaser)",FALSE,7.3172375
+"Seq001512",-0.225355328658076,0.0114365945539109,"Leotiomycetes",NA,"Unassigned",FALSE,"Ascomycota (phylum)","Z- (decreaser)",FALSE,6.7655875
+"Seq001513",0.348471778816066,0.0120456198967398,"Agaricomycetes","wood_saprotroph","Wood saprotroph",TRUE,"Peniophora cinerea","Z+ (increaser)",FALSE,6.109275
+"Seq001520",0.128566073994304,0.0196978563619984,"Agaricomycetes","soil_saprotroph","Soil saprotroph",TRUE,"Clavaria sp.","Z+ (increaser)",FALSE,9.699975
+"Seq001522",0.328149598385462,0.00353989725547656,NA,NA,"Unassigned",FALSE,"Ascomycota (phylum)","Z+ (increaser)",FALSE,13.49095
+"Seq001527",0.13088278771162,0.00359700484441523,"Sordariomycetes","soil_saprotroph","Soil saprotroph",FALSE,"Gamsia sp.","Z+ (increaser)",FALSE,4.8491875
+"Seq001529",-0.431073040291025,0.00694858210576411,"Agaricomycetes","wood_saprotroph","Wood saprotroph",TRUE,"Sarcoporia polyspora","Z- (decreaser)",FALSE,7.3172375
+"Seq001531",0.452660121692591,0.0054814034040967,"Dothideomycetes",NA,"Unassigned",FALSE,"Didymosphaeriaceae (family)","Z+ (increaser)",FALSE,8.423925
+"Seq001534",-0.225296739190018,0.0124275122715485,"Chytridiomycota_cls_Incertae_sedis",NA,"Unassigned",FALSE,"Chytridiomycota_gen_Incertae_sedis sp.","Z- (decreaser)",FALSE,13.3401
+"Seq001537",-0.471408937979115,0.00462155060731939,"Leotiomycetes",NA,"Unassigned",FALSE,"Leotiomycetes (class)","Z- (decreaser)",FALSE,4.6048875
+"Seq001540",0.221473214080202,0.0262554081222094,"Sordariomycetes","animal_parasite","Parasite",FALSE,"Haptocillium sp.","Z+ (increaser)",FALSE,4.8491875
+"Seq001545",0.0943155775263984,0.027324693895088,"Rozellomycota_cls_Incertae_sedis","protistan_parasite","Parasite",FALSE,"Paramicrosporidium sp.","Z+ (increaser)",FALSE,6.109275
+"Seq001546",0.215946020241566,0.00638495288469653,"Eurotiomycetes",NA,"Unassigned",FALSE,"Trichomeriaceae (family)","Z+ (increaser)",FALSE,12.525975
+"Seq001547",0.0905252232999825,0.0110344213375341,"Agaricomycetes","litter_saprotroph","Litter saprotroph",TRUE,"Lycoperdon perlatum","Z+ (increaser)",FALSE,5.70575
+"Seq001550",0.0909344434780599,0.0171276599168529,"Leotiomycetes","unspecified_saprotroph","Other saprotroph",FALSE,"Polyphilus sp.","Z+ (increaser)",FALSE,13.49095
+"Seq001556",-0.0771396443965824,0.00389524500958945,"Dacrymycetes","wood_saprotroph","Wood saprotroph",FALSE,"Calocera sp.","Z- (decreaser)",FALSE,9.5148
+"Seq001576",-0.00725281517520244,0.0109774479322188,"Dothideomycetes","soil_saprotroph","Soil saprotroph",FALSE,"Pseudosigmoidea sp.","Z+ (increaser)",FALSE,6.109275
+"Seq001578",0.488568156185942,0.027473022156206,"Eurotiomycetes","soil_saprotroph","Soil saprotroph",FALSE,"Cladophialophora nyingchiensis","Z+ (increaser)",FALSE,6.7655875
+"Seq001580",0.337945108785028,0.0117468192484849,"Agaricomycetes","litter_saprotroph","Litter saprotroph",TRUE,"Pouzarella sp.","Z+ (increaser)",FALSE,10.8287625
+"Seq001619",-0.15523712281857,0.0154794216000312,"Agaricomycetes","ectomycorrhizal","Ectomycorrhizal",FALSE,"Cortinarius sp.","Z- (decreaser)",FALSE,9.699975
+"Seq001620",0.179703781159023,0.00432252965571463,"Agaricomycetes","wood_saprotroph","Wood saprotroph",TRUE,"Trechispora mollusca","Z+ (increaser)",FALSE,6.109275
+"Seq001623",0.457885542919617,0.0081475117130259,"Agaricomycetes",NA,"Unassigned",FALSE,"Unassigned","Z+ (increaser)",FALSE,6.109275
+"Seq001627",0.19946765463474,0.0136799022439387,"Dothideomycetes","wood_saprotroph","Wood saprotroph",FALSE,"Helicoma fumosum","Z+ (increaser)",FALSE,13.3401
+"Seq001630",0.0106797374846876,0.0306262692554635,"Dothideomycetes",NA,"Unassigned",FALSE,"Pleosporales (order)","Z+ (increaser)",FALSE,4.8491875
+"Seq001648",-0.318354087985896,0.0156653107308006,"Agaricomycetes","litter_saprotroph","Litter saprotroph",TRUE,"Mycenella sp.","Z- (decreaser)",FALSE,9.3768875
+"Seq001649",-0.202896897980896,0.0302803117692072,"Sordariomycetes",NA,"Unassigned",FALSE,"Sordariomycetes (class)","Z- (decreaser)",FALSE,5.257975
+"Seq001673",0.423511553250265,0.00784489962708116,"Agaricomycetes",NA,"Unassigned",FALSE,"Agaricales_fam_Incertae_sedis (family)","Z+ (increaser)",FALSE,12.525975
+"Seq001678",0.242939272771762,0.00852634976254881,"Rhizophydiomycetes",NA,"Unassigned",FALSE,"Rhizophydiales_gen_Incertae_sedis sp.","Z+ (increaser)",FALSE,6.7655875
+"Seq001679",0.221847274113737,0.0262891666150342,"Microbotryomycetes",NA,"Unassigned",FALSE,"Sporidiobolales_gen_Incertae_sedis sp.","Z+ (increaser)",FALSE,5.70575
+"Seq001694",0.421206947181339,0.00921319167288497,"Agaricostilbomycetes",NA,"Unassigned",FALSE,"Agaricostilbales_gen_Incertae_sedis sp.","Z+ (increaser)",FALSE,9.3768875
+"Seq001707",-0.331727476908983,0.0245107522794847,"Dothideomycetes","litter_saprotroph","Litter saprotroph",FALSE,"Sporormiella sp.","Z- (decreaser)",FALSE,9.5148
+"Seq001709",-0.18895276771137,0.0120788296965314,"Mortierellomycetes",NA,"Unassigned",FALSE,"Linnemannia sp.","Z- (decreaser)",FALSE,7.3172375
+"Seq001720",0.166958265649729,0.0113718959202538,"Spizellomycetes",NA,"Unassigned",FALSE,"Spizellomycetales_gen_Incertae_sedis sp.","Z+ (increaser)",FALSE,4.8491875
+"Seq001728",-0.136894816849177,0.0296029702988636,"Agaricomycetes","wood_saprotroph","Wood saprotroph",TRUE,"Cyclocybe erebia","Z- (decreaser)",FALSE,7.3172375
+"Seq001730",-0.289594548781297,0.0186879396263689,"Agaricomycetes","ectomycorrhizal","Ectomycorrhizal",FALSE,"Thelephora pallidocastanea","Z- (decreaser)",FALSE,9.699975
+"Seq001731",0.237541127189476,0.0412540879783121,NA,NA,"Unassigned",FALSE,"Ascomycota (phylum)","Z+ (increaser)",FALSE,6.109275
+"Seq001744",0.203042889790161,0.00664464620437758,"Ustilaginomycetes","plant_pathogen","Plant pathogen",FALSE,"Ustilago maydis","Z+ (increaser)",FALSE,4.8491875
+"Seq001745",0.042219563043385,0.0144328427574297,"Rozellomycota_cls_Incertae_sedis",NA,"Unassigned",FALSE,"Rozellomycota_gen_Incertae_sedis sp.","Z+ (increaser)",FALSE,12.525975
+"Seq001752",0.0606229623187066,0.00487051359847897,"Leotiomycetes","root_endophyte","Other",FALSE,"Pezicula ericae","Z+ (increaser)",FALSE,10.8287625
+"Seq001763",-0.0108255289854833,0.0112413246614187,"Dothideomycetes","wood_saprotroph","Wood saprotroph",FALSE,"Pseudodictyosporium sp.","Z- (decreaser)",FALSE,13.3401
+"Seq001771",0.219768833757684,0.0394830733230063,"Mortierellomycetes","soil_saprotroph","Soil saprotroph",FALSE,"Mortierella basiparvispora","Z+ (increaser)",FALSE,5.257975
+"Seq001782",0.229499794472477,0.0187711358521767,"Chytridiomycota_cls_Incertae_sedis",NA,"Unassigned",FALSE,"Chytridiomycota (phylum)","Z+ (increaser)",FALSE,6.7655875
+"Seq001785",-0.021994502061641,0.0129661551944061,"Sordariomycetes","wood_saprotroph","Wood saprotroph",FALSE,"Virgaria sp.","Z- (decreaser)",FALSE,9.699975
+"Seq001798",-0.0455891239584153,0.00745095911990831,"Leotiomycetes",NA,"Unassigned",FALSE,"Helotiales (order)","Z- (decreaser)",FALSE,7.3172375
+"Seq001828",-0.0368067985506433,0.0111421731441762,"Sordariomycetes",NA,"Unassigned",FALSE,"Chaetosphaeriaceae (family)","Z- (decreaser)",FALSE,13.3401
+"Seq001831",0.282029826321803,0.00870890607042633,NA,NA,"Unassigned",FALSE,"Ascomycota (phylum)","Z+ (increaser)",FALSE,6.109275
+"Seq001833",0.626843308756768,0.016117531703849,"Eurotiomycetes","soil_saprotroph","Soil saprotroph",FALSE,"Capronia pulcherrima","Z+ (increaser)",TRUE,9.5148
+"Seq001849",0.239990004789367,0.00785538504685902,"Agaricomycetes","ectomycorrhizal","Ectomycorrhizal",FALSE,"Thelephora sp.","Z+ (increaser)",FALSE,9.5148
+"Seq001854",0.164548040579347,0.0104350157077756,"Eurotiomycetes",NA,"Unassigned",FALSE,"Herpotrichiellaceae_gen_Incertae_sedis sp.","Z+ (increaser)",FALSE,5.257975
+"Seq001898",0.18232143790396,0.00430647595349926,"Rhizophydiomycetes","algal_parasite","Parasite",FALSE,"Rhizophydium sp.","Z+ (increaser)",FALSE,13.49095
+"Seq001900",-0.657843181904257,0.00861644359904758,NA,NA,"Unassigned",FALSE,"Ascomycota (phylum)","Z- (decreaser)",TRUE,4.8491875
+"Seq001904",0.25090630482708,0.00924987616927373,"Sordariomycetes",NA,"Unassigned",FALSE,"Sordariomycetes (class)","Z+ (increaser)",FALSE,4.8491875
+"Seq001917",0.343169268839821,0.00768559726834695,"Saccharomycetes","nectar/tap_saprotroph","Other saprotroph",FALSE,"Spencermartinsiella ligniputridi","Z+ (increaser)",FALSE,6.109275
+"Seq001936",0.321518210868855,0.0144592738370481,"Agaricomycetes","soil_saprotroph","Soil saprotroph",TRUE,"Entoloma sp.","Z+ (increaser)",FALSE,6.109275
+"Seq001939",0.339921610144176,0.0125234442952941,"Lichinomycetes",NA,"Unassigned",FALSE,"Ascomycota (phylum)","Z+ (increaser)",FALSE,8.423925
+"Seq001945",-0.0205685050724183,0.00901895586693769,"Sordariomycetes","wood_saprotroph","Wood saprotroph",FALSE,"Nemania sp.","Z- (decreaser)",FALSE,9.5148
+"Seq001951",0.283929026613911,0.0209800302703179,"Eurotiomycetes",NA,"Unassigned",FALSE,"Herpotrichiellaceae_gen_Incertae_sedis sp.","Z+ (increaser)",FALSE,10.8287625
+"Seq001962",0.330100976799434,0.00778810481958942,"Zoopagomycetes","mycoparasite","Parasite",FALSE,"Syncephalis sp.","Z+ (increaser)",FALSE,13.49095
+"Seq001967",0.213439989441672,0.00835297530889838,"Sordariomycetes",NA,"Unassigned",FALSE,"Jobellisiales_gen_Incertae_sedis sp.","Z+ (increaser)",FALSE,13.49095
+"Seq001968",0.244530540121479,0.0091081714899354,"Endogonomycetes",NA,"Unassigned",FALSE,"GS22_gen_Incertae_sedis sp.","Z+ (increaser)",FALSE,12.525975
+"Seq001981",-0.462376311173366,0.0220170063763762,"Sordariomycetes",NA,"Unassigned",FALSE,"Hypocreales (order)","Z- (decreaser)",FALSE,4.6048875
+"Seq002035",0.309774982269424,0.0130062464964724,"Rozellomycota_cls_Incertae_sedis",NA,"Unassigned",FALSE,"Unassigned","Z+ (increaser)",FALSE,7.3172375
+"Seq002052",0.191466086827043,0.00498005439631889,"Dothideomycetes","wood_saprotroph","Wood saprotroph",FALSE,"Catinella olivacea","Z+ (increaser)",FALSE,5.257975
+"Seq002073",0.216725667590398,0.00916064737062067,"Pezizomycetes","litter_saprotroph","Litter saprotroph",FALSE,"Ascobolus sp.","Z+ (increaser)",FALSE,13.3401
+"Seq002074",-0.0788725969615878,0.00399474613469076,NA,NA,"Unassigned",FALSE,"Unassigned","Z- (decreaser)",FALSE,6.109275
+"Seq002078",-0.222900817500139,0.0111626297405979,"Agaricomycetes","litter_saprotroph","Litter saprotroph",TRUE,"Mycena pura","Z- (decreaser)",FALSE,4.8491875
+"Seq002098",-0.119080818840317,0.0196942196975398,NA,NA,"Unassigned",FALSE,"Unassigned","Z- (decreaser)",FALSE,7.3172375
+"Seq002120",-0.303114811593533,0.00387090498156262,"Dothideomycetes","plant_pathogen","Plant pathogen",FALSE,"Dothiorella sp.","Z- (decreaser)",FALSE,10.8287625
+"Seq002121",0.3817890925387,0.00361680843121901,"Agaricomycetes",NA,"Unassigned",FALSE,"Hymenogastraceae (family)","Z+ (increaser)",FALSE,6.7655875
+"Seq002123",0.455888332552059,0.00853086211272949,"Dothideomycetes","wood_saprotroph","Wood saprotroph",FALSE,"Parapyrenochaeta sp.","Z+ (increaser)",FALSE,8.423925
+"Seq002124",0.364900224599881,0.0091656917640844,NA,NA,"Unassigned",FALSE,"Unassigned","Z+ (increaser)",FALSE,5.70575
+"Seq002132",0.583854054727197,0.0123964729579661,"Aphelidiomycetes",NA,"Unassigned",FALSE,"GS16_gen_Incertae_sedis sp.","Z+ (increaser)",TRUE,9.3768875
+"Seq002144",-0.590068320325398,0.0100572526857838,"Dothideomycetes",NA,"Unassigned",FALSE,"Mytilinidiaceae (family)","Z- (decreaser)",TRUE,6.109275
+"Seq002182",0.00866042318838666,0.0215540263525217,"Agaricomycetes","soil_saprotroph","Soil saprotroph",TRUE,"Clavulinopsis sp.","Z- (decreaser)",FALSE,8.423925
+"Seq002191",0.143259339593653,0.00293729708591284,"Agaricomycetes","soil_saprotroph","Soil saprotroph",TRUE,"Clavaria fragilis","Z+ (increaser)",FALSE,6.109275
+"Seq002205",0.243663321189205,0.00826463033703815,"Chytridiomycota_cls_Incertae_sedis",NA,"Unassigned",FALSE,"Chytridiomycota_gen_Incertae_sedis sp.","Z+ (increaser)",FALSE,13.3401
+"Seq002214",-0.304885261186492,0.00518224919077393,"Sordariomycetes","wood_saprotroph","Wood saprotroph",FALSE,"Xylaria sp.","Z- (decreaser)",FALSE,8.423925
+"Seq002225",0.146144641304025,0.00854150772930173,"Zoopagomycetes","mycoparasite","Parasite",FALSE,"Syncephalis sp.","Z+ (increaser)",FALSE,13.49095
+"Seq002236",0.0959760089962516,0.0124680638090928,"Fungi_cls_Incertae_sedis",NA,"Unassigned",FALSE,"Unassigned","Z- (decreaser)",FALSE,12.525975
+"Seq002253",0.0291485684423259,0.00575614834031337,NA,NA,"Unassigned",FALSE,"Chytridiomycota (phylum)","Z+ (increaser)",FALSE,8.423925
+"Seq002254",0.194685769191375,0.00632980473245942,"Agaricomycetes","ectomycorrhizal","Ectomycorrhizal",FALSE,"Hymenogaster arenarius","Z+ (increaser)",FALSE,6.7655875
+"Seq002258",-0.168972554392514,0.0096639631804297,"Saccharomycetes",NA,"Unassigned",FALSE,"Saccharomycetales_gen_Incertae_sedis sp.","Z- (decreaser)",FALSE,5.257975
+"Seq002264",0.273196386577094,0.00336918820672378,"Eurotiomycetes","soil_saprotroph","Soil saprotroph",FALSE,"Leucothecium sp.","Z+ (increaser)",FALSE,6.109275
+"Seq002266",-0.105301736795335,0.0115629805945476,"Zoopagomycetes",NA,"Unassigned",FALSE,"Zoopagales_gen_Incertae_sedis sp.","Z- (decreaser)",FALSE,13.49095
+"Seq002272",-0.371304347826087,0.15965527583642,"Eurotiomycetes","unspecified_saprotroph","Other saprotroph",FALSE,"Penicillium sp.","Z- (decreaser)",FALSE,4.6048875
+"Seq002282",0.279233384245294,0.00447582446241055,"Tremellomycetes","soil_saprotroph","Soil saprotroph",FALSE,"Piskurozyma stramentorum","Z+ (increaser)",FALSE,6.109275
+"Seq002284",0.230194494389801,0.00806464873719049,"Glomeromycetes","arbuscular_mycorrhizal","Other",FALSE,"Claroideoglomus claroideum","Z+ (increaser)",FALSE,9.3768875
+"Seq002291",-0.198034298194402,0.177481492980837,"Eurotiomycetes","unspecified_saprotroph","Other saprotroph",FALSE,"Aspergillus sp.","Z- (decreaser)",FALSE,7.3172375
+"Seq002296",0.0801089144925766,0.00679173617438964,"Agaricomycetes","soil_saprotroph","Soil saprotroph",TRUE,"Phallus ultraduplicatus","Z+ (increaser)",FALSE,7.3172375
+"Seq002312",0.2958112475029,0.00764879784891597,"Sordariomycetes","dung_saprotroph","Other saprotroph",FALSE,"Wardomyces giganteus","Z+ (increaser)",FALSE,13.49095
+"Seq002324",0.237541127189476,0.00658067540456945,"Glomeromycetes","arbuscular_mycorrhizal","Other",FALSE,"Septoglomus sp.","Z+ (increaser)",FALSE,9.5148
+"Seq002394",0.356311690784214,0.0143010457310226,"Agaricomycetes","litter_saprotroph","Litter saprotroph",TRUE,"Armillaria borealis","Z+ (increaser)",FALSE,9.5148
+"Seq002407",0.443889041607664,0.00921861719514737,"Sordariomycetes","wood_saprotroph","Wood saprotroph",FALSE,"Spadicoides sp.","Z+ (increaser)",FALSE,13.49095
+"Seq002420",0.148157094793436,0.00334979712251777,"Agaricomycetes","soil_saprotroph","Soil saprotroph",TRUE,"Coprinopsis pachyderma","Z+ (increaser)",FALSE,6.109275
+"Seq002450",-0.003247658695645,0.00418692497129225,"Dothideomycetes",NA,"Unassigned",FALSE,"Teichosporaceae (family)","Z+ (increaser)",FALSE,5.257975
+"Seq002475",-0.0451517040577205,0.0073672641868272,"Agaricomycetes","soil_saprotroph","Soil saprotroph",TRUE,"Ramariopsis crocea","Z- (decreaser)",FALSE,8.423925
+"Seq002490",-0.585661118114648,0.00416618353292002,"Sordariomycetes",NA,"Unassigned",FALSE,"Sordariomycetes (class)","Z- (decreaser)",TRUE,6.109275
+"Seq002495",-0.461613427579549,0.00507405911147054,"Agaricomycetes",NA,"Unassigned",FALSE,"Agaricomycetes (class)","Z- (decreaser)",FALSE,6.7655875
+"Seq002498",-0.28529424038736,0.00469176832586761,"Dothideomycetes","wood_saprotroph","Wood saprotroph",FALSE,"Helicosporium sp.","Z- (decreaser)",FALSE,6.7655875
+"Seq002500",0.0757787028983833,0.00705946800160219,"Sordariomycetes",NA,"Unassigned",FALSE,"Pleurocordyceps sinensis","Z+ (increaser)",FALSE,6.7655875
+"Seq002583",-0.250740181771284,0.00650133393007257,"Sordariomycetes","plant_pathogen","Plant pathogen",FALSE,"Fusarium sp.","Z- (decreaser)",FALSE,9.699975
+"Seq002621",-0.0562927507245133,0.00492558688970528,"Spizellomycetes",NA,"Unassigned",FALSE,"Spizellomycetales_gen_Incertae_sedis sp.","Z- (decreaser)",FALSE,6.7655875
+"Seq002646",0.457919876085945,0.00736888958843029,"Spizellomycetes",NA,"Unassigned",FALSE,"Spizellomycetales_gen_Incertae_sedis sp.","Z+ (increaser)",FALSE,10.8287625
+"Seq002651",0.114879652096226,0.0162593318047726,"Glomeromycetes","arbuscular_mycorrhizal","Other",FALSE,"Claroideoglomus sp.","Z- (decreaser)",FALSE,4.6048875
+"Seq002659",0.287959071013857,0.00374114431518038,"Agaricomycetes","litter_saprotroph","Litter saprotroph",TRUE,"Odontia ferruginea","Z+ (increaser)",FALSE,12.525975
+"Seq002703",-0.0918329099959314,0.0028640893915512,"Agaricomycetes","ectomycorrhizal","Ectomycorrhizal",FALSE,"Cortinarius sp.","Z- (decreaser)",FALSE,9.699975
+"Seq002796",0.166523676792622,0.00295680688085054,"Eurotiomycetes","animal_parasite","Parasite",FALSE,"Exophiala sp.","Z+ (increaser)",FALSE,9.3768875
+"Seq002817",-0.282845362787469,0.00243195304894179,NA,NA,"Unassigned",FALSE,"Unassigned","Z- (decreaser)",FALSE,6.109275
+"Seq002821",0.0822740202896733,0.00547977099913422,"Dothideomycetes","plant_pathogen","Plant pathogen",FALSE,"Dothiorella sp.","Z- (decreaser)",FALSE,9.5148
+"Seq002957",0.45549123357982,0.00391520424477614,"Ramicandelaberomycetes","soil_saprotroph","Soil saprotroph",FALSE,"Ramicandelaber sp.","Z+ (increaser)",FALSE,10.8287625
+"Seq003057",-0.438349090380579,0.00662863386700222,"Agaricomycetes",NA,"Unassigned",FALSE,"Agaricomycetes (class)","Z- (decreaser)",FALSE,4.6048875
+"Seq003082",0.0560109746538812,0.00472795553409374,"Sordariomycetes","litter_saprotroph","Litter saprotroph",FALSE,"Nigrospora sp.","Z+ (increaser)",FALSE,6.109275
+"Seq003110",-0.108975053195172,0.00658867513262249,"Agaricomycetes","litter_saprotroph","Litter saprotroph",TRUE,"Lycoperdon sp.","Z- (decreaser)",FALSE,12.525975
+"Seq003111",0.231418933189747,0.0124266452294192,"Rozellomycota_cls_Incertae_sedis",NA,"Unassigned",FALSE,"Rozellomycota_gen_Incertae_sedis sp.","Z+ (increaser)",FALSE,13.49095
+"Seq003249",0.270391535407771,0.0194295087459816,"Ramicandelaberomycetes","soil_saprotroph","Soil saprotroph",FALSE,"Ramicandelaber sp.","Z+ (increaser)",FALSE,12.525975
+"Seq003278",0.581828287731133,0.0116968159578405,"Rozellomycota_cls_Incertae_sedis",NA,"Unassigned",FALSE,"Rozellomycota_gen_Incertae_sedis sp.","Z+ (increaser)",FALSE,12.525975
+"Seq003288",0.0600117585577298,0.00362493201643234,"Agaricomycetes",NA,"Unassigned",FALSE,"Thelephoraceae (family)","Z+ (increaser)",FALSE,4.8491875
+"Seq003320",0.0382932173654086,0.0116605612147827,"Agaricomycetes","soil_saprotroph","Soil saprotroph",TRUE,"Clavulinopsis sp.","Z- (decreaser)",FALSE,7.3172375
+"Seq003325",-0.275498729987794,0.00710036215478014,"Spizellomycetes",NA,"Unassigned",FALSE,"Spizellomycetales_gen_Incertae_sedis sp.","Z- (decreaser)",FALSE,6.7655875
+"Seq003430",0.121245924637413,0.00407200254457983,NA,NA,"Unassigned",FALSE,"Unassigned","Z+ (increaser)",FALSE,4.8491875
+"Seq003572",0.116321685994846,0.00296397074526426,"Eurotiomycetes","ectomycorrhizal","Ectomycorrhizal",FALSE,"Elaphomyces muricatus","Z+ (increaser)",FALSE,8.423925
+"Seq003605",-0.416309191981556,0.00267168016926571,"Spizellomycetes",NA,"Unassigned",FALSE,"Spizellomycetales_gen_Incertae_sedis sp.","Z- (decreaser)",FALSE,4.6048875
+"Seq003693",0.17876806479208,0.00510208115525138,"Agaricomycetes","soil_saprotroph","Soil saprotroph",TRUE,"Clavulinopsis sp.","Z+ (increaser)",FALSE,4.8491875
+"Seq004190",-0.470184499179169,0.00831428894209979,"Dothideomycetes","wood_saprotroph","Wood saprotroph",FALSE,"Mytilinidion sp.","Z- (decreaser)",FALSE,4.6048875
+"Seq004277",-0.217185411923213,0.00319056140700511,"Zoopagomycetes","mycoparasite","Parasite",FALSE,"Syncephalis sp.","Z- (decreaser)",FALSE,9.3768875
+"Seq004423",0.422431385981285,0.00295814386666184,"Pezizomycetes","litter_saprotroph","Litter saprotroph",FALSE,"Cheilymenia sp.","Z+ (increaser)",FALSE,7.3172375
+"Seq004443",0.0134688267994033,0.0031589889757423,"Ustilaginomycetes","plant_pathogen","Plant pathogen",FALSE,"Ustilago nunavutica","Z+ (increaser)",FALSE,4.6048875
+"Seq004778",-0.0612219399972876,0.00282812323325667,"Agaricostilbomycetes",NA,"Unassigned",FALSE,"Chionosphaeraceae_gen_Incertae_sedis sp.","Z+ (increaser)",FALSE,4.8491875
+"Seq005538",0.628568861962831,0.0631985882196466,"Sordariomycetes","plant_pathogen","Plant pathogen",FALSE,"Sporothrix inflata","Z+ (increaser)",TRUE,9.5148
+"Seq007345",-0.163465487680798,0.00983980887988702,"Sordariomycetes",NA,"Unassigned",FALSE,"Atractosporales_gen_Incertae_sedis sp.","Z- (decreaser)",FALSE,4.6048875
+"Seq007972",0.0985123137678983,0.00991023147425494,"Dothideomycetes","wood_saprotroph","Wood saprotroph",FALSE,"Brunneofusispora sp.","Z+ (increaser)",FALSE,6.7655875
+"Seq008069",-0.066983256278634,0.0165793850850928,"Sordariomycetes",NA,"Unassigned",FALSE,"Liangia sinensis","Z- (decreaser)",FALSE,6.109275

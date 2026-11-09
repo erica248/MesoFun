@@ -27,9 +27,7 @@ count_long <- function(path, value_col) {
     pivot_longer(-family, names_to = "sample", values_to = value_col)
 }
 
-stakes <- read.csv(PATH_STAKES) %>%
-  filter(metagenomics == "yes") %>%
-  select(stake, stand_type)
+stakes <- read_stakes()
 
 counts <- full_join(count_long(file.path(DATA_DIR, "cazy_readmap_fungi_matrix.tsv"), "n_fungi"),
                     count_long(file.path(DATA_DIR, "cazy_readmap_bacteria_matrix.tsv"), "n_bacteria"),

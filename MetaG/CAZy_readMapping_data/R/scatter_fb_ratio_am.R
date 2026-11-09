@@ -13,26 +13,24 @@ suppressMessages(library(stringr))
 
 source("R/00_config.R")
 
-PROJECT_DIR <- "/Users/peterfalb/Documents/Research/Kennedy/ForestGEO/MesoFun"
+PROJECT_DIR <- PROJECT_ROOT
 RATIO_DIR   <- file.path(PROJECT_DIR,
                 "MetaG/CAZy_readMapping_data/data/cazy_ratios")
-STAKE_CSV   <- file.path(PROJECT_DIR, "data/stake_data.csv")
 OUT_DIR     <- file.path(FIG_DIR, "scatter_fb_ratio")
 
 # ── Load stake covariates ─────────────────────────────────────────────────────
-stake_data <- read_csv(STAKE_CSV, show_col_types = FALSE)
+stake_data <- read_stake_data()
 
 # ── Helper: attach stake ID + AM covariates to a ratio data frame ─────────────
 attach_covariates <- function(df) {
   df |>
     mutate(
-      stake      = str_extract(sample, "(?<=GEO-)\\d+-\\d+"),
-      stand_type = if_else(stand_type == "ash or elm", "ash", stand_type)
+      stake = str_extract(sample, "(?<=GEO-)\\d+-\\d+")
     ) |>
     left_join(
       stake_data |> select(stake,
                            am_ba    = AM_percent_basal_area,
-                           am_stems = stems_per_m2_AM),
+                           am_stems = AM_stems_per_m2),
       by = "stake"
     )
 }
@@ -133,7 +131,7 @@ draw_legend <- function(data, colors) {
   plot.new()
   present <- STAND_ORDER[STAND_ORDER %in% unique(data$stand_type)]
   legend("center",
-         legend = present, fill = colors[present],
+         legend = STAND_LABELS[present], fill = colors[present],
          border = NA, bty = "n", cex = 0.90,
          title = "Stand type", title.font = 2)
 }
@@ -305,28 +303,13 @@ write_summary_table <- function(overall_d, origin_d, sub_d, sub_dir) {
   message("  Wrote summary CSV")
 }
 
-# ── Subset loop ───────────────────────────────────────────────────────────────
-subsets <- list(
-  list(name      = "with_ash",
-       overall_d = overall,
-       origin_d  = by_origin,
-       sub_d     = by_sub),
-  list(name      = "without_ash",
-       overall_d = overall[overall$stand_type != "ash", ],
-       origin_d  = by_origin[by_origin$stand_type != "ash", ],
-       sub_d     = by_sub[by_sub$stand_type != "ash", ])
-)
+# ── Write figures ─────────────────────────────────────────────────────────────
+dir.create(OUT_DIR, recursive = TRUE, showWarnings = FALSE)
+cat("\nn overall =", nrow(overall), "samples\n")
 
-for (ss in subsets) {
-  sub_dir <- file.path(OUT_DIR, ss$name)
-  dir.create(sub_dir, recursive = TRUE, showWarnings = FALSE)
-  cat("\n── Subset:", ss$name, "(n overall =",
-      nrow(ss$overall_d), "samples) ──\n")
-
-  write_overall_fig(ss$overall_d, ss$name, sub_dir)
-  write_origin_fig(ss$origin_d,  ss$name, sub_dir)
-  write_substrate_fig(ss$sub_d,  ss$name, sub_dir)
-  write_summary_table(ss$overall_d, ss$origin_d, ss$sub_d, sub_dir)
-}
+write_overall_fig(overall, "all_stands", OUT_DIR)
+write_origin_fig(by_origin, "all_stands", OUT_DIR)
+write_substrate_fig(by_sub, "all_stands", OUT_DIR)
+write_summary_table(overall, by_origin, by_sub, OUT_DIR)
 
 cat("\nDone. Output in:", OUT_DIR, "\n")

@@ -1,7 +1,7 @@
 # Figure 10b: Paneled crossbar plot of CAZyme family richness (distinct family_base)
 # by origin x substrate — same layout as Figure 10 but y-axis = richness not pgc.
 # Layout: "All [Origin]" column leftmost, dotted-line gap, then individual substrates.
-# Outputs to figures/10b/with_ash/ and figures/10b/without_ash/
+# Outputs to figures/10b/
 
 suppressMessages({
   library(dplyr)
@@ -20,101 +20,94 @@ MAIN_SUBSTRATES <- list(
   "Bacterial Biomass" = c("Peptidoglycan")
 )
 
-ash_subsets <- list(
-  list(name = "with_ash",    stands = c("pine", "oak", "mixed", "ash")),
-  list(name = "without_ash", stands = STAND_ORDER_V2)
-)
+stand_order <- STAND_ORDER
+out_dir     <- file.path(FIG_DIR, "10b")
+dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
 
-for (sub_info in ash_subsets) {
-  stand_order <- sub_info$stands
-  out_dir     <- file.path(FIG_DIR, "10b", sub_info$name)
-  dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
+cazy_long_v2 <- all_cazy_v2 %>%
+  filter(stand_type %in% stand_order) %>%
+  mutate(stand_type = factor(stand_type, levels = stand_order))
 
-  cazy_long_v2 <- all_cazy_v2 %>%
-    filter(stand_type %in% stand_order) %>%
-    mutate(stand_type = factor(stand_type, levels = stand_order))
+origin_data <- cazy_long_v2 %>% filter(origin %in% ORIGINS)
 
-  origin_data <- cazy_long_v2 %>% filter(origin %in% ORIGINS)
+origin_data <- origin_data %>%
+  rowwise() %>%
+  mutate(substrate_panel = if (substrate %in% MAIN_SUBSTRATES[[origin]]) substrate else "Other") %>%
+  ungroup()
 
-  origin_data <- origin_data %>%
-    rowwise() %>%
-    mutate(substrate_panel = if (substrate %in% MAIN_SUBSTRATES[[origin]]) substrate else "Other") %>%
-    ungroup()
+panel_cols_per_origin <- lapply(ORIGINS, function(o) {
+  cols <- MAIN_SUBSTRATES[[o]]
+  has_other <- any(origin_data$origin == o & origin_data$substrate_panel == "Other")
+  if (has_other) cols <- c(cols, "Other")
+  cols
+})
+names(panel_cols_per_origin) <- ORIGINS
 
-  panel_cols_per_origin <- lapply(ORIGINS, function(o) {
-    cols <- MAIN_SUBSTRATES[[o]]
-    has_other <- any(origin_data$origin == o & origin_data$substrate_panel == "Other")
-    if (has_other) cols <- c(cols, "Other")
-    cols
-  })
-  names(panel_cols_per_origin) <- ORIGINS
+max_subcols <- max(lengths(panel_cols_per_origin))
+ncol_total  <- 1L + 1L + max_subcols  # All | gap | substrates...
 
-  max_subcols <- max(lengths(panel_cols_per_origin))
-  ncol_total  <- 1L + 1L + max_subcols  # All | gap | substrates...
+panel_specs <- list()
+layout_mat  <- matrix(0L, nrow = length(ORIGINS), ncol = ncol_total)
+panel_idx   <- 1L
 
-  panel_specs <- list()
-  layout_mat  <- matrix(0L, nrow = length(ORIGINS), ncol = ncol_total)
-  panel_idx   <- 1L
+for (r in seq_along(ORIGINS)) {
+  o    <- ORIGINS[r]
+  cols <- panel_cols_per_origin[[o]]
 
-  for (r in seq_along(ORIGINS)) {
-    o    <- ORIGINS[r]
-    cols <- panel_cols_per_origin[[o]]
+  layout_mat[r, 1]         <- panel_idx
+  panel_specs[[panel_idx]] <- list(kind = "all", origin = o, label = paste("All", o))
+  panel_idx <- panel_idx + 1L
 
-    layout_mat[r, 1]         <- panel_idx
-    panel_specs[[panel_idx]] <- list(kind = "all", origin = o, label = paste("All", o))
-    panel_idx <- panel_idx + 1L
-
-    for (c in seq_along(cols)) {
-      layout_mat[r, c + 2L]   <- panel_idx
-      panel_specs[[panel_idx]] <- list(kind = "sub", origin = o, label = cols[c])
-      panel_idx <- panel_idx + 1L
-    }
-
-    layout_mat[r, 2L]        <- panel_idx
-    panel_specs[[panel_idx]] <- list(kind = "gap")
+  for (c in seq_along(cols)) {
+    layout_mat[r, c + 2L]   <- panel_idx
+    panel_specs[[panel_idx]] <- list(kind = "sub", origin = o, label = cols[c])
     panel_idx <- panel_idx + 1L
   }
 
-  col_widths <- c(1.2, 0.3, rep(1, max_subcols))
-
-  open_png(file.path(out_dir, "10b_richness_panels.png"),
-           width_px = 230 * ncol_total, height_px = 280 * length(ORIGINS) + 200,
-           res = plot_resolution)
-  minimal_par(mar = c(5, 4, 2.5, 1))
-  layout(layout_mat, widths = col_widths)
-
-  for (spec in panel_specs) {
-    if (spec$kind == "gap") {
-      old_par <- par(mar = c(0, 0, 0, 0))
-      plot.new()
-      lines(c(0.5, 0.5), c(0, 1), lty = 3, col = "grey55", lwd = 1.0)
-      par(old_par)
-    } else {
-      if (spec$kind == "all") {
-        d <- origin_data %>%
-          filter(origin == spec$origin, count > 0) %>%
-          group_by(sample, stand_type) %>%
-          summarise(richness = n_distinct(family_base), .groups = "drop")
-      } else {
-        d <- origin_data %>%
-          filter(origin == spec$origin, substrate_panel == spec$label, count > 0) %>%
-          group_by(sample, stand_type) %>%
-          summarise(richness = n_distinct(family_base), .groups = "drop")
-      }
-
-      stat <- auto_cld(d$richness, d$stand_type, stand_order, zero_thresh = 0.15)
-      if (!stat$converged) {
-        cat("WARNING: model failed to converge for panel:", spec$origin, "/", spec$label, "\n")
-      } else {
-        cat("INFO: panel", spec$origin, "/", spec$label, "->", stat$model_type, "\n")
-      }
-      mean_crossbar_panel(d$richness, d$stand_type, STAND_COLORS, stand_order,
-                          ylab    = if (spec$kind == "all") "CAZyme family richness" else "",
-                          main    = spec$label,
-                          letters = if (stat$converged) stat$letters else NULL)
-    }
-  }
-
-  dev.off()
-  cat("Figure 10b written to", file.path(out_dir, "10b_richness_panels.png"), "\n")
+  layout_mat[r, 2L]        <- panel_idx
+  panel_specs[[panel_idx]] <- list(kind = "gap")
+  panel_idx <- panel_idx + 1L
 }
+
+col_widths <- c(1.2, 0.3, rep(1, max_subcols))
+
+open_png(file.path(out_dir, "10b_richness_panels.png"),
+         width_px = 230 * ncol_total, height_px = 280 * length(ORIGINS) + 200,
+         res = plot_resolution)
+minimal_par(mar = c(5, 4, 2.5, 1))
+layout(layout_mat, widths = col_widths)
+
+for (spec in panel_specs) {
+  if (spec$kind == "gap") {
+    old_par <- par(mar = c(0, 0, 0, 0))
+    plot.new()
+    lines(c(0.5, 0.5), c(0, 1), lty = 3, col = "grey55", lwd = 1.0)
+    par(old_par)
+  } else {
+    if (spec$kind == "all") {
+      d <- origin_data %>%
+        filter(origin == spec$origin, count > 0) %>%
+        group_by(sample, stand_type) %>%
+        summarise(richness = n_distinct(family_base), .groups = "drop")
+    } else {
+      d <- origin_data %>%
+        filter(origin == spec$origin, substrate_panel == spec$label, count > 0) %>%
+        group_by(sample, stand_type) %>%
+        summarise(richness = n_distinct(family_base), .groups = "drop")
+    }
+
+    stat <- auto_cld(d$richness, d$stand_type, stand_order, zero_thresh = 0.15)
+    if (!stat$converged) {
+      cat("WARNING: model failed to converge for panel:", spec$origin, "/", spec$label, "\n")
+    } else {
+      cat("INFO: panel", spec$origin, "/", spec$label, "->", stat$model_type, "\n")
+    }
+    mean_crossbar_panel(d$richness, d$stand_type, STAND_COLORS, stand_order,
+                        ylab    = if (spec$kind == "all") "CAZyme family richness" else "",
+                        main    = spec$label,
+                        letters = if (stat$converged) stat$letters else NULL)
+  }
+}
+
+dev.off()
+cat("Figure 10b written to", file.path(out_dir, "10b_richness_panels.png"), "\n")

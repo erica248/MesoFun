@@ -43,7 +43,7 @@ pgc_df <- total_pgc %>%
 
 # ── Join stake predictor data ──────────────────────────────────────────────────
 
-stake_data <- read.csv(PATH_STAKE_DATA, check.names = FALSE)
+stake_data <- read_stake_data()
 df <- pgc_df %>%
   left_join(stake_data %>% select(-any_of("stand_type")), by = "stake")
 
@@ -87,12 +87,12 @@ env_vars <- list(
 plant_vars <- list(
   list(var = "total_basal_area_cm2_per_m2",   lab = "Total Basal Area (cm²/m²)"),
   list(var = "EM_percent_basal_area",          lab = "EM Trees (% Basal Area)"),
-  list(var = "basal_area_cm2_per_m2_AM",       lab = "AM Basal Area (cm²/m²)"),
+  list(var = "AM_basal_area_cm2_per_m2",       lab = "AM Basal Area (cm²/m²)"),
   list(var = "tree_diversity_by_basal_area",   lab = "Tree Diversity (BA)"),
   list(var = "total_stems_per_m2",             lab = "Total Stems (per m²)"),
   list(var = "tree_diversity_by_stem_density", lab = "Tree Diversity (Stems)"),
   list(var = "EM_percent_stems_per_m2",        lab = "EM Stems (%)"),
-  list(var = "stems_per_m2_AM",                lab = "AM Stems (per m²)"),
+  list(var = "AM_stems_per_m2",                lab = "AM Stems (per m²)"),
   list(var = "herb_richness",                  lab = "Herb Richness")
 )
 
@@ -113,7 +113,6 @@ response_vars <- list(
   list(var = "bacterial_pgc",  lab = "Bacterial Biomass CAZy (pgc)")
 )
 
-STAND_ORDER  <- c("pine", "oak", "mixed", "ash")
 OAK_OUTLIER_STAKE <- "04-12"
 
 # ── Scatter drawing function ───────────────────────────────────────────────────
@@ -151,7 +150,7 @@ draw_scatter <- function(x_var, y_var, xlab, ylab, data) {
   abline(fit, col = line_col, lwd = 1.5)
   legend("topright", legend = c(sprintf("R²=%.3f", r2), plab), bty = "n", cex = 0.85)
   present <- STAND_ORDER[STAND_ORDER %in% unique(data$stand_type[ok])]
-  legend("topleft", legend = present, fill = STAND_COLORS[present],
+  legend("topleft", legend = STAND_LABELS[present], fill = STAND_COLORS[present],
          border = NA, bty = "n", cex = 0.80, title = "Stand type")
   invisible(TRUE)
 }
@@ -261,7 +260,7 @@ write_master_figure <- function(resp_var, resp_lab, data, sub_name, out_dir) {
   par(mar = c(4.5, 0.5, 2.5, 0.5)); plot.new()
   present <- STAND_ORDER[STAND_ORDER %in%
                unique(data$stand_type[is.finite(data[[resp_var]])])]
-  legend("center", legend = present, fill = STAND_COLORS[present],
+  legend("center", legend = STAND_LABELS[present], fill = STAND_COLORS[present],
          border = NA, bty = "n", cex = 0.90,
          title = "Stand type", title.font = 2)
 
@@ -277,16 +276,9 @@ write_master_figure <- function(resp_var, resp_lab, data, sub_name, out_dir) {
 
 # ── Subset definitions ────────────────────────────────────────────────────────
 
-pine_oak_mixed <- df$stand_type %in% c("pine", "oak", "mixed")
-
 subsets <- list(
-  list(name = "with_ash",             data = df),
-  list(name = "without_ash",          data = df[!is.na(df$stand_type) & pine_oak_mixed, ]),
-  list(name = "No_OakOutlier",        data = df[!is.na(df$stake) &
-                                                   df$stake != OAK_OUTLIER_STAKE, ]),
-  list(name = "No_Ash_No_OakOutlier", data = df[!is.na(df$stand_type) & pine_oak_mixed &
-                                                   !is.na(df$stake) &
-                                                   df$stake != OAK_OUTLIER_STAKE, ])
+  list(name = "All_StandTypes", data = df),
+  list(name = "No_OakOutlier",  data = df[df$stake != OAK_OUTLIER_STAKE, ])
 )
 
 # ── Main output loop ───────────────────────────────────────────────────────────

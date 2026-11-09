@@ -6,10 +6,13 @@ NORM_METHOD <- "pgc"   # one of: "raw", "pct_cazy", "pct_total", "log_genome_equ
 DATA_DIR    <- "data"
 FIG_DIR     <- "figures"
 
+# Project root holding the data/ folder. Set MESOFUN_ROOT to run elsewhere, such as on MSI.
+PROJECT_ROOT <- Sys.getenv("MESOFUN_ROOT", "/Users/peterfalb/Documents/Research/Kennedy/ForestGEO/MesoFun_new/MesoFun")
+
 PATH_CAZY_MATRIX      <- file.path(DATA_DIR, "cazy_count_matrix.tsv")
 PATH_CAZY_MATRIX_NORM <- file.path(DATA_DIR, "cazy_count_matrix_normalized_orthodb.tsv")
 PATH_ORTHODB_GEQ      <- file.path(DATA_DIR, "orthodb_genome_equivalents.tsv")
-PATH_STAKES        <- file.path(DATA_DIR, "stakes.csv")
+PATH_STAKES        <- file.path(PROJECT_ROOT, "data/stakes/stakes.csv")
 PATH_SUMMARY_STATS <- file.path(DATA_DIR, "summary_stats.tsv")
 PATH_CATEGORY_LUT  <- file.path(DATA_DIR, "cazy_category_lookup.csv")
 PATH_CAZY_LONG_RDS <- file.path(DATA_DIR, "cazy_long.rds")
@@ -18,21 +21,22 @@ dir.create(FIG_DIR, showWarnings = FALSE)
 
 # Standardized stand-type colors, used by every figure that maps fill/color to stand_type.
 STAND_COLORS <- c(
-  "ash" = "#88cceeff",
-  "pine"       = "#ddcc77ff",
-  "oak"        = "#aa4499ff",
-  "mixed"      = "#332288ff"
+  "pine"      = "#ddcc77ff",
+  "oak"       = "#aa4499ff",
+  "maple_oak" = "#332288ff"
 )
 
 # Display labels for stand_type, used only where text is rendered (legends, axis
-# labels, row/group titles). The underlying "pine"/"oak"/"mixed"/"ash" values
-# (join keys, STAND_COLORS, STAND_ORDER*) are untouched — index with
+# labels, row/group titles). The underlying "pine"/"oak"/"maple_oak" values
+# (join keys, STAND_COLORS, STAND_ORDER) are untouched — index with
 # STAND_LABELS[stand_order] wherever stand names are drawn as text.
-STAND_LABELS <- c("pine" = "Pine", "oak" = "Oak", "mixed" = "Maple-oak", "ash" = "Ash")
+STAND_LABELS <- c("pine" = "Pine", "oak" = "Oak", "maple_oak" = "Maple-oak")
 
-# Order to display stand types in (roughly the pine -> oak -> ash/elm mesophication
-# gradient, with mixed placed alongside).
-STAND_ORDER <- c("pine", "oak", "mixed", "ash")
+# Order to display stand types in.
+# Stand definitions come from data/stakes/stakes.csv (revised in commit 0bcb629 to reflect
+# woody genus composition): 24 metagenomics stakes, 8 per stand. Metagenomics stakes without
+# a stand, including all former ash stakes, are excluded from every analysis.
+STAND_ORDER <- c("pine", "oak", "maple_oak")
 
 # Origin (biomass source) and compound (degradation guild) category colors, used by
 # the category-abundance plots and the gene abundance heatmap.
@@ -67,9 +71,9 @@ CLASS_COLORS <- c(
 # Kept parallel to (not replacing) the v1 lookup/colors above, since origin label
 # capitalization differs ("Plant Biomass" vs "Plant biomass") and v1 scripts 01-08
 # keep working unmodified against the old table.
-PATH_STAKE_DATA     <- "/Users/peterfalb/Documents/Research/Kennedy/ForestGEO/MesoFun/data/stake_data.csv"
-PATH_ITS_QPCR       <- "/Users/peterfalb/Documents/Research/Kennedy/ForestGEO/MesoFun/data/MesoFun_ITS_qPCR.csv"
-PATH_ITS_CLEAN      <- "/Users/peterfalb/Documents/Research/Kennedy/ForestGEO/MesoFun/data/soil_sequences/ASV_and_OTU_tables/ITS2/ITS_clean.csv"
+PATH_STAKE_DATA     <- file.path(PROJECT_ROOT, "data/stake_data.RData")
+PATH_ITS_QPCR       <- file.path(PROJECT_ROOT, "data/MesoFun_ITS_qPCR.csv")
+PATH_ITS_CLEAN      <- file.path(PROJECT_ROOT, "data/soil_sequences/ASV_and_OTU_tables/ITS2/ITS_clean.csv")
 PATH_LOOKUP_XLSX_V2 <- "/Users/peterfalb/Documents/Research/Kennedy/Databases/Metagenomics/Cazy_lookup_table_fungi.xlsx"  # kept for reference; scripts now use PATH_LOOKUP_CSV_V2
 PATH_LOOKUP_CSV_V2  <- file.path(DATA_DIR, "Cazy_lookup_table_fungi.csv")
 
@@ -103,21 +107,37 @@ read_cazy_matrix <- function(path) {
   base_family <- function(x) sub("_[0-9]+$", "", x)
   all_bases   <- base_family(read.csv(PATH_LOOKUP_CSV_V2, check.names = FALSE)$family)
   excluded    <- setdiff(all_bases, base_family(read_cazy_lookup()$family))
-  mat[!base_family(mat$family) %in% excluded, ]
+  mat[!base_family(mat$family) %in% excluded, c("family", analysis_samples(names(mat)))]
 }
 
 # Total CAZy per sample in pseudo-genome counts, from every family in the unfiltered matrix.
 read_total_cazy_pgc <- function() {
   mat     <- read.delim(PATH_CAZY_MATRIX, check.names = FALSE)
-  counts  <- colSums(mat[, setdiff(names(mat), "family")])
+  counts  <- colSums(mat[, analysis_samples(names(mat))])
   orthodb <- read.delim(PATH_ORTHODB_GEQ, check.names = FALSE)
   data.frame(sample = names(counts),
              pgc    = unname(counts) / orthodb$orthodb_geo_mean[match(names(counts), orthodb$sample)])
 }
-PATH_CAZY_LONG_V2_RDS <- file.path(DATA_DIR, "cazy_long_v2.rds")
 
-# Figures 1 & 2 exclude ash/elm for this round (small n, held out deliberately).
-STAND_ORDER_V2 <- c("pine", "oak", "mixed")
+# The stakes in the analysis: metagenomics stakes assigned to a stand.
+read_stakes <- function() {
+  stakes <- read.csv(PATH_STAKES, check.names = FALSE, fileEncoding = "UTF-8-BOM")
+  stakes[stakes$metagenomics %in% "yes" & stakes$stand_type %in% STAND_ORDER,
+         c("stake", "stand_type")]
+}
+
+# Stake-level soil, plant, and fungal covariates for the stakes in the analysis.
+read_stake_data <- function() {
+  stake_data <- as.data.frame(readRDS(PATH_STAKE_DATA))
+  stake_data$stand_type <- as.character(stake_data$stand_type)
+  stake_data[stake_data$stake %in% read_stakes()$stake, ]
+}
+
+# Sample columns (named like GEO-00-06_S1) belonging to the stakes in the analysis.
+analysis_samples <- function(samples) {
+  samples[sub(".*?([0-9]{2}-[0-9]{2}).*", "\\1", samples) %in% read_stakes()$stake]
+}
+PATH_CAZY_LONG_V2_RDS <- file.path(DATA_DIR, "cazy_long_v2.rds")
 
 ORIGIN_COLORS_V2 <- c(
   "Plant Biomass"      = "#8ac926",

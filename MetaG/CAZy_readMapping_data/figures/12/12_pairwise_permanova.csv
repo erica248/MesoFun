@@ -1,0 +1,4 @@
+"pair","R2","F","p_raw","p_adj","cld_A","cld_B","sig_adj"
+"pine-oak",0.0662,0.992,0.355,1,"a","a",FALSE
+"pine-maple_oak",0.047,0.69,0.491,1,"a","a",FALSE
+"oak-maple_oak",0.134,2.167,0.142,0.426,"a","a",FALSE

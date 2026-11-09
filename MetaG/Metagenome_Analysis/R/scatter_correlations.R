@@ -1,24 +1,23 @@
 #!/usr/bin/env Rscript
 # scatter_correlations.R
 # Scatter plots of metagenome protein richness and CAZyme richness vs.
-# environmental, plant, and fungal predictors from stake_data.csv.
+# environmental, plant, and fungal predictors from the stake data (read_stake_data).
 # Points colored by stand type; each plot includes an OLS fit with 95% CI.
 # Also writes a formatted summary table (HTML + CSV) per subset folder.
 #
 # Output folders under figures/scatterplots/:
 #   All_StandTypes/
-#   No_Ash/
 #   No_OakOutlier/        (excludes stake 04-12)
-#   No_Ash_No_OakOutlier/
 
 library(readr)
 library(dplyr)
 library(stringr)
 
+source("R/00_config.R")
+
 # ── Paths ─────────────────────────────────────────────────────────────────────
-PROJECT_DIR <- "/Users/peterfalb/Documents/Research/Kennedy/ForestGEO/MesoFun"
+PROJECT_DIR <- PROJECT_ROOT
 SUMMARY_TSV <- file.path(PROJECT_DIR, "MetaG/Metagenome_Analysis/data/summary_stats.tsv")
-STAKE_CSV   <- file.path(PROJECT_DIR, "data/stake_data.csv")
 OUT_DIR     <- file.path(PROJECT_DIR, "MetaG/Metagenome_Analysis/figures/scatter_correlations")
 # ─────────────────────────────────────────────────────────────────────────────
 
@@ -26,10 +25,10 @@ OUT_DIR     <- file.path(PROJECT_DIR, "MetaG/Metagenome_Analysis/figures/scatter
 summary_stats <- read_tsv(SUMMARY_TSV, show_col_types = FALSE) |>
   mutate(stake = str_extract(sample, "(?<=GEO-)\\d+-\\d+"))
 
-stake_data <- read_csv(STAKE_CSV, show_col_types = FALSE)
+stake_data <- read_stake_data()
 
 df <- summary_stats |>
-  left_join(stake_data, by = "stake") |>
+  inner_join(stake_data, by = "stake") |>
   rename(
     protein_richness = genes_predicted,
     cazyme_richness  = genes_with_CAZy
@@ -37,10 +36,6 @@ df <- summary_stats |>
 
 cat("Samples joined:", nrow(df), "\n")
 cat("Stand types:   ", paste(sort(unique(df$stand_type)), collapse = ", "), "\n")
-
-# ── Colors ────────────────────────────────────────────────────────────────────
-source("R/00_config.R")
-STAND_ORDER <- c("pine", "oak", "mixed", "ash")
 
 # ── Oak outlier ───────────────────────────────────────────────────────────────
 # Stake 04-12 has protein_richness ~2x and CAZyme ~3x the next oak sample
@@ -86,12 +81,12 @@ env_vars <- list(
 plant_vars <- list(
   list(var = "total_basal_area_cm2_per_m2",   lab = "Total Basal Area (cm2 per m2)"),
   list(var = "EM_percent_basal_area",          lab = "EM Trees (% Basal Area)"),
-  list(var = "basal_area_cm2_per_m2_AM",       lab = "AM Basal Area (cm2 per m2)"),
+  list(var = "AM_basal_area_cm2_per_m2",       lab = "AM Basal Area (cm2 per m2)"),
   list(var = "tree_diversity_by_basal_area",   lab = "Tree Diversity by Basal Area"),
   list(var = "total_stems_per_m2",             lab = "Total Stems (per m2)"),
   list(var = "tree_diversity_by_stem_density", lab = "Tree Diversity by Stem Density"),
   list(var = "EM_percent_stems_per_m2",        lab = "EM Stems (% of Total)"),
-  list(var = "stems_per_m2_AM",                lab = "AM Stems (per m2)"),
+  list(var = "AM_stems_per_m2",                lab = "AM Stems (per m2)"),
   list(var = "herb_richness",                  lab = "Herbaceous Richness")
 )
 
@@ -164,7 +159,7 @@ draw_scatter <- function(x_var, y_var, xlab, ylab, data, colors) {
 
   present <- STAND_ORDER[STAND_ORDER %in% unique(data$stand_type[ok])]
   legend("topleft",
-         legend = present,
+         legend = STAND_LABELS[present],
          fill   = colors[present],
          border = NA, bty = "n", cex = 0.8, title = "Stand type")
 
@@ -520,7 +515,7 @@ write_master_figure <- function(resp_var, resp_lab, data, colors, sub_name, out_
   present <- STAND_ORDER[STAND_ORDER %in%
                unique(data$stand_type[is.finite(data[[resp_var]])])]
   legend("center",
-         legend     = present,
+         legend     = STAND_LABELS[present],
          fill       = colors[present],
          border     = NA, bty = "n",
          cex        = 0.90, title = "Stand type",
@@ -546,14 +541,8 @@ write_master_figure <- function(resp_var, resp_lab, data, colors, sub_name, out_
 
 # ── Subset definitions ────────────────────────────────────────────────────────
 subsets <- list(
-  list(name = "with_ash",             data = df),
-  list(name = "without_ash",          data = df[!is.na(df$stand_type) &
-                                                   df$stand_type != "ash", ]),
-  list(name = "No_OakOutlier",        data = df[!is.na(df$stand_type) &
-                                                   df$stake != OAK_OUTLIER_STAKE, ]),
-  list(name = "No_Ash_No_OakOutlier", data = df[!is.na(df$stand_type) &
-                                                   df$stand_type != "ash" &
-                                                   df$stake != OAK_OUTLIER_STAKE, ])
+  list(name = "All_StandTypes", data = df),
+  list(name = "No_OakOutlier",  data = df[df$stake != OAK_OUTLIER_STAKE, ])
 )
 
 # ── Main output loop ──────────────────────────────────────────────────────────

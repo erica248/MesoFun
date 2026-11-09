@@ -46,6 +46,8 @@ run_script("15_tree_ba_scatter.R")
 run_script("16_interaction_plots.R")
 run_script("17_model_comparison_table.R")
 run_script("17_model_comparison_table_species_ba.R")
+run_script("17_spatial_sensitivity.R")
+run_script("17_spatial_permanova.R")
 run_script("17b_lignin_prediction_plot.R")
 run_script("17c_prediction_plots.R")
 run_script("composite_ab_17_14.R")   # must run after scripts 14 and 17

@@ -1,0 +1,31 @@
+"origin","substrate","model_type","converged","omnibus_stat","omnibus_value","omnibus_df1","omnibus_df2","omnibus_p","stand_type","n","mean_pgc","sd_pgc","se_pgc","cld_letter","p_pine.oak","p_pine.maple_oak","p_oak.maple_oak"
+"Plant Biomass","All Plant Biomass","tweedie",TRUE,"chi-sq",4.542,5,NA,0.1032,"pine",8,56453.1413,6840.1469,2418.3571,"a",0.4427,0.6709,0.0968
+"Plant Biomass","All Plant Biomass","tweedie",TRUE,"chi-sq",4.542,5,NA,0.1032,"oak",8,61671.1251,9538.3697,3372.3229,"a",0.4427,0.6709,0.0968
+"Plant Biomass","All Plant Biomass","tweedie",TRUE,"chi-sq",4.542,5,NA,0.1032,"maple_oak",8,52942.1309,9357.0878,3308.2301,"a",0.4427,0.6709,0.0968
+"Plant Biomass","Cellulose","tweedie",TRUE,"chi-sq",5.909,5,NA,0.0521,"pine",8,12915.8425,1444.3716,510.6625,"a",0.5761,0.7541,0.1993
+"Plant Biomass","Cellulose","tweedie",TRUE,"chi-sq",5.909,5,NA,0.0521,"oak",8,13926.9085,2184.6684,772.3969,"a",0.5761,0.7541,0.1993
+"Plant Biomass","Cellulose","tweedie",TRUE,"chi-sq",5.909,5,NA,0.0521,"maple_oak",8,12216.4588,2257.6457,798.1983,"a",0.5761,0.7541,0.1993
+"Plant Biomass","Hemicellulose","tweedie",TRUE,"chi-sq",0,5,NA,1,"pine",8,21891.0943,2643.006,934.4437,"a",0.4032,0.7332,0.1042
+"Plant Biomass","Hemicellulose","tweedie",TRUE,"chi-sq",0,5,NA,1,"oak",8,24174.588,3771.5742,1333.4529,"a",0.4032,0.7332,0.1042
+"Plant Biomass","Hemicellulose","tweedie",TRUE,"chi-sq",0,5,NA,1,"maple_oak",8,20610.8181,3610.6227,1276.5479,"a",0.4032,0.7332,0.1042
+"Plant Biomass","Lignin","tweedie",TRUE,"chi-sq",4.547,5,NA,0.103,"pine",8,16675.5241,2036.6815,720.0756,"a",0.3692,0.6984,0.0798
+"Plant Biomass","Lignin","tweedie",TRUE,"chi-sq",4.547,5,NA,0.103,"oak",8,18392.1376,2776.1273,981.5092,"a",0.3692,0.6984,0.0798
+"Plant Biomass","Lignin","tweedie",TRUE,"chi-sq",4.547,5,NA,0.103,"maple_oak",8,15687.2632,2803.7763,991.2846,"a",0.3692,0.6984,0.0798
+"Plant Biomass","Other","gaussian",TRUE,"F",1.873,2,21,0.1785,"pine",8,4970.6804,803.5827,284.1094,"a",0.8641,0.3808,0.1711
+"Plant Biomass","Other","gaussian",TRUE,"F",1.873,2,21,0.1785,"oak",8,5177.491,860.0333,304.0677,"a",0.8641,0.3808,0.1711
+"Plant Biomass","Other","gaussian",TRUE,"F",1.873,2,21,0.1785,"maple_oak",8,4427.5908,732.9075,259.1219,"a",0.8641,0.3808,0.1711
+"Fungal Biomass","All Fungal Biomass","tweedie",TRUE,"chi-sq",4.464,5,NA,0.1073,"pine",8,5812.5397,737.4119,260.7145,"a",0.3971,0.7316,0.1012
+"Fungal Biomass","All Fungal Biomass","tweedie",TRUE,"chi-sq",4.464,5,NA,0.1073,"oak",8,6449.1047,1015.7534,359.1231,"a",0.3971,0.7316,0.1012
+"Fungal Biomass","All Fungal Biomass","tweedie",TRUE,"chi-sq",4.464,5,NA,0.1073,"maple_oak",8,5458.064,992.0808,350.7535,"a",0.3971,0.7316,0.1012
+"Fungal Biomass","Chitin","tweedie",TRUE,"chi-sq",5.936,5,NA,0.0514,"pine",8,4141.8461,554.1851,195.934,"a",0.3771,0.7171,0.0884
+"Fungal Biomass","Chitin","tweedie",TRUE,"chi-sq",5.936,5,NA,0.0514,"oak",8,4567.3661,658.4606,232.801,"a",0.3771,0.7171,0.0884
+"Fungal Biomass","Chitin","tweedie",TRUE,"chi-sq",5.936,5,NA,0.0514,"maple_oak",8,3903.3705,698.7431,247.043,"a",0.3771,0.7171,0.0884
+"Fungal Biomass","Glucans","gaussian",TRUE,"F",2.435,2,21,0.112,"pine",8,1670.6936,188.3871,66.6049,"a",0.3568,0.7239,0.0988
+"Fungal Biomass","Glucans","gaussian",TRUE,"F",2.435,2,21,0.112,"oak",8,1881.7385,381.1179,134.7455,"a",0.3568,0.7239,0.0988
+"Fungal Biomass","Glucans","gaussian",TRUE,"F",2.435,2,21,0.112,"maple_oak",8,1554.6934,300.4429,106.2226,"a",0.3568,0.7239,0.0988
+"Bacterial Biomass","All Bacterial Biomass","gaussian",TRUE,"F",1.318,2,21,0.2888,"pine",8,1979.5234,273.4375,96.6747,"a",0.4688,0.9335,0.2891
+"Bacterial Biomass","All Bacterial Biomass","gaussian",TRUE,"F",1.318,2,21,0.2888,"oak",8,2177.3545,371.3711,131.2995,"a",0.4688,0.9335,0.2891
+"Bacterial Biomass","All Bacterial Biomass","gaussian",TRUE,"F",1.318,2,21,0.2888,"maple_oak",8,1920.9734,340.4333,120.3614,"a",0.4688,0.9335,0.2891
+"Bacterial Biomass","Peptidoglycan","gaussian",TRUE,"F",1.318,2,21,0.2888,"pine",8,1979.5234,273.4375,96.6747,"a",0.4688,0.9335,0.2891
+"Bacterial Biomass","Peptidoglycan","gaussian",TRUE,"F",1.318,2,21,0.2888,"oak",8,2177.3545,371.3711,131.2995,"a",0.4688,0.9335,0.2891
+"Bacterial Biomass","Peptidoglycan","gaussian",TRUE,"F",1.318,2,21,0.2888,"maple_oak",8,1920.9734,340.4333,120.3614,"a",0.4688,0.9335,0.2891

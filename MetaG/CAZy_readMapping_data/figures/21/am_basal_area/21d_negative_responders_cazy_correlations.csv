@@ -1,0 +1,343 @@
+"OTU_ID","taxon","trait","cazy","type","rho","p","q"
+"Seq001470","Mytilinidion sp.","Wood saprotroph","Total CAZy","raw",0.198088693354221,0.3688,0.715757142857143
+"Seq000060","Mortierella rishikesha","Soil saprotroph","Total CAZy","raw",0.260383197285799,0.3901,0.71728064516129
+"Seq000051","Umbelopsis isabellina","Soil saprotroph","Total CAZy","raw",0.490956665825294,0.1028,0.606575
+"Seq000465","Umbelopsis sp.","Soil saprotroph","Total CAZy","raw",0.48371558712819,0.0533,0.606575
+"Seq000222","Cryptosporiopsis sp.","Unspecified saprotroph","Total CAZy","raw",0.195144196136997,0.4659,0.77621214953271
+"Seq000325","Wilcoxina rehmii","Ectomycorrhizal","Total CAZy","raw",0.00825252441998584,0.9652,0.978723529411765
+"Seq000569","Trichothecium sp.","Plant pathogen","Total CAZy","raw",0.379905035610163,0.3131,0.710177777777778
+"Seq000062","Ilyonectria mors-panacis","Plant pathogen","Total CAZy","raw",0.11304347826087,0.6225,0.8545896
+"Seq000603","Ascomycota (phylum)","Unknown","Total CAZy","raw",-0.0429988328244145,0.8527,0.939192993630573
+"Seq001900","Ascomycota (phylum)","Unknown","Total CAZy","raw",0.0588686774423445,0.8191,0.939192993630573
+"Seq001014","Ascomycota (phylum)","Unknown","Total CAZy","raw",0.55859729565094,0.0065,0.277875
+"Seq002144","Mytilinidiaceae (family)","Unknown","Total CAZy","raw",0.141947954143248,0.5935,0.8457375
+"Seq002490","Sordariomycetes (class)","Unknown","Total CAZy","raw",0.282546306521115,0.1068,0.606575
+"Seq000034","Sordariomycetes (class)","Unknown","Total CAZy","raw",0.43989004123282,0.2089,0.670640625
+"Seq000585","Myxotrichaceae (family)","Unknown","Total CAZy","raw",0.434338192600926,0.2122,0.670640625
+"Seq000875","GS05 (incertae sedis)","Unknown","Total CAZy","raw",0.318348090634814,0.333,0.710177777777778
+"Seq000021","Ascomycota (phylum)","Unknown","Total CAZy","raw",0.350125625639651,0.3324,0.710177777777778
+"Seq000020","Pseudeurotiaceae (family)","Unknown","Total CAZy","raw",0.107826086956522,0.5902,0.8457375
+"Seq000091","Zoopagales (incertae sedis)","Unknown","Total CAZy","raw",0.368695652173913,0.0783,0.606575
+"Seq001470","Mytilinidion sp.","Wood saprotroph","Plant biomass","raw",0.198088693354221,0.3784,0.715757142857143
+"Seq000060","Mortierella rishikesha","Soil saprotroph","Plant biomass","raw",0.207133253993382,0.4947,0.783275
+"Seq000051","Umbelopsis isabellina","Soil saprotroph","Plant biomass","raw",0.448305990222711,0.1442,0.641907692307692
+"Seq000465","Umbelopsis sp.","Soil saprotroph","Plant biomass","raw",0.427023023041332,0.0963,0.606575
+"Seq000222","Cryptosporiopsis sp.","Unspecified saprotroph","Plant biomass","raw",0.136136308257477,0.5872,0.8457375
+"Seq000325","Wilcoxina rehmii","Ectomycorrhizal","Plant biomass","raw",-0.00776708180704549,0.9662,0.978723529411765
+"Seq000569","Trichothecium sp.","Plant pathogen","Plant biomass","raw",0.354911283267389,0.3222,0.710177777777778
+"Seq000062","Ilyonectria mors-panacis","Plant pathogen","Plant biomass","raw",0.118260869565217,0.5922,0.8457375
+"Seq000603","Ascomycota (phylum)","Unknown","Plant biomass","raw",-0.0569864049480192,0.813,0.939192993630573
+"Seq001900","Ascomycota (phylum)","Unknown","Plant biomass","raw",0.0622979207885005,0.7987,0.939192993630573
+"Seq001014","Ascomycota (phylum)","Unknown","Plant biomass","raw",0.515295179709006,0.0123,0.300471428571429
+"Seq002144","Mytilinidiaceae (family)","Unknown","Plant biomass","raw",0.0942865972776317,0.7079,0.877180434782609
+"Seq002490","Sordariomycetes (class)","Unknown","Plant biomass","raw",0.269555671738535,0.1274,0.606575
+"Seq000034","Sordariomycetes (class)","Unknown","Plant biomass","raw",0.401899537671804,0.2448,0.670640625
+"Seq000585","Myxotrichaceae (family)","Unknown","Plant biomass","raw",0.421536645871636,0.2177,0.670640625
+"Seq000875","GS05 (incertae sedis)","Unknown","Plant biomass","raw",0.305774198365576,0.3364,0.710177777777778
+"Seq000021","Ascomycota (phylum)","Unknown","Plant biomass","raw",0.298321323886846,0.3997,0.72072
+"Seq000020","Pseudeurotiaceae (family)","Unknown","Plant biomass","raw",0.0982608695652174,0.6247,0.8545896
+"Seq000091","Zoopagales (incertae sedis)","Unknown","Plant biomass","raw",0.355652173913043,0.0947,0.606575
+"Seq001470","Mytilinidion sp.","Wood saprotroph","Fungal biomass","raw",0.200932071727727,0.3868,0.71728064516129
+"Seq000060","Mortierella rishikesha","Soil saprotroph","Fungal biomass","raw",0.234209496345458,0.3711,0.715757142857143
+"Seq000051","Umbelopsis isabellina","Soil saprotroph","Fungal biomass","raw",0.452097161387385,0.0736,0.606575
+"Seq000465","Umbelopsis sp.","Soil saprotroph","Fungal biomass","raw",0.421536645871636,0.0598,0.606575
+"Seq000222","Cryptosporiopsis sp.","Unspecified saprotroph","Fungal biomass","raw",0.161690905370655,0.4857,0.77621214953271
+"Seq000325","Wilcoxina rehmii","Ectomycorrhizal","Fungal biomass","raw",-0.0203885897434944,0.9212,0.96641226993865
+"Seq000569","Trichothecium sp.","Plant pathogen","Fungal biomass","raw",0.389902536547272,0.1855,0.670640625
+"Seq000062","Ilyonectria mors-panacis","Plant pathogen","Fungal biomass","raw",0.0895652173913043,0.6806,0.877180434782609
+"Seq000603","Ascomycota (phylum)","Unknown","Fungal biomass","raw",-0.0383363087832129,0.893,0.948465838509317
+"Seq001900","Ascomycota (phylum)","Unknown","Fungal biomass","raw",0.0805872186346658,0.7504,0.910059574468085
+"Seq001014","Ascomycota (phylum)","Unknown","Fungal biomass","raw",0.573753036230616,0.0013,0.11115
+"Seq002144","Mytilinidiaceae (family)","Unknown","Fungal biomass","raw",0.101539412452834,0.671,0.877180434782609
+"Seq002490","Sordariomycetes (class)","Unknown","Fungal biomass","raw",0.322600763767403,0.0556,0.606575
+"Seq000034","Sordariomycetes (class)","Unknown","Fungal biomass","raw",0.402899287765515,0.1693,0.670640625
+"Seq000585","Myxotrichaceae (family)","Unknown","Fungal biomass","raw",0.4023343257777,0.2005,0.670640625
+"Seq000875","GS05 (incertae sedis)","Unknown","Fungal biomass","raw",0.281769494942484,0.3274,0.710177777777778
+"Seq000021","Ascomycota (phylum)","Unknown","Fungal biomass","raw",0.313505343366116,0.2869,0.710177777777778
+"Seq000020","Pseudeurotiaceae (family)","Unknown","Fungal biomass","raw",0.0426086956521739,0.8403,0.939192993630573
+"Seq000091","Zoopagales (incertae sedis)","Unknown","Fungal biomass","raw",0.30695652173913,0.1913,0.670640625
+"Seq001470","Mytilinidion sp.","Wood saprotroph","Bacterial biomass (peptidoglycan)","raw",0.209462206848243,0.3652,0.715757142857143
+"Seq000060","Mortierella rishikesha","Soil saprotroph","Bacterial biomass (peptidoglycan)","raw",0.280690379049856,0.3021,0.710177777777778
+"Seq000051","Umbelopsis isabellina","Soil saprotroph","Bacterial biomass (peptidoglycan)","raw",0.254008468033164,0.4728,0.77621214953271
+"Seq000465","Umbelopsis sp.","Soil saprotroph","Bacterial biomass (peptidoglycan)","raw",0.273404462289846,0.3343,0.710177777777778
+"Seq000222","Cryptosporiopsis sp.","Unspecified saprotroph","Bacterial biomass (peptidoglycan)","raw",0.0362410649968709,0.884,0.948465838509317
+"Seq000325","Wilcoxina rehmii","Ectomycorrhizal","Bacterial biomass (peptidoglycan)","raw",-0.0582531135528412,0.7743,0.91948125
+"Seq000569","Trichothecium sp.","Plant pathogen","Bacterial biomass (peptidoglycan)","raw",0.426893290014578,0.1317,0.608667567567568
+"Seq000062","Ilyonectria mors-panacis","Plant pathogen","Bacterial biomass (peptidoglycan)","raw",0.264347826086957,0.2336,0.670640625
+"Seq000603","Ascomycota (phylum)","Unknown","Bacterial biomass (peptidoglycan)","raw",-0.0958407719580322,0.6947,0.877180434782609
+"Seq001900","Ascomycota (phylum)","Unknown","Bacterial biomass (peptidoglycan)","raw",0.101734219269294,0.702,0.877180434782609
+"Seq001014","Ascomycota (phylum)","Unknown","Bacterial biomass (peptidoglycan)","raw",0.351829692028208,0.1206,0.606575
+"Seq002144","Mytilinidiaceae (family)","Unknown","Bacterial biomass (peptidoglycan)","raw",-0.0243487366596082,0.9283,0.96792256097561
+"Seq002490","Sordariomycetes (class)","Unknown","Bacterial biomass (peptidoglycan)","raw",0.346416927535466,0.0887,0.606575
+"Seq000034","Sordariomycetes (class)","Unknown","Bacterial biomass (peptidoglycan)","raw",0.247938023240317,0.5121,0.798414545454545
+"Seq000585","Myxotrichaceae (family)","Unknown","Bacterial biomass (peptidoglycan)","raw",0.363929685589829,0.1978,0.670640625
+"Seq000875","GS05 (incertae sedis)","Unknown","Bacterial biomass (peptidoglycan)","raw",0.332065064019438,0.2314,0.670640625
+"Seq000021","Ascomycota (phylum)","Unknown","Bacterial biomass (peptidoglycan)","raw",0.179528700901964,0.5885,0.8457375
+"Seq000020","Pseudeurotiaceae (family)","Unknown","Bacterial biomass (peptidoglycan)","raw",0.266086956521739,0.1751,0.670640625
+"Seq000091","Zoopagales (incertae sedis)","Unknown","Bacterial biomass (peptidoglycan)","raw",0.353913043478261,0.0587,0.606575
+"Seq001470","Mytilinidion sp.","Wood saprotroph","Cellulose","raw",0.14122112588411,0.5136,0.798414545454545
+"Seq000060","Mortierella rishikesha","Soil saprotroph","Cellulose","raw",0.229245518580911,0.4282,0.747165306122449
+"Seq000051","Umbelopsis isabellina","Soil saprotroph","Cellulose","raw",0.457783918134396,0.121,0.606575
+"Seq000465","Umbelopsis sp.","Soil saprotroph","Cellulose","raw",0.430680607821129,0.0841,0.606575
+"Seq000222","Cryptosporiopsis sp.","Unspecified saprotroph","Cellulose","raw",0.148216663256434,0.5465,0.821840869565217
+"Seq000325","Wilcoxina rehmii","Ectomycorrhizal","Cellulose","raw",0.00679619658116481,0.9716,0.978723529411765
+"Seq000569","Trichothecium sp.","Plant pathogen","Cellulose","raw",0.353911533173678,0.3012,0.710177777777778
+"Seq000062","Ilyonectria mors-panacis","Plant pathogen","Cellulose","raw",0.100869565217391,0.6392,0.867485714285714
+"Seq000603","Ascomycota (phylum)","Unknown","Cellulose","raw",-0.0455891239584153,0.8407,0.939192993630573
+"Seq001900","Ascomycota (phylum)","Unknown","Cellulose","raw",0.0502955690769545,0.8339,0.939192993630573
+"Seq001014","Ascomycota (phylum)","Unknown","Cellulose","raw",0.51313007391191,0.0098,0.300471428571429
+"Seq002144","Mytilinidiaceae (family)","Unknown","Cellulose","raw",0.106201936494036,0.6827,0.877180434782609
+"Seq002490","Sordariomycetes (class)","Unknown","Cellulose","raw",0.205685050724183,0.2252,0.670640625
+"Seq000034","Sordariomycetes (class)","Unknown","Cellulose","raw",0.388902786453561,0.2457,0.670640625
+"Seq000585","Myxotrichaceae (family)","Unknown","Cellulose","raw",0.394104760023156,0.2378,0.670640625
+"Seq000875","GS05 (incertae sedis)","Unknown","Cellulose","raw",0.265194818769397,0.4119,0.728248453608247
+"Seq000021","Ascomycota (phylum)","Unknown","Cellulose","raw",0.334048428543953,0.3112,0.710177777777778
+"Seq000020","Pseudeurotiaceae (family)","Unknown","Cellulose","raw",0.101739130434783,0.6128,0.851941463414634
+"Seq000091","Zoopagales (incertae sedis)","Unknown","Cellulose","raw",0.353913043478261,0.0878,0.606575
+"Seq001470","Mytilinidion sp.","Wood saprotroph","Hemicellulose","raw",0.142168918675278,0.5527,0.821840869565217
+"Seq000060","Mortierella rishikesha","Soil saprotroph","Hemicellulose","raw",0.172385409641551,0.5524,0.821840869565217
+"Seq000051","Umbelopsis isabellina","Soil saprotroph","Hemicellulose","raw",0.388595044379094,0.2259,0.670640625
+"Seq000465","Umbelopsis sp.","Soil saprotroph","Hemicellulose","raw",0.396847948608004,0.1198,0.606575
+"Seq000222","Cryptosporiopsis sp.","Unspecified saprotroph","Hemicellulose","raw",0.0947843238379701,0.6864,0.877180434782609
+"Seq000325","Wilcoxina rehmii","Ectomycorrhizal","Hemicellulose","raw",-0.0475733760681537,0.8028,0.939192993630573
+"Seq000569","Trichothecium sp.","Plant pathogen","Hemicellulose","raw",0.310922279144107,0.3809,0.715757142857143
+"Seq000062","Ilyonectria mors-panacis","Plant pathogen","Hemicellulose","raw",0.0739130434782609,0.7367,0.899826428571429
+"Seq000603","Ascomycota (phylum)","Unknown","Hemicellulose","raw",-0.11759921748364,0.6617,0.877180434782609
+"Seq001900","Ascomycota (phylum)","Unknown","Hemicellulose","raw",-0.0125738922692386,0.9588,0.978723529411765
+"Seq001014","Ascomycota (phylum)","Unknown","Hemicellulose","raw",0.518542838404651,0.0113,0.300471428571429
+"Seq002144","Mytilinidiaceae (family)","Unknown","Hemicellulose","raw",0.0435168910512146,0.8598,0.939192993630573
+"Seq002490","Sordariomycetes (class)","Unknown","Hemicellulose","raw",0.284711412318212,0.1074,0.606575
+"Seq000034","Sordariomycetes (class)","Unknown","Hemicellulose","raw",0.336915781580592,0.3436,0.715757142857143
+"Seq000585","Myxotrichaceae (family)","Unknown","Hemicellulose","raw",0.368501666564575,0.2826,0.710177777777778
+"Seq000875","GS05 (incertae sedis)","Unknown","Hemicellulose","raw",0.236046250327071,0.4571,0.77390198019802
+"Seq000021","Ascomycota (phylum)","Unknown","Hemicellulose","raw",0.245623844517613,0.4772,0.77621214953271
+"Seq000020","Pseudeurotiaceae (family)","Unknown","Hemicellulose","raw",0.0730434782608696,0.7144,0.87886618705036
+"Seq000091","Zoopagales (incertae sedis)","Unknown","Hemicellulose","raw",0.349565217391304,0.1269,0.606575
+"Seq001470","Mytilinidion sp.","Wood saprotroph","Lignin","raw",0.223679098715771,0.3335,0.710177777777778
+"Seq000060","Mortierella rishikesha","Soil saprotroph","Lignin","raw",0.22067137516942,0.4391,0.758445454545455
+"Seq000051","Umbelopsis isabellina","Soil saprotroph","Lignin","raw",0.438828062311026,0.1587,0.670640625
+"Seq000465","Umbelopsis sp.","Soil saprotroph","Lignin","raw",0.435252588795876,0.0836,0.606575
+"Seq000222","Cryptosporiopsis sp.","Unspecified saprotroph","Lignin","raw",0.129166872681155,0.6083,0.851941463414634
+"Seq000325","Wilcoxina rehmii","Ectomycorrhizal","Lignin","raw",0.0101942948717472,0.9577,0.978723529411765
+"Seq000569","Trichothecium sp.","Plant pathogen","Lignin","raw",0.3559110333611,0.3167,0.710177777777778
+"Seq000062","Ilyonectria mors-panacis","Plant pathogen","Lignin","raw",0.162608695652174,0.4453,0.761463
+"Seq000603","Ascomycota (phylum)","Unknown","Lignin","raw",-0.0600947543088202,0.8178,0.939192993630573
+"Seq001900","Ascomycota (phylum)","Unknown","Lignin","raw",0.0783010564038951,0.7602,0.915452112676056
+"Seq001014","Ascomycota (phylum)","Unknown","Lignin","raw",0.501221992027878,0.017,0.363375
+"Seq002144","Mytilinidiaceae (family)","Unknown","Lignin","raw",0.0999852377724336,0.6895,0.877180434782609
+"Seq002490","Sordariomycetes (class)","Unknown","Lignin","raw",0.33126118695579,0.0675,0.606575
+"Seq000034","Sordariomycetes (class)","Unknown","Lignin","raw",0.400899787578093,0.2441,0.670640625
+"Seq000585","Myxotrichaceae (family)","Unknown","Lignin","raw",0.447139739330217,0.1767,0.670640625
+"Seq000875","GS05 (incertae sedis)","Unknown","Lignin","raw",0.341209712942521,0.251,0.670640625
+"Seq000021","Ascomycota (phylum)","Unknown","Lignin","raw",0.283137304407575,0.4131,0.728248453608247
+"Seq000020","Pseudeurotiaceae (family)","Unknown","Lignin","raw",0.138260869565217,0.4835,0.77621214953271
+"Seq000091","Zoopagales (incertae sedis)","Unknown","Lignin","raw",0.332173913043478,0.1268,0.606575
+"Seq001470","Mytilinidion sp.","Wood saprotroph","Chitin","raw",0.210409999639412,0.3793,0.715757142857143
+"Seq000060","Mortierella rishikesha","Soil saprotroph","Chitin","raw",0.23601457916893,0.4004,0.72072
+"Seq000051","Umbelopsis isabellina","Soil saprotroph","Chitin","raw",0.472000810001924,0.1001,0.606575
+"Seq000465","Umbelopsis sp.","Soil saprotroph","Chitin","raw",0.448968531720116,0.0634,0.606575
+"Seq000222","Cryptosporiopsis sp.","Unspecified saprotroph","Chitin","raw",0.159367760178548,0.5193,0.800002702702703
+"Seq000325","Wilcoxina rehmii","Ectomycorrhizal","Chitin","raw",-0.033980982905824,0.8623,0.939192993630573
+"Seq000569","Trichothecium sp.","Plant pathogen","Chitin","raw",0.394901287015827,0.2421,0.670640625
+"Seq000062","Ilyonectria mors-panacis","Plant pathogen","Chitin","raw",0.0869565217391304,0.7055,0.877180434782609
+"Seq000603","Ascomycota (phylum)","Unknown","Chitin","raw",-0.0393724252368132,0.8782,0.948465838509317
+"Seq001900","Ascomycota (phylum)","Unknown","Chitin","raw",0.0771579752885098,0.7687,0.919214685314685
+"Seq001014","Ascomycota (phylum)","Unknown","Chitin","raw",0.577000694926261,9e-04,0.11115
+"Seq002144","Mytilinidiaceae (family)","Unknown","Chitin","raw",0.105683878267236,0.6772,0.877180434782609
+"Seq002490","Sordariomycetes (class)","Unknown","Chitin","raw",0.356159903622402,0.0329,0.606575
+"Seq000034","Sordariomycetes (class)","Unknown","Chitin","raw",0.417895539171179,0.2122,0.670640625
+"Seq000585","Myxotrichaceae (family)","Unknown","Chitin","raw",0.434338192600926,0.2023,0.670640625
+"Seq000875","GS05 (incertae sedis)","Unknown","Chitin","raw",0.286341819404025,0.3622,0.715757142857143
+"Seq000021","Ascomycota (phylum)","Unknown","Chitin","raw",0.334941606160381,0.3171,0.710177777777778
+"Seq000020","Pseudeurotiaceae (family)","Unknown","Chitin","raw",0.0434782608695652,0.8331,0.939192993630573
+"Seq000091","Zoopagales (incertae sedis)","Unknown","Chitin","raw",0.258260869565217,0.2565,0.674792307692308
+"Seq001470","Mytilinidion sp.","Wood saprotroph","Glucans","raw",0.150699053795795,0.5286,0.807058928571428
+"Seq000060","Mortierella rishikesha","Soil saprotroph","Glucans","raw",0.120489278466739,0.6,0.847933884297521
+"Seq000051","Umbelopsis isabellina","Soil saprotroph","Glucans","raw",0.342153197611836,0.1018,0.606575
+"Seq000465","Umbelopsis sp.","Soil saprotroph","Glucans","raw",0.341069780716096,0.0811,0.606575
+"Seq000222","Cryptosporiopsis sp.","Unspecified saprotroph","Glucans","raw",0.157044614986441,0.4709,0.77621214953271
+"Seq000325","Wilcoxina rehmii","Ectomycorrhizal","Glucans","raw",0.00291265567764206,0.9921,0.9921
+"Seq000569","Trichothecium sp.","Plant pathogen","Glucans","raw",0.263934024739692,0.2606,0.675190909090909
+"Seq000062","Ilyonectria mors-panacis","Plant pathogen","Glucans","raw",0.0217391304347826,0.914,0.964777777777778
+"Seq000603","Ascomycota (phylum)","Unknown","Glucans","raw",-0.0543961138140183,0.8485,0.939192993630573
+"Seq001900","Ascomycota (phylum)","Unknown","Glucans","raw",0.0325778117884819,0.8892,0.948465838509317
+"Seq001014","Ascomycota (phylum)","Unknown","Glucans","raw",0.57158793043352,0.0022,0.1254
+"Seq002144","Mytilinidiaceae (family)","Unknown","Glucans","raw",0.08910601500963,0.7064,0.877180434782609
+"Seq002490","Sordariomycetes (class)","Unknown","Glucans","raw",0.254399931158858,0.1277,0.606575
+"Seq000034","Sordariomycetes (class)","Unknown","Glucans","raw",0.309922529050396,0.1798,0.670640625
+"Seq000585","Myxotrichaceae (family)","Unknown","Glucans","raw",0.301750744333275,0.2483,0.670640625
+"Seq000875","GS05 (incertae sedis)","Unknown","Glucans","raw",0.211470006346286,0.3696,0.715757142857143
+"Seq000021","Ascomycota (phylum)","Unknown","Glucans","raw",0.205430851778367,0.3641,0.715757142857143
+"Seq000020","Pseudeurotiaceae (family)","Unknown","Glucans","raw",0.00695652173913043,0.973,0.978723529411765
+"Seq000091","Zoopagales (incertae sedis)","Unknown","Glucans","raw",0.357391304347826,0.1464,0.641907692307692
+"Seq001470","Mytilinidion sp.","Wood saprotroph","Total CAZy","partial (AM basal area)",-0.192522907015359,0.418,0.867972413793103
+"Seq000060","Mortierella rishikesha","Soil saprotroph","Total CAZy","partial (AM basal area)",-0.00197056972332516,0.9921,0.997935882352941
+"Seq000051","Umbelopsis isabellina","Soil saprotroph","Total CAZy","partial (AM basal area)",0.25571319755783,0.2102,0.665983928571429
+"Seq000465","Umbelopsis sp.","Soil saprotroph","Total CAZy","partial (AM basal area)",0.206699938401374,0.2934,0.716032394366197
+"Seq000222","Cryptosporiopsis sp.","Unspecified saprotroph","Total CAZy","partial (AM basal area)",-0.329173861368979,0.1958,0.665983928571429
+"Seq000325","Wilcoxina rehmii","Ectomycorrhizal","Total CAZy","partial (AM basal area)",-0.500296858745184,0.0175,0.3357
+"Seq000569","Trichothecium sp.","Plant pathogen","Total CAZy","partial (AM basal area)",-0.0289266553602909,0.8803,0.956557317073171
+"Seq000062","Ilyonectria mors-panacis","Plant pathogen","Total CAZy","partial (AM basal area)",-0.26248091679041,0.1773,0.665983928571429
+"Seq000603","Ascomycota (phylum)","Unknown","Total CAZy","partial (AM basal area)",-0.547620083601268,0.0269,0.3357
+"Seq001900","Ascomycota (phylum)","Unknown","Total CAZy","partial (AM basal area)",-0.514066487727818,0.0196,0.3357
+"Seq001014","Ascomycota (phylum)","Unknown","Total CAZy","partial (AM basal area)",0.234312555986383,0.2973,0.716032394366197
+"Seq002144","Mytilinidiaceae (family)","Unknown","Total CAZy","partial (AM basal area)",-0.295518722633473,0.2408,0.68934375
+"Seq002490","Sordariomycetes (class)","Unknown","Total CAZy","partial (AM basal area)",-0.0790562844508516,0.6927,0.956557317073171
+"Seq000034","Sordariomycetes (class)","Unknown","Total CAZy","partial (AM basal area)",0.143639098537044,0.4783,0.8838
+"Seq000585","Myxotrichaceae (family)","Unknown","Total CAZy","partial (AM basal area)",0.0726421674054316,0.7902,0.956557317073171
+"Seq000875","GS05 (incertae sedis)","Unknown","Total CAZy","partial (AM basal area)",-0.0319581608633395,0.8681,0.956557317073171
+"Seq000021","Ascomycota (phylum)","Unknown","Total CAZy","partial (AM basal area)",0.0437043926812562,0.8447,0.956557317073171
+"Seq000020","Pseudeurotiaceae (family)","Unknown","Total CAZy","partial (AM basal area)",-0.228599757087817,0.258,0.68934375
+"Seq000091","Zoopagales (incertae sedis)","Unknown","Total CAZy","partial (AM basal area)",0.0737730336777919,0.7871,0.956557317073171
+"Seq001470","Mytilinidion sp.","Wood saprotroph","Plant biomass","partial (AM basal area)",-0.160908075190233,0.5027,0.894136082474227
+"Seq000060","Mortierella rishikesha","Soil saprotroph","Plant biomass","partial (AM basal area)",-0.0534015130066182,0.7913,0.956557317073171
+"Seq000051","Umbelopsis isabellina","Soil saprotroph","Plant biomass","partial (AM basal area)",0.213715096442573,0.2482,0.68934375
+"Seq000465","Umbelopsis sp.","Soil saprotroph","Plant biomass","partial (AM basal area)",0.145829874523106,0.4491,0.872663736263736
+"Seq000222","Cryptosporiopsis sp.","Unspecified saprotroph","Plant biomass","partial (AM basal area)",-0.381038306843244,0.1158,0.600942857142857
+"Seq000325","Wilcoxina rehmii","Ectomycorrhizal","Plant biomass","partial (AM basal area)",-0.483022225158652,0.014,0.3357
+"Seq000569","Trichothecium sp.","Plant pathogen","Plant biomass","partial (AM basal area)",-0.0325927416603966,0.8523,0.956557317073171
+"Seq000062","Ilyonectria mors-panacis","Plant pathogen","Plant biomass","partial (AM basal area)",-0.225294719617908,0.245,0.68934375
+"Seq000603","Ascomycota (phylum)","Unknown","Plant biomass","partial (AM basal area)",-0.527324639585266,0.0313,0.3357
+"Seq001900","Ascomycota (phylum)","Unknown","Plant biomass","partial (AM basal area)",-0.462116227731641,0.0326,0.3357
+"Seq001014","Ascomycota (phylum)","Unknown","Plant biomass","partial (AM basal area)",0.193867939924463,0.3944,0.853701265822785
+"Seq002144","Mytilinidiaceae (family)","Unknown","Plant biomass","partial (AM basal area)",-0.330159453108819,0.1599,0.665983928571429
+"Seq002490","Sordariomycetes (class)","Unknown","Plant biomass","partial (AM basal area)",-0.0684552811244359,0.7368,0.956557317073171
+"Seq000034","Sordariomycetes (class)","Unknown","Plant biomass","partial (AM basal area)",0.112317762374113,0.5427,0.928017
+"Seq000585","Myxotrichaceae (family)","Unknown","Plant biomass","partial (AM basal area)",0.0857090539761486,0.7437,0.956557317073171
+"Seq000875","GS05 (incertae sedis)","Unknown","Plant biomass","partial (AM basal area)",-0.021527139301868,0.9094,0.956557317073171
+"Seq000021","Ascomycota (phylum)","Unknown","Plant biomass","partial (AM basal area)",-0.0058665573423039,0.9759,0.997935882352941
+"Seq000020","Pseudeurotiaceae (family)","Unknown","Plant biomass","partial (AM basal area)",-0.21495860145575,0.3087,0.717968918918919
+"Seq000091","Zoopagales (incertae sedis)","Unknown","Plant biomass","partial (AM basal area)",0.0788385046086719,0.7689,0.956557317073171
+"Seq001470","Mytilinidion sp.","Wood saprotroph","Fungal biomass","partial (AM basal area)",-0.131024920493439,0.5954,0.956557317073171
+"Seq000060","Mortierella rishikesha","Soil saprotroph","Fungal biomass","partial (AM basal area)",-0.000203478812581241,0.9991,0.9991
+"Seq000051","Umbelopsis isabellina","Soil saprotroph","Fungal biomass","partial (AM basal area)",0.236205891323475,0.2461,0.68934375
+"Seq000465","Umbelopsis sp.","Soil saprotroph","Fungal biomass","partial (AM basal area)",0.159832529101548,0.4371,0.867972413793103
+"Seq000222","Cryptosporiopsis sp.","Unspecified saprotroph","Fungal biomass","partial (AM basal area)",-0.302117656432649,0.2181,0.665983928571429
+"Seq000325","Wilcoxina rehmii","Ectomycorrhizal","Fungal biomass","partial (AM basal area)",-0.467764766870165,0.0117,0.3357
+"Seq000569","Trichothecium sp.","Plant pathogen","Fungal biomass","partial (AM basal area)",0.055847571926369,0.7589,0.956557317073171
+"Seq000062","Ilyonectria mors-panacis","Plant pathogen","Fungal biomass","partial (AM basal area)",-0.240190953174643,0.2004,0.665983928571429
+"Seq000603","Ascomycota (phylum)","Unknown","Fungal biomass","partial (AM basal area)",-0.4678616354756,0.0615,0.456
+"Seq001900","Ascomycota (phylum)","Unknown","Fungal biomass","partial (AM basal area)",-0.396281305902417,0.0711,0.467619230769231
+"Seq001014","Ascomycota (phylum)","Unknown","Fungal biomass","partial (AM basal area)",0.331591681345073,0.1202,0.600942857142857
+"Seq002144","Mytilinidiaceae (family)","Unknown","Fungal biomass","partial (AM basal area)",-0.289403085069961,0.2376,0.68934375
+"Seq002490","Sordariomycetes (class)","Unknown","Fungal biomass","partial (AM basal area)",0.0325213084482523,0.85,0.956557317073171
+"Seq000034","Sordariomycetes (class)","Unknown","Fungal biomass","partial (AM basal area)",0.136135461111186,0.491,0.8838
+"Seq000585","Myxotrichaceae (family)","Unknown","Fungal biomass","partial (AM basal area)",0.0836791552131635,0.7546,0.956557317073171
+"Seq000875","GS05 (incertae sedis)","Unknown","Fungal biomass","partial (AM basal area)",-0.0319381361646864,0.8587,0.956557317073171
+"Seq000021","Ascomycota (phylum)","Unknown","Fungal biomass","partial (AM basal area)",0.0374899366648446,0.8636,0.956557317073171
+"Seq000020","Pseudeurotiaceae (family)","Unknown","Fungal biomass","partial (AM basal area)",-0.266791368021292,0.1724,0.665983928571429
+"Seq000091","Zoopagales (incertae sedis)","Unknown","Fungal biomass","partial (AM basal area)",0.0307188809031731,0.9043,0.956557317073171
+"Seq001470","Mytilinidion sp.","Wood saprotroph","Bacterial biomass (peptidoglycan)","partial (AM basal area)",-0.0293548653050264,0.9039,0.956557317073171
+"Seq000060","Mortierella rishikesha","Soil saprotroph","Bacterial biomass (peptidoglycan)","partial (AM basal area)",0.117635815784367,0.614,0.956557317073171
+"Seq000051","Umbelopsis isabellina","Soil saprotroph","Bacterial biomass (peptidoglycan)","partial (AM basal area)",0.0401165699552242,0.8112,0.956557317073171
+"Seq000465","Umbelopsis sp.","Soil saprotroph","Bacterial biomass (peptidoglycan)","partial (AM basal area)",0.0364865688535457,0.8241,0.956557317073171
+"Seq000222","Cryptosporiopsis sp.","Unspecified saprotroph","Bacterial biomass (peptidoglycan)","partial (AM basal area)",-0.361141842201031,0.1287,0.605894594594595
+"Seq000325","Wilcoxina rehmii","Ectomycorrhizal","Bacterial biomass (peptidoglycan)","partial (AM basal area)",-0.403992824410548,0.0328,0.3357
+"Seq000569","Trichothecium sp.","Plant pathogen","Bacterial biomass (peptidoglycan)","partial (AM basal area)",0.22219229976417,0.3101,0.717968918918919
+"Seq000062","Ilyonectria mors-panacis","Plant pathogen","Bacterial biomass (peptidoglycan)","partial (AM basal area)",0.0696404820801696,0.7257,0.956557317073171
+"Seq000603","Ascomycota (phylum)","Unknown","Bacterial biomass (peptidoglycan)","partial (AM basal area)",-0.434111845425505,0.064,0.456
+"Seq001900","Ascomycota (phylum)","Unknown","Bacterial biomass (peptidoglycan)","partial (AM basal area)",-0.238463742902354,0.2083,0.665983928571429
+"Seq001014","Ascomycota (phylum)","Unknown","Bacterial biomass (peptidoglycan)","partial (AM basal area)",0.0766944383856901,0.7543,0.956557317073171
+"Seq002144","Mytilinidiaceae (family)","Unknown","Bacterial biomass (peptidoglycan)","partial (AM basal area)",-0.35609176044594,0.0564,0.456
+"Seq002490","Sordariomycetes (class)","Unknown","Bacterial biomass (peptidoglycan)","partial (AM basal area)",0.147848898136175,0.4892,0.8838
+"Seq000034","Sordariomycetes (class)","Unknown","Bacterial biomass (peptidoglycan)","partial (AM basal area)",0.00462522538505848,0.979,0.997935882352941
+"Seq000585","Myxotrichaceae (family)","Unknown","Bacterial biomass (peptidoglycan)","partial (AM basal area)",0.131345087385298,0.568,0.956557317073171
+"Seq000875","GS05 (incertae sedis)","Unknown","Bacterial biomass (peptidoglycan)","partial (AM basal area)",0.125201769099541,0.5873,0.956557317073171
+"Seq000021","Ascomycota (phylum)","Unknown","Bacterial biomass (peptidoglycan)","partial (AM basal area)",-0.0619153679020102,0.7366,0.956557317073171
+"Seq000020","Pseudeurotiaceae (family)","Unknown","Bacterial biomass (peptidoglycan)","partial (AM basal area)",0.0912916654365668,0.6319,0.956557317073171
+"Seq000091","Zoopagales (incertae sedis)","Unknown","Bacterial biomass (peptidoglycan)","partial (AM basal area)",0.169610936831271,0.5202,0.907695918367347
+"Seq001470","Mytilinidion sp.","Wood saprotroph","Cellulose","partial (AM basal area)",-0.250423124214098,0.2788,0.710907352941176
+"Seq000060","Mortierella rishikesha","Soil saprotroph","Cellulose","partial (AM basal area)",-0.0282593258151988,0.8814,0.956557317073171
+"Seq000051","Umbelopsis isabellina","Soil saprotroph","Cellulose","partial (AM basal area)",0.222939449342982,0.2571,0.68934375
+"Seq000465","Umbelopsis sp.","Soil saprotroph","Cellulose","partial (AM basal area)",0.145721968752123,0.4643,0.872663736263736
+"Seq000222","Cryptosporiopsis sp.","Unspecified saprotroph","Cellulose","partial (AM basal area)",-0.371095043649628,0.1311,0.605894594594595
+"Seq000325","Wilcoxina rehmii","Ectomycorrhizal","Cellulose","partial (AM basal area)",-0.470139031647117,0.0189,0.3357
+"Seq000569","Trichothecium sp.","Plant pathogen","Cellulose","partial (AM basal area)",-0.0424324028198004,0.8091,0.956557317073171
+"Seq000062","Ilyonectria mors-panacis","Plant pathogen","Cellulose","partial (AM basal area)",-0.255859917321279,0.199,0.665983928571429
+"Seq000603","Ascomycota (phylum)","Unknown","Cellulose","partial (AM basal area)",-0.519356768352953,0.036,0.3357
+"Seq001900","Ascomycota (phylum)","Unknown","Cellulose","partial (AM basal area)",-0.49089640919975,0.0239,0.3357
+"Seq001014","Ascomycota (phylum)","Unknown","Cellulose","partial (AM basal area)",0.181336807393721,0.4154,0.867972413793103
+"Seq002144","Mytilinidiaceae (family)","Unknown","Cellulose","partial (AM basal area)",-0.320379752460878,0.1865,0.665983928571429
+"Seq002490","Sordariomycetes (class)","Unknown","Cellulose","partial (AM basal area)",-0.168953550455081,0.423,0.867972413793103
+"Seq000034","Sordariomycetes (class)","Unknown","Cellulose","partial (AM basal area)",0.0871153880365214,0.658,0.956557317073171
+"Seq000585","Myxotrichaceae (family)","Unknown","Cellulose","partial (AM basal area)",0.0335341041194522,0.883,0.956557317073171
+"Seq000875","GS05 (incertae sedis)","Unknown","Cellulose","partial (AM basal area)",-0.0879803764657254,0.6491,0.956557317073171
+"Seq000021","Ascomycota (phylum)","Unknown","Cellulose","partial (AM basal area)",0.0399968009192397,0.8423,0.956557317073171
+"Seq000020","Pseudeurotiaceae (family)","Unknown","Cellulose","partial (AM basal area)",-0.2158931868052,0.2769,0.710907352941176
+"Seq000091","Zoopagales (incertae sedis)","Unknown","Cellulose","partial (AM basal area)",0.0711961568551802,0.7934,0.956557317073171
+"Seq001470","Mytilinidion sp.","Wood saprotroph","Hemicellulose","partial (AM basal area)",-0.208646258540057,0.4044,0.864405
+"Seq000060","Mortierella rishikesha","Soil saprotroph","Hemicellulose","partial (AM basal area)",-0.0771874467125986,0.7083,0.956557317073171
+"Seq000051","Umbelopsis isabellina","Soil saprotroph","Hemicellulose","partial (AM basal area)",0.151560677607647,0.3865,0.847326923076923
+"Seq000465","Umbelopsis sp.","Soil saprotroph","Hemicellulose","partial (AM basal area)",0.128456510570314,0.4849,0.8838
+"Seq000222","Cryptosporiopsis sp.","Unspecified saprotroph","Hemicellulose","partial (AM basal area)",-0.400683248136235,0.1212,0.600942857142857
+"Seq000325","Wilcoxina rehmii","Ectomycorrhizal","Hemicellulose","partial (AM basal area)",-0.499741961723665,0.0126,0.3357
+"Seq000569","Trichothecium sp.","Plant pathogen","Hemicellulose","partial (AM basal area)",-0.0647458550142054,0.7123,0.956557317073171
+"Seq000062","Ilyonectria mors-panacis","Plant pathogen","Hemicellulose","partial (AM basal area)",-0.25613467095948,0.1834,0.665983928571429
+"Seq000603","Ascomycota (phylum)","Unknown","Hemicellulose","partial (AM basal area)",-0.572851226989186,0.0256,0.3357
+"Seq001900","Ascomycota (phylum)","Unknown","Hemicellulose","partial (AM basal area)",-0.531879360783144,0.0142,0.3357
+"Seq001014","Ascomycota (phylum)","Unknown","Hemicellulose","partial (AM basal area)",0.240460415563239,0.2827,0.710907352941176
+"Seq002144","Mytilinidiaceae (family)","Unknown","Hemicellulose","partial (AM basal area)",-0.366363211479429,0.1467,0.66015
+"Seq002490","Sordariomycetes (class)","Unknown","Hemicellulose","partial (AM basal area)",-0.0167132053409144,0.9366,0.970658181818182
+"Seq000034","Sordariomycetes (class)","Unknown","Hemicellulose","partial (AM basal area)",0.0448578386326159,0.8024,0.956557317073171
+"Seq000585","Myxotrichaceae (family)","Unknown","Hemicellulose","partial (AM basal area)",0.0362214620134064,0.8928,0.956557317073171
+"Seq000875","GS05 (incertae sedis)","Unknown","Hemicellulose","partial (AM basal area)",-0.0924581131445986,0.65,0.956557317073171
+"Seq000021","Ascomycota (phylum)","Unknown","Hemicellulose","partial (AM basal area)",-0.0528952665568267,0.7943,0.956557317073171
+"Seq000020","Pseudeurotiaceae (family)","Unknown","Hemicellulose","partial (AM basal area)",-0.221714750747891,0.2938,0.716032394366197
+"Seq000091","Zoopagales (incertae sedis)","Unknown","Hemicellulose","partial (AM basal area)",0.0947792647835932,0.7365,0.956557317073171
+"Seq001470","Mytilinidion sp.","Wood saprotroph","Lignin","partial (AM basal area)",-0.115062903030771,0.6379,0.956557317073171
+"Seq000060","Mortierella rishikesha","Soil saprotroph","Lignin","partial (AM basal area)",-0.0292523693669616,0.8914,0.956557317073171
+"Seq000051","Umbelopsis isabellina","Soil saprotroph","Lignin","partial (AM basal area)",0.206253381972579,0.2159,0.665983928571429
+"Seq000465","Umbelopsis sp.","Soil saprotroph","Lignin","partial (AM basal area)",0.165752777777032,0.3322,0.757416
+"Seq000222","Cryptosporiopsis sp.","Unspecified saprotroph","Lignin","partial (AM basal area)",-0.378991723620353,0.1183,0.600942857142857
+"Seq000325","Wilcoxina rehmii","Ectomycorrhizal","Lignin","partial (AM basal area)",-0.444980272372726,0.0224,0.3357
+"Seq000569","Trichothecium sp.","Plant pathogen","Lignin","partial (AM basal area)",-0.0198510183243374,0.9138,0.956557317073171
+"Seq000062","Ilyonectria mors-panacis","Plant pathogen","Lignin","partial (AM basal area)",-0.155622956977612,0.4306,0.867972413793103
+"Seq000603","Ascomycota (phylum)","Unknown","Lignin","partial (AM basal area)",-0.520191833263135,0.0373,0.3357
+"Seq001900","Ascomycota (phylum)","Unknown","Lignin","partial (AM basal area)",-0.423892033850414,0.0589,0.456
+"Seq001014","Ascomycota (phylum)","Unknown","Lignin","partial (AM basal area)",0.180148695948816,0.4612,0.872663736263736
+"Seq002144","Mytilinidiaceae (family)","Unknown","Lignin","partial (AM basal area)",-0.311226046568153,0.1805,0.665983928571429
+"Seq002490","Sordariomycetes (class)","Unknown","Lignin","partial (AM basal area)",0.0299887691830091,0.8882,0.956557317073171
+"Seq000034","Sordariomycetes (class)","Unknown","Lignin","partial (AM basal area)",0.118603951668171,0.5072,0.894136082474227
+"Seq000585","Myxotrichaceae (family)","Unknown","Lignin","partial (AM basal area)",0.137000615108437,0.593,0.956557317073171
+"Seq000875","GS05 (incertae sedis)","Unknown","Lignin","partial (AM basal area)",0.0388677066551314,0.8498,0.956557317073171
+"Seq000021","Ascomycota (phylum)","Unknown","Lignin","partial (AM basal area)",-0.0198171825402527,0.9174,0.956557317073171
+"Seq000020","Pseudeurotiaceae (family)","Unknown","Lignin","partial (AM basal area)",-0.153635514786857,0.4644,0.872663736263736
+"Seq000091","Zoopagales (incertae sedis)","Unknown","Lignin","partial (AM basal area)",0.0524981551181387,0.8567,0.956557317073171
+"Seq001470","Mytilinidion sp.","Wood saprotroph","Chitin","partial (AM basal area)",-0.113690568356078,0.6496,0.956557317073171
+"Seq000060","Mortierella rishikesha","Soil saprotroph","Chitin","partial (AM basal area)",0.0047510495487213,0.9846,0.997935882352941
+"Seq000051","Umbelopsis isabellina","Soil saprotroph","Chitin","partial (AM basal area)",0.266565982016412,0.2026,0.665983928571429
+"Seq000465","Umbelopsis sp.","Soil saprotroph","Chitin","partial (AM basal area)",0.203465821213632,0.3107,0.717968918918919
+"Seq000222","Cryptosporiopsis sp.","Unspecified saprotroph","Chitin","partial (AM basal area)",-0.300170899406363,0.2501,0.68934375
+"Seq000325","Wilcoxina rehmii","Ectomycorrhizal","Chitin","partial (AM basal area)",-0.482237288186259,0.0115,0.3357
+"Seq000569","Trichothecium sp.","Plant pathogen","Chitin","partial (AM basal area)",0.0686007164913286,0.7316,0.956557317073171
+"Seq000062","Ilyonectria mors-panacis","Plant pathogen","Chitin","partial (AM basal area)",-0.239949742139816,0.1925,0.665983928571429
+"Seq000603","Ascomycota (phylum)","Unknown","Chitin","partial (AM basal area)",-0.464425201800176,0.0691,0.467619230769231
+"Seq001900","Ascomycota (phylum)","Unknown","Chitin","partial (AM basal area)",-0.395972537590074,0.0857,0.523382142857143
+"Seq001014","Ascomycota (phylum)","Unknown","Chitin","partial (AM basal area)",0.342207814886448,0.1119,0.600942857142857
+"Seq002144","Mytilinidiaceae (family)","Unknown","Chitin","partial (AM basal area)",-0.278889393551833,0.2678,0.70452
+"Seq002490","Sordariomycetes (class)","Unknown","Chitin","partial (AM basal area)",0.08413170268479,0.5917,0.956557317073171
+"Seq000034","Sordariomycetes (class)","Unknown","Chitin","partial (AM basal area)",0.161421442957728,0.4416,0.867972413793103
+"Seq000585","Myxotrichaceae (family)","Unknown","Chitin","partial (AM basal area)",0.139014641180238,0.6128,0.956557317073171
+"Seq000875","GS05 (incertae sedis)","Unknown","Chitin","partial (AM basal area)",-0.021529850143501,0.9094,0.956557317073171
+"Seq000021","Ascomycota (phylum)","Unknown","Chitin","partial (AM basal area)",0.0708247820353243,0.7576,0.956557317073171
+"Seq000020","Pseudeurotiaceae (family)","Unknown","Chitin","partial (AM basal area)",-0.262109279326419,0.1988,0.665983928571429
+"Seq000091","Zoopagales (incertae sedis)","Unknown","Chitin","partial (AM basal area)",-0.0340287784383773,0.8978,0.956557317073171
+"Seq001470","Mytilinidion sp.","Wood saprotroph","Glucans","partial (AM basal area)",-0.204849179080263,0.3771,0.837455844155844
+"Seq000060","Mortierella rishikesha","Soil saprotroph","Glucans","partial (AM basal area)",-0.150950412546541,0.5257,0.908027272727273
+"Seq000051","Umbelopsis isabellina","Soil saprotroph","Glucans","partial (AM basal area)",0.080754479358481,0.682,0.956557317073171
+"Seq000465","Umbelopsis sp.","Soil saprotroph","Glucans","partial (AM basal area)",0.0392337728928615,0.8532,0.956557317073171
+"Seq000222","Cryptosporiopsis sp.","Unspecified saprotroph","Glucans","partial (AM basal area)",-0.312965232922579,0.1801,0.665983928571429
+"Seq000325","Wilcoxina rehmii","Ectomycorrhizal","Glucans","partial (AM basal area)",-0.437121987367578,0.035,0.3357
+"Seq000569","Trichothecium sp.","Plant pathogen","Glucans","partial (AM basal area)",-0.151015407037853,0.3762,0.837455844155844
+"Seq000062","Ilyonectria mors-panacis","Plant pathogen","Glucans","partial (AM basal area)",-0.335040508103742,0.0755,0.478166666666667
+"Seq000603","Ascomycota (phylum)","Unknown","Glucans","partial (AM basal area)",-0.493619921191205,0.0403,0.344565
+"Seq001900","Ascomycota (phylum)","Unknown","Glucans","partial (AM basal area)",-0.474013663650644,0.0288,0.3357
+"Seq001014","Ascomycota (phylum)","Unknown","Glucans","partial (AM basal area)",0.324810487795778,0.1036,0.600942857142857
+"Seq002144","Mytilinidiaceae (family)","Unknown","Glucans","partial (AM basal area)",-0.310117114288587,0.2151,0.665983928571429
+"Seq002490","Sordariomycetes (class)","Unknown","Glucans","partial (AM basal area)",-0.0677619617943528,0.7003,0.956557317073171
+"Seq000034","Sordariomycetes (class)","Unknown","Glucans","partial (AM basal area)",-0.00211377937514975,0.9902,0.997935882352941
+"Seq000585","Myxotrichaceae (family)","Unknown","Glucans","partial (AM basal area)",-0.0796499110634925,0.7893,0.956557317073171
+"Seq000875","GS05 (incertae sedis)","Unknown","Glucans","partial (AM basal area)",-0.136099448449151,0.4413,0.867972413793103
+"Seq000021","Ascomycota (phylum)","Unknown","Glucans","partial (AM basal area)",-0.116658190079488,0.6421,0.956557317073171
+"Seq000020","Pseudeurotiaceae (family)","Unknown","Glucans","partial (AM basal area)",-0.316227758936166,0.123,0.600942857142857
+"Seq000091","Zoopagales (incertae sedis)","Unknown","Glucans","partial (AM basal area)",0.0995430945269096,0.7022,0.956557317073171

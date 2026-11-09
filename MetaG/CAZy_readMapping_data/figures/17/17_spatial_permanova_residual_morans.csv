@@ -1,0 +1,29 @@
+"response","model","residual","moran_I","expected","p","mantel_r"
+"Total CAZy","Unrestricted","model residuals",-0.0968964730434277,-0.057815316108708,0.654,NA
+"Plant Biomass","Unrestricted","model residuals",-0.0925753024463526,-0.057815316108708,0.7036,NA
+"Fungal Biomass","Unrestricted","model residuals",-0.0926236825403659,-0.057815316108708,0.7032,NA
+"Bacterial Biomass","Unrestricted","model residuals",-0.108367395183535,-0.057815316108708,0.5172,NA
+"Cellulose","Unrestricted","model residuals",-0.0907718928955734,-0.057815316108708,0.7242,NA
+"Hemicellulose","Unrestricted","model residuals",-0.0839014248869526,-0.057815316108708,0.804,NA
+"Lignin","Unrestricted","model residuals",-0.0894723561618399,-0.057815316108708,0.74,NA
+"Chitin","Unrestricted","model residuals",-0.0924999545445812,-0.057815316108708,0.7046,NA
+"Glucans","Unrestricted","model residuals",-0.0703463634538233,-0.057815316108708,0.957,NA
+"Peptidoglycan","Unrestricted","model residuals",-0.108367395183535,-0.057815316108708,0.5172,NA
+"CAZyme composition","Unrestricted","residual axis 1",-0.12017568775745,-0.057815316108708,0.3938,NA
+"CAZyme composition","Unrestricted","residual axis 2",-0.0337724594926309,-0.057815316108708,0.666,NA
+"CAZyme composition","Unrestricted","residual axis 3",-0.0864372760752095,-0.057815316108708,0.7764,NA
+"CAZyme composition","Unrestricted","Mantel: residual vs. geographic distance",NA,NA,0.7598,-0.0598331414819802
+"Total CAZy","Stand first","model residuals",-0.186811351260707,-0.192191706668031,0.8356,NA
+"Plant Biomass","Stand first","model residuals",-0.187551322448637,-0.192191706668031,0.8576,NA
+"Fungal Biomass","Stand first","model residuals",-0.197765211799661,-0.192191706668031,0.8364,NA
+"Bacterial Biomass","Stand first","model residuals",-0.178707285028114,-0.192191706668031,0.6118,NA
+"Cellulose","Stand first","model residuals",-0.183783411223296,-0.192191706668031,0.7432,NA
+"Hemicellulose","Stand first","model residuals",-0.189497293765864,-0.192191706668031,0.9182,NA
+"Lignin","Stand first","model residuals",-0.182854408613269,-0.192191706668031,0.7188,NA
+"Chitin","Stand first","model residuals",-0.194736648997052,-0.192191706668031,0.9266,NA
+"Glucans","Stand first","model residuals",-0.204337675826306,-0.192191706668031,0.655,NA
+"Peptidoglycan","Stand first","model residuals",-0.178707285028114,-0.192191706668031,0.6118,NA
+"CAZyme composition","Stand first","residual axis 1",-0.188219861048097,-0.192191706668031,0.8824,NA
+"CAZyme composition","Stand first","residual axis 2",-0.215459177690989,-0.192191706668031,0.3832,NA
+"CAZyme composition","Stand first","residual axis 3",-0.172909491441574,-0.192191706668031,0.4662,NA
+"CAZyme composition","Stand first","Mantel: residual vs. geographic distance",NA,NA,0.943,-0.115875626116808

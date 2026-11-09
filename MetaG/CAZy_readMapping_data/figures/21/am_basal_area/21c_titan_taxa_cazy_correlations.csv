@@ -1,0 +1,35 @@
+"OTU_ID","display","phylum","order","trait","direction","change_point","rho_cazy","p_rho_cazy","q_rho_cazy","partial_rho_cazy","p_partial_cazy","q_partial_cazy"
+"Seq001470","Mytilinidion sp.","Ascomycota","Mytilinidiales","Wood saprotroph","Z- (decreaser)",6.109275,0.198088693354221,0.3688,0.576669565217391,-0.192522907015359,0.4188,0.678057142857143
+"Seq000060","Mortierella rishikesha","Mortierellomycota","Mortierellales","Soil saprotroph","Z- (decreaser)",4.8491875,0.260383197285799,0.3901,0.576669565217391,-0.00197056972332516,0.993,0.993
+"Seq000051","Umbelopsis isabellina","Mucoromycota","Umbelopsidales","Soil saprotroph","Z- (decreaser)",5.257975,0.490956665825294,0.1028,0.3026,0.25571319755783,0.2133,0.584233333333333
+"Seq000465","Umbelopsis sp.","Mucoromycota","Umbelopsidales","Soil saprotroph","Z- (decreaser)",6.7655875,0.48371558712819,0.0533,0.281714285714286,0.206699938401374,0.2992,0.584233333333333
+"Seq000222","Cryptosporiopsis sp.","Ascomycota","Helotiales","Unspecified saprotroph","Z- (decreaser)",6.109275,0.195144196136997,0.4659,0.633624,-0.329173861368979,0.2006,0.584233333333333
+"Seq000325","Wilcoxina rehmii","Ascomycota","Pezizales","Ectomycorrhizal","Z- (decreaser)",6.109275,0.00825252441998584,0.9652,0.9652,-0.500296858745184,0.0174,0.324133333333333
+"Seq000569","Trichothecium sp.","Ascomycota","Hypocreales","Plant pathogen","Z- (decreaser)",4.6048875,0.379905035610163,0.3131,0.576669565217391,-0.0289266553602909,0.883,0.9381875
+"Seq000062","Ilyonectria mors-panacis","Ascomycota","Hypocreales","Plant pathogen","Z- (decreaser)",9.699975,0.11304347826087,0.6225,0.729827586206897,-0.26248091679041,0.177,0.584233333333333
+"Seq000603","Ascomycota (phylum)","Ascomycota","Unassigned","Unknown","Z- (decreaser)",4.8491875,-0.0429988328244145,0.8527,0.878539393939394,-0.547620083601268,0.0286,0.324133333333333
+"Seq001900","Ascomycota (phylum)","Ascomycota","Unassigned","Unknown","Z- (decreaser)",4.8491875,0.0588686774423445,0.8191,0.878539393939394,-0.514066487727818,0.0214,0.324133333333333
+"Seq001014","Ascomycota (phylum)","Ascomycota","Unassigned","Unknown","Z- (decreaser)",5.70575,0.55859729565094,0.0065,0.1853,0.234312555986383,0.2951,0.584233333333333
+"Seq002144","Mytilinidiaceae (family)","Ascomycota","Mytilinidiales","Unknown","Z- (decreaser)",6.109275,0.141947954143248,0.5935,0.720678571428571,-0.295518722633473,0.2392,0.584233333333333
+"Seq002490","Sordariomycetes (class)","Ascomycota","Unassigned","Unknown","Z- (decreaser)",6.109275,0.282546306521115,0.1068,0.3026,-0.0790562844508516,0.6855,0.863222222222222
+"Seq000034","Sordariomycetes (class)","Ascomycota","Unassigned","Unknown","Z- (decreaser)",6.7655875,0.43989004123282,0.2089,0.480986666666667,0.143639098537044,0.481,0.71104347826087
+"Seq000585","Myxotrichaceae (family)","Ascomycota","Helotiales","Unknown","Z- (decreaser)",6.7655875,0.434338192600926,0.2122,0.480986666666667,0.0726421674054316,0.7834,0.918468965517241
+"Seq000875","GS05 (incertae sedis)","Rozellomycota","GS05","Unknown","Z- (decreaser)",6.7655875,0.318348090634814,0.333,0.576669565217391,-0.0319581608633395,0.8702,0.9381875
+"Seq000021","Ascomycota (phylum)","Ascomycota","Unassigned","Unknown","Z- (decreaser)",7.3172375,0.350125625639651,0.3324,0.576669565217391,0.0437043926812562,0.8446,0.9381875
+"Seq000020","Pseudeurotiaceae (family)","Ascomycota","Thelebolales","Unknown","Z- (decreaser)",9.5148,0.107826086956522,0.5902,0.720678571428571,-0.228599757087817,0.2467,0.584233333333333
+"Seq000091","Zoopagales (incertae sedis)","Zoopagomycota","Zoopagales","Unknown","Z- (decreaser)",12.525975,0.368695652173913,0.0783,0.3026,0.0737730336777919,0.7816,0.918468965517241
+"Seq000122","Mortierella tsukubaensis","Mortierellomycota","Mortierellales","Soil saprotroph","Z+ (increaser)",4.6048875,-0.410434782608696,0.2116,0.480986666666667,-0.11101533219971,0.6601,0.863207692307692
+"Seq000024","Mortierella sp.","Mortierellomycota","Mortierellales","Soil saprotroph","Z+ (increaser)",5.257975,-0.484888030597235,0.0842,0.3026,-0.236067103758305,0.3093,0.584233333333333
+"Seq000880","Entoloma sp.","Basidiomycota","Agaricales","Soil saprotroph","Z+ (increaser)",7.3172375,-0.30740482114332,0.1059,0.3026,0.00889628724686891,0.9727,0.993
+"Seq001833","Capronia pulcherrima","Ascomycota","Chaetothyriales","Soil saprotroph","Z+ (increaser)",9.5148,-0.234941272022074,0.3384,0.576669565217391,0.193617647192606,0.3923,0.66691
+"Seq000879","Genea sp.","Ascomycota","Pezizales","Ectomycorrhizal","Z+ (increaser)",10.8287625,-0.492876796199501,0.0541,0.281714285714286,-0.252631568864433,0.1992,0.584233333333333
+"Seq000327","Pyrenopeziza sp.","Ascomycota","Helotiales","Plant pathogen","Z+ (increaser)",6.109275,-0.235810108609988,0.4087,0.578991666666667,0.109744470247424,0.6136,0.834496
+"Seq000161","Petrakia sp.","Ascomycota","Pleosporales","Plant pathogen","Z+ (increaser)",9.3768875,-0.569186160186119,0.0362,0.281714285714286,-0.415042845144098,0.1411,0.584233333333333
+"Seq005538","Sporothrix inflata","Ascomycota","Ophiostomatales","Plant pathogen","Z+ (increaser)",9.5148,-0.207762256895278,0.3733,0.576669565217391,0.238121496809719,0.2803,0.584233333333333
+"Seq000002","Metarhizium anisopliae","Ascomycota","Hypocreales","Animal parasite","Z+ (increaser)",6.7655875,-0.59617080890369,0.0109,0.1853,-0.395360428199968,0.1273,0.584233333333333
+"Seq001153","Sphaerostilbella sp.","Ascomycota","Hypocreales","Mycoparasite","Z+ (increaser)",7.3172375,-0.250544557416113,0.358,0.576669565217391,0.147696884165008,0.5608,0.794466666666667
+"Seq001348","Syncephalis parvula","Zoopagomycota","Zoopagales","Mycoparasite","Z+ (increaser)",13.3401,0.0390288392273994,0.8515,0.878539393939394,0.456133347094679,0.0623,0.52955
+"Seq000859","Microbotryomycetes (incertae sedis)","Basidiomycota","Microbotryomycetes incertae sedis","Unknown","Z+ (increaser)",6.109275,-0.0549719818877743,0.7839,0.878539393939394,0.281145109516848,0.1934,0.584233333333333
+"Seq002132","GS16 (incertae sedis)","Aphelidiomycota","GS16","Unknown","Z+ (increaser)",9.3768875,-0.483879045356102,0.058,0.281714285714286,-0.225001349388154,0.3457,0.618621052631579
+"Seq000185","Aspergillaceae (family)","Ascomycota","Eurotiales","Unknown","Z+ (increaser)",10.8287625,-0.449082202763855,0.0311,0.281714285714286,-0.154373345129312,0.4592,0.709672727272727
+"Seq000596","Myxotrichaceae (family)","Ascomycota","Helotiales","Unknown","Z+ (increaser)",10.8287625,-0.133982161171535,0.5091,0.665746153846154,0.266891499914956,0.17,0.584233333333333

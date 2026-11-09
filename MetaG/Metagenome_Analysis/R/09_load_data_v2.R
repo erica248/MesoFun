@@ -21,10 +21,7 @@ cazy_counts <- mat %>%
   mutate(family_base = str_remove(family, "_[0-9]+$"))
 
 # --- sample metadata ---
-stakes <- read.csv(PATH_STAKES) %>%
-  filter(metagenomics == "yes") %>%
-  select(stake, stand_type) %>%
-  mutate(stand_type = ifelse(stand_type == "ash or elm", "ash", stand_type))
+stakes <- read_stakes()
 
 cazy_counts <- cazy_counts %>%
   mutate(stake = str_extract(sample, "\\d{2}-\\d{2}")) %>%

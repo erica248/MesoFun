@@ -1,0 +1,221 @@
+"response","model","term","Df","R2","F","p"
+"Total CAZy","Stand only","stand",6,0.359705673864344,1.59171498848023,0.2098
+"Total CAZy","Unrestricted","pH",1,0.0575894032329325,1.97602972199025,0.1739
+"Total CAZy","Unrestricted","CN_ratio",1,0.144326173047077,4.95217508069339,0.0375
+"Total CAZy","Unrestricted","its_copies",1,0.00986168506304024,0.338377925443255,0.563
+"Total CAZy","Unrestricted","its_richness",1,0.00048213126644667,0.0165430731856345,0.899
+"Total CAZy","Unrestricted","sap_pct",1,0.0244368192326355,0.838485526916821,0.3798
+"Total CAZy","Unrestricted","am_ba",1,0.210753068767184,7.23144023910393,0.0133
+"Total CAZy","Stand stratum","pH",1,0.0575894032329325,1.97602972199025,0.2546
+"Total CAZy","Stand stratum","CN_ratio",1,0.144326173047077,4.95217508069339,0.1465
+"Total CAZy","Stand stratum","its_copies",1,0.00986168506304024,0.338377925443255,0.6219
+"Total CAZy","Stand stratum","its_richness",1,0.00048213126644667,0.0165430731856345,0.8597
+"Total CAZy","Stand stratum","sap_pct",1,0.0244368192326355,0.838485526916821,0.3283
+"Total CAZy","Stand stratum","am_ba",1,0.210753068767184,7.23144023910393,0.023
+"Total CAZy","Stand first","stand",6,0.359705673864344,1.71552932693324,0.2047
+"Total CAZy","Stand first","pH",1,0.0337491269650394,0.965749855067675,0.3427
+"Total CAZy","Stand first","CN_ratio",1,0.0396143039281439,1.13358512404906,0.3074
+"Total CAZy","Stand first","its_copies",1,0.013065968202005,0.373889876039655,0.542
+"Total CAZy","Stand first","its_richness",1,0.00557984298726283,0.159670280118109,0.685
+"Total CAZy","Stand first","sap_pct",1,0.0342657445622136,0.980533152132316,0.3403
+"Total CAZy","Stand first","am_ba",1,0.126768736996587,3.6275572256547,0.0832
+"Plant Biomass","Stand only","stand",6,0.351031563458162,1.53256980431591,0.2226
+"Plant Biomass","Unrestricted","pH",1,0.0779152596493785,2.61528431707553,0.1225
+"Plant Biomass","Unrestricted","CN_ratio",1,0.150070919397366,5.03724332967898,0.0359
+"Plant Biomass","Unrestricted","its_copies",1,0.00936709516602684,0.314413597471203,0.5767
+"Plant Biomass","Unrestricted","its_richness",1,0.000425403899613354,0.0142790019835409,0.9086
+"Plant Biomass","Unrestricted","sap_pct",1,0.0213248884637071,0.715785927089096,0.4158
+"Plant Biomass","Unrestricted","am_ba",1,0.208613942992912,7.00228396706629,0.0151
+"Plant Biomass","Stand stratum","pH",1,0.0779152596493785,2.61528431707553,0.213
+"Plant Biomass","Stand stratum","CN_ratio",1,0.150070919397366,5.03724332967898,0.1489
+"Plant Biomass","Stand stratum","its_copies",1,0.00936709516602684,0.314413597471203,0.6394
+"Plant Biomass","Stand stratum","its_richness",1,0.000425403899613354,0.0142790019835409,0.8649
+"Plant Biomass","Stand stratum","sap_pct",1,0.0213248884637071,0.715785927089096,0.3613
+"Plant Biomass","Stand stratum","am_ba",1,0.208613942992912,7.00228396706629,0.0258
+"Plant Biomass","Stand first","stand",6,0.351031563458162,1.66613057319626,0.2183
+"Plant Biomass","Stand first","pH",1,0.0468408706768847,1.3339485362693,0.2725
+"Plant Biomass","Stand first","CN_ratio",1,0.0404095962652018,1.15079675100489,0.3059
+"Plant Biomass","Stand first","its_copies",1,0.0162602364932206,0.46306395154666,0.4979
+"Plant Biomass","Stand first","its_richness",1,0.00648590552809549,0.184707586783896,0.6648
+"Plant Biomass","Stand first","sap_pct",1,0.0345651662917976,0.984357299822823,0.3385
+"Plant Biomass","Stand first","am_ba",1,0.134483827174531,3.8298712602686,0.0751
+"Fungal Biomass","Stand only","stand",6,0.313541811640529,1.29413339571037,0.3084
+"Fungal Biomass","Unrestricted","pH",1,0.121637180295194,3.94565826022451,0.0602
+"Fungal Biomass","Unrestricted","CN_ratio",1,0.127660282999987,4.1410352402044,0.056
+"Fungal Biomass","Unrestricted","its_copies",1,0.00378972296566089,0.122930765799848,0.7244
+"Fungal Biomass","Unrestricted","its_richness",1,0.000387812604844135,0.0125798378753022,0.91
+"Fungal Biomass","Unrestricted","sap_pct",1,0.0278748828668197,0.904203480953292,0.3583
+"Fungal Biomass","Unrestricted","am_ba",1,0.22171043050071,7.19182727978461,0.0139
+"Fungal Biomass","Stand stratum","pH",1,0.121637180295194,3.94565826022451,0.136
+"Fungal Biomass","Stand stratum","CN_ratio",1,0.127660282999987,4.1410352402044,0.1477
+"Fungal Biomass","Stand stratum","its_copies",1,0.00378972296566089,0.122930765799848,0.7649
+"Fungal Biomass","Stand stratum","its_richness",1,0.000387812604844135,0.0125798378753022,0.8761
+"Fungal Biomass","Stand stratum","sap_pct",1,0.0278748828668197,0.904203480953292,0.3265
+"Fungal Biomass","Stand stratum","am_ba",1,0.22171043050071,7.19182727978461,0.0299
+"Fungal Biomass","Stand first","stand",6,0.313541811640529,1.60776142723576,0.2322
+"Fungal Biomass","Stand first","pH",1,0.0906251642289107,2.7882146107747,0.1214
+"Fungal Biomass","Stand first","CN_ratio",1,0.0348508745341692,1.07223769911191,0.3281
+"Fungal Biomass","Stand first","its_copies",1,0.037846027922831,1.16438793697172,0.2922
+"Fungal Biomass","Stand first","its_richness",1,0.0102652644859799,0.315825749578561,0.5727
+"Fungal Biomass","Stand first","sap_pct",1,0.0607003639378891,1.86753473001677,0.1975
+"Fungal Biomass","Stand first","am_ba",1,0.154493745578774,4.75322414432245,0.0525
+"Bacterial Biomass","Stand only","stand",6,0.265479211957844,1.02405692635626,0.4389
+"Bacterial Biomass","Unrestricted","pH",1,0.0939992439284232,2.65575711681917,0.1201
+"Bacterial Biomass","Unrestricted","CN_ratio",1,0.135891077086786,3.83932550947176,0.066
+"Bacterial Biomass","Unrestricted","its_copies",1,0.00303650672803572,0.0857903108177206,0.7675
+"Bacterial Biomass","Unrestricted","its_richness",1,3.82338236308092e-08,1.08021878652608e-06,0.999
+"Bacterial Biomass","Unrestricted","sap_pct",1,0.0227448149610859,0.64260840491052,0.4364
+"Bacterial Biomass","Unrestricted","am_ba",1,0.165428177233087,4.67383609323211,0.045
+"Bacterial Biomass","Stand stratum","pH",1,0.0939992439284232,2.65575711681917,0.1309
+"Bacterial Biomass","Stand stratum","CN_ratio",1,0.135891077086786,3.83932550947176,0.1227
+"Bacterial Biomass","Stand stratum","its_copies",1,0.00303650672803572,0.0857903108177206,0.7868
+"Bacterial Biomass","Stand stratum","its_richness",1,3.82338236308092e-08,1.08021878652608e-06,0.9992
+"Bacterial Biomass","Stand stratum","sap_pct",1,0.0227448149610859,0.64260840491052,0.4134
+"Bacterial Biomass","Stand stratum","am_ba",1,0.165428177233087,4.67383609323211,0.0513
+"Bacterial Biomass","Stand first","stand",6,0.265479211957844,1.06622536523318,0.4326
+"Bacterial Biomass","Stand first","pH",1,0.107917780901181,2.60053526243223,0.1369
+"Bacterial Biomass","Stand first","CN_ratio",1,0.0493187674367848,1.18845284575018,0.3034
+"Bacterial Biomass","Stand first","its_copies",1,0.0233431796579143,0.562509359725283,0.4604
+"Bacterial Biomass","Stand first","its_richness",1,0.0261832579996272,0.630947793262548,0.4309
+"Bacterial Biomass","Stand first","sap_pct",1,0.0468033028215883,1.12783675099181,0.3082
+"Bacterial Biomass","Stand first","am_ba",1,0.141477189106047,3.40922891508457,0.0921
+"Cellulose","Stand only","stand",6,0.315299178983065,1.30472703750892,0.2965
+"Cellulose","Unrestricted","pH",1,0.0462098326512565,1.56237153898922,0.223
+"Cellulose","Unrestricted","CN_ratio",1,0.153855088897603,5.20189748005365,0.0337
+"Cellulose","Unrestricted","its_copies",1,0.0101394494791081,0.342818538355968,0.56
+"Cellulose","Unrestricted","its_richness",1,0.000831668417267744,0.028119016894557,0.8666
+"Cellulose","Unrestricted","sap_pct",1,0.0228488403881859,0.772527747304846,0.4011
+"Cellulose","Unrestricted","am_ba",1,0.18916460657362,6.39572533675214,0.0202
+"Cellulose","Stand stratum","pH",1,0.0462098326512565,1.56237153898922,0.2636
+"Cellulose","Stand stratum","CN_ratio",1,0.153855088897603,5.20189748005365,0.1246
+"Cellulose","Stand stratum","its_copies",1,0.0101394494791081,0.342818538355968,0.6223
+"Cellulose","Stand stratum","its_richness",1,0.000831668417267744,0.028119016894557,0.8127
+"Cellulose","Stand stratum","sap_pct",1,0.0228488403881859,0.772527747304846,0.3552
+"Cellulose","Stand stratum","am_ba",1,0.18916460657362,6.39572533675214,0.0179
+"Cellulose","Stand first","stand",6,0.315299178983065,1.50058094734485,0.2561
+"Cellulose","Stand first","pH",1,0.0360496062468898,1.02940995535429,0.3298
+"Cellulose","Stand first","CN_ratio",1,0.0525742397389884,1.50127702954223,0.2452
+"Cellulose","Stand first","its_copies",1,0.0133972032581727,0.382562137112321,0.5357
+"Cellulose","Stand first","its_richness",1,0.00540727546870697,0.154406768293349,0.6913
+"Cellulose","Stand first","sap_pct",1,0.0303029205993043,0.865311202779796,0.3716
+"Cellulose","Stand first","am_ba",1,0.147699814353245,4.21762330101255,0.0652
+"Hemicellulose","Stand only","stand",6,0.353171171887392,1.54701152791962,0.2223
+"Hemicellulose","Unrestricted","pH",1,0.0838231554922523,2.76110779636993,0.1127
+"Hemicellulose","Unrestricted","CN_ratio",1,0.146548162576712,4.82724936633587,0.0396
+"Hemicellulose","Unrestricted","its_copies",1,0.0117041325256439,0.385530363018716,0.5366
+"Hemicellulose","Unrestricted","its_richness",1,0.000480079333347756,0.0158136589155855,0.8994
+"Hemicellulose","Unrestricted","sap_pct",1,0.0224478475381424,0.739424881887407,0.4077
+"Hemicellulose","Unrestricted","am_ba",1,0.205821826508765,6.77970480232013,0.017
+"Hemicellulose","Stand stratum","pH",1,0.0838231554922523,2.76110779636993,0.2101
+"Hemicellulose","Stand stratum","CN_ratio",1,0.146548162576712,4.82724936633587,0.154
+"Hemicellulose","Stand stratum","its_copies",1,0.0117041325256439,0.385530363018716,0.6319
+"Hemicellulose","Stand stratum","its_richness",1,0.000480079333347756,0.0158136589155855,0.8588
+"Hemicellulose","Stand stratum","sap_pct",1,0.0224478475381424,0.739424881887407,0.3554
+"Hemicellulose","Stand stratum","am_ba",1,0.205821826508765,6.77970480232013,0.0271
+"Hemicellulose","Stand first","stand",6,0.353171171887392,1.70995687939831,0.2087
+"Hemicellulose","Stand first","pH",1,0.0504226052015896,1.46479363274533,0.2512
+"Hemicellulose","Stand first","CN_ratio",1,0.0383266934628478,1.11340333019508,0.3141
+"Hemicellulose","Stand first","its_copies",1,0.0176705134265737,0.51333435571413,0.4767
+"Hemicellulose","Stand first","its_richness",1,0.00706137467583254,0.205135308305381,0.6487
+"Hemicellulose","Stand first","sap_pct",1,0.039618165631939,1.15092103088883,0.3046
+"Hemicellulose","Stand first","am_ba",1,0.13726838171541,3.98769263726279,0.0696
+"Lignin","Stand only","stand",6,0.354557303724097,1.55641861471906,0.2186
+"Lignin","Unrestricted","pH",1,0.0940479047748806,2.98954163630354,0.1011
+"Lignin","Unrestricted","CN_ratio",1,0.14990754349417,4.76517625719083,0.0415
+"Lignin","Unrestricted","its_copies",1,0.00711014246034831,0.226013189513801,0.6373
+"Lignin","Unrestricted","its_richness",1,0.00030709500477341,0.00976176242595205,0.9213
+"Lignin","Unrestricted","sap_pct",1,0.0170302138547634,0.541346811668334,0.4793
+"Lignin","Unrestricted","am_ba",1,0.205642737455103,6.53685509844201,0.0185
+"Lignin","Stand stratum","pH",1,0.0940479047748806,2.98954163630354,0.195
+"Lignin","Stand stratum","CN_ratio",1,0.14990754349417,4.76517625719083,0.1812
+"Lignin","Stand stratum","its_copies",1,0.00711014246034831,0.226013189513801,0.6889
+"Lignin","Stand stratum","its_richness",1,0.00030709500477341,0.00976176242595205,0.8917
+"Lignin","Stand stratum","sap_pct",1,0.0170302138547634,0.541346811668334,0.4179
+"Lignin","Stand stratum","am_ba",1,0.205642737455103,6.53685509844201,0.0323
+"Lignin","Stand first","stand",6,0.354557303724097,1.59438789723259,0.2364
+"Lignin","Stand first","pH",1,0.0570522387047529,1.53932915123363,0.24
+"Lignin","Stand first","CN_ratio",1,0.0338334602579742,0.912862191643766,0.3613
+"Lignin","Stand first","its_copies",1,0.0211301553982347,0.570113722319009,0.4503
+"Lignin","Stand first","its_richness",1,0.0153097385407854,0.413072779765127,0.5161
+"Lignin","Stand first","sap_pct",1,0.0341531218749903,0.921486996853424,0.3576
+"Lignin","Stand first","am_ba",1,0.132872384005032,3.585036078099,0.0837
+"Chitin","Stand only","stand",6,0.346380219694917,1.50150079915092,0.2326
+"Chitin","Unrestricted","pH",1,0.11388776797647,3.5569566385691,0.0728
+"Chitin","Unrestricted","CN_ratio",1,0.133018764312371,4.15445824588378,0.0555
+"Chitin","Unrestricted","its_copies",1,0.00213182918405385,0.0665815486881992,0.7957
+"Chitin","Unrestricted","its_richness",1,0.000424497663492764,0.0132579627210678,0.9048
+"Chitin","Unrestricted","sap_pct",1,0.0173465399027574,0.541769246685603,0.4729
+"Chitin","Unrestricted","am_ba",1,0.204083262803403,6.37395331691273,0.0191
+"Chitin","Stand stratum","pH",1,0.11388776797647,3.5569566385691,0.1364
+"Chitin","Stand stratum","CN_ratio",1,0.133018764312371,4.15445824588378,0.1807
+"Chitin","Stand stratum","its_copies",1,0.00213182918405385,0.0665815486881992,0.8242
+"Chitin","Stand stratum","its_richness",1,0.000424497663492764,0.0132579627210678,0.8699
+"Chitin","Stand stratum","sap_pct",1,0.0173465399027574,0.541769246685603,0.4186
+"Chitin","Stand stratum","am_ba",1,0.204083262803403,6.37395331691273,0.0376
+"Chitin","Stand first","stand",6,0.346380219694917,1.67743481620868,0.2121
+"Chitin","Stand first","pH",1,0.0804559825657256,2.33777205488631,0.1544
+"Chitin","Stand first","CN_ratio",1,0.0277959714879279,0.807654612008634,0.3955
+"Chitin","Stand first","its_copies",1,0.0423331539580063,1.23005475991025,0.2818
+"Chitin","Stand first","its_richness",1,0.0118653305784358,0.344765390511454,0.5542
+"Chitin","Stand first","sap_pct",1,0.0433272267101498,1.25893906939695,0.2807
+"Chitin","Stand first","am_ba",1,0.130205459892123,3.78331947261677,0.0784
+"Glucans","Stand only","stand",6,0.239720683172222,0.893367197144405,0.5218
+"Glucans","Unrestricted","pH",1,0.127158607033367,4.19997880834805,0.051
+"Glucans","Unrestricted","CN_ratio",1,0.105773863277132,3.49365249121111,0.0829
+"Glucans","Unrestricted","its_copies",1,0.00832090216617039,0.274834819125399,0.5998
+"Glucans","Unrestricted","its_richness",1,0.000284505837158595,0.00939707122305823,0.9182
+"Glucans","Unrestricted","sap_pct",1,0.0546179993636571,1.80400245986914,0.2015
+"Glucans","Unrestricted","am_ba",1,0.239685488043317,7.91667975873893,0.0112
+"Glucans","Stand stratum","pH",1,0.127158607033367,4.19997880834805,0.149
+"Glucans","Stand stratum","CN_ratio",1,0.105773863277132,3.49365249121111,0.1087
+"Glucans","Stand stratum","its_copies",1,0.00832090216617039,0.274834819125399,0.6528
+"Glucans","Stand stratum","its_richness",1,0.000284505837158595,0.00939707122305823,0.8881
+"Glucans","Stand stratum","sap_pct",1,0.0546179993636571,1.80400245986914,0.2136
+"Glucans","Stand stratum","am_ba",1,0.239685488043317,7.91667975873893,0.0259
+"Glucans","Stand first","stand",6,0.239720683172222,1.3576910935849,0.3188
+"Glucans","Stand first","pH",1,0.104933713934147,3.56583921603855,0.0814
+"Glucans","Stand first","CN_ratio",1,0.0485113873670705,1.64850552803741,0.2296
+"Glucans","Stand first","its_copies",1,0.0262273188843451,0.891252188672538,0.3535
+"Glucans","Stand first","its_richness",1,0.0064967199235559,0.220770406483212,0.6354
+"Glucans","Stand first","sap_pct",1,0.0996965878676283,3.38787210892702,0.0934
+"Glucans","Stand first","am_ba",1,0.196266871500224,6.66950669108984,0.0259
+"Peptidoglycan","Stand only","stand",6,0.265479211957844,1.02405692635626,0.4389
+"Peptidoglycan","Unrestricted","pH",1,0.0939992439284232,2.65575711681917,0.1201
+"Peptidoglycan","Unrestricted","CN_ratio",1,0.135891077086786,3.83932550947176,0.066
+"Peptidoglycan","Unrestricted","its_copies",1,0.00303650672803572,0.0857903108177206,0.7675
+"Peptidoglycan","Unrestricted","its_richness",1,3.82338236308092e-08,1.08021878652608e-06,0.999
+"Peptidoglycan","Unrestricted","sap_pct",1,0.0227448149610859,0.64260840491052,0.4364
+"Peptidoglycan","Unrestricted","am_ba",1,0.165428177233087,4.67383609323211,0.045
+"Peptidoglycan","Stand stratum","pH",1,0.0939992439284232,2.65575711681917,0.1309
+"Peptidoglycan","Stand stratum","CN_ratio",1,0.135891077086786,3.83932550947176,0.1227
+"Peptidoglycan","Stand stratum","its_copies",1,0.00303650672803572,0.0857903108177206,0.7868
+"Peptidoglycan","Stand stratum","its_richness",1,3.82338236308092e-08,1.08021878652608e-06,0.9992
+"Peptidoglycan","Stand stratum","sap_pct",1,0.0227448149610859,0.64260840491052,0.4134
+"Peptidoglycan","Stand stratum","am_ba",1,0.165428177233087,4.67383609323211,0.0513
+"Peptidoglycan","Stand first","stand",6,0.265479211957844,1.06622536523318,0.4326
+"Peptidoglycan","Stand first","pH",1,0.107917780901181,2.60053526243223,0.1369
+"Peptidoglycan","Stand first","CN_ratio",1,0.0493187674367848,1.18845284575018,0.3034
+"Peptidoglycan","Stand first","its_copies",1,0.0233431796579143,0.562509359725283,0.4604
+"Peptidoglycan","Stand first","its_richness",1,0.0261832579996272,0.630947793262548,0.4309
+"Peptidoglycan","Stand first","sap_pct",1,0.0468033028215883,1.12783675099181,0.3082
+"Peptidoglycan","Stand first","am_ba",1,0.141477189106047,3.40922891508457,0.0921
+"CAZyme composition","Stand only","stand",6,0.301318773403049,1.22192566816235,0.2954
+"CAZyme composition","Unrestricted","pH",1,0.0547986580710875,1.67512856990559,0.1982
+"CAZyme composition","Unrestricted","CN_ratio",1,0.11540843832014,3.52789610262835,0.0668
+"CAZyme composition","Unrestricted","its_copies",1,0.0085897067130226,0.262576924847831,0.6547
+"CAZyme composition","Unrestricted","its_richness",1,0.0067822947653808,0.207326531906532,0.7154
+"CAZyme composition","Unrestricted","sap_pct",1,0.0362902027620366,1.10934752043551,0.3132
+"CAZyme composition","Unrestricted","am_ba",1,0.194382724417113,5.94204432423847,0.0169
+"CAZyme composition","Stand stratum","pH",1,0.0547986580710875,1.67512856990559,0.2424
+"CAZyme composition","Stand stratum","CN_ratio",1,0.11540843832014,3.52789610262835,0.1603
+"CAZyme composition","Stand stratum","its_copies",1,0.0085897067130226,0.262576924847831,0.6672
+"CAZyme composition","Stand stratum","its_richness",1,0.0067822947653808,0.207326531906532,0.5723
+"CAZyme composition","Stand stratum","sap_pct",1,0.0362902027620366,1.10934752043551,0.3005
+"CAZyme composition","Stand stratum","am_ba",1,0.194382724417113,5.94204432423847,0.0276
+"CAZyme composition","Stand first","stand",6,0.301318773403049,1.24020709941688,0.3134
+"CAZyme composition","Stand first","pH",1,0.041557911625628,1.02629683082046,0.3266
+"CAZyme composition","Stand first","CN_ratio",1,0.0426502520625934,1.05327281408771,0.3275
+"CAZyme composition","Stand first","its_copies",1,0.015648624887189,0.386451905309802,0.5586
+"CAZyme composition","Stand first","its_richness",1,0.0166728147807908,0.411744871217976,0.5347
+"CAZyme composition","Stand first","sap_pct",1,0.0364247647699665,0.899530779687792,0.3644
+"CAZyme composition","Stand first","am_ba",1,0.120055933569453,2.96485119977827,0.1023

@@ -40,7 +40,7 @@ box_panel <- function(values, groups, col_lookup, stand_order, ylab = "", main =
   stripchart(values ~ groups, vertical = TRUE, method = "jitter", jitter = 0.15,
              pch = 16, col = "gray30", cex = 0.6, add = TRUE)
   text(x = seq_along(stand_order), y = par("usr")[3] - 0.04 * diff(par("usr")[3:4]),
-       labels = stand_order, srt = 30, adj = c(1, 1), xpd = NA, cex = 0.75)
+       labels = STAND_LABELS[stand_order], srt = 30, adj = c(1, 1), xpd = NA, cex = 0.75)
 }
 
 # Mean-rectangle panel: a filled polygon rectangle centered at the group mean,
@@ -49,7 +49,7 @@ box_panel <- function(values, groups, col_lookup, stand_order, ylab = "", main =
 mean_crossbar_panel <- function(values, groups, col_lookup, stand_order, ylab = "", main = "",
                                  main_col = "black", yaxis_col = "black",
                                  letters = NULL, bar_width = 0.7, bar_height = NULL,
-                                 stand_labels = stand_order) {
+                                 stand_labels = STAND_LABELS[stand_order]) {
   groups <- factor(groups, levels = stand_order)
   means  <- sapply(stand_order, function(g) mean(values[groups == g], na.rm = TRUE))
   x_pos  <- seq_along(stand_order)
@@ -87,7 +87,7 @@ mean_crossbar_panel <- function(values, groups, col_lookup, stand_order, ylab = 
 # Same signature as mean_crossbar_panel so it can be used as a drop-in replacement.
 boxplot_panel <- function(values, groups, col_lookup, stand_order, ylab = "", main = "",
                            main_col = "black", yaxis_col = "black",
-                           letters = NULL, stand_labels = stand_order) {
+                           letters = NULL, stand_labels = STAND_LABELS[stand_order]) {
   groups <- factor(groups, levels = stand_order)
   x_pos  <- seq_along(stand_order)
 
