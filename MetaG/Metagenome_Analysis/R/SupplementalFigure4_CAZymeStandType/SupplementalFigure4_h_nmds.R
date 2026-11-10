@@ -1,4 +1,4 @@
-# Figure 3b: NMDS ordination identical to 12_nmds_ordination.R but restricted to
+# Supplemental Figure 4 h: NMDS ordination identical to Other_Analyses/12/12_nmds_ordination.R but restricted to
 # CAZy families with known substrate annotations (same annotated-family set as Figure 11).
 # Supplemental Figure 4 h. Outputs to figures/SupplementalFigure4_CAZymeStandType/
 

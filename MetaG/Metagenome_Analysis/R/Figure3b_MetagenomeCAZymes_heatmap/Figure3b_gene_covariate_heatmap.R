@@ -1,4 +1,4 @@
-# Figure 14: Spearman correlation heatmap of CAZy gene family pseudo-genome
+# Figure 3b: Spearman correlation heatmap of CAZy gene family pseudo-genome
 # counts vs. environmental, fungal ITS, and mesophication predictors.
 # Rows: predictors in 3 groups (Abiotic / Fungal ITS / Mesophication indicators).
 # Columns: CAZy families ordered by origin → substrate (same as Figure 11).

@@ -13,7 +13,7 @@ suppressMessages({
 source("R/00_config.R")
 source("R/utils_base_plots.R")
 
-# ── Response definitions (same as script 17) ──────────────────────────────────
+# ── Response definitions (same as Figure3a_model_comparison_table.R) ────────────────────────────
 
 RESPONSE_DEFS <- list(
   list(name = "Total CAZy",        origin = NULL,                substrate = NULL,            section = "Total"),
@@ -102,12 +102,12 @@ for (rd in RESPONSE_DEFS) {
   if (nrow(d) < 10) { cat("Skipped (n<10)\n"); next }
   d$stand_type <- factor(d$stand_type, levels = stand_order)
 
-  # Scale ITS predictors (same as script 17)
+  # Scale ITS predictors (same as Figure3a_model_comparison_table.R)
   d$its_copies   <- d$its_copies   / sd(d$its_copies)
   d$its_richness <- d$its_richness / sd(d$its_richness)
   d$sap_pct      <- d$sap_pct      / sd(d$sap_pct)
 
-  # Diagnostics and model choice (same logic as script 17)
+  # Diagnostics and model choice (same logic as Figure3a_model_comparison_table.R)
   zero_pct    <- mean(d$pgc == 0)
   sw_p        <- tryCatch(shapiro.test(residuals(lm(pgc ~ pH + CN_ratio + vwc, data = d)))$p.value,
                           error = function(e) 1)

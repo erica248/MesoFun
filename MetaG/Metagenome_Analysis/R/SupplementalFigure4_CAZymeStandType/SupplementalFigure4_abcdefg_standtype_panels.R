@@ -1,4 +1,4 @@
-# Figure 1: paneled crossbar plot of CAZyme pseudo-genome counts by origin x substrate.
+# Supplemental Figure 4 a-g: paneled crossbar plot of CAZyme pseudo-genome counts by origin x substrate.
 # Layout: "All [Origin]" column leftmost, dotted-line gap, then individual substrates.
 # Y-axis label only on leftmost (All) panel per row.
 # Supplemental Figure 4 a-g. Outputs to figures/SupplementalFigure4_CAZymeStandType/

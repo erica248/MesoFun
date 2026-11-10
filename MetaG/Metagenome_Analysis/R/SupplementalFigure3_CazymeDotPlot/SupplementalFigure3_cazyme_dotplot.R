@@ -1,4 +1,4 @@
-# Figure 19: Horizontal dot plot of CAZyme family mean pgc per stand type.
+# Supplemental Figure 3: Horizontal dot plot of CAZyme family mean pgc per stand type.
 # Rows = family_base sorted by membership tier (Core → Shared → Unique), then pgc.
 # Dots colored by STAND_COLORS; left annotation strips for CAZy class, origin,
 # substrate, and decay type.

@@ -1,4 +1,4 @@
-# Figure 19b: Same as 19_cazyme_dotplot.R but restricted to CAZy families with
+# Figure 19b: Same as SupplementalFigure3_cazyme_dotplot.R but restricted to CAZy families with
 # known annotations (same annotated-family set as Figures 11, 12b, 14 — v2 lookup,
 # origin != "Unknown"). Origin/Substrate use the v2 categories/colors accordingly.
 # Rows = family_base sorted by membership tier (Core → Shared → Unique), then pgc.

@@ -11,7 +11,7 @@ suppressMessages({
 source("R/00_config.R")
 source("R/utils_base_plots.R")
 
-# ── Shared data (mirrors script 17) ───────────────────────────────────────────
+# ── Shared data (mirrors Figure3a_model_comparison_table.R) ─────────────────────────────────────
 
 all_cazy_v2 <- readRDS(PATH_CAZY_LONG_V2_RDS)
 
@@ -74,7 +74,7 @@ if (length(dropped_stands) > 0) {
 stand_order  <- setdiff(stand_order, dropped_stands)
 d$stand_type <- factor(d$stand_type, levels = stand_order)
 
-# Scale ITS predictors (same as fit_models in script 17)
+# Scale ITS predictors (same as fit_models in Figure3a_model_comparison_table.R)
 d$its_copies   <- d$its_copies   / sd(d$its_copies)
 d$its_richness <- d$its_richness / sd(d$its_richness)
 d$sap_pct      <- d$sap_pct      / sd(d$sap_pct)

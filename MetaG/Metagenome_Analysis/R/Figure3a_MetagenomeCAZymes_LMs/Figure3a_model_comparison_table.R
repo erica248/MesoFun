@@ -1,4 +1,4 @@
-# Table 17: Model comparison across 10 CAZy response variables.
+# Figure 3a (Table 17 in the code): Model comparison across 10 CAZy response variables.
 # M1: abiotic (pH + C:N)
 # M2: abiotic + ITS fungi (ITS_copies + ITS_OTU_richness + saprotrophic relative abundance)
 # M3: abiotic + ITS fungi + am_ba (AM basal area, cm² m⁻²)

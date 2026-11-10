@@ -1,7 +1,7 @@
 #!/usr/bin/env Rscript
 # scatter_fb_ratio_crossbar.R
 # Mean-crossbar plot of fungal:bacterial CAZyme log-ratio by stand type,
-# in the same panel layout as 10_figure1_panels.R:
+# in the same panel layout as SupplementalFigure4_abcdefg_standtype_panels.R:
 #   Rows  = origins (Plant Biomass, Fungal Biomass, Bacterial Biomass)
 #   Cols  = "All [Origin]" | dotted gap | substrate sub-panels
 # Uses gaussian_cld for CLD letters (log-ratios are continuous/approx. normal).
@@ -25,7 +25,7 @@ OUT_DIR     <- file.path(FIG_DIR, "scatter_fb_ratio")
 by_origin <- read_tsv(file.path(RATIO_DIR, "ratio_by_origin.tsv"), show_col_types = FALSE)
 by_sub    <- read_tsv(file.path(RATIO_DIR, "ratio_by_substrate.tsv"), show_col_types = FALSE)
 
-# ── Panel layout (mirrors 10_figure1_panels.R) ────────────────────────────────
+# ── Panel layout (mirrors SupplementalFigure4_abcdefg_standtype_panels.R)───────────────────────────
 ORIGINS <- c("Plant Biomass", "Fungal Biomass", "Bacterial Biomass")
 MAIN_SUBSTRATES <- list(
   "Plant Biomass"     = c("Cellulose", "Hemicellulose", "Lignin"),
@@ -41,7 +41,7 @@ dir.create(sub_dir, recursive = TRUE, showWarnings = FALSE)
 origin_d <- by_origin %>% filter(stand_type %in% stand_order)
 sub_d    <- by_sub    %>% filter(stand_type %in% stand_order)
 
-# ── Build layout matrix (same logic as script 10) ─────────────────────────
+# ── Build layout matrix (same logic as SupplementalFigure4 a-g)────────────────────
 max_subcols <- max(lengths(MAIN_SUBSTRATES))
 ncol_total  <- 1L + 1L + max_subcols   # All | gap | substrates
 

@@ -55,7 +55,7 @@ PATH_LOOKUP_CSV_V2 <- file.path(DATA_DIR, "Cazy_lookup_table_fungi.csv")
 #   GH3 maps only to Cellulose (its Cellobiose and Xylobiose rows were removed).
 #   GH15 has no lookup row, so it is treated as an unannotated family.
 #   AA11 maps only to Chitin (its Cellulose row was removed).
-# After changing it, re-run 01_load_data.R and 09_load_data_v2.R to rebuild the cached
+# After changing it, re-run data_prep/01_load_data.R and 09_load_data_v2.R to rebuild the cached
 # .rds tables, and build_cazy_ratios.R to rebuild the fungal:bacterial ratio tables.
 CAZY_RESTRICT_PLANT_SUBSTRATES <- FALSE
 CAZY_PLANT_SUBSTRATES_KEEP     <- c("Cellulose", "Hemicellulose", "Lignin")
