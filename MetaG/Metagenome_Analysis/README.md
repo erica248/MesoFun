@@ -23,7 +23,7 @@ to run from elsewhere).
 | `Figure3b_MetagenomeCAZymes_heatmap/` | `Figure3b_gene_covariate_heatmap.R` | Spearman correlations of CAZyme families with abiotic, fungal ITS and mesophication predictors |
 | `SupplementalFigure3_CazymeDotPlot/` | `SupplementalFigure3_cazyme_dotplot.R` | Mean genes per genome of each CAZyme family by stand type |
 | `SupplementalFigure4_CAZymeStandType/` | `SupplementalFigure4_abcdefg_standtype_panels.R` (a-g), `SupplementalFigure4_h_nmds.R` (h) | CAZyme genes per genome by origin and substrate across stand types, and NMDS of family composition; see the folder's README |
-| `SupplementalTableX_CazymeSpatialStats/` | `SupplementalTableX_spatial_sensitivity.R`, `SupplementalTableX_spatial_permanova.R`, `SupplementalTableX_spatial_permanova_xlsx.py` | Spatial autocorrelation checks; see the folder's README |
+| `SupplementalTableX_CazymeSpatialStats/` | `SupplementalTableX_spatial_stats.R`, `SupplementalTableX_spatial_stats_xlsx.py` | Spatial autocorrelation (Moran's I, Mantel) and predictor effects with stand held constant (partial dbRDA); see the folder's README |
 
 Each folder holds the figure or table together with its supporting statistics. The scripts are
 organized the same way: `R/<folder>/` builds `figures/<folder>/`.

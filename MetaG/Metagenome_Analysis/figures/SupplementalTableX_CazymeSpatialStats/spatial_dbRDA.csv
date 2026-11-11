@@ -1,0 +1,289 @@
+"predictor_set","response","model","term","Df","F","p","beta_std"
+"AM basal area","Total CAZy","No spatial control","pH",1,1.97602972199021,0.1739,-0.314653651015591
+"AM basal area","Total CAZy","No spatial control","CN_ratio",1,4.95217508069336,0.0375,0.468503110151274
+"AM basal area","Total CAZy","No spatial control","its_copies",1,0.338377925443245,0.563,-0.118789591820144
+"AM basal area","Total CAZy","No spatial control","its_richness",1,0.0165430731856214,0.899,-0.0282686167323254
+"AM basal area","Total CAZy","No spatial control","sap_pct",1,0.838485526916818,0.3798,0.176839993443998
+"AM basal area","Total CAZy","No spatial control","am_ba",1,7.23144023910392,0.0133,-0.597786937112918
+"AM basal area","Total CAZy","Stand held constant","pH",1,0.965749855067679,0.3415,-0.321086311645492
+"AM basal area","Total CAZy","Stand held constant","CN_ratio",1,1.13358512404906,0.3119,0.302200964645111
+"AM basal area","Total CAZy","Stand held constant","its_copies",1,0.37388987603966,0.5487,0.175469656003307
+"AM basal area","Total CAZy","Stand held constant","its_richness",1,0.159670280118112,0.6937,0.117622696170887
+"AM basal area","Total CAZy","Stand held constant","sap_pct",1,0.980533152132327,0.3527,0.259051924982597
+"AM basal area","Total CAZy","Stand held constant","am_ba",1,3.6275572256547,0.084,-0.771556669279824
+"AM basal area","Plant Biomass","No spatial control","pH",1,2.6152843170755,0.1225,-0.365992973248186
+"AM basal area","Plant Biomass","No spatial control","CN_ratio",1,5.03724332967894,0.0359,0.47773625622542
+"AM basal area","Plant Biomass","No spatial control","its_copies",1,0.314413597471177,0.5767,-0.11577246806031
+"AM basal area","Plant Biomass","No spatial control","its_richness",1,0.014279001983526,0.9086,-0.0265535531604009
+"AM basal area","Plant Biomass","No spatial control","sap_pct",1,0.715785927089092,0.4158,0.165196764158845
+"AM basal area","Plant Biomass","No spatial control","am_ba",1,7.00228396706625,0.0151,-0.594745456379487
+"AM basal area","Plant Biomass","Stand held constant","pH",1,1.33394853626932,0.268,-0.37827095818268
+"AM basal area","Plant Biomass","Stand held constant","CN_ratio",1,1.1507967510049,0.3097,0.305219367039
+"AM basal area","Plant Biomass","Stand held constant","its_copies",1,0.463063951546654,0.5038,0.195746792795726
+"AM basal area","Plant Biomass","Stand held constant","its_richness",1,0.184707586783903,0.6694,0.126813488670228
+"AM basal area","Plant Biomass","Stand held constant","sap_pct",1,0.98435729982282,0.3533,0.260181289979105
+"AM basal area","Plant Biomass","Stand held constant","am_ba",1,3.8298712602686,0.0764,-0.794688224571917
+"AM basal area","Fungal Biomass","No spatial control","pH",1,3.94565826022449,0.0602,-0.457293110369486
+"AM basal area","Fungal Biomass","No spatial control","CN_ratio",1,4.14103524020438,0.056,0.440623678382717
+"AM basal area","Fungal Biomass","No spatial control","its_copies",1,0.12293076579984,0.7244,-0.0736387753386025
+"AM basal area","Fungal Biomass","No spatial control","its_richness",1,0.0125798378752788,0.91,-0.0253532050955438
+"AM basal area","Fungal Biomass","No spatial control","sap_pct",1,0.904203480953265,0.3583,0.188870738121379
+"AM basal area","Fungal Biomass","No spatial control","am_ba",1,7.19182727978457,0.0139,-0.613129948172681
+"AM basal area","Fungal Biomass","Stand held constant","pH",1,2.78821461077471,0.1167,-0.52615647982324
+"AM basal area","Fungal Biomass","Stand held constant","CN_ratio",1,1.07223769911192,0.3251,0.283450137481698
+"AM basal area","Fungal Biomass","Stand held constant","its_copies",1,1.16438793697171,0.2997,0.298635462973242
+"AM basal area","Fungal Biomass","Stand held constant","its_richness",1,0.315825749578564,0.5791,0.159538392838106
+"AM basal area","Fungal Biomass","Stand held constant","sap_pct",1,1.86753473001678,0.2064,0.344788192552064
+"AM basal area","Fungal Biomass","Stand held constant","am_ba",1,4.75322414432248,0.0522,-0.851759917732647
+"AM basal area","Bacterial Biomass","No spatial control","pH",1,2.65575711681916,0.1201,-0.401997790856568
+"AM basal area","Bacterial Biomass","No spatial control","CN_ratio",1,3.83932550947175,0.066,0.454606248491146
+"AM basal area","Bacterial Biomass","No spatial control","its_copies",1,0.0857903108177206,0.7675,-0.0659158640540957
+"AM basal area","Bacterial Biomass","No spatial control","its_richness",1,1.08021878271464e-06,0.999,-0.000251736259027266
+"AM basal area","Bacterial Biomass","No spatial control","sap_pct",1,0.642608404910508,0.4364,0.170607985922368
+"AM basal area","Bacterial Biomass","No spatial control","am_ba",1,4.6738360932321,0.045,-0.529619795500905
+"AM basal area","Bacterial Biomass","Stand held constant","pH",1,2.60053526243222,0.1319,-0.574165407164778
+"AM basal area","Bacterial Biomass","Stand held constant","CN_ratio",1,1.18845284575017,0.3005,0.337190972443223
+"AM basal area","Bacterial Biomass","Stand held constant","its_copies",1,0.56250935972527,0.4673,0.234536928045007
+"AM basal area","Bacterial Biomass","Stand held constant","its_richness",1,0.630947793262538,0.4359,0.254795634924129
+"AM basal area","Bacterial Biomass","Stand held constant","sap_pct",1,1.12783675099181,0.3138,0.302757554112094
+"AM basal area","Bacterial Biomass","Stand held constant","am_ba",1,3.40922891508457,0.0958,-0.815088863026844
+"AM basal area","Cellulose","No spatial control","pH",1,1.56237153898923,0.223,-0.281856908490095
+"AM basal area","Cellulose","No spatial control","CN_ratio",1,5.20189748005365,0.0337,0.483722025832532
+"AM basal area","Cellulose","No spatial control","its_copies",1,0.342818538355963,0.56,-0.120450890006088
+"AM basal area","Cellulose","No spatial control","its_richness",1,0.0281190168945671,0.8666,-0.0371276117622086
+"AM basal area","Cellulose","No spatial control","sap_pct",1,0.772527747304829,0.4011,0.170997686220781
+"AM basal area","Cellulose","No spatial control","am_ba",1,6.39572533675214,0.0202,-0.566342831483359
+"AM basal area","Cellulose","Stand held constant","pH",1,1.02940995535431,0.3256,-0.331849205888192
+"AM basal area","Cellulose","Stand held constant","CN_ratio",1,1.50127702954224,0.245,0.348141929745692
+"AM basal area","Cellulose","Stand held constant","its_copies",1,0.382562137112335,0.5454,0.177679899302984
+"AM basal area","Cellulose","Stand held constant","its_richness",1,0.154406768293359,0.6935,0.115789555946725
+"AM basal area","Cellulose","Stand held constant","sap_pct",1,0.865311202779801,0.3828,0.24361217051307
+"AM basal area","Cellulose","Stand held constant","am_ba",1,4.21762330101256,0.065,-0.832821105514786
+"AM basal area","Hemicellulose","No spatial control","pH",1,2.76110779636993,0.1127,-0.379615108739837
+"AM basal area","Hemicellulose","No spatial control","CN_ratio",1,4.82724936633586,0.0396,0.472095780803799
+"AM basal area","Hemicellulose","No spatial control","its_copies",1,0.385530363018704,0.5366,-0.12941137178497
+"AM basal area","Hemicellulose","No spatial control","its_richness",1,0.0158136589156078,0.8994,-0.0282083974900144
+"AM basal area","Hemicellulose","No spatial control","sap_pct",1,0.739424881887412,0.4077,0.169490555877132
+"AM basal area","Hemicellulose","No spatial control","am_ba",1,6.77970480232015,0.017,-0.590751973287741
+"AM basal area","Hemicellulose","Stand held constant","pH",1,1.46479363274533,0.2462,-0.39246701331916
+"AM basal area","Hemicellulose","Stand held constant","CN_ratio",1,1.11340333019508,0.3161,0.297249072582701
+"AM basal area","Hemicellulose","Stand held constant","its_copies",1,0.513334355714133,0.4825,0.204059026475395
+"AM basal area","Hemicellulose","Stand held constant","its_richness",1,0.205135308305384,0.6513,0.132319779605656
+"AM basal area","Hemicellulose","Stand held constant","sap_pct",1,1.15092103088882,0.3186,0.278550484986947
+"AM basal area","Hemicellulose","Stand held constant","am_ba",1,3.98769263726281,0.0722,-0.802873280239827
+"AM basal area","Lignin","No spatial control","pH",1,2.9895416363035,0.1011,-0.402101829043441
+"AM basal area","Lignin","No spatial control","CN_ratio",1,4.76517625719079,0.0415,0.477476139719055
+"AM basal area","Lignin","No spatial control","its_copies",1,0.226013189513765,0.6373,-0.100865344628825
+"AM basal area","Lignin","No spatial control","its_richness",1,0.00976176242590506,0.9213,0.0225609968818688
+"AM basal area","Lignin","No spatial control","sap_pct",1,0.541346811668311,0.4793,0.147627818704311
+"AM basal area","Lignin","No spatial control","am_ba",1,6.53685509844196,0.0185,-0.590494905712244
+"AM basal area","Lignin","Stand held constant","pH",1,1.53932915123363,0.2389,-0.417471531647957
+"AM basal area","Lignin","Stand held constant","CN_ratio",1,0.912862191643756,0.367,0.27928206055658
+"AM basal area","Lignin","Stand held constant","its_copies",1,0.570113722319006,0.4567,0.223142642469649
+"AM basal area","Lignin","Stand held constant","its_richness",1,0.413072779765123,0.521,0.19483367749053
+"AM basal area","Lignin","Stand held constant","sap_pct",1,0.921486996853423,0.3719,0.258625856082679
+"AM basal area","Lignin","Stand held constant","am_ba",1,3.58503607809899,0.0878,-0.789912727565288
+"AM basal area","Chitin","No spatial control","pH",1,3.5569566385691,0.0728,-0.442486501888421
+"AM basal area","Chitin","No spatial control","CN_ratio",1,4.15445824588375,0.0555,0.449776110838306
+"AM basal area","Chitin","No spatial control","its_copies",1,0.066581548688179,0.7957,-0.0552305066440696
+"AM basal area","Chitin","No spatial control","its_richness",1,0.0132579627210571,0.9048,-0.026525254620537
+"AM basal area","Chitin","No spatial control","sap_pct",1,0.541769246685579,0.4729,0.148992559816964
+"AM basal area","Chitin","No spatial control","am_ba",1,6.3739533169127,0.0191,-0.588251660169351
+"AM basal area","Chitin","Stand held constant","pH",1,2.3377720548863,0.1476,-0.495757954770127
+"AM basal area","Chitin","Stand held constant","CN_ratio",1,0.807654612008624,0.3919,0.253139991068245
+"AM basal area","Chitin","Stand held constant","its_copies",1,1.23005475991022,0.2851,0.315843205901107
+"AM basal area","Chitin","Stand held constant","its_richness",1,0.344765390511446,0.5617,0.171522090914869
+"AM basal area","Chitin","Stand held constant","sap_pct",1,1.25893906939695,0.2937,0.291297785524361
+"AM basal area","Chitin","Stand held constant","am_ba",1,3.78331947261677,0.0774,-0.781945249981319
+"AM basal area","Glucans","No spatial control","pH",1,4.19997880834802,0.051,-0.46755678871184
+"AM basal area","Glucans","No spatial control","CN_ratio",1,3.49365249121112,0.0829,0.401078252150842
+"AM basal area","Glucans","No spatial control","its_copies",1,0.274834819125405,0.5998,-0.109115898561527
+"AM basal area","Glucans","No spatial control","its_richness",1,0.00939707122303406,0.9182,-0.021715383321767
+"AM basal area","Glucans","No spatial control","sap_pct",1,1.80400245986913,0.2015,0.264378446335619
+"AM basal area","Glucans","No spatial control","am_ba",1,7.91667975873892,0.0112,-0.637500217212185
+"AM basal area","Glucans","Stand held constant","pH",1,3.56583921603856,0.0827,-0.566171549600872
+"AM basal area","Glucans","Stand held constant","CN_ratio",1,1.64850552803741,0.2317,0.334419566234121
+"AM basal area","Glucans","Stand held constant","its_copies",1,0.891252188672542,0.3628,0.248604035742232
+"AM basal area","Glucans","Stand held constant","its_richness",1,0.220770406483214,0.6405,0.126919167054252
+"AM basal area","Glucans","Stand held constant","sap_pct",1,3.38787210892703,0.0984,0.441872409092239
+"AM basal area","Glucans","Stand held constant","am_ba",1,6.66950669108987,0.0253,-0.960030979933289
+"AM basal area","Peptidoglycan","No spatial control","pH",1,2.65575711681916,0.1201,-0.401997790856568
+"AM basal area","Peptidoglycan","No spatial control","CN_ratio",1,3.83932550947175,0.066,0.454606248491146
+"AM basal area","Peptidoglycan","No spatial control","its_copies",1,0.0857903108177206,0.7675,-0.0659158640540957
+"AM basal area","Peptidoglycan","No spatial control","its_richness",1,1.08021878271464e-06,0.999,-0.000251736259027266
+"AM basal area","Peptidoglycan","No spatial control","sap_pct",1,0.642608404910508,0.4364,0.170607985922368
+"AM basal area","Peptidoglycan","No spatial control","am_ba",1,4.6738360932321,0.045,-0.529619795500905
+"AM basal area","Peptidoglycan","Stand held constant","pH",1,2.60053526243222,0.1319,-0.574165407164778
+"AM basal area","Peptidoglycan","Stand held constant","CN_ratio",1,1.18845284575017,0.3005,0.337190972443223
+"AM basal area","Peptidoglycan","Stand held constant","its_copies",1,0.56250935972527,0.4673,0.234536928045007
+"AM basal area","Peptidoglycan","Stand held constant","its_richness",1,0.630947793262538,0.4359,0.254795634924129
+"AM basal area","Peptidoglycan","Stand held constant","sap_pct",1,1.12783675099181,0.3138,0.302757554112094
+"AM basal area","Peptidoglycan","Stand held constant","am_ba",1,3.40922891508457,0.0958,-0.815088863026844
+"AM basal area","All CAZyme composition","No spatial control","pH",1,1.67512856990558,0.1982,NA
+"AM basal area","All CAZyme composition","No spatial control","CN_ratio",1,3.52789610262834,0.0668,NA
+"AM basal area","All CAZyme composition","No spatial control","its_copies",1,0.262576924847827,0.6547,NA
+"AM basal area","All CAZyme composition","No spatial control","its_richness",1,0.207326531906528,0.7154,NA
+"AM basal area","All CAZyme composition","No spatial control","sap_pct",1,1.1093475204355,0.3132,NA
+"AM basal area","All CAZyme composition","No spatial control","am_ba",1,5.94204432423847,0.0169,NA
+"AM basal area","All CAZyme composition","Stand held constant","pH",1,1.02629683082051,0.322,NA
+"AM basal area","All CAZyme composition","Stand held constant","CN_ratio",1,1.05327281408774,0.3281,NA
+"AM basal area","All CAZyme composition","Stand held constant","its_copies",1,0.386451905309832,0.5697,NA
+"AM basal area","All CAZyme composition","Stand held constant","its_richness",1,0.411744871218021,0.5499,NA
+"AM basal area","All CAZyme composition","Stand held constant","sap_pct",1,0.899530779687818,0.3784,NA
+"AM basal area","All CAZyme composition","Stand held constant","am_ba",1,2.96485119977831,0.1027,NA
+"AM basal area","Annotated CAZyme composition","No spatial control","pH",1,2.23913866877287,0.1414,NA
+"AM basal area","Annotated CAZyme composition","No spatial control","CN_ratio",1,3.60529007707349,0.0649,NA
+"AM basal area","Annotated CAZyme composition","No spatial control","its_copies",1,0.227871433440293,0.6896,NA
+"AM basal area","Annotated CAZyme composition","No spatial control","its_richness",1,0.195237546108227,0.73,NA
+"AM basal area","Annotated CAZyme composition","No spatial control","sap_pct",1,1.01285010091765,0.3386,NA
+"AM basal area","Annotated CAZyme composition","No spatial control","am_ba",1,5.82221377034623,0.0182,NA
+"AM basal area","Annotated CAZyme composition","Stand held constant","pH",1,1.36084850119514,0.256,NA
+"AM basal area","Annotated CAZyme composition","Stand held constant","CN_ratio",1,1.07928502493762,0.3249,NA
+"AM basal area","Annotated CAZyme composition","Stand held constant","its_copies",1,0.4838431102527,0.5134,NA
+"AM basal area","Annotated CAZyme composition","Stand held constant","its_richness",1,0.447637056789005,0.5287,NA
+"AM basal area","Annotated CAZyme composition","Stand held constant","sap_pct",1,0.937938987781662,0.3709,NA
+"AM basal area","Annotated CAZyme composition","Stand held constant","am_ba",1,3.11694559698735,0.095,NA
+"AM stem density","Total CAZy","No spatial control","pH",1,0.0112084614762725,0.9132,-0.0242450455300475
+"AM stem density","Total CAZy","No spatial control","CN_ratio",1,1.31298273412267,0.272,0.304913069979093
+"AM stem density","Total CAZy","No spatial control","its_copies",1,1.89807787961814,0.187,-0.296168492971644
+"AM stem density","Total CAZy","No spatial control","its_richness",1,1.22827223879301,0.2737,-0.236251424420001
+"AM stem density","Total CAZy","No spatial control","sap_pct",1,0.138550357672208,0.7172,-0.0721596912968662
+"AM stem density","Total CAZy","No spatial control","am_stems",1,3.44064489478905,0.0789,-0.436935364636556
+"AM stem density","Total CAZy","Stand held constant","pH",1,0.0651058327996755,0.7971,0.0788703366994325
+"AM stem density","Total CAZy","Stand held constant","CN_ratio",1,0.335668867353873,0.5759,0.194717130441229
+"AM stem density","Total CAZy","Stand held constant","its_copies",1,0.0660373971575117,0.8042,-0.0853873225965013
+"AM stem density","Total CAZy","Stand held constant","its_richness",1,0.541343177596717,0.4642,-0.199023815051197
+"AM stem density","Total CAZy","Stand held constant","sap_pct",1,0.0401684462772817,0.8394,-0.0756251102521524
+"AM stem density","Total CAZy","Stand held constant","am_stems",1,0.947609804295164,0.3543,-0.477728113873402
+"AM stem density","Plant Biomass","No spatial control","pH",1,0.109549643256579,0.7428,-0.0762619732626228
+"AM stem density","Plant Biomass","No spatial control","CN_ratio",1,1.35654560291763,0.2664,0.311828843726407
+"AM stem density","Plant Biomass","No spatial control","its_copies",1,1.83042944954192,0.1939,-0.292624639066815
+"AM stem density","Plant Biomass","No spatial control","its_richness",1,1.17504682772843,0.2839,-0.232491595048775
+"AM stem density","Plant Biomass","No spatial control","sap_pct",1,0.181196873862939,0.6788,-0.083026884842016
+"AM stem density","Plant Biomass","No spatial control","am_stems",1,3.44642283043545,0.0775,-0.439981182530551
+"AM stem density","Plant Biomass","Stand held constant","pH",1,0.0126923954123224,0.9076,0.03501633363043
+"AM stem density","Plant Biomass","Stand held constant","CN_ratio",1,0.322503659423241,0.5832,0.191915955161786
+"AM stem density","Plant Biomass","Stand held constant","its_copies",1,0.0512970073596108,0.8267,-0.0756727586162344
+"AM stem density","Plant Biomass","Stand held constant","its_richness",1,0.537546272693877,0.4665,-0.199421404044786
+"AM stem density","Plant Biomass","Stand held constant","sap_pct",1,0.0561508815856913,0.8138,-0.0899077072733181
+"AM stem density","Plant Biomass","Stand held constant","am_stems",1,1.03772285461745,0.3309,-0.502691853510238
+"AM stem density","Fungal Biomass","No spatial control","pH",1,0.466004851804884,0.4998,-0.161835880886579
+"AM stem density","Fungal Biomass","No spatial control","CN_ratio",1,1.05022744760386,0.3303,0.282304505778186
+"AM stem density","Fungal Biomass","No spatial control","its_copies",1,1.30722411506666,0.2665,-0.254440629627726
+"AM stem density","Fungal Biomass","No spatial control","its_richness",1,1.19901701269061,0.2811,-0.2416403103542
+"AM stem density","Fungal Biomass","No spatial control","sap_pct",1,0.105044934888383,0.7528,-0.0650441127059156
+"AM stem density","Fungal Biomass","No spatial control","am_stems",1,3.14292892904923,0.0939,-0.432308869539861
+"AM stem density","Fungal Biomass","Stand held constant","pH",1,0.0856690726235495,0.7773,-0.0905059065595928
+"AM stem density","Fungal Biomass","Stand held constant","CN_ratio",1,0.274641279873497,0.6218,0.17619463518505
+"AM stem density","Fungal Biomass","Stand held constant","its_copies",1,0.00466347273220437,0.946,0.0226993952868596
+"AM stem density","Fungal Biomass","Stand held constant","its_richness",1,0.490955894895672,0.4913,-0.189605572432369
+"AM stem density","Fungal Biomass","Stand held constant","sap_pct",1,8.01671558107083e-06,0.9979,-0.00106876663296777
+"AM stem density","Fungal Biomass","Stand held constant","am_stems",1,0.958621076559198,0.3554,-0.480674029697304
+"AM stem density","Bacterial Biomass","No spatial control","pH",1,0.363980597264098,0.5534,-0.149619424259678
+"AM stem density","Bacterial Biomass","No spatial control","CN_ratio",1,1.30362481402911,0.2678,0.329019548928709
+"AM stem density","Bacterial Biomass","No spatial control","its_copies",1,0.899243842213759,0.3553,-0.220759518480339
+"AM stem density","Bacterial Biomass","No spatial control","its_richness",1,0.681545531330746,0.4156,-0.190578285338022
+"AM stem density","Bacterial Biomass","No spatial control","sap_pct",1,0.0500829227269153,0.8232,-0.0469823281581297
+"AM stem density","Bacterial Biomass","No spatial control","am_stems",1,1.93391096504678,0.1818,-0.354743436863623
+"AM stem density","Bacterial Biomass","Stand held constant","pH",1,0.221834275501576,0.6497,-0.159210908583213
+"AM stem density","Bacterial Biomass","Stand held constant","CN_ratio",1,0.420427357459584,0.5351,0.238313619950334
+"AM stem density","Bacterial Biomass","Stand held constant","its_copies",1,0.00494360456315235,0.9444,-0.0255490663984374
+"AM stem density","Bacterial Biomass","Stand held constant","its_richness",1,0.0716423409234706,0.7868,-0.0791786964273728
+"AM stem density","Bacterial Biomass","Stand held constant","sap_pct",1,0.00244928863149576,0.9614,-0.0204219983997993
+"AM stem density","Bacterial Biomass","Stand held constant","am_stems",1,0.686187041640079,0.4255,-0.444571925480383
+"AM stem density","Cellulose","No spatial control","pH",1,0.00142291957497104,0.9703,-0.00867122305997747
+"AM stem density","Cellulose","No spatial control","CN_ratio",1,1.58616301712698,0.2277,0.336403590054294
+"AM stem density","Cellulose","No spatial control","its_copies",1,1.77618452412067,0.1974,-0.28758488823122
+"AM stem density","Cellulose","No spatial control","its_richness",1,1.22233745299821,0.2743,-0.236571735589741
+"AM stem density","Cellulose","No spatial control","sap_pct",1,0.107188494298094,0.7499,-0.0637096332599264
+"AM stem density","Cellulose","No spatial control","am_stems",1,2.87799114971069,0.1074,-0.401127260104785
+"AM stem density","Cellulose","Stand held constant","pH",1,0.112982894070692,0.7449,0.104743267691222
+"AM stem density","Cellulose","Stand held constant","CN_ratio",1,0.431902877309196,0.5272,0.222667946116646
+"AM stem density","Cellulose","Stand held constant","its_copies",1,0.115561022357351,0.7395,-0.11387283563011
+"AM stem density","Cellulose","Stand held constant","its_richness",1,0.688934463420289,0.4111,-0.226346453244379
+"AM stem density","Cellulose","Stand held constant","sap_pct",1,0.13012344127045,0.7263,-0.137219963542215
+"AM stem density","Cellulose","Stand held constant","am_stems",1,1.25570428878316,0.2877,-0.554403216625776
+"AM stem density","Hemicellulose","No spatial control","pH",1,0.156485784565075,0.6985,-0.0917775294014053
+"AM stem density","Hemicellulose","No spatial control","CN_ratio",1,1.29766303153717,0.2765,0.307097593881845
+"AM stem density","Hemicellulose","No spatial control","its_copies",1,1.96256598825734,0.1809,-0.305100479417053
+"AM stem density","Hemicellulose","No spatial control","its_richness",1,1.16101772930206,0.2878,-0.232699504173022
+"AM stem density","Hemicellulose","No spatial control","sap_pct",1,0.154102569218297,0.7013,-0.077098281016969
+"AM stem density","Hemicellulose","No spatial control","am_stems",1,3.35895739385637,0.0823,-0.437369438491619
+"AM stem density","Hemicellulose","Stand held constant","pH",1,0.00749017999155638,0.9293,0.0266706716087812
+"AM stem density","Hemicellulose","Stand held constant","CN_ratio",1,0.287593760062242,0.6052,0.179689391510708
+"AM stem density","Hemicellulose","Stand held constant","its_copies",1,0.0491173909773687,0.8283,-0.0734175937914736
+"AM stem density","Hemicellulose","Stand held constant","its_richness",1,0.535720181357224,0.4681,-0.197388476927201
+"AM stem density","Hemicellulose","Stand held constant","sap_pct",1,0.046983271391583,0.8285,-0.0815415964490896
+"AM stem density","Hemicellulose","Stand held constant","am_stems",1,1.1318432442482,0.3135,-0.520526983902059
+"AM stem density","Lignin","No spatial control","pH",1,0.231230990901812,0.6339,-0.11272101455018
+"AM stem density","Lignin","No spatial control","CN_ratio",1,1.26191599336567,0.2814,0.305980409802008
+"AM stem density","Lignin","No spatial control","its_copies",1,1.58764133683685,0.2207,-0.277261716182455
+"AM stem density","Lignin","No spatial control","its_richness",1,0.678861800794702,0.4142,-0.179783433413165
+"AM stem density","Lignin","No spatial control","sap_pct",1,0.253331823835327,0.6219,-0.099877481443267
+"AM stem density","Lignin","No spatial control","am_stems",1,3.45481136556274,0.0784,-0.448168478406528
+"AM stem density","Lignin","Stand held constant","pH",1,0.000821745359864195,0.9774,-0.00912956047749283
+"AM stem density","Lignin","Stand held constant","CN_ratio",1,0.245092255770535,0.6352,0.171431615486336
+"AM stem density","Lignin","Stand held constant","its_copies",1,0.0147705133366624,0.9082,-0.0416077001527873
+"AM stem density","Lignin","Stand held constant","its_richness",1,0.215117250877086,0.637,-0.129265856058414
+"AM stem density","Lignin","Stand held constant","sap_pct",1,0.0417911535808988,0.8385,-0.0794773133589458
+"AM stem density","Lignin","Stand held constant","am_stems",1,0.901591772512813,0.3673,-0.48011855596032
+"AM stem density","Chitin","No spatial control","pH",1,0.434341973340161,0.5166,-0.156727704177296
+"AM stem density","Chitin","No spatial control","CN_ratio",1,1.0927865617153,0.3187,0.288864435462425
+"AM stem density","Chitin","No spatial control","its_copies",1,1.05942471529687,0.3125,-0.229771818405835
+"AM stem density","Chitin","No spatial control","its_richness",1,1.09095606979269,0.3002,-0.231212132143446
+"AM stem density","Chitin","No spatial control","sap_pct",1,0.227522082361483,0.6428,-0.09602459573297
+"AM stem density","Chitin","No spatial control","am_stems",1,3.08802331900996,0.0947,-0.429850490089215
+"AM stem density","Chitin","Stand held constant","pH",1,0.0967172893263339,0.7604,-0.0965888060129015
+"AM stem density","Chitin","Stand held constant","CN_ratio",1,0.213885666122951,0.6613,0.156174621961116
+"AM stem density","Chitin","Stand held constant","its_copies",1,0.0368696593914347,0.8529,0.0641067823093409
+"AM stem density","Chitin","Stand held constant","its_richness",1,0.300329080276792,0.5875,-0.148949277150368
+"AM stem density","Chitin","Stand held constant","sap_pct",1,0.00371447766288952,0.9508,-0.0231069898460586
+"AM stem density","Chitin","Stand held constant","am_stems",1,0.778703460492782,0.3995,-0.435134054480432
+"AM stem density","Glucans","No spatial control","pH",1,0.473231164506896,0.4968,-0.165189818531823
+"AM stem density","Glucans","No spatial control","CN_ratio",1,0.838477594785389,0.3835,0.255498802720553
+"AM stem density","Glucans","No spatial control","its_copies",1,1.71079123016598,0.2032,-0.294833585773046
+"AM stem density","Glucans","No spatial control","its_richness",1,1.27668699011495,0.2717,-0.252560796889706
+"AM stem density","Glucans","No spatial control","sap_pct",1,0.000269517002242026,0.9862,0.00333718689830614
+"AM stem density","Glucans","No spatial control","am_stems",1,2.85920608937108,0.1097,-0.417653962672483
+"AM stem density","Glucans","Stand held constant","pH",1,0.0572067432296968,0.818,-0.0735112529575544
+"AM stem density","Glucans","Stand held constant","CN_ratio",1,0.396280085278986,0.5546,0.21036632519333
+"AM stem density","Glucans","Stand held constant","its_copies",1,0.0396017606794956,0.8442,-0.0657479380521122
+"AM stem density","Glucans","Stand held constant","its_richness",1,0.983393823477994,0.3385,-0.266722048837771
+"AM stem density","Glucans","Stand held constant","sap_pct",1,0.0147069493781051,0.9018,0.0454999867640315
+"AM stem density","Glucans","Stand held constant","am_stems",1,1.29238377430494,0.2802,-0.554738417230879
+"AM stem density","Peptidoglycan","No spatial control","pH",1,0.363980597264098,0.5534,-0.149619424259678
+"AM stem density","Peptidoglycan","No spatial control","CN_ratio",1,1.30362481402911,0.2678,0.329019548928709
+"AM stem density","Peptidoglycan","No spatial control","its_copies",1,0.899243842213759,0.3553,-0.220759518480339
+"AM stem density","Peptidoglycan","No spatial control","its_richness",1,0.681545531330746,0.4156,-0.190578285338022
+"AM stem density","Peptidoglycan","No spatial control","sap_pct",1,0.0500829227269153,0.8232,-0.0469823281581297
+"AM stem density","Peptidoglycan","No spatial control","am_stems",1,1.93391096504678,0.1818,-0.354743436863623
+"AM stem density","Peptidoglycan","Stand held constant","pH",1,0.221834275501576,0.6497,-0.159210908583213
+"AM stem density","Peptidoglycan","Stand held constant","CN_ratio",1,0.420427357459584,0.5351,0.238313619950334
+"AM stem density","Peptidoglycan","Stand held constant","its_copies",1,0.00494360456315235,0.9444,-0.0255490663984374
+"AM stem density","Peptidoglycan","Stand held constant","its_richness",1,0.0716423409234706,0.7868,-0.0791786964273728
+"AM stem density","Peptidoglycan","Stand held constant","sap_pct",1,0.00244928863149576,0.9614,-0.0204219983997993
+"AM stem density","Peptidoglycan","Stand held constant","am_stems",1,0.686187041640079,0.4255,-0.444571925480383
+"AM stem density","All CAZyme composition","No spatial control","pH",1,0.116499517137831,0.8486,NA
+"AM stem density","All CAZyme composition","No spatial control","CN_ratio",1,0.941153620983295,0.3514,NA
+"AM stem density","All CAZyme composition","No spatial control","its_copies",1,1.3380390886197,0.2511,NA
+"AM stem density","All CAZyme composition","No spatial control","its_richness",1,0.689314626098778,0.4155,NA
+"AM stem density","All CAZyme composition","No spatial control","sap_pct",1,0.12392332370736,0.8448,NA
+"AM stem density","All CAZyme composition","No spatial control","am_stems",1,2.91887689742825,0.0925,NA
+"AM stem density","All CAZyme composition","Stand held constant","pH",1,0.110574610360226,0.8638,NA
+"AM stem density","All CAZyme composition","Stand held constant","CN_ratio",1,0.316543400975849,0.6368,NA
+"AM stem density","All CAZyme composition","Stand held constant","its_copies",1,0.146379781631788,0.8073,NA
+"AM stem density","All CAZyme composition","Stand held constant","its_richness",1,0.311502598765952,0.6118,NA
+"AM stem density","All CAZyme composition","Stand held constant","sap_pct",1,0.108585474561628,0.8713,NA
+"AM stem density","All CAZyme composition","Stand held constant","am_stems",1,1.27148956992791,0.2816,NA
+"AM stem density","Annotated CAZyme composition","No spatial control","pH",1,0.194802977776728,0.7415,NA
+"AM stem density","Annotated CAZyme composition","No spatial control","CN_ratio",1,0.978986481387478,0.3436,NA
+"AM stem density","Annotated CAZyme composition","No spatial control","its_copies",1,1.24137689738489,0.2708,NA
+"AM stem density","Annotated CAZyme composition","No spatial control","its_richness",1,0.641472451867759,0.4332,NA
+"AM stem density","Annotated CAZyme composition","No spatial control","sap_pct",1,0.138617800438125,0.8221,NA
+"AM stem density","Annotated CAZyme composition","No spatial control","am_stems",1,2.88047932838258,0.0938,NA
+"AM stem density","Annotated CAZyme composition","Stand held constant","pH",1,0.0823143527053404,0.9143,NA
+"AM stem density","Annotated CAZyme composition","Stand held constant","CN_ratio",1,0.320576624551183,0.6356,NA
+"AM stem density","Annotated CAZyme composition","Stand held constant","its_copies",1,0.116543611917018,0.8583,NA
+"AM stem density","Annotated CAZyme composition","Stand held constant","its_richness",1,0.300990029061756,0.62,NA
+"AM stem density","Annotated CAZyme composition","Stand held constant","sap_pct",1,0.120557558751523,0.8543,NA
+"AM stem density","Annotated CAZyme composition","Stand held constant","am_stems",1,1.30087860389781,0.2756,NA

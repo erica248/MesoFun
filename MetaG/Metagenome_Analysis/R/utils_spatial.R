@@ -1,4 +1,4 @@
-# Spatial helpers shared by the spatial checks (17_spatial_*) and the TITAN scripts (21*).
+# Spatial helpers used by the TITAN scripts (Other_Analyses/21).
 
 # Spatial blocks: stakes joined by single linkage within block_dist metres share a block.
 spatial_blocks <- function(x, y, block_dist = 30) {

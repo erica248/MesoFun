@@ -30,13 +30,12 @@ run_script("SupplementalFigure3_CazymeDotPlot/SupplementalFigure3_cazyme_dotplot
 # Supplemental Figure 4 a-g, then h
 run_script("SupplementalFigure4_CAZymeStandType/SupplementalFigure4_abcdefg_standtype_panels.R")
 run_script("SupplementalFigure4_CAZymeStandType/SupplementalFigure4_h_nmds.R")
-# Supplemental Table X: checks on the Figure 3a models, then stand-based PERMANOVA
-run_script("SupplementalTableX_CazymeSpatialStats/SupplementalTableX_spatial_sensitivity.R")
-run_script("SupplementalTableX_CazymeSpatialStats/SupplementalTableX_spatial_permanova.R")
+# Supplemental Table X: spatial autocorrelation and spatially controlled effects
+run_script("SupplementalTableX_CazymeSpatialStats/SupplementalTableX_spatial_stats.R")
 
-# Excel summary of the PERMANOVA results (needs Python with pandas and openpyxl).
+# Excel version of Supplemental Table X (needs Python with pandas and openpyxl).
 status <- system2("python3", file.path(SCRIPTS, "SupplementalTableX_CazymeSpatialStats",
-                                       "SupplementalTableX_spatial_permanova_xlsx.py"))
-if (status != 0) warning("PERMANOVA Excel summary was not written (python3, pandas, openpyxl needed)")
+                                       "SupplementalTableX_spatial_stats_xlsx.py"))
+if (status != 0) warning("Supplemental Table X Excel file was not written (python3, pandas, openpyxl needed)")
 
 message("\n── Done. Paper outputs written to: ", normalizePath(PAPER_DIR), " ──")

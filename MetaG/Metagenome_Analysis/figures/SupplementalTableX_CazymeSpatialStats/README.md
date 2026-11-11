@@ -1,31 +1,21 @@
 # Supplemental Table X: spatial checks on the CAZyme analyses
 
-Two sets of results, both testing whether spatial non-independence of stakes affects the CAZyme
-associations. Rebuilt by `run_all.R` (from `MetaG/Metagenome_Analysis/`).
+Built by `R/SupplementalTableX_CazymeSpatialStats/SupplementalTableX_spatial_stats.R` (run from
+`MetaG/Metagenome_Analysis/`, or via `run_all.R`). Two questions:
 
-## `Fig3aModels_*` — checks on the Figure 3a models themselves (`R/SupplementalTableX_CazymeSpatialStats/SupplementalTableX_spatial_sensitivity.R`)
-
-These re-examine the exact linear models in Figure 3a (M3: pH, C:N, ITS copies, ITS richness,
-saprotroph relative abundance, AM basal area).
-
-| File | Contents |
-|---|---|
-| `Fig3aModels_MoransI_residuals.csv` | Moran's I for M3 residuals, responses and predictors (inverse-distance and 50 m weights; Monte Carlo p for residuals) |
-| `Fig3aModels_MoransI_power.csv` | Power of Moran's I to detect residual autocorrelation, and OLS false-positive rate for AM basal area, under simulated spatial errors |
-| `Fig3aModels_spatial_sensitivity_table.png` / `.html` | AM basal area effect under exponential GLS (estimated and assumed ranges), x + y trend and within-cluster models |
-| `Fig3aModels_spatial_sensitivity_all_terms.csv` | Every predictor under every one of those models |
-| `Fig3aModels_GLS_model_selection.csv` | M1/M2/M3 selection (dAIC < 2 rule) under OLS and exponential GLS |
-
-## `PERMANOVA_*` — stand-based PERMANOVA (`R/SupplementalTableX_CazymeSpatialStats/SupplementalTableX_spatial_permanova.R`)
-
-The same CAZyme responses and predictors as Figure 3a, plus CAZyme family composition, with the
-seven stands (spatial clusters of stakes) as sites: stand alone, stand as a permutation stratum,
-and stand entered before the predictors; with Moran's I and Mantel tests on residuals.
+1. **Are the CAZyme responses spatially autocorrelated?** Moran's I (inverse-distance weights between
+   stakes) on each of the 10 Figure 3a CAZyme categories and each predictor; for CAZyme family composition
+   (all families, and annotated families only), Moran's I on PCoA axes 1 and 2 and a Mantel test of
+   Bray-Curtis vs. geographic distance.
+2. **Do the Figure 3a predictor effects hold after controlling for space?** dbRDA of each response on the
+   Figure 3a predictors, each predictor tested after all others, without spatial control and with the seven
+   stands held constant (partial dbRDA). A parallel
+   model uses AM stem density in place of AM basal area (the two are correlated, r = 0.54).
 
 | File | Contents |
 |---|---|
-| `PERMANOVA_results.xlsx` | Supplemental workbook: README (methods), summary, all PERMANOVA terms, residual autocorrelation and stands (`SupplementalTableX_spatial_permanova_xlsx.py`) |
-| `PERMANOVA_table.png` / `.html` | Summary table: p-values for each predictor under each model, and residual Moran's I |
-| `PERMANOVA_results.csv` | Df, R², pseudo-F and p for every term in every model |
-| `PERMANOVA_residual_morans.csv` | Moran's I and Mantel tests on model residuals |
-| `PERMANOVA_stands.csv` | Stand membership of each stake |
+| `SupplementalTableX_spatial_table.png` / `.html` | Summary: autocorrelation, predictor p-values with and without stand |
+| `SupplementalTableX_spatial_stats.xlsx` | Supplemental workbook: Summary (main results), README (methods), Autocorrelation, dbRDA, Stands (`SupplementalTableX_spatial_stats_xlsx.py`) |
+| `spatial_autocorrelation.csv` | Moran's I and Mantel tests |
+| `spatial_dbRDA.csv` | Df, F, p and (CAZyme categories) standardized β for every predictor in both models |
+| `stands.csv` | Stand (from `data/stakes/stakes.csv`), stand type, coordinates, AM basal area and AM stem density of each stake |
